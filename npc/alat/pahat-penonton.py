@@ -30,6 +30,9 @@ def ringkas(V,N,W,K,T,F,jumlah,galat,wk=.9):
     v=V.astype('<f4').copy();i=F.ravel().astype(np.uint32).copy();a=np.ascontiguousarray(np.concatenate([N*.5,K*1.0],1).astype('<f4'));w=np.array([.35]*3+[wk]*K.shape[1],'<f4');d=np.zeros(len(i),np.uint32)
     n=RN._mo.meshopt_simplifyWithAttributes(d.ctypes.data,i.ctypes.data,len(i),v.ctypes.data,len(v),12,a.ctypes.data,a.shape[1]*4,w.ctypes.data,a.shape[1],None,jumlah*3,galat,0,None);f=d[:n].reshape(-1,3).astype(int)
     p,iv=np.unique(f,return_inverse=True);return V[p],N[p],W[p],K[p],T[p],iv.reshape(-1,3)
+def ringkasTopi(L,F,jm,gl,wk,jenis):                                                     # sedang dan jauh: topi punya jatah segitiga sendiri, kalau tidak ia yang pertama habis
+    V,N,W,K,T=L;tp=(K[:,5]+K[:,6]>.5)&(V[:,1]>.83)&(W[:,TULANG.index('Head')]>.9);t=tp[F].all(1);ft=F[t&~((K[F,6]>.5).all(1)&(jenis=='bucket'))];n=dict(pet=(60,30),bucket=(48,30))[jenis][jm<200]
+    a=ringkas(V,N,W,K,T,F[~t],jm-n,gl,wk);b=ringkas(V,N,W,K,T,ft,n,1.,.4);return *[np.concatenate([x,y]) for x,y in zip(a[:5],b[:5])],np.concatenate([a[5],b[5]+len(a[0])])
 b64=lambda a,dt:base64.b64encode(np.ascontiguousarray(a).astype(dt).tobytes()).decode()
 def tulang3(J,W):
     w=np.zeros((len(J),len(TULANG)));P_=np.array(PETA)[J];np.add.at(w,(np.arange(len(J))[:,None],P_),W);i=np.argsort(-w,1)[:,:3];x=np.take_along_axis(w,i,1);x/=x.sum(1)[:,None];return w,i,x
@@ -44,7 +47,7 @@ def satu(a):
     F=np.concatenate([S[0][5],S[1][5]+len(S[0][0])]);V,N,w,K,T,F=lapis(*L,F);hs=dict(muka=d['muka'],skala=g['nodes'][[i for i,x in enumerate(g['nodes']) if x.get('name')=='muka'][0]]['extras']['tokoh']['skala'],tingkat=[])
     pr=m['muka'];at=pr['attributes'];mV,mN,mU=[acc(at[k]).astype(float) for k in('POSITION','NORMAL','TEXCOORD_0')];mF=acc(pr['indices']).reshape(-1,3).astype(int)
     for jm,gl,mj in((2200,.02,90),(360,.12,24),(170,1.,10)):
-        v,n_,w_,k_,t_,f_=ringkas(V,N,w,K,T,F,jm,gl,.9 if jm>200 else 3.);i=np.argsort(-w_,1)[:,:3];x=np.take_along_axis(w_,i,1);x/=x.sum(1)[:,None]
+        v,n_,w_,k_,t_,f_=ringkas(V,N,w,K,T,F,jm,gl,.9 if jm>200 else 3.) if jm>400 or not d['busana'].get('topi') else ringkasTopi((V,N,w,K,T),F,jm,gl,.9 if jm>200 else 3.,d['busana']['topi']['jenis']);i=np.argsort(-w_,1)[:,:3];x=np.take_along_axis(w_,i,1);x/=x.sum(1)[:,None]
         q=ringkas(mV+mN*.0022,mN,mU,mU*2,np.ones(len(mV)),mF,mj,.05);hs['tingkat'].append(dict(n=len(v),f=len(f_),P=b64(v*20000,'<i2'),N=b64(n_*127,'i1'),J=b64(i,'u1'),W=b64(np.round(x*255),'u1'),K=b64(np.round(k_[:,1:]*255),'u1'),T=b64(np.round(t_*200),'u1'),F=b64(f_,'<u2'),mn=len(q[0]),mP=b64(q[0]*20000,'<i2'),mN=b64(q[1]*127,'i1'),mU=b64(np.clip(q[2],0,1)*65535,'<u2'),mF=b64(q[5],'<u2')))
     print(n,[(t['n'],t['f'],t['mn']) for t in hs['tingkat']],flush=True);return n,hs
 if __name__=='__main__':
