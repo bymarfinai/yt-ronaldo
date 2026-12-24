@@ -10,6 +10,9 @@ Satu mesin, banyak resep. Tiap stadion (3 fantasi + semua stadion asli yang dipa
 | `panggung-stadion.js` | `YTPanggungStadion`: langit, matahari, kamera untuk potret dan halaman pratinjau |
 | `lingkungan.js` | `YTLingkungan`: kota di sekeliling stadion sampai 2 km (lihat bagian di bawah) |
 | `tekstur.js` | `YTTekstur`: tekstur semua permukaan dan helai rumput 3D di dekat kamera |
+| `suasana.js` | `YTSuasana`: langit berawan, pantulan langit, celah dan sudut yang menggelap, bayangan tajam di dekat kamera |
+| `hidup.js` | `YTHidup`: pohon, mobil, motor, bus yang rinci di dekat kamera, dan orang dari `npc/` |
+| `tebing.js` | `YTTebing`: tebing batu retak untuk ciri `tebing` (Braga) |
 | `kota/<id>.kota` | data peta 2 km tiap stadion, dibaca `lingkungan.js` |
 | `data/*.json` | resep; arti isiannya di `SKEMA.md`. `khusus.json` = perbaikan tangan per stadion, menimpa hasil riset |
 
@@ -75,3 +78,16 @@ Stadion kecil bertribun undak, arena beratap, lapangan per olahraga (garis, gawa
 - Lihat dari dekat: `node stadion/potret-kota.cjs keluar.jpg gelora-bung-karno kompleks,118/5/-30/140/2/-120/60`
 
 **WAJIB mencantumkan sumber** di deskripsi video dan halaman yang memakai kota ini: "Data peta © kontributor OpenStreetMap, Overture Maps Foundation" (lisensi ODbL, berlaku juga untuk isi folder `kota/` dan `kompleks/`). Ketinggian: Terrain Tiles (Mapzen/AWS Open Data).
+
+## Langit, kedalaman, pohon, kendaraan, dan orang
+Muat berurutan: `tekstur.js`, `suasana.js`, `hidup.js`, `tebing.js`, `npc/penonton.js`, baru `panggung-stadion.js`. Kalau salah satunya tidak dimuat, bagian itu kembali ke bentuk lama. Contoh: `pratinjau-suasana.jpg`.
+```js
+const P = await YTPenonton.siap(THREE, penontonJson);
+const S = await YTPanggungStadion(THREE, canvas, glb, { npc: { P, resep: penontonStadionJson } });   // resep boleh kosong
+await S.tampil(resep, { kota, kompleks }); S.lihat('jalan'); S.gambar(detik);                       // detik menggerakkan awan, daun, dan orang
+```
+- **Relief** (`tkR` di `tekstur.js`): dinding, paving, genteng, dan beton di dekat kamera (sampai ±50 m) tampak menonjol dan bercelah serta saling membayangi walau permukaannya datar. Tepi bentuknya sendiri tetap lurus. Jendela gedung kota dihitung masuk ke dalam dinding. Tebing Braga titiknya benar-benar digeser.
+- **Kedalaman**: `YTSuasana.kedalaman` menggambar ke layar perantara lalu menggelapkan celah. HP yang berat: `{ kedalaman: false }`, `{ halus: 0 }` (tanpa penghalusan tepi), `{ bayanganDekat: 1024 }`, `{ langit: 1024 }`.
+- **Bayangan dekat** hanya hidup kalau kamera di bawah ±60 m dari tanah; bayangan gedung kota tetap dari gambar tanah.
+- **Benda dekat dan jauh**: yang dekat kamera memakai bentuk rinci (`JR` di `hidup.js` = jarak dan jumlah terbanyak), sisanya ringan.
+- **Orang**: 12 bentuk NPC penonton, kulit dan kerudung mengikuti resep penonton stadion itu. Mereka berdiri, bertepuk tangan, atau bersorak di tempat; belum ada gerak jalan. Pengendara motor memakai gerak duduk (tangan di pangkuan, tanpa helm). Orang yang terlalu dekat dengan tiang, bangku, pohon, atau kendaraan dibuang.
