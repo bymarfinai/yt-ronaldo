@@ -4,7 +4,7 @@ Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pema
 
 ## Katalog
 
-78 lembar PNG, 1920 × 1080, total 300 karakter (288 pemain + 12 pelatih) pada 26 batch. Nama di bawah kepala dan urutan pemain sama untuk ketiga tampak.
+87 lembar PNG, 1920 × 1080, total 333 karakter (321 pemain + 12 pelatih) pada 29 batch. Nama di bawah kepala dan urutan pemain sama untuk ketiga tampak.
 
 | Batch | Karakter | Depan | Samping (profil kiri) | Belakang |
 |---|---:|---|---|---|
@@ -34,6 +34,11 @@ Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pema
 | Inter Milan — Cadangan + pelatih | 12 | [Depan](liga-italia/2026-27/inter-milan/cadangan-pelatih/depan.png) | [Samping](liga-italia/2026-27/inter-milan/cadangan-pelatih/samping.png) | [Belakang](liga-italia/2026-27/inter-milan/cadangan-pelatih/belakang.png) |
 | AC Milan — Cadangan + pelatih | 12 | [Depan](liga-italia/2026-27/ac-milan/cadangan-pelatih/depan.png) | [Samping](liga-italia/2026-27/ac-milan/cadangan-pelatih/samping.png) | [Belakang](liga-italia/2026-27/ac-milan/cadangan-pelatih/belakang.png) |
 | Juventus — Cadangan + pelatih | 12 | [Depan](liga-italia/2026-27/juventus/cadangan-pelatih/depan.png) | [Samping](liga-italia/2026-27/juventus/cadangan-pelatih/samping.png) | [Belakang](liga-italia/2026-27/juventus/cadangan-pelatih/belakang.png) |
+| Bayern München — Starting XI | 11 | [Depan](liga-jerman/2026-27/bayern-munich/depan.png) | [Samping](liga-jerman/2026-27/bayern-munich/samping.png) | [Belakang](liga-jerman/2026-27/bayern-munich/belakang.png) |
+| Borussia Dortmund — Starting XI | 11 | [Depan](liga-jerman/2026-27/borussia-dortmund/depan.png) | [Samping](liga-jerman/2026-27/borussia-dortmund/samping.png) | [Belakang](liga-jerman/2026-27/borussia-dortmund/belakang.png) |
+| Paris Saint-Germain — Starting XI | 11 | [Depan](liga-prancis/2026-27/paris-saint-germain/depan.png) | [Samping](liga-prancis/2026-27/paris-saint-germain/samping.png) | [Belakang](liga-prancis/2026-27/paris-saint-germain/belakang.png) |
+
+Starting XI Bundesliga dan Ligue 1: pilihan pemain ketika seluruh skuad fit, bukan susunan resmi satu laga. Sumber skuad resmi: [Bayern München](https://fcbayern.com/en/teams/first-team), [Borussia Dortmund](https://www.bvb.de/de/en/news/news-overview/news.html/2026/8/20/These-are-the-jersey-numbers-for-the-2026-27-season.html), [Paris Saint-Germain](https://www.psg.fr/en/mens-football/squad/season/2026-2027); diperiksa 25 Desember 2026 WIB.
 
 Starting XI Serie A: pilihan pemain untuk referensi produksi, bukan susunan satu laga. Sumber skuad resmi [Inter Milan](https://www.inter.it/en/teams/first-team), [AC Milan](https://www.acmilan.com/en/teams/men-first-team), [Juventus](https://www.juventus.com/en/teams/first-team-men/squad/); diperiksa 25 Desember 2026 WIB.
 

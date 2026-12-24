@@ -5,8 +5,8 @@
     "width": 1920,
     "height": 1080
   },
-  "total_players": 288,
-  "total_sheets": 78,
+  "total_players": 321,
+  "total_sheets": 87,
   "batches": [
     {
       "id": "timnas-indonesia/batch-01",
@@ -729,10 +729,106 @@
         "side": "green",
         "rear": "green"
       }
+    },
+    {
+      "id": "liga-jerman/2026-27/bayern-munich",
+      "title": "Bayern München — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Manuel Neuer",
+        "Konrad Laimer",
+        "Dayot Upamecano",
+        "Jonathan Tah",
+        "Alphonso Davies",
+        "Joshua Kimmich",
+        "Aleksandar Pavlovic",
+        "Michael Olise",
+        "Jamal Musiala",
+        "Luis Diaz",
+        "Harry Kane"
+      ],
+      "roster_source": "https://fcbayern.com/en/teams/first-team",
+      "views": {
+        "front": "liga-jerman/2026-27/bayern-munich/depan.png",
+        "side": "liga-jerman/2026-27/bayern-munich/samping.png",
+        "rear": "liga-jerman/2026-27/bayern-munich/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-jerman/2026-27/borussia-dortmund",
+      "title": "Borussia Dortmund — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Gregor Kobel",
+        "Joane Gadou",
+        "Waldemar Anton",
+        "Nico Schlotterbeck",
+        "Julian Ryerson",
+        "Joey Veerman",
+        "Maximilian Beier",
+        "Jobe Bellingham",
+        "Felix Nmecha",
+        "Serhou Guirassy",
+        "Fabio Silva"
+      ],
+      "roster_source": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/8/20/These-are-the-jersey-numbers-for-the-2026-27-season.html",
+      "views": {
+        "front": "liga-jerman/2026-27/borussia-dortmund/depan.png",
+        "side": "liga-jerman/2026-27/borussia-dortmund/samping.png",
+        "rear": "liga-jerman/2026-27/borussia-dortmund/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-prancis/2026-27/paris-saint-germain",
+      "title": "Paris Saint-Germain — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Lucas Chevalier",
+        "Achraf Hakimi",
+        "Marquinhos",
+        "Willian Pacho",
+        "Nuno Mendes",
+        "Joao Neves",
+        "Vitinha",
+        "Fabian Ruiz",
+        "Desire Doue",
+        "Ousmane Dembele",
+        "Khvicha Kvaratskhelia"
+      ],
+      "roster_source": "https://www.psg.fr/en/mens-football/squad/season/2026-2027",
+      "views": {
+        "front": "liga-prancis/2026-27/paris-saint-germain/depan.png",
+        "side": "liga-prancis/2026-27/paris-saint-germain/samping.png",
+        "rear": "liga-prancis/2026-27/paris-saint-germain/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
     }
   ],
   "total_coaches": 12,
-  "total_characters": 300,
+  "total_characters": 333,
   "roster_sources": [
     "https://www.premierleague.com/en/news/4725682",
     "https://www.premierleague.com/en/managers",
@@ -742,6 +838,9 @@
     "https://en.atleticodemadrid.com/jugadores-primer-equipo/",
     "https://www.inter.it/en/teams/first-team",
     "https://www.acmilan.com/en/teams/men-first-team",
-    "https://www.juventus.com/en/teams/first-team-men/squad/"
+    "https://www.juventus.com/en/teams/first-team-men/squad/",
+    "https://fcbayern.com/en/teams/first-team",
+    "https://www.bvb.de/de/en/news/news-overview/news.html/2026/8/20/These-are-the-jersey-numbers-for-the-2026-27-season.html",
+    "https://www.psg.fr/en/mens-football/squad/season/2026-2027"
   ]
 }
