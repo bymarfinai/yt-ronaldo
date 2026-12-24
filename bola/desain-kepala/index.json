@@ -5,8 +5,8 @@
     "width": 1920,
     "height": 1080
   },
-  "total_players": 255,
-  "total_sheets": 69,
+  "total_players": 288,
+  "total_sheets": 78,
   "batches": [
     {
       "id": "timnas-indonesia/batch-01",
@@ -627,10 +627,112 @@
         "side": "green",
         "rear": "green"
       }
+    },
+    {
+      "id": "liga-italia/2026-27/inter-milan/cadangan-pelatih",
+      "title": "Inter Milan — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Cristian Chivu",
+      "roster": [
+        "Cristian Chivu",
+        "Josep Martinez",
+        "John Stones",
+        "Carlos Augusto",
+        "Yann Bisseck",
+        "Aleksandar Stankovic",
+        "Piotr Zielinski",
+        "Luis Henrique",
+        "Curtis Jones",
+        "Henrikh Mkhitaryan",
+        "Ange-Yoan Bonny",
+        "Pio Esposito"
+      ],
+      "roster_source": "https://www.inter.it/en/teams/first-team",
+      "views": {
+        "front": "liga-italia/2026-27/inter-milan/cadangan-pelatih/depan.png",
+        "side": "liga-italia/2026-27/inter-milan/cadangan-pelatih/samping.png",
+        "rear": "liga-italia/2026-27/inter-milan/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-italia/2026-27/ac-milan/cadangan-pelatih",
+      "title": "AC Milan — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Ruben Amorim",
+      "roster": [
+        "Ruben Amorim",
+        "Pietro Terracciano",
+        "Fikayo Tomori",
+        "Matteo Gabbia",
+        "Pervis Estupinan",
+        "Filippo Terracciano",
+        "Alphadjo Cisse",
+        "Omari Hutchinson",
+        "Ardon Jashari",
+        "Ruben Loftus-Cheek",
+        "Alexis Saelemaekers",
+        "Francesco Camarda"
+      ],
+      "roster_source": "https://www.acmilan.com/en/teams/men-first-team",
+      "views": {
+        "front": "liga-italia/2026-27/ac-milan/cadangan-pelatih/depan.png",
+        "side": "liga-italia/2026-27/ac-milan/cadangan-pelatih/samping.png",
+        "rear": "liga-italia/2026-27/ac-milan/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-italia/2026-27/juventus/cadangan-pelatih",
+      "title": "Juventus — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Luciano Spalletti",
+      "roster": [
+        "Luciano Spalletti",
+        "Kamil Grabara",
+        "Federico Gatti",
+        "Lloyd Kelly",
+        "Juan David Cabal",
+        "Teun Koopmeiners",
+        "Douglas Luiz",
+        "Khephren Thuram",
+        "Pape Matar Sarr",
+        "Nicolas Gonzalez",
+        "Edon Zhegrova",
+        "Nick Woltemade"
+      ],
+      "roster_source": "https://www.juventus.com/en/teams/first-team-men/squad/",
+      "views": {
+        "front": "liga-italia/2026-27/juventus/cadangan-pelatih/depan.png",
+        "side": "liga-italia/2026-27/juventus/cadangan-pelatih/samping.png",
+        "rear": "liga-italia/2026-27/juventus/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
     }
   ],
-  "total_coaches": 9,
-  "total_characters": 264,
+  "total_coaches": 12,
+  "total_characters": 300,
   "roster_sources": [
     "https://www.premierleague.com/en/news/4725682",
     "https://www.premierleague.com/en/managers",

@@ -4,7 +4,7 @@ Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pema
 
 ## Katalog
 
-69 lembar PNG, 1920 × 1080, total 264 karakter (255 pemain + 9 pelatih) pada 23 batch. Nama di bawah kepala dan urutan pemain sama untuk ketiga tampak.
+78 lembar PNG, 1920 × 1080, total 300 karakter (288 pemain + 12 pelatih) pada 26 batch. Nama di bawah kepala dan urutan pemain sama untuk ketiga tampak.
 
 | Batch | Karakter | Depan | Samping (profil kiri) | Belakang |
 |---|---:|---|---|---|
@@ -31,12 +31,15 @@ Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pema
 | Inter Milan — Starting XI | 11 | [Depan](liga-italia/2026-27/inter-milan/depan.png) | [Samping](liga-italia/2026-27/inter-milan/samping.png) | [Belakang](liga-italia/2026-27/inter-milan/belakang.png) |
 | AC Milan — Starting XI | 11 | [Depan](liga-italia/2026-27/ac-milan/depan.png) | [Samping](liga-italia/2026-27/ac-milan/samping.png) | [Belakang](liga-italia/2026-27/ac-milan/belakang.png) |
 | Juventus — Starting XI | 11 | [Depan](liga-italia/2026-27/juventus/depan.png) | [Samping](liga-italia/2026-27/juventus/samping.png) | [Belakang](liga-italia/2026-27/juventus/belakang.png) |
+| Inter Milan — Cadangan + pelatih | 12 | [Depan](liga-italia/2026-27/inter-milan/cadangan-pelatih/depan.png) | [Samping](liga-italia/2026-27/inter-milan/cadangan-pelatih/samping.png) | [Belakang](liga-italia/2026-27/inter-milan/cadangan-pelatih/belakang.png) |
+| AC Milan — Cadangan + pelatih | 12 | [Depan](liga-italia/2026-27/ac-milan/cadangan-pelatih/depan.png) | [Samping](liga-italia/2026-27/ac-milan/cadangan-pelatih/samping.png) | [Belakang](liga-italia/2026-27/ac-milan/cadangan-pelatih/belakang.png) |
+| Juventus — Cadangan + pelatih | 12 | [Depan](liga-italia/2026-27/juventus/cadangan-pelatih/depan.png) | [Samping](liga-italia/2026-27/juventus/cadangan-pelatih/samping.png) | [Belakang](liga-italia/2026-27/juventus/cadangan-pelatih/belakang.png) |
 
 Starting XI Serie A: pilihan pemain untuk referensi produksi, bukan susunan satu laga. Sumber skuad resmi [Inter Milan](https://www.inter.it/en/teams/first-team), [AC Milan](https://www.acmilan.com/en/teams/men-first-team), [Juventus](https://www.juventus.com/en/teams/first-team-men/squad/); diperiksa 25 Desember 2026 WIB.
 
 Starting XI Liga Spanyol merupakan pilihan pemain referensi musim 2026/27, bukan XI resmi pada satu laga. Sumber skuad resmi: [Real Madrid](https://www.realmadrid.com/en-US/football/first-team/players), [FC Barcelona](https://www.fcbarcelona.com/en/football/first-team/players), [Atlético Madrid](https://en.atleticodemadrid.com/jugadores-primer-equipo/); diperiksa 24 Desember 2026.
 
-Cadangan + pelatih: 11 pemain pilihan yang bukan bagian dari lembar XI sebelumnya, serta satu pelatih di kiri atas. Roster berdasarkan [daftar skuad 2026/27](https://www.premierleague.com/en/news/4725682) dan [daftar pelatih](https://www.premierleague.com/en/managers), diperiksa 24 Desember 2026. Pelatih Manchester United adalah [Mauricio Pochettino](https://www.premierleague.com/en/news/4763615/pochettino-agrees-to-become-head-coach) sejak 18 November 2026. Batch Liga Spanyol menggunakan sumber resmi klub masing-masing di atas (pelatih Mourinho, Flick, dan Simeone). Bukan daftar pemain cadangan resmi pertandingan tertentu.
+Cadangan + pelatih: 11 pemain pilihan yang bukan bagian dari lembar XI sebelumnya, serta satu pelatih di kiri atas. Roster berdasarkan [daftar skuad 2026/27](https://www.premierleague.com/en/news/4725682) dan [daftar pelatih](https://www.premierleague.com/en/managers), diperiksa 24 Desember 2026. Pelatih Manchester United adalah [Mauricio Pochettino](https://www.premierleague.com/en/news/4763615/pochettino-agrees-to-become-head-coach) sejak 18 November 2026. Batch Liga Spanyol menggunakan sumber resmi klub masing-masing di atas (pelatih Mourinho, Flick, dan Simeone). Batch Serie A juga memakai sumber skuad resmi klub masing-masing (pelatih Chivu, Amorim, dan Spalletti). Bukan daftar pemain cadangan resmi pertandingan tertentu.
 
 Timnas Indonesia: dua lembar depan menggunakan latar abu-abu terang dari hasil awal; semua lembar samping dan belakang serta seluruh lembar Liga Inggris menggunakan latar hijau. Starting XI Liga Inggris merupakan pilihan referensi musim 2026/27, bukan susunan resmi satu pertandingan.
 
