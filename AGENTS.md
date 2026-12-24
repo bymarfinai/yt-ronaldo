@@ -44,5 +44,5 @@ node bola/galeri-tokoh.cjs dist/bola/resep.json dist/bola/tokoh dist/bola/galeri
 ## Aset 3D (benda, tempat, perlengkapan)
 - Panduan lengkap: `tools/forma/PANDUAN-ASET.md`. Daftar rencana dan statusnya: `assets/forma/DAFTAR-ASET.md`.
 - Generator `tools/forma/kit-bola.mjs` (satu fungsi per aset) → `assets/forma/src/*.forma` → `assets/forma/*.glb`. Edit generatornya, bukan hasilnya.
-- **Stadion** (`stadion/README.md`): satu mesin `stadion/stadion.js` merakit 235 stadion dari resep `stadion/data/*.json` (3 fantasi, 232 asli milik klub dan timnas di `bola/`). Ubah resepnya atau `khusus.json`, bukan membuat GLB stadion. Bentuk umum mengikuti hasil riset; detail (warna kursi, muka gedung, lingkungan) banyak yang perkiraan, tingkat yakinnya ada di `yakin`.
+- **Stadion** (`stadion/README.md`): satu mesin `stadion/stadion.js` merakit 235 stadion dari resep `stadion/data/*.json` (3 fantasi, 232 asli milik klub dan timnas di `bola/`). Ruang dalamnya dari `stadion/ruang.js`. Ubah resepnya atau `khusus.json`, bukan membuat GLB stadion. Bentuk umum mengikuti hasil riset; detail (warna kursi, muka gedung, lingkungan) banyak yang perkiraan, tingkat yakinnya ada di `yakin`.
 - User minta stadion lengkap dikerjakan lebih dulu (24 Des 2026). 6 contoh benda dan semua stadion **belum disetujui user**: jangan dipasang ke episode.
