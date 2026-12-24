@@ -1,0 +1,3 @@
+# orang-kartu-merah (dibuat oleh tools/forma/kit-orang.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+kartu_0 = box(0.15,0.009,0.21) | bevel(sharp,0.004,segs=3) | move(0,0,0.105) | mat("paint", color=(0.8471,0.1961,0.1843), roughness=0.6)

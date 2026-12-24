@@ -43,6 +43,8 @@ node bola/galeri-tokoh.cjs dist/bola/resep.json dist/bola/tokoh dist/bola/galeri
 
 ## Aset 3D (benda, tempat, perlengkapan)
 - Panduan lengkap: `tools/forma/PANDUAN-ASET.md`. Daftar rencana dan statusnya: `assets/forma/DAFTAR-ASET.md`.
-- Generator `tools/forma/kit-bola.mjs` (satu fungsi per aset) → `assets/forma/src/*.forma` → `assets/forma/*.glb`. Edit generatornya, bukan hasilnya.
+- Generator `tools/forma/kit-*.mjs` (satu fungsi per aset) → `assets/forma/src/*.forma` → `assets/forma/*.glb`. Edit generatornya, bukan hasilnya.
 - **Stadion** (`stadion/README.md`): satu mesin `stadion/stadion.js` merakit 235 stadion dari resep `stadion/data/*.json` (3 fantasi, 232 asli milik klub dan timnas di `bola/`). Ruang dalamnya dari `stadion/ruang.js`. Ubah resepnya atau `khusus.json`, bukan membuat GLB stadion. Bentuk umum mengikuti hasil riset; detail (warna kursi, muka gedung, lingkungan) banyak yang perkiraan, tingkat yakinnya ada di `yakin`. Kota 2 km di sekelilingnya: `stadion/lingkungan.js` + `stadion/kota/`; stadion kecil, arena, lapangan, dan jalan rinci di kompleksnya: `stadion/kompleks.js` + `stadion/kompleks/` (lihat `stadion/README.md`). Tekstur dan rumput 3D: `stadion/tekstur.js`.
-- User minta stadion lengkap dikerjakan lebih dulu (24 Des 2026). 6 contoh benda dan semua stadion **belum disetujui user**: jangan dipasang ke episode.
+- **Stadion dan ruang dalamnya sudah disetujui user** (24 Des 2026). 58 benda lain (lapangan, latihan, kampung, piala, perlengkapan, pers, penonton, kendaraan; gambar `assets/forma/semua-aset.jpg`) juga sudah disetujui.
+- **NPC dan penonton tribun** (`npc/README.md`): 26 NPC, penonton bergerak, dan isi ke-235 stadion menurut warna tim (`npc/isi-stadion.js`). **Semuanya sudah disetujui user** (24 Des 2026). Kalau `stadion/` berubah, kursi penonton dihitung ulang (caranya di README itu).
+- **Tempat cerita** (`tempat/README.md`): kota kelahiran, rumah, lapangan klub pertama, asrama, kelas, dan seterusnya untuk naskah satu tokoh. Pertama: Ronaldo, 8 adegan (`tempat/cerita-ronaldo.json`), **belum disetujui user**.

@@ -1,0 +1,15 @@
+{
+  "_": "Bentuk dasar penonton tribun. Warna di sini tidak dipakai (diacak per orang di npc/penonton.js); yang dipakai bentuk badan, rambut, dan busananya. muka: pria | wanita | anak",
+  "cepak": { "muka": "pria", "gaya": "cepak", "kepala": { "rahang": 0.4 }, "busana": { "celana": {} } },
+  "rapi": { "muka": "pria", "gaya": "rapi", "busana": { "celana": {} } },
+  "keriting": { "muka": "pria", "gaya": "keriting", "telinga": 1.3, "busana": { "celana": {} } },
+  "gendut": { "muka": "kumis", "gaya": "jambul", "gemuk": 0.5, "perut": 1, "kepala": { "lebar": 1.07, "rahang": 0.4 }, "busana": { "celana": {} } },
+  "rimba": { "muka": "pria", "gaya": "cepak", "busana": { "celana": {}, "topi": { "jenis": "bucket", "pinggir": 0.160 } } },
+  "pet": { "muka": "kumis", "gaya": "cepak", "busana": { "celana": {}, "topi": { "jenis": "pet" } } },
+  "bob": { "muka": "wanita", "wanita": true, "busana": { "celana": {}, "rambut": { "jenis": "bob" } } },
+  "kuncir": { "muka": "wanita", "wanita": true, "busana": { "celana": {}, "rambut": { "jenis": "kuncir", "rapat": 0.045 } } },
+  "kerudung": { "muka": "wanita", "wanita": true, "busana": { "celana": {}, "kerudung": {}, "atasan": { "hem": 0.36, "tebal": 0.010 } } },
+  "kerudung2": { "muka": "wanita", "wanita": true, "gemuk": 0.2, "perut": 0.2, "busana": { "celana": {}, "kerudung": {}, "atasan": { "hem": 0.33, "tebal": 0.010 } } },
+  "anak": { "muka": "anak", "umur": "anak", "gaya": "belahTengah", "garisRambut": "poni", "busana": { "kakiPolos": true } },
+  "anak2": { "muka": "anak", "umur": "anak", "wanita": true, "busana": { "celana": {}, "rambut": { "jenis": "kuncir", "rapat": 0.045 } } }
+}

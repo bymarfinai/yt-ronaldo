@@ -21,7 +21,7 @@ for i in 1 2 3; do node stadion/cek-ruang.cjs $i/3 & done; wait          # perab
 for i in 1 2 3; do node stadion/cek-pandang.cjs $i/3 & done; wait       # kamera ruang nyangkut di dinding atau pintu (±2,5 menit)
 for i in 1 2 3 4; do node stadion/cek-kota.cjs $i/4 & done; wait         # lingkungan 2 km: benda di dalam bangunan atau stadion, melayang, kamera terhalang (±6 menit; FOTO=folder menyimpan foto kecil)
 node stadion/potret-kota.cjs dist/stadion/kota.jpg emirates-stadium,maracana kota,kotaJauh,cakrawala,jalan,peta 760   # RUANG=1 ikut merakit ruang dalam
-node stadion/pratinjau-stadion.cjs dist/stadion/pratinjau.html      # halaman putar untuk user
+node stadion/pratinjau-stadion.cjs dist/stadion/hal/index.html      # halaman putar untuk user
 ```
 Semua stadion (dibagi 24 per lembar, 3 proses bersamaan) selesai ±1,5 menit. Contoh hasil: `pratinjau.jpg` (luar) dan `pratinjau-ruang.jpg` (dalam). Pandangan ruang memakai kunci dari `ruang.js`: terowongan, lorong, ganti, tamu, medis, pers, lobi, lounge, serambi, dan seterusnya.
 

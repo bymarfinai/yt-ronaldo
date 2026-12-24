@@ -1,0 +1,12 @@
+# orang-papan-jepit (dibuat oleh tools/forma/kit-orang.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+papan_0 = box(0.25,0.012,0.33) | bevel(sharp,0.005,segs=3) | move(0,0,0.165) | mat("oak", color=(0.6039,0.3843,0.2118), roughness=0.75)
+tepi_1 = tube([(-0.135,0,0.02),(-0.135,0,0.31)],r=0.012) | mat("black", color=(0.1333,0.1412,0.1647), roughness=0.6)
+kertas_2 = box(0.21,0.006,0.27) | bevel(sharp,0.001,segs=3) | move(0.005,-0.007,0.148) | mat("paint", color=(0.9569,0.9451,0.9098), roughness=0.55)
+lapangan_3 = box(0.17,0.004,0.22) | bevel(sharp,0.001,segs=3) | move(0.005,-0.0105,0.145) | mat("screen", color=(0.3098,0.6588,0.2902), roughness=0.4)
+garis_4 = box(0.17,0.003,0.005) | move(0.005,-0.013,0.145) | add(torus(0.026,0.0025,segs=22) | rot(90,0,0) | move(0.005,-0.013,0.145)) | add(box(0.07,0.003,0.035) | cut(box(0.06,0.01,0.025)) | move(0.005,-0.013,0.057)) | add(box(0.07,0.003,0.035) | cut(box(0.06,0.01,0.025)) | move(0.005,-0.013,0.233)) | mat("paint", color=(0.9569,0.9451,0.9098), roughness=0.55)
+pion_5 = cyl(0.009,0.006,segs=14,axis=y) | move(-0.04,-0.014,0.2) | add(cyl(0.009,0.006,segs=14,axis=y) | move(0.05,-0.014,0.19)) | add(cyl(0.009,0.006,segs=14,axis=y) | move(0,-0.014,0.11)) | mat("paint", color=(0.8471,0.1961,0.1843), roughness=0.6)
+pion2_6 = cyl(0.009,0.006,segs=14,axis=y) | move(0.04,-0.014,0.09) | add(cyl(0.009,0.006,segs=14,axis=y) | move(-0.05,-0.014,0.13)) | add(cyl(0.009,0.006,segs=14,axis=y) | move(0.01,-0.014,0.22)) | mat("paint", color=(0.1412,0.4039,0.7882), roughness=0.55)
+jepit_7 = box(0.1,0.03,0.035) | bevel(sharp,0.008,segs=3) | move(0.005,-0.012,0.315) | add(box(0.05,0.022,0.03) | bevel(sharp,0.008,segs=3) | move(0.005,-0.01,0.34)) | mat("steel", color=(0.7647,0.7961,0.8196), roughness=0.35)
+pena_8 = cyl(0.007,0.15,segs=12,axis=z) | bevel(sharp,0.002,segs=3) | move(0.15,0,0.2) | mat("paint", color=(0.1412,0.4039,0.7882), roughness=0.55)
+pena_kait_9 = box(0.04,0.012,0.014) | bevel(sharp,0.003,segs=3) | move(0.134,0,0.16) | add(box(0.04,0.012,0.014) | bevel(sharp,0.003,segs=3) | move(0.134,0,0.24)) | mat("black", color=(0.1333,0.1412,0.1647), roughness=0.6)

@@ -1,5 +1,5 @@
 /* Mesin stadion: satu resep (stadion/data, arti isian di SKEMA.md) → stadion utuh. Urutan muat: three, rangka.js, stadion.js.
-     const S = YTStadion.rakit(THREE, resep, { kursi: true, sekitar: true });   // { grup, letak, pandangan, ukuran }
+     const S = YTStadion.rakit(THREE, resep, { kursi: true, sekitar: true });   // { grup, letak, pandangan, ukuran, kursi }
      await YTStadion.lengkapi(THREE, S, kunci => Object3D);                      // bangku cadangan, papan pinggir, loket, pohon … dari assets/forma
    Rancangan bergaya mainan, terinspirasi bentuk aslinya: tanpa nama, lambang, sponsor, tulisan, atau angka. Bagian lepas_… boleh disembunyikan kamera. */
 (function (root) {
@@ -176,7 +176,7 @@
       { kunci: 'luar', nama: 'Dari luar', mata: [X_(-.62), H_(1.15), -(jauh.z + 62)], lihat: [0, jauh.H * .45, -hz * .4], fov: 45 }, { kunci: 'udara', nama: 'Dari atas', mata: [X_(.72), Math.max(74, jauh.H * 3.6), jauh.z * 1.55 + 20], lihat: [0, 0, 4], fov: 42 },
       { kunci: 'tribun', nama: 'Dari tribun', mata: [10, K.S ? K.S.puncak + 1.2 : 9, hz + (K.S ? K.S.dalam - 1.5 : 6)], lihat: [-4, 1, -hz * .7], fov: 62 }, { kunci: 'lapangan', nama: 'Di lapangan', mata: [8, 1.7, 13], lihat: [-9, 4.6, -hz], fov: 66 }, { kunci: 'gawang', nama: 'Depan gawang', mata: [22, 2.4, 9], lihat: [38, 3.6, -3], fov: 60 }, { kunci: 'mulut', nama: 'Mulut terowongan', mata: [tx + (tx < -11 && tx > -20 ? -3.2 : 3.2), 2, -hz + 9], lihat: [tx, 1.6, -hz - 2], fov: 52 }];
     function X_(k) { return jauh.x * k * 1.5; } function H_(k) { return Math.max(9, jauh.H * k); }
-    return { grup: G, letak: lt, pandangan, ukuran: { hx, hz, ...jauh, D: Dm }, denah: D0, petak: L, resep: R };
+    return { grup: G, letak: lt, pandangan, ukuran: { hx, hz, ...jauh, D: Dm }, denah: D0, petak: L, kursi, resep: R };
   }
   const ARANG = '#2c3238';
 
