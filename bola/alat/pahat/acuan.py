@@ -29,6 +29,7 @@ class Acuan:
         bw=s.R&(np.abs(X-400)>120)&(Y>(0 if s.botak else np.percentile(np.where(s.R)[0],60)));s.fade=np.median(s.A[bw],0) if cara>1 and bw.sum()>200 else s.rambut
         s.gimbal=s.kepang=False;s.panjang=panjang;s.lajur=13;s.tebal=1.;s.aksen=aksen;s.depanKuping=False
         if panjang: s.R|=nd.binary_opening(s.K&(Y>680)&(np.abs(X-400)>212)&(np.linalg.norm(s.A-s.kulit*np.clip(s.A.mean(2)/lk,.5,1.1)[...,None],axis=2)>(0 if aksen else 26)),iterations=2)                # anting dan cincin rambut ikut rambut
+        if bl is not None and not panjang: s.R&=Y<560                     # brewok tebal yang menyambung ke rambut bukan rambut
         s.dalam=(nd.distance_transform_edt(s.R)-nd.distance_transform_edt(~s.R))*SK;s.sil=(nd.distance_transform_edt(s.K)-nd.distance_transform_edt(~s.K))*SK
         # alis: tepi atas/bawah tiap lajur
         if bl is not None: mt=(np.hypot(X-293,Y-520)<71)|(np.hypot(X-507,Y-520)<71);al=(Y>368)&(Y<475)&(np.abs(X-400)>28)&(np.abs(X-400)<222)&~mt               # lengkung atas alis tebal ikut, garis mata tidak
