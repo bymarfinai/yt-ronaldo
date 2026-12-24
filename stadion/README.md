@@ -16,7 +16,7 @@ KOLOM=3 node stadion/potret-stadion.cjs dist/stadion/cek.jpg gelora-bung-karno,a
 for i in 1 2 3; do node stadion/cek-potong.cjs $i/3 & done; wait         # WAJIB setelah mengubah stadion.js atau ruang.js: tidak ada bagian stadion yang memotong ruang dalam
 for i in 1 2 3; do node stadion/cek-ruang.cjs $i/3 & done; wait          # perabot bertabrakan, pintu terhalang, ruang menembus tribun
 for i in 1 2 3; do node stadion/cek-pandang.cjs $i/3 & done; wait       # kamera ruang nyangkut di dinding atau pintu (±2,5 menit)
-node stadion/pratinjau-stadion.cjs dist/stadion/pratinjau.html      # halaman putar untuk user
+node stadion/pratinjau-stadion.cjs dist/stadion/hal/index.html      # halaman putar untuk user
 ```
 Semua stadion (dibagi 24 per lembar, 3 proses bersamaan) selesai ±1,5 menit. Contoh hasil: `pratinjau.jpg` (luar) dan `pratinjau-ruang.jpg` (dalam). Pandangan ruang memakai kunci dari `ruang.js`: terowongan, lorong, ganti, tamu, medis, pers, lobi, lounge, serambi, dan seterusnya.
 

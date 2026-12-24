@@ -15,7 +15,7 @@ Tanda: **contoh** = sudah dibuat, menunggu persetujuan user · **siap** = disetu
 | Jumpa pers dan kamera | Meja dan papan latar (**siap**); kamera TV (**siap**); kamera wartawan (**siap**); mikrofon genggam (**siap**); meja komentator (**siap**) |
 | Penonton | Bendera polos (**siap**); syal (**siap**); terompet (**siap**); drum (**siap**); spanduk kosong (**siap**); pagar pembatas (**siap**) |
 | Kendaraan | Mobil pemain (**siap**); bus tim (**siap**); ambulans tanpa palang (**siap**); mobil golf cedera (**siap**); pesawat (**siap**); tangga pesawat (**siap**) |
-| Orang | 6 NPC contoh dan penonton tribun bergerak di `npc/` (**contoh**); NPC lain dan isi semua stadion menunggu persetujuan gaya |
+| Orang | 26 NPC dan penonton bergerak untuk ke-235 stadion di `npc/`. Disetujui: gaya, 6 NPC pertama, penonton. Menunggu persetujuan: 20 NPC berikutnya dan isi semua stadion |
 
 ## Batasan
 - `piala-medali-leher` dan `orang-ban-kapten` dibentuk mengikuti badan standar saat berdiri. Kalau tokohnya bergerak, tempelkan ke tulang dada dan lengan atas, lalu cek lagi tembusnya.
