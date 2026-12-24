@@ -28,7 +28,7 @@ def garisCukur(A,K,kulit):                                                # gari
     return o
 class Samping:
     garis=False                                                           # opsi 'garis' di acuan.json
-    def __init__(s,f,dagu,puncak,penuh,panjang=None,tonjol=(),ambang=.45,botak=False,gimbal=False):
+    def __init__(s,f,dagu,puncak,penuh,panjang=None,tonjol=(),ambang=.45,botak=False,gimbal=False,rapi=False):
         a=np.asarray(Image.open(f+'.samping0.png')).astype(float);v=np.load(f+'.samping.npy');_,_,my,mx,dy,ty,ex,ey,dh,_,_=v;ku=ex-22;kf=.140/np.clip(ku-dh,150,176);s.kf=kf;s.tonjol=tonjol;s.gimbal=gimbal
         H,W=1010,1120;s.H,s.W=H,W;Y,X=np.mgrid[0:H,0:W];ka=(520-puncak)/(my-ty) if puncak>4 else 2.2;kb=(dagu-520)/(dy-my);r=np.where(Y<520,my+(Y-520)/ka,my+(Y-520)/kb);z=(KZ-X)*SK;c=ku-(z+.027)/kf
         s.A=np.stack([nd.map_coordinates(a[...,k],[r,c],order=3,mode='nearest') for k in range(3)],-1).clip(0,255);K=nd.map_coordinates(a[...,3],[r,c],order=1)>127;K=nd.binary_opening(K,iterations=2);s.K0=K;s.A=bersihHijau(s.A,K);s.kuping=(int(520+(ey-my)*kb),int(KZ+.027/SK));s.skala=(ka,kb,kf/SK)
@@ -52,6 +52,7 @@ class Samping:
         t2=nd.binary_dilation(tel,iterations=9);tp=np.argmax(t2,0);kn=W-1-np.argmax(t2[:,::-1],1);at_=v[np.maximum(tp-3,0),np.arange(W)][None]&(Y<ry-30);bl_=v[np.arange(H),np.minimum(kn+3,W-1)][:,None]&(X>rx+35)&(Y>=ry-60)&((Y<ry+45)|~tel);s.V=np.where(t2&t2.any(0)[None],at_|bl_,v)&K if not gimbal else (v|t2)&K if v[tel].mean()>.4 else v
         if not gimbal: s.V&=~nd.binary_dilation((lambda q:s.V&~q)(_gumpal(s.V,Y<330)),iterations=2)          # alis yang ikut terbaca rambut
         if not gimbal: q=np.pad(s.V,40,mode='edge');rq=30 if panjang else 16;q=(nd.distance_transform_edt(nd.distance_transform_edt(q)<=rq)<rq)[40:-40,40:-40];s.V&=~((Y>ry+20)&(X<rx+75)&~(q&s.V))   # sirip tipis di bawah telinga dibuang
+        if rapi: q=np.pad(s.V,50,mode='edge');s.V&=((nd.distance_transform_edt(nd.distance_transform_edt(q)<=26)<26)[50:-50,50:-50])|(Y<ry+6);s.V=_gumpal(s.V,Y<330)          # untai sempit yang menggantung sendirian di tengkuk
                         # rambut di balik telinga diteruskan
     def rapikanTepi(s,b):                                                 # tepi bawah rambut tebal: juntai di tepi gambar belakang dan serpihan di sekitar telinga dibuang
         if s.botak or s.gimbal or b.botak or b.panjang or getattr(b,'bawah',None) is not None: return
