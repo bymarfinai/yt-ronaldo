@@ -34,7 +34,7 @@ const I = YTIsiStadion(P, resepPenonton);                                       
 const O = I.isi(S.kini().kursi, 'gelora-bung-karno', { tim: 0, lawan: 'MAS' });        // lawan kosong = dipilihkan; false = tanpa tamu
 ```
 - `penonton-stadion.json` menyimpan tim kandang dan warnanya (dari data jersey `bola/`), campuran warna kulit dan kerudung (perkiraan per negara), serta kode tiap kursi: 0 bebas, 1 kosong (terhalang tiang atau dinding), 2 atap rendah (duduk saja), 4 tanpa bendera.
-- Pendukung tamu duduk di satu sudut, dipisah lorong kosong. Lawan otomatis berasal dari liga atau kawasan yang sama kalau ada yang warnanya beda jelas; untuk adegan, sebut lawannya sendiri.
+- Pendukung tamu duduk di satu sudut, dipisah lorong kosong. Lawan otomatis berasal dari liga atau kawasan yang sama kalau ada yang warnanya beda jelas (klub putri bertemu klub putri, stadion fantasi bertemu tim karangan); untuk adegan, sebut lawannya sendiri.
 - **Kalau `stadion/stadion.js` atau `stadion/data/` berubah**, ulangi:
 ```
 for i in 1 2 3; do node npc/alat/cek-kursi.cjs $i/3 dist/npc/k$i.json & done; wait

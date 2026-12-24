@@ -71,9 +71,10 @@ def sederhana(V,N,K,F,galat,sisa=.05):                                          
 class Busana:
     galat=.0016
     def __init__(s,bd): s.bd=bd;s.L=[]
-    def tambah(s,a,b,h,f,warna,bobot,halus=.7,cermin=False,licin=0):
+    def tambah(s,a,b,h,f,warna,bobot,halus=.7,cermin=False,licin=0,utuh=False):
         a,b=np.array(a,float),np.array(b,float);p,sh,lo=kisi(a,b,h);S=f(p).reshape(sh);S=nd.gaussian_filter(np.clip(S,-.02,.02),halus) if halus else S
         for k in range(3): S[tuple(slice(None) if j!=k else [0,-1] for j in range(3))]=.02
+        if utuh: lb,nl=nd.label(S<0);S[(S<0)&(lb!=1+np.argmax(np.bincount(lb.ravel())[1:]))]=.004               # serpihan lepas dibuang
         if S.min()>=0: raise SystemExit('busana kosong')
         v,t,_,_=marching_cubes(S,0);g=np.stack([nd.map_coordinates(x,v.T,order=1) for x in np.gradient(S)],1);n=g/(np.linalg.norm(g,axis=1)[:,None]+1e-12);v=v*h+lo
         if np.einsum('ij,ij->i',np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]]),n[t].sum(1)).sum()<0: t=t[:,::-1]
@@ -220,7 +221,7 @@ def pakai(r,P3,N3):
         c=b['handuk'];lh_=c.get('luar',.010)
         def g(p): d=np.minimum(dB(p,'badan'),bd.jarak(p,'semua'));pj=np.where(p[:,2]>-.02,.497,.520);return np.maximum(np.maximum(d-lh_-.0055,lh_-.0015-d),np.maximum(np.abs(p[:,0]-.066)-.0195,pj-p[:,1]))
         def wh(v): o=np.tile(hx(c['warna']),(len(v),1)).astype(float);m=((v[:,1]>.507)&(v[:,1]<.516)&(v[:,2]>-.02))|((v[:,1]>.530)&(v[:,1]<.539)&(v[:,2]<-.02));o[m]=hx(c['garis']);return o
-        B.tambah([.036,.49,-.13],[.096,.66,.12],.0026,g,wh,torso,.5)
+        B.tambah([.036,.49,-.13],[.096,.66,.12],.0026,g,wh,torso,.5,utuh=True)
     if b.get('kalung'):                                                                # tali leher + kartu kosong
         c=b['kalung'];ly=c.get('luar',.0135);yk=c.get('y',.475)
         def g(p): y=p[:,1];q=np.abs(p[:,0]);xx=np.interp(y,[yk+.03,.60,.645],[.004,.046,.055]);return np.maximum(np.maximum(dB(p,'badan')-ly-.0025,ly-.001-dB(p,'badan')),np.maximum(np.abs(q-xx)-.0038,np.maximum(yk+.025-y,y-.648)))
@@ -285,8 +286,9 @@ def pakai(r,P3,N3):
     if b.get('headset'):
         c=b['headset'];at=c.get('tinggi',.992);lx_=c.get('lebar',.139);yk_=.800;a_=np.radians(np.linspace(0,180,19));bn_=np.stack([lx_*np.cos(a_),yk_+.03+(at-yk_-.03)*np.sin(a_)**.85,np.full(19,-.018)],1)
         B.tambah([-.17,.78,-.05],[.17,at+.02,.015],.0028,lambda p:rantai(p*[1,1,.62]+[0,0,-.018*.38],bn_,[.0062]*19),c['warna'],KEP,.4)
-        def bt(p): q=np.abs(p)*[1,0,0]+p*[0,1,1];d=q-[lx_-.004,yk_,-.016];r_=np.sqrt((d[:,1]/1.15)**2+d[:,2]**2);return umax(r_-.030,np.abs(d[:,0])-.0125,.008)
-        B.tambah([-.165,.755,-.06],[.165,.845,.03],.0028,bt,c.get('bantal','#2b2d33'),KEP,.5)
+        ku=np.abs(P3[:,0])*((P3[:,1]>.765)&(P3[:,1]<.845)&(P3[:,2]>-.055)&(P3[:,2]<.03));xl=max(lx_+.0085,float(ku.max())+.0065);xd=lx_-.0165;xt,xs=(xl+xd)/2,(xl-xd)/2                # bantalan membungkus kuping
+        def bt(p): q=np.abs(p)*[1,0,0]+p*[0,1,1];d=q-[xt,yk_+.002,-.018];r_=np.sqrt((d[:,1]/1.15)**2+d[:,2]**2);return umax(r_-.036,np.abs(d[:,0])-xs,.010)
+        B.tambah([-xl-.01,.75,-.065],[xl+.01,.855,.03],.0028,bt,c.get('bantal','#2b2d33'),KEP,.5)
         B.tambah([-.16,.72,-.03],[-.02,.81,.17],.0024,lambda p:np.minimum(rantai(p,[[-lx_-.004,.795,.0],[-lx_+.004,.768,.055],[-.092,.744,.108],[-.052,.738,.132]],[.0038]*4),np.linalg.norm(p-[-.048,.738,.134],axis=1)-.0105),c.get('bantal','#2b2d33'),KEP,.4)
     if b.get('kacamata'):
         ze=lambda x_,y_:float(P3[(np.abs(P3[:,0]-x_)<.012)&(np.abs(Y0-y_)<.012)&(Z0>.05)][:,2].max());z1=ze(.045,.81)+.009
