@@ -13,6 +13,7 @@ from acuan import Acuan
 from mulus import lipatan,ratakanLipatan,haluskan,arahHalus,profil,tambalTelinga,_telinga
 from samping import Samping,rataSambungan,SK,YM
 from belakang import Belakang
+import shutil,ujung
 AKAR=os.path.join(SINI,'../../..');MASUK=os.path.join(AKAR,'bola/tokoh/ronaldo.glb');N=1024
 hx=lambda s:np.array([int(s[i:i+2],16) for i in(1,3,5)],float)
 sm=lambda a,b_,x:(lambda t:t*t*(3-2*t))(np.clip((np.asarray(x,float)-a)/(b_-a),0,1))
@@ -343,7 +344,7 @@ def selesaiAcuan(ac,P2,T,M_,R_,penuh,bagian):
     bl=ac.bl
     if ac.sp and ac.adaBrewok:                                                                 # gambar depan: di bawah garis dagu sewarna brewok, bukan warna leher
         Hm,Wm=ac.muka.shape[:2];Ym,Xm=np.mgrid[0:Hm,0:Wm];L_=nd.gaussian_filter(ac.A.mean(2),2);gm=np.roll(L_,-4,0)-np.roll(L_,4,0);tm=ac.dagu-20-130*(np.abs(Xm-400)/200)**2;pt_=nd.binary_dilation((ac.A.min(2)>165)&(np.ptp(ac.A,axis=2)<45)|~ac.K,iterations=9);gm=np.where((np.abs(Ym-tm)<28+14*(np.abs(Xm-400)/200))&~pt_,gm,-99);bm=gm.argmax(0).astype(float);cm=np.arange(240,561);sh_=gm[:,cm].max(0)>-99;bm[cm]=np.interp(cm,cm[sh_],nd.median_filter(bm[cm][sh_],9)) if sh_.any() else ac.dagu          # kolom di luar rahang ikut garis dagu terdekat
-        bm=np.interp(np.arange(Wm),cm,nd.gaussian_filter1d(nd.median_filter(bm[cm],41),8));kd_=0 if ac.sp.lebat else 7
+        bm=np.interp(np.arange(Wm),cm,nd.gaussian_filter1d(nd.median_filter(bm[cm],41),8));bm=ac.garisDagu if ac.garisDagu is not None else bm;kd_=0 if ac.sp.lebat else 7
         if ac.sp.wBrewok is not None: m_=(Ym>bm[None]-15)&(Ym<bm[None]-4)&(np.abs(Xm-400)<80);ac.sp.wBrewok=.65*ac.sp.wBrewok+.35*np.median(ac.A[m_],0)
         lb_=np.where(ac.K[int(ac.dagu)-110])[0];lb_=min(160,.5*(lb_[-1]-lb_[0])-45) if ac.sp.lebat and len(lb_) else 160          # brewok tipis: warna rata tidak naik ke sisi rahang
         km=(sm(-10+kd_,-2+kd_,Ym-bm[None])*(1-sm(lb_,lb_+35,np.abs(Xm-400))))[...,None];ac.muka=ac.muka*(1-km)+(ac.sp.wBrewok if ac.sp.wBrewok is not None else ac.rata)*km
@@ -388,13 +389,17 @@ def anting(P2,warna,bentuk=None):                                               
 def racik(id_,resep,keluar):
     nama,_,um=id_.partition('@');um=um or 'kini';r={**resep[nama],**DULU.get(nama,{}).get(um,{})};u=dict(UMUR[um]);u['nomor']=True;rng=np.random.default_rng(sum(map(ord,nama)))
     if um!='kini': r['topi']=r.get('topi') if um=='muda' else None
-    fa=os.path.join(AKAR,'bola/alat/acuan',nama+'.png');ac=Acuan(fa,P,0,r.get('cara',1),r.get('panjang'),bool(r.get('alisLepas')),bool(r.get('aksen')),Belakang(fa[:-4]+'.belakang.png',r.get('panjang'),**(r.get('belakang') or {})) if os.path.exists(fa[:-4]+'.belakang.png') else None,r.get('cermin')) if um=='kini' and os.path.exists(fa) else None        # muka disamakan dengan gambar kiriman user
+    fa=os.path.join(AKAR,'bola/alat/acuan',nama+'.png');uj_=None
+    if r.get('ujung') and os.path.exists(fa): fa,uj_=ujung.bersihkan(fa)          # ujung pirang dilepas dulu, dipasang lagi sebagai butiran 3D
+    ac=Acuan(fa,P,0,r.get('cara',1),r.get('panjang'),bool(r.get('alisLepas')),bool(r.get('aksen')),Belakang(fa[:-4]+'.belakang.png',r.get('panjang'),**(r.get('belakang') or {})) if os.path.exists(fa[:-4]+'.belakang.png') else None,r.get('cermin')) if um=='kini' and os.path.exists(fa) else None        # muka disamakan dengan gambar kiriman user
     if ac and ac.bl is not None: ac.bl.samakan(ac,r['gaya'] not in('gimbalPanjang','cornrow'));ac.gimbal=r['gaya']=='gimbalPanjang';ac.kepang=r['gaya']=='cornrow' and bool(r.get('panjang'));ac.rata=ac.kulit*1.;ac.adaBrewok=(r.get('brewok') or {}).get('jenis',False);r['sama']=1;ac.sp=Samping(fa[:-4],ac.dagu,np.where(ac.K.sum(1)>25)[0][0],ac.bl.penuh,r.get('panjang'),ac.bl.tonjol,botak=ac.bl.botak,gimbal=ac.gimbal) if os.path.exists(fa[:-4]+'.samping0.png') else None
     if ac: ac.lajur=r.get('lajur',13);ac.tebal=r.get('tebal',1.);ac.depanKuping=r['gaya']=='gimbalPanjang' and not r.get('belakangKuping')
     if ac: ac.bintik=bool(r.get('bintik'))
+    if ac and ac.sp: ac.sp.garis=bool(r.get('garis'))
     if ac: r['kulit']='#%02x%02x%02x'%tuple(int(v) for v in np.clip(ac.kulit/[1.02,.97,.90],0,255));r['rambut']='#%02x%02x%02x'%tuple(int(v) for v in ac.rambut);r['kepala']=dict(lebar=1,tinggi=1);r['telinga']=1.12;r['tahi']=None;r['kumis']=None;r['wajah']={**r['wajah'],'hidung':[1.05,1.2,1.2],'cekung':0,'ujung':0}
     T=warnai(r,u);P2=bentuk(P,Nr,{**r,'brewok':None} if ac else r,u);n1=normal(P2,I,ke);S=None if ac else rambut(r,rng);bagian=[]
     if ac: P2=halusMata(P2);P2=halusBatok(P2) if ac.cara>1 or ac.bl is not None else P2;P2=haluskan(halusPelipis(ac.sp.rapikanBatok(P2)),P,ke,I,normal) if ac.sp else P2;n1=normal(P2,I,ke);P2,T,bagian,depan=ikutAcuan(ac,P2,n1,T,r)
+    if uj_: bagian=bagian+ujung.pasang(uj_,ac.sp,fa[:-4]+'.samping.npy',P2,[q[0] for q in bagian],[(JJ[1]+.5)/N/3,(JJ[0]+.5)/N],ac.angkat);k_=max(3,RR);T[JJ[0]-k_:JJ[0]+k_+1,JJ[1]-k_:JJ[1]+k_+1]=hx('#e3ab5c');shutil.rmtree(os.path.dirname(fa))
     if ac and r.get('anting'): bagian=bagian+anting(P2,r['anting'],r.get('antingBentuk'));k_=max(3,RR);T[JJ[0]-k_:JJ[0]+k_+1,JJ[1]-k_:JJ[1]+k_+1]=hx(r['anting'])
     if S:
         S,prof,halus,bebas=S;sg=I[(P2[I][:,:,1].min(1)>.80)&(np.abs(P2[I][:,:,0]).max(1)<.1245)];bs=np.array([[i/5,j/5,(5-i-j)/5] for i in range(6) for j in range(6-i)]);sp=(bs@P2[sg]).reshape(-1,3);sn=(bs@n1[sg]).reshape(-1,3);sn/=np.linalg.norm(sn,axis=1)[:,None]+1e-12;_,un=np.unique(np.round(sp/.0018),axis=0,return_index=True);sp=sp[un];sn=sn[un];tk=cKDTree(sp)

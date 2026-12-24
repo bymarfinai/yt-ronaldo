@@ -58,21 +58,21 @@ python3 bola/alat/pahat/racik-messi.py bola/tokoh/ronaldo.glb bola/tokoh/messi.g
 
 Muka 90 pemain (2 lembar timnas Indonesia, Chelsea, Arsenal, Spurs, MU, City, Liverpool) dibentuk dari tiga gambar kiriman user. Gambarnya sendiri tidak disimpan di repo (`bola/alat/acuan/` tidak di-commit). Hasilnya ada di `tokoh/pemain/`: jangan ubah tampilannya tanpa izin user. Badan dan rangkanya sama dengan Ronaldo, jadi gerak dipanggang per pemain dengan `alat/panggang.cjs`.
 
-1. Potong lembar: `ambil-acuan.py` (depan), `ambil-belakang.py`, `ambil-samping.py`.
+1. Potong lembar: `ambil-acuan.py` (depan), `ambil-belakang.py`, `ambil-samping.py`, lalu `ambil-dagu.py` untuk lembar `desain-kepala/` (gambarnya menyertakan leher; tanpa langkah ini leher ikut dihitung muka dan mukanya kepanjangan).
 2. `node bola/alat/resep.cjs dist/bola/resep.json`, wajib diulang setiap `acuan.json` berubah.
 3. `python3 bola/alat/pahat/racik.py dist/bola/resep.json <folder keluar> <id …>` (±60 detik per tokoh, 4 berjalan bersamaan).
 4. `GLTF_MODULES=<folder>/node_modules node bola/alat/ringankan-pemain.mjs bola/tokoh/pemain <hasil racik.glb …>`: jala rambut disederhanakan, muka dan badan tidak disentuh. Hasil racik mentah (3–6 MB) jangan di-commit.
 
 - `samping.py`: rambut dari gabungan tiga gambar, profil batok, tengkuk, rahang, dan cat samping. Garis cukur yang salah terbaca diberi `"belakang": {"batas": [[x, y], …]}` di `acuan.json`.
 - `mulus.py`: kulit **satu warna dan halus seperti Ronaldo** (permintaan user 24 Des 2026); dari gambar hanya brewok, cukuran, dan tahi lalat yang diambil. `profil()` menyamakan hidung, bibir, dagu, dan dahi dengan siluet samping tanpa mengubah tampak depan.
-- Pilihan tambahan di `acuan.json`: `bintik` (bintik muka), `anting` (warna cincin di kedua kuping), `antingBentuk` (`mutiara` = bola kecil).
+- Pilihan tambahan di `acuan.json`: `bintik` (bintik muka), `anting` (warna cincin di kedua kuping), `antingBentuk` (`mutiara` = bola kecil), `ujung` (ujung untai pirang, dipasang sebagai butiran 3D oleh `ujung.py`), `garis` (garis cukur di pelipis dan tengkuk).
 - `kepalaLembar.py`: mencari tiap kepala di lembar layar hijau, juga kalau dua kepala bersentuhan. Rambut yang lebih lebar dari bidang gambar dirapatkan di luar telinga (`rapat`), supaya siluetnya utuh.
-- Rambut panjang: tinggi ujungnya (`panjang`) diukur dari gambar belakang, dipendekkan kalau menyentuh bahu.
+- Rambut panjang: tinggi ujungnya (`panjang`) diukur dari gambar belakang, dipendekkan kalau menyentuh bahu. Di samping leher lekuk ikalnya diratakan, karena lekuk sedalam itu memotong rambut jadi sirip.
 - Batas yang diketahui: mata tampak lebih tipis dari samping daripada di gambar (gambarnya sedikit serong), ikal dan kepang tidak setajam gambar, rambut panjang dipendekkan supaya tidak menembus bahu.
 
 ### Kepala baru dari `desain-kepala/`
 
-`desain-kepala/index.json` memuat 264 karakter dalam 23 lembar (tiap lembar: depan, samping, belakang). 90 sudah jadi (8 lembar lama), 174 sisanya (15 lembar: Real Madrid, Barcelona, Atletico Madrid, Inter, Milan, Juventus, serta cadangan dan pelatih) sedang dibuat dan **belum disetujui user**; jangan dipakai dan jangan di-commit GLB-nya sebelum disetujui. Id pelatih berawalan `PEL-`.
+`desain-kepala/index.json` memuat 264 karakter dalam 23 lembar (tiap lembar: depan, samping, belakang). 90 sudah jadi (8 lembar lama), 174 sisanya (15 lembar: Real Madrid, Barcelona, Atletico Madrid, Inter, Milan, Juventus, serta cadangan dan pelatih) sedang dibuat dan **belum disetujui user**; jangan dipakai dan jangan di-commit GLB-nya sebelum disetujui. 90 pemain lama diracik sebelum `ambil-dagu.py` ada: mukanya bisa sedikit lebih panjang daripada gambarnya, jangan diracik ulang tanpa izin user. Id pelatih berawalan `PEL-`.
 
 Yang modular dan yang tidak:
 

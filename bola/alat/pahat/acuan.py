@@ -10,27 +10,31 @@ from belakang import bersihHijau
 SK=.0004;YM=.8136
 sm=lambda a,b_,x:(lambda t:t*t*(3-2*t))(np.clip((np.asarray(x,float)-a)/(b_-a),0,1))
 class Acuan:
+    garisDagu=None                                                        # lengkung dagu dari ambil-dagu.py, kalau ada
     def __init__(s,f,P,rahang_model,cara=1,panjang=None,alisLepas=False,aksen=False,bl=None,cermin=None):
         a=np.asarray(Image.open(f)).astype(float);s.A=a[...,:3];s.K=nd.binary_opening(a[...,3]>127,iterations=2);s.L=nd.gaussian_filter(s.A.mean(2),.8);H,W=s.K.shape;s.H,s.W=H,W;Y,X=np.mgrid[0:H,0:W]
         if bl is not None: s.A=bersihHijau(s.A,s.K)
+        if os.path.exists(f[:-4]+'.dagu.npy'): c_=np.load(f[:-4]+'.dagu.npy');s.K&=Y<=c_[None]+9;x_=np.where(c_<9000)[0];s.garisDagu=np.interp(np.arange(W),x_,c_[x_]);s.K=nd.binary_opening(s.K,iterations=2)          # leher di bawah garis dagu bukan muka (ambil-dagu.py)
         if cermin: s.K[cermin:,1:]&=s.K[cermin:,1:][:,::-1]                                               # kuncir yang mengintip di samping rahang
         if cara>1: s.K&=~((s.A.min(2)>185)&(s.A.max(2)-s.A.min(2)<34)&((Y<420)|(np.abs(X-400)>232)));s.K=nd.binary_opening(s.K,iterations=2)     # sisa latar di sela rambut
         pip=s.A[600:640,[*range(255,300),*range(500,545)]].reshape(-1,3);s.kulit=np.median(pip[pip.mean(1)>np.percentile(pip.mean(1),50)],0);lk=s.kulit.mean()
         # rambut = gumpal gelap yang tersambung ke puncak kepala
         s.bl=bl;s.sp=None;s.cara=cara;gel=(s.L<lk*.60)&s.K if cara==1 else s.K&(Y<0) if bl is not None and bl.botak else s.pisah(Y,X) if cara==2 else s.K&((s.L<lk*.60)|(nd.gaussian_filter(s.A[...,2],1.5)/(nd.gaussian_filter(s.A[...,0],1.5)+1)<.84*s.kulit[2]/s.kulit[0]))&(Y<560)&~((np.abs(X-400)>235)&(Y>490));g0=nd.binary_opening(gel,iterations=1);gel=nd.binary_opening(gel,iterations=3);gel[640:]&=(np.abs(X[640:]-400)>150);al=(Y>395)&(Y<475)&(np.abs(X-400)>28)&(np.abs(X-400)<222)
+        bw_=bl is not None and (gel[680:860,300:500].mean()>.22 or cara==3 and (s.L[700:860,300:500]<.86*lk).mean()>.30)          # berjambang tebal
         lb,n=nd.label(gel&~(al&(np.abs(X-400)<150)));uk=np.bincount(lb[:330][lb[:330]>0],minlength=n+1);i=uk.argmax() if len(uk) and uk.max() else -1;s.R=nd.binary_closing(lb==i,iterations=7)&s.K;s.R[:250]|=nd.binary_fill_holes(s.R)[:250]
         if cara>1:
             s.R[:330]|=nd.binary_fill_holes(s.R)[:330];t0=np.where(s.R.any(0),np.argmax(s.R,0),0);s.R|=s.K&(Y<t0[None])&(Y<330)                    # semua di atas garis rambut = rambut
             if cara==3: c_=nd.binary_closing(np.pad(s.R[:330],20),iterations=16)[20:-20,20:-20];s.R[:300]|=(nd.binary_fill_holes(c_)&s.K[:330]&(Y[:330]<t0[None]+150))[:300]&(Y[:300]<230)
             if alisLepas: s.R&=~(al&(np.abs(X-400)<214))                                                # rambut menyentuh ujung alis
             if panjang:
-                bw_=bl is not None and gel[680:860,300:500].mean()>.22;s.R|=g0&(Y>560)&(np.abs(X-400)>np.where(bw_&(Y<870),222,165))          # berjambang tebal: tepi brewok bukan rambut
+                s.R|=g0&(Y>560)&(np.abs(X-400)>np.where(bw_&(Y<870),222,165))          # berjambang tebal: tepi brewok bukan rambut
+        if panjang and cara==3: s.R|=nd.binary_opening(s.K,iterations=4)&(np.abs(X-400)>228)&(Y<455)          # kilau helai pirang di luar muka tetap rambut
         s.botak=not s.R.any()
         if s.botak: s.R=np.zeros_like(s.K)
         s.rambut=s.kulit if s.botak else np.median(s.A[s.R],0) if cara==1 else np.percentile(s.A[s.R],42,axis=0)
         bw=s.R&(np.abs(X-400)>120)&(Y>(0 if s.botak else np.percentile(np.where(s.R)[0],60)));s.fade=np.median(s.A[bw],0) if cara>1 and bw.sum()>200 else s.rambut
         s.gimbal=s.kepang=False;s.panjang=panjang;s.lajur=13;s.tebal=1.;s.aksen=aksen;s.depanKuping=False
-        if panjang: s.R|=nd.binary_opening(s.K&(Y>680)&(np.abs(X-400)>212)&(np.linalg.norm(s.A-s.kulit*np.clip(s.A.mean(2)/lk,.5,1.1)[...,None],axis=2)>(0 if aksen else 26)),iterations=2)                # anting dan cincin rambut ikut rambut
+        if panjang: s.R|=nd.binary_opening(s.K&(Y>680)&(np.abs(X-400)>np.where(bw_&(Y<870),252,212))&(np.linalg.norm(s.A-s.kulit*np.clip(s.A.mean(2)/lk,.5,1.1)[...,None],axis=2)>(0 if aksen else 26)),iterations=2)                # anting dan cincin rambut ikut rambut
         if bl is not None and not panjang: s.R&=Y<560                     # brewok tebal yang menyambung ke rambut bukan rambut
         s.dalam=(nd.distance_transform_edt(s.R)-nd.distance_transform_edt(~s.R))*SK;s.sil=(nd.distance_transform_edt(s.K)-nd.distance_transform_edt(~s.K))*SK
         # alis: tepi atas/bawah tiap lajur

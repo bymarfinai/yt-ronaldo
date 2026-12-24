@@ -32,9 +32,10 @@ class Belakang:
             while b<790 and not(g[b]<g[c]-30 and g[b]-g[b+8]<5): b+=1
             t=np.interp(y_,[u,b+6],[g[u],g[b+6]]);di=(y_>=u)&(y_<=b+6);o=np.where(di,np.minimum(w,t),w)
             if panjang:
+                rb=np.zeros(H)
                 for y in range(u,b+6):
-                    x0,x1=int(min(t[y],w[y])),int(w[y])-4
-                    if x1>x0+6 and ku[y,(400+d*np.arange(x0,x1)).clip(0,W-1)].mean()<.35: o[y]=w[y]
+                    x0,x1=int(min(t[y],w[y])),int(w[y])-4;rb[y]=x1>x0+6 and ku[y,(400+d*np.arange(x0,x1)).clip(0,W-1)].mean()<.35
+                rb[:u]=rb[u:u+15].mean()>.5;rb=nd.median_filter(rb,45)>0;o=np.where(rb&di,w,o)          # diputuskan per kelompok baris, supaya tepi rambut terang tidak bergerigi
             s.w[i]=nd.gaussian_filter1d(o,3);s.telinga.append((u,b))
         s.K=K&(X-400<s.w[1][:,None])&(400-X<s.w[0][:,None]);s.R=nd.binary_opening(s.K&~lr,iterations=3) if panjang else s.K&~lr
         if panjang:                                                       # celah telinga ditutup rambut di sekelilingnya
@@ -50,7 +51,9 @@ class Belakang:
         s.v=v;s.dV=np.where(v,nd.distance_transform_edt(np.pad(v|~s.K,1))[1:-1,1:-1],-nd.distance_transform_edt(~v))*SK                 # jarak ke batas cukur (bukan ke siluet)
         s.penuh=v[600:680,340:460].mean()>.5
         if panjang: k=np.pad(s.R,40);s.dR=((nd.distance_transform_edt(k)-nd.distance_transform_edt(~k))*SK)[40:-40,40:-40]
-        s.hr=gs((dk/(dr+dk+1e-6)),2);s.C=s.A[s.i[0],s.i[1]];s.atas=(dl&s.v&(Y<330));e=gs(nd.distance_transform_edt(s.K)-nd.distance_transform_edt(~s.K),8);gy,gx=np.gradient(e);l=np.hypot(gx,gy)+1e-6;s.g=(gy/l,gx/l,nd.distance_transform_edt(s.K)-nd.distance_transform_edt(~s.K))
+        s.hr=gs((dk/(dr+dk+1e-6)),2);
+        if panjang and np.median(s.hr[nd.binary_erosion(s.R,iterations=15)])<.68: s.hr=np.maximum(s.hr,gs(nd.binary_erosion(s.R,iterations=4).astype(float),2)*.88)          # rambut pirang mirip kulit: masker rambut yang dipercaya
+        s.C=s.A[s.i[0],s.i[1]];s.atas=(dl&s.v&(Y<330));e=gs(nd.distance_transform_edt(s.K)-nd.distance_transform_edt(~s.K),8);gy,gx=np.gradient(e);l=np.hypot(gx,gy)+1e-6;s.g=(gy/l,gx/l,nd.distance_transform_edt(s.K)-nd.distance_transform_edt(~s.K))
     def warnaKulit(s,q):                                                  # untuk batok: kuncir yang menutupi leher tidak ikut tercetak
         if getattr(s,'Cm',None) is not None: return s.warna(q,s.Cm)          # sudah dibuat satu warna
         w=s.warna(q,getattr(s,'Ck',None))
@@ -61,7 +64,7 @@ class Belakang:
         if s.botak: s.A=s.A*k;s.C=s.A[s.i[0],s.i[1]];return
         d=nd.binary_erosion(ac.R&ac.K,iterations=9);d[330:]=0;h=(np.median(ac.A[d],0)/np.median(s.A[s.atas],0) if d.sum()>500 else np.ones(3));h=np.clip(h,*((.93,1.08) if ac.aksen else (.86,1.16)))**.5*1.05;w=sm(.30,.62,s.hr)[s.i[0],s.i[1]][...,None];s.C=s.C*(h*w+k*(1-w));s.kulit=s.kulit*k
         if s.panjang and bersih:                                    # rambut tidak boleh memakai warna leher di sekitar ujungnya
-            s.Ck=s.C;ok=nd.binary_erosion((s.hr>.68)&s.K,iterations=6);j=nd.distance_transform_edt(~ok,return_distances=False,return_indices=True);s.C=np.where(nd.binary_erosion(s.hr>.68,iterations=5)[...,None],s.C,s.C[j[0],j[1]]);Y=np.arange(s.H)[:,None];s.R=nd.binary_opening(s.R&((s.hr>.5)|(Y<560)),iterations=3);k_=np.pad(s.R,40);s.dR=((nd.distance_transform_edt(k_)-nd.distance_transform_edt(~k_))*SK)[40:-40,40:-40]
+            s.Ck=s.C;ok=nd.binary_erosion((s.hr>.68)&s.K,iterations=6);j=nd.distance_transform_edt(~ok,return_distances=False,return_indices=True);s.C=np.where(nd.binary_erosion(s.hr>.68,iterations=5)[...,None],s.C,s.C[j[0],j[1]]);Y=np.arange(s.H)[:,None];s.R=nd.binary_opening(s.R&((s.hr>.5)|(Y<560)),iterations=3);q_=np.pad(s.R,40,mode='edge');s.R&=(nd.distance_transform_edt(nd.distance_transform_edt(q_)<=24)<24)[40:-40,40:-40]|(Y<600);k_=np.pad(s.R,40);s.dR=((nd.distance_transform_edt(k_)-nd.distance_transform_edt(~k_))*SK)[40:-40,40:-40]
         g=nd.binary_erosion(s.R&s.K,iterations=3);s.baris=np.array([np.median(s.C[y][g[y]],0) if g[y].sum()>12 else [np.nan]*3 for y in range(s.H)]);o=~np.isnan(s.baris[:,0]);s.baris=gs(np.stack([np.interp(np.arange(s.H),np.where(o)[0],s.baris[o,c]) for c in range(3)],1),(7,0))
     def sisi(s,c,z):                                                      # letak di gambar: samping dan puncak kepala melipat masuk supaya helainya tidak melar
         if s.botak: return c
