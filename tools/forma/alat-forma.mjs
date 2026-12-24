@@ -57,6 +57,16 @@ export const kaus = (n, w, w2) => [
   [n + '_kerah', pipa(halus([[-.074, -.03, -.088], [0, -.052, -.135], [.074, -.03, -.088], [0, .035, -.098]], 6, true).concat([[-.074, -.03, -.088]]), .012), w2],
   [n + '_lis', satu([-1, 1].map(s => putar('box(0.09,0.108,0.022) | bevel(sharp,0.008,segs=2)', 0, s * -49, 0) + ` | move${P(s * .24, 0, -.288)}`)), w2]];
 
+/* ---------- bentuk siap pakai ---------- */
+// balok dan tabung dengan ALAS di z0 (bukan pusatnya)
+export const K = (w, d, t, x = 0, y = 0, z0 = 0, b = .015, rot = null) => `box${P(w, d, t)}${b ? ` | bevel(sharp,${f(b)},segs=2)` : ''}${rot ? ` | rot${P(...rot)}` : ''} | move${P(x, y, z0 + t / 2)}`;
+export const T = (r, t, x = 0, y = 0, z0 = 0, b = 0, seg = 18) => tabung(r, t, x, y, z0 + t / 2, 'z', b, seg);
+export const bola = (n, x, y, z, r = .11, w = PUTIH, w2 = HITAM) => { const AU = (1 + Math.sqrt(5)) / 2, S = []; for (const a of [-1, 1]) for (const b of [-AU, AU]) S.push([0, a, b], [a, b, 0], [b, 0, a]);
+  return [[n, bulat(r, r, r, x, y, z, 20), w], [n + '_panel', satu(S.map(v => { const l = Math.hypot(...v), q = v.map(c => c / l); return `cyl(${f(r * .36)},${f(r * .1)},segs=5) | rot${P(0, Math.acos(q[2]) * 57.2958, Math.atan2(q[1], q[0]) * 57.2958)} | move${P(x + q[0] * r * .915, y + q[1] * r * .915, z + q[2] * r * .915)}`; })), w2]]; };
+// lembar kain, daun, atau pita: fn(u, v) → [x, y, z] untuk u, v 0 … 1
+export const kain = (fn, nu = 10, nv = 4, t = .012) => `sheet([${urut(nv + 1, j => `[${urut(nu + 1, i => P(...fn(i / nu, j / nv))).join(',')}]`).join(',')}], t=${t})`;
+export const denah = (p, z0, z1, b = .02) => `extrude2d(${titik(p)}, z0=${f(z0)}, z1=${f(z1)})${b ? ` | bevel(sharp,${f(b)},segs=2)` : ''}`;   // profil denah (x, y) berlawanan jarum jam
+
 /* ---------- penulis berkas ----------
    Bagian = [nama, bentuk, bahan] atau [nama, bentuk, bahan, letak] dengan letak = [[x, y, z, putar°], …] (dicetak sekali, dipasang berkali-kali). */
 export const jajar = (L, letak) => L.map(([n, e, m]) => [n, e, m, letak]);

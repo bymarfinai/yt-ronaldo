@@ -9,9 +9,13 @@ node tools/forma/kit-bola.mjs [kunci]                              # → assets/
 FORMA=/lokasi/sculta.sh node tools/forma/forma-build.mjs [kunci]   # → assets/forma/<kunci>.glb (mode ketat)
 node tools/forma/potret-aset.cjs dist/forma/cek.jpg [kunci] 330    # 6 arah per pose + ukuran + cek tembus
 DEKAT="piala-juara;0;0,.93,.3,.6;0,.1|1.2,.1|0,.75" node tools/forma/potret-aset.cjs dist/forma/dekat.jpg   # kunci;pose;pusat+lebar;arah|arah
+HERO=6 node tools/forma/potret-aset.cjs assets/forma/semua-aset.jpg '' 330                                # satu gambar per aset, 6 kolom
+node tools/forma/ringkas-glb.mjs assets/forma/<kunci>.glb          # TERAKHIR, setelah cek tembus: file mengecil ±3×, nama bagian hilang
 node tools/forma/pratinjau-aset.cjs dist/forma/pratinjau.html      # halaman putar untuk user
 ```
-Aset baru: tambah satu fungsi di `kit-bola.mjs` dan satu baris pose di `aset-bola.js`.
+Generatornya dibagi per kelompok, semua memakai alat di `alat-forma.mjs`: `kit-bola.mjs` (6 contoh pertama), `kit-tempat.mjs` (lapangan, latihan, kampung), `kit-orang.mjs` (piala, perlengkapan, pers, penonton), `kit-kendaraan.mjs`, `kit-ruang.mjs` (perabot stadion).
+
+Aset baru: tambah satu fungsi di kit yang cocok dan satu baris di `aset-bola.js`. Pose siap pakai di sana: `samping` (berdiri di sebelah), `satu` (pegang satu tangan), `dua` (dua tangan), `kartu`. Titik genggam paling jauh ±.4 dari bahu; tangan tidak bisa melewati atas kepala.
 
 ## Kontrak
 - Meter; x = lebar, y = kedalaman, depan di -y, z = atas, tapak di z = 0. Di Three.js depan menjadi +z. Tokoh diperbesar ke 1,75 m (`data.k` di `bola/bola.js`).

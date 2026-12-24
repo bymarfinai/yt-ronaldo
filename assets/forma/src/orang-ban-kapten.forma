@@ -1,0 +1,5 @@
+# orang-ban-kapten (dibuat oleh tools/forma/kit-orang.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+ban_0 = revolve([(0.082,0.004),(0.091,0.004),(0.094,0.011),(0.094,0.065),(0.091,0.072),(0.082,0.072)], segs=40) | mat("paint", color=(0.9686,0.749,0.1686), roughness=0.55)
+lis_1 = torus(0.093,0.0045,segs=40) | move(0,0,0.01) | add(torus(0.093,0.0045,segs=40) | move(0,0,0.066)) | mat("paint", color=(0.1412,0.4039,0.7882), roughness=0.55)
+garis_2 = box(0.016,0.008,0.05) | move(-0.034,-0.087,0.038) | add(box(0.016,0.008,0.05) | move(0,-0.0925,0.038)) | add(box(0.016,0.008,0.05) | move(0.034,-0.087,0.038)) | mat("paint", color=(0.1412,0.4039,0.7882), roughness=0.55)

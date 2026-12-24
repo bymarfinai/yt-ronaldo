@@ -1,26 +1,24 @@
-/* Halaman pratinjau aset cerita bola: pilih aset, putar, bandingkan dengan Ronaldo, dan baca daftar rencananya.
-     node tools/forma/pratinjau-aset.cjs dist/forma/pratinjau.html        (membaca tools/forma/aset-bola.js dan assets/forma/DAFTAR-ASET.md) */
+/* Halaman pratinjau aset cerita bola: pilih aset, putar, bandingkan dengan Ronaldo.
+     node tools/forma/pratinjau-aset.cjs dist/forma/pratinjau.html        (membaca tools/forma/aset-bola.js) */
 const fs = require('fs'), path = require('path'), R = path.resolve(__dirname, '../..') + '/', O = process.argv[2] || 'dist/forma/pratinjau.html';
 const js = f => fs.readFileSync(R + f, 'utf8').replace(/<\/script/gi, '<\\/script'), b64 = f => fs.readFileSync(R + f).toString('base64');
 require(R + 'tools/forma/aset-bola.js'); const A = globalThis.YTAsetBola;
-const baris = fs.readFileSync(R + 'assets/forma/DAFTAR-ASET.md', 'utf8').split('\n').filter(l => /^\| (?!Kelompok|---)/.test(l)).map(l => l.split('|').slice(1, 3).map(x => x.trim()));
-const daftar = baris.map(([k, isi]) => `<section><h3>${k}</h3><ul>${isi.split('; ').map(x => { const m = x.match(/^(.*?) \(\*\*(\w+)\*\*\)$/), t = m && m[2]; return `<li${t ? ` class="${t}"` : ''}>${m ? m[1] : x}${t ? ` <b>${{ contoh: 'contoh', siap: 'sudah ada', ulang: 'dibuat ulang' }[t]}</b>` : ''}</li>`; }).join('')}</ul></section>`).join('');
 fs.mkdirSync(path.dirname(path.resolve(O)), { recursive: true });
 fs.writeFileSync(O, `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aset cerita bola 3D</title>
-<meta name="claude:search" content="Penampil model 3D enam benda bergaya mainan kartun untuk cerita sepak bola: bangku cadangan, loker ruang ganti, pagar betis latihan, gawang bambu, piala, dan meja jumpa pers. Pilih benda, geser untuk memutar, bandingkan ukurannya dengan tokoh pemain berbaju merah, lalu baca daftar benda lain yang direncanakan.">
+<meta name="claude:search" content="Penampil model 3D ${A.length} benda bergaya mainan kartun untuk cerita sepak bola: lapangan, latihan, rumah kampung dan warung, piala, perlengkapan pemain dan wasit, kamera pers, barang penonton, bus tim, mobil, ambulans, dan pesawat. Pilih kelompok dan benda, geser untuk memutar, lalu bandingkan ukurannya dengan tokoh pemain berbaju merah.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap"><style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10301b);--ink:light-dark(#14331d,#f1f8ec);--garis:light-dark(#cfe3c6,#2c5a39);--merah:light-dark(#c4221f,#ff8b80);--isi:light-dark(#fff,#17402500)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
 #panggung{position:relative;height:min(74vh,760px);min-height:380px;background:#a9d8ef}canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
-#judul{position:absolute;left:20px;top:14px;right:20px;color:#14331d;pointer-events:none}h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0;font-weight:800}#judul p{margin:2px 0 0}
+header{max-width:1240px;margin:auto;padding:18px 20px 12px}h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0;font-weight:800}header p{margin:4px 0 0}
 nav{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px;max-width:1240px;margin:auto}button{min-height:44px;padding:4px 16px;border:2px solid var(--garis);border-radius:14px;background:none;color:inherit;font:inherit;cursor:pointer}
-button[aria-pressed=true]{background:#d8322f;border-color:#d8322f;color:#fff}button:focus-visible{outline:3px solid #f7bf2b;outline-offset:2px}#atur{padding-top:0}#atur button[aria-pressed=true]{background:#1d5c34;border-color:#1d5c34}
-main{max-width:1240px;margin:auto;padding:24px 20px 48px}h2{font-size:32px;line-height:1.1;margin:0 0 4px}main>p{margin:0 0 20px;max-width:65ch}#daftar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 36px}
-h3{font-size:20px;margin:0 0 6px;padding-bottom:4px;border-bottom:3px solid var(--garis)}ul{list-style:none;margin:0;padding:0}li{padding:2px 0}li::first-letter{text-transform:uppercase}li b{font-weight:700;font-size:14px;margin-left:4px;color:var(--merah)}li.siap b,li.ulang b{color:inherit;opacity:.75}li.contoh{font-weight:700}
-</style></head><body><div id="panggung"><canvas id="c" aria-label="Model 3D aset, bisa diputar"></canvas><div id="judul"><h1 id="nama">Aset cerita bola</h1><p id="ket">Memuat model…</p></div></div>
-<nav id="pilih" aria-label="Pilih aset"></nav><nav id="atur" aria-label="Pose dan arah kamera"></nav>
-<main><h2>Daftar aset</h2><p>Enam contoh di atas menunggu penilaian. Sisanya baru dibuat setelah gayanya disetujui.</p><div id="daftar">${daftar}</div></main>
+button[aria-pressed=true]{background:#d8322f;border-color:#d8322f;color:#fff}button:focus-visible{outline:3px solid #f7bf2b;outline-offset:2px}#pilih{padding-top:0}#atur button[aria-pressed=true]{background:#1d5c34;border-color:#1d5c34}
+#kelompok{padding-bottom:4px}#kelompok button{border-color:transparent;font-weight:700}#kelompok button[aria-pressed=true]{background:none;border-color:transparent;color:var(--merah);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}footer{max-width:1240px;margin:auto;padding:12px 20px 40px}footer p{margin:0;max-width:65ch}
+@media(max-width:600px){#panggung{height:54vh;min-height:320px}nav{gap:6px;padding:10px 16px}#kelompok button{padding:4px 8px}header{padding:14px 16px 10px}footer{padding:10px 16px 32px}}
+</style></head><body><header><h1 id="nama">Aset cerita bola</h1><p id="ket">Memuat model…</p></header><div id="panggung"><canvas id="c" aria-label="Model 3D aset, bisa diputar"></canvas></div>
+<nav id="atur" aria-label="Pose dan arah kamera"></nav><nav id="kelompok" aria-label="Pilih kelompok"></nav><nav id="pilih" aria-label="Pilih aset"></nav>
+<footer><p>${A.length} benda, semuanya masih menunggu penilaian. Stadion dan ruang dalamnya ada di halaman lain.</p></footer>
 ${['engine/three.iife.min.js', 'engine/three-gltf.iife.min.js', 'bola/muka-pahat.js', 'tools/forma/pose-uji.js', 'tools/forma/aset-bola.js', 'tools/forma/panggung-aset.js'].map(f => `<script>${js(f)}</script>`).join('\n')}
 <script>const GLB={${A.map(a => `"${a.kunci}":"${b64('assets/forma/' + a.kunci + '.glb')}"`).join(',')}},TOKOH="${b64('bola/tokoh/ronaldo.glb')}";</script>
 <script>{
@@ -28,7 +26,9 @@ const $ = q => document.querySelector(q), buf = s => Uint8Array.from(atob(s), c 
 let S, pilih = 0, pose = 0, az = -.45, el = .16, zoom = 1, taz = az, tel = el, tz = 1, kotor = true;
 const tombol = (teks, tekan, fn) => { const b = document.createElement('button'); b.textContent = teks; b.setAttribute('aria-pressed', tekan); b.onclick = fn; return b; };
 function menu() { const a = YTAsetBola[pilih];
-  $('#pilih').replaceChildren(...YTAsetBola.map((x, i) => tombol(x.nama, i === pilih, () => { pilih = i; pose = 0; ganti(); })));
+  const buka = i => { pilih = i; pose = 0; ganti(); };
+  $('#kelompok').replaceChildren(...[...new Set(YTAsetBola.map(x => x.kelompok))].map(k => tombol(k, k === a.kelompok, () => buka(YTAsetBola.findIndex(x => x.kelompok === k)))));
+  $('#pilih').replaceChildren(...YTAsetBola.map((x, i) => [x, i]).filter(([x]) => x.kelompok === a.kelompok).map(([x, i]) => tombol(x.nama, i === pilih, () => buka(i))));
   $('#atur').replaceChildren(...a.pose.map((p, i) => tombol('Ronaldo: ' + p[0].toLowerCase(), pose === i, () => { pose = i; ganti(); })), tombol('Tanpa Ronaldo', pose === null, () => { pose = null; ganti(); }),
     ...[['Depan', 0], ['Samping', 1.571], ['Belakang', 3.142]].map(([t, x]) => tombol(t, false, () => { taz = x; tel = .1; kotor = true; })), tombol('Atas', false, () => { tel = .8; kotor = true; }), tombol('Lebih dekat', false, () => { tz = Math.min(4, tz * 1.4); kotor = true; }), tombol('Lebih jauh', false, () => { tz = Math.max(.6, tz / 1.4); kotor = true; })); }
 async function ganti() { const a = YTAsetBola[pilih]; tz = 1; taz = -.45; tel = .16; menu(); await S.tampil(a.kunci, pose); $('#nama').textContent = a.nama; $('#ket').textContent = a.kelompok + '. Geser untuk memutar.'; kotor = true; }
