@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "description": "Referensi desain kepala per batch",
+  "dimensions": {
+    "width": 1920,
+    "height": 1080
+  },
+  "total_players": 90,
+  "total_sheets": 24,
+  "batches": [
+    {
+      "id": "timnas-indonesia/batch-01",
+      "title": "Timnas Indonesia — Batch 01",
+      "players": 12,
+      "views": {
+        "front": "timnas-indonesia/batch-01/depan.png",
+        "side": "timnas-indonesia/batch-01/samping.png",
+        "rear": "timnas-indonesia/batch-01/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "light-gray",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "timnas-indonesia/batch-02",
+      "title": "Timnas Indonesia — Batch 02",
+      "players": 12,
+      "views": {
+        "front": "timnas-indonesia/batch-02/depan.png",
+        "side": "timnas-indonesia/batch-02/samping.png",
+        "rear": "timnas-indonesia/batch-02/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "light-gray",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/arsenal",
+      "title": "Arsenal",
+      "players": 11,
+      "views": {
+        "front": "liga-inggris/2026-27/arsenal/depan.png",
+        "side": "liga-inggris/2026-27/arsenal/samping.png",
+        "rear": "liga-inggris/2026-27/arsenal/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/chelsea",
+      "title": "Chelsea",
+      "players": 11,
+      "views": {
+        "front": "liga-inggris/2026-27/chelsea/depan.png",
+        "side": "liga-inggris/2026-27/chelsea/samping.png",
+        "rear": "liga-inggris/2026-27/chelsea/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/liverpool",
+      "title": "Liverpool",
+      "players": 11,
+      "views": {
+        "front": "liga-inggris/2026-27/liverpool/depan.png",
+        "side": "liga-inggris/2026-27/liverpool/samping.png",
+        "rear": "liga-inggris/2026-27/liverpool/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/manchester-city",
+      "title": "Manchester City",
+      "players": 11,
+      "views": {
+        "front": "liga-inggris/2026-27/manchester-city/depan.png",
+        "side": "liga-inggris/2026-27/manchester-city/samping.png",
+        "rear": "liga-inggris/2026-27/manchester-city/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/manchester-united",
+      "title": "Manchester United",
+      "players": 11,
+      "views": {
+        "front": "liga-inggris/2026-27/manchester-united/depan.png",
+        "side": "liga-inggris/2026-27/manchester-united/samping.png",
+        "rear": "liga-inggris/2026-27/manchester-united/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/tottenham-hotspur",
+      "title": "Tottenham Hotspur",
+      "players": 11,
+      "views": {
+        "front": "liga-inggris/2026-27/tottenham-hotspur/depan.png",
+        "side": "liga-inggris/2026-27/tottenham-hotspur/samping.png",
+        "rear": "liga-inggris/2026-27/tottenham-hotspur/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    }
+  ]
+}
