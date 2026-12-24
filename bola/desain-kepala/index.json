@@ -5,8 +5,8 @@
     "width": 1920,
     "height": 1080
   },
-  "total_players": 156,
-  "total_sheets": 42,
+  "total_players": 189,
+  "total_sheets": 51,
   "batches": [
     {
       "id": "timnas-indonesia/batch-01",
@@ -333,13 +333,112 @@
         "side": "green",
         "rear": "green"
       }
+    },
+    {
+      "id": "liga-spanyol/2026-27/real-madrid",
+      "title": "Real Madrid — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Thibaut Courtois",
+        "Trent Alexander-Arnold",
+        "Ibrahima Konate",
+        "Dean Huijsen",
+        "Marc Cucurella",
+        "Aurelien Tchouameni",
+        "Federico Valverde",
+        "Jude Bellingham",
+        "Yan Diomande",
+        "Kylian Mbappe",
+        "Vinicius Junior"
+      ],
+      "roster_source": "https://www.realmadrid.com/en-US/football/first-team/players",
+      "views": {
+        "front": "liga-spanyol/2026-27/real-madrid/depan.png",
+        "side": "liga-spanyol/2026-27/real-madrid/samping.png",
+        "rear": "liga-spanyol/2026-27/real-madrid/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-spanyol/2026-27/barcelona",
+      "title": "FC Barcelona — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Joan Garcia",
+        "Jules Kounde",
+        "Pau Cubarsi",
+        "Eric Garcia",
+        "Alejandro Balde",
+        "Rodri",
+        "Pedri",
+        "Dani Olmo",
+        "Lamine Yamal",
+        "Gabriel Jesus",
+        "Raphinha"
+      ],
+      "roster_source": "https://www.fcbarcelona.com/en/football/first-team/players",
+      "views": {
+        "front": "liga-spanyol/2026-27/barcelona/depan.png",
+        "side": "liga-spanyol/2026-27/barcelona/samping.png",
+        "rear": "liga-spanyol/2026-27/barcelona/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-spanyol/2026-27/atletico-madrid",
+      "title": "Atlético Madrid — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Jan Oblak",
+        "Marcos Llorente",
+        "Cristian Romero",
+        "David Hancko",
+        "Alejandro Grimaldo",
+        "Morten Hjulmand",
+        "Pablo Barrios",
+        "Lee Kang-In",
+        "Alex Baena",
+        "Ademola Lookman",
+        "Julian Alvarez"
+      ],
+      "roster_source": "https://en.atleticodemadrid.com/jugadores-primer-equipo/",
+      "views": {
+        "front": "liga-spanyol/2026-27/atletico-madrid/depan.png",
+        "side": "liga-spanyol/2026-27/atletico-madrid/samping.png",
+        "rear": "liga-spanyol/2026-27/atletico-madrid/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
     }
   ],
   "total_coaches": 6,
-  "total_characters": 162,
+  "total_characters": 195,
   "roster_sources": [
     "https://www.premierleague.com/en/news/4725682",
     "https://www.premierleague.com/en/managers",
-    "https://www.premierleague.com/en/news/4763615/pochettino-agrees-to-become-head-coach"
+    "https://www.premierleague.com/en/news/4763615/pochettino-agrees-to-become-head-coach",
+    "https://www.realmadrid.com/en-US/football/first-team/players",
+    "https://www.fcbarcelona.com/en/football/first-team/players",
+    "https://en.atleticodemadrid.com/jugadores-primer-equipo/"
   ]
 }

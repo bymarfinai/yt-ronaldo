@@ -4,7 +4,7 @@ Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pema
 
 ## Katalog
 
-42 lembar PNG, 1920 × 1080, total 162 karakter (156 pemain + 6 pelatih) pada 14 batch. Nama di bawah kepala dan urutan pemain sama untuk ketiga tampak.
+51 lembar PNG, 1920 × 1080, total 195 karakter (189 pemain + 6 pelatih) pada 17 batch. Nama di bawah kepala dan urutan pemain sama untuk ketiga tampak.
 
 | Batch | Karakter | Depan | Samping (profil kiri) | Belakang |
 |---|---:|---|---|---|
@@ -22,6 +22,11 @@ Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pema
 | Manchester City — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/manchester-city/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/manchester-city/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/manchester-city/cadangan-pelatih/belakang.png) |
 | Manchester United — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/manchester-united/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/manchester-united/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/manchester-united/cadangan-pelatih/belakang.png) |
 | Tottenham Hotspur — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/tottenham-hotspur/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/tottenham-hotspur/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/tottenham-hotspur/cadangan-pelatih/belakang.png) |
+| Real Madrid — Starting XI | 11 | [Depan](liga-spanyol/2026-27/real-madrid/depan.png) | [Samping](liga-spanyol/2026-27/real-madrid/samping.png) | [Belakang](liga-spanyol/2026-27/real-madrid/belakang.png) |
+| FC Barcelona — Starting XI | 11 | [Depan](liga-spanyol/2026-27/barcelona/depan.png) | [Samping](liga-spanyol/2026-27/barcelona/samping.png) | [Belakang](liga-spanyol/2026-27/barcelona/belakang.png) |
+| Atlético Madrid — Starting XI | 11 | [Depan](liga-spanyol/2026-27/atletico-madrid/depan.png) | [Samping](liga-spanyol/2026-27/atletico-madrid/samping.png) | [Belakang](liga-spanyol/2026-27/atletico-madrid/belakang.png) |
+
+Starting XI Liga Spanyol merupakan pilihan pemain referensi musim 2026/27, bukan XI resmi pada satu laga. Sumber skuad resmi: [Real Madrid](https://www.realmadrid.com/en-US/football/first-team/players), [FC Barcelona](https://www.fcbarcelona.com/en/football/first-team/players), [Atlético Madrid](https://en.atleticodemadrid.com/jugadores-primer-equipo/); diperiksa 24 Desember 2026.
 
 Cadangan + pelatih: 11 pemain pilihan yang bukan bagian dari lembar XI sebelumnya, serta satu pelatih di kiri atas. Roster berdasarkan [daftar skuad 2026/27](https://www.premierleague.com/en/news/4725682) dan [daftar pelatih](https://www.premierleague.com/en/managers), diperiksa 24 Desember 2026. Pelatih Manchester United adalah [Mauricio Pochettino](https://www.premierleague.com/en/news/4763615/pochettino-agrees-to-become-head-coach) sejak 18 November 2026. Bukan daftar pemain cadangan resmi pertandingan tertentu.
 
