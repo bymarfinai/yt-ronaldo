@@ -5,8 +5,8 @@
     "width": 1920,
     "height": 1080
   },
-  "total_players": 123,
-  "total_sheets": 33,
+  "total_players": 156,
+  "total_sheets": 42,
   "batches": [
     {
       "id": "timnas-indonesia/batch-01",
@@ -234,10 +234,109 @@
         "side": "green",
         "rear": "green"
       }
+    },
+    {
+      "id": "liga-inggris/2026-27/manchester-city/cadangan-pelatih",
+      "title": "Manchester City — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Enzo Maresca",
+      "roster": [
+        "Enzo Maresca",
+        "Geronimo Rulli",
+        "Marc Guehi",
+        "Abdukodir Khusanov",
+        "Rayan Ait-Nouri",
+        "Vitor Reis",
+        "Rico Lewis",
+        "Mateo Kovacic",
+        "Rayan Cherki",
+        "Iliman Ndiaye",
+        "Claudio Echeverri",
+        "Ayyoub Bouaddi"
+      ],
+      "views": {
+        "front": "liga-inggris/2026-27/manchester-city/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/manchester-city/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/manchester-city/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/manchester-united/cadangan-pelatih",
+      "title": "Manchester United — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Mauricio Pochettino",
+      "roster": [
+        "Mauricio Pochettino",
+        "Karl Darlow",
+        "Noussair Mazraoui",
+        "Harry Maguire",
+        "Leny Yoro",
+        "Patrick Dorgu",
+        "Kobbie Mainoo",
+        "Manuel Ugarte",
+        "Mason Mount",
+        "Amad Diallo",
+        "Marcus Rashford",
+        "Joshua Zirkzee"
+      ],
+      "views": {
+        "front": "liga-inggris/2026-27/manchester-united/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/manchester-united/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/manchester-united/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/tottenham-hotspur/cadangan-pelatih",
+      "title": "Tottenham Hotspur — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Roberto De Zerbi",
+      "roster": [
+        "Roberto De Zerbi",
+        "Martin Dubravka",
+        "Marcos Senesi",
+        "Tosin Adarabioyo",
+        "Destiny Udogie",
+        "Archie Gray",
+        "Rodrigo Bentancur",
+        "Conor Gallagher",
+        "Lucas Bergvall",
+        "Dejan Kulusevski",
+        "Xavi Simons",
+        "Savio"
+      ],
+      "views": {
+        "front": "liga-inggris/2026-27/tottenham-hotspur/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/tottenham-hotspur/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/tottenham-hotspur/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
     }
   ],
-  "total_coaches": 3,
-  "total_characters": 126,
+  "total_coaches": 6,
+  "total_characters": 162,
   "roster_sources": [
     "https://www.premierleague.com/en/news/4725682",
     "https://www.premierleague.com/en/managers",

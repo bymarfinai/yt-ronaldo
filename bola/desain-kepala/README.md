@@ -4,7 +4,7 @@ Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pema
 
 ## Katalog
 
-33 lembar PNG, 1920 × 1080, total 126 karakter (123 pemain + 3 pelatih) pada 11 batch. Nama di bawah kepala dan urutan pemain sama untuk ketiga tampak.
+42 lembar PNG, 1920 × 1080, total 162 karakter (156 pemain + 6 pelatih) pada 14 batch. Nama di bawah kepala dan urutan pemain sama untuk ketiga tampak.
 
 | Batch | Karakter | Depan | Samping (profil kiri) | Belakang |
 |---|---:|---|---|---|
@@ -19,8 +19,11 @@ Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pema
 | Arsenal — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/arsenal/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/arsenal/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/arsenal/cadangan-pelatih/belakang.png) |
 | Chelsea — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/chelsea/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/chelsea/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/chelsea/cadangan-pelatih/belakang.png) |
 | Liverpool — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/liverpool/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/liverpool/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/liverpool/cadangan-pelatih/belakang.png) |
+| Manchester City — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/manchester-city/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/manchester-city/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/manchester-city/cadangan-pelatih/belakang.png) |
+| Manchester United — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/manchester-united/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/manchester-united/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/manchester-united/cadangan-pelatih/belakang.png) |
+| Tottenham Hotspur — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/tottenham-hotspur/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/tottenham-hotspur/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/tottenham-hotspur/cadangan-pelatih/belakang.png) |
 
-Cadangan + pelatih: 11 pemain pilihan yang bukan bagian dari lembar XI sebelumnya, serta satu pelatih di kiri atas. Roster berdasarkan [daftar skuad 2026/27](https://www.premierleague.com/en/news/4725682) dan [daftar pelatih](https://www.premierleague.com/en/managers), diperiksa 24 Desember 2026. Bukan daftar pemain cadangan resmi pertandingan tertentu.
+Cadangan + pelatih: 11 pemain pilihan yang bukan bagian dari lembar XI sebelumnya, serta satu pelatih di kiri atas. Roster berdasarkan [daftar skuad 2026/27](https://www.premierleague.com/en/news/4725682) dan [daftar pelatih](https://www.premierleague.com/en/managers), diperiksa 24 Desember 2026. Pelatih Manchester United adalah [Mauricio Pochettino](https://www.premierleague.com/en/news/4763615/pochettino-agrees-to-become-head-coach) sejak 18 November 2026. Bukan daftar pemain cadangan resmi pertandingan tertentu.
 
 Timnas Indonesia: dua lembar depan menggunakan latar abu-abu terang dari hasil awal; semua lembar samping dan belakang serta seluruh lembar Liga Inggris menggunakan latar hijau. Starting XI Liga Inggris merupakan pilihan referensi musim 2026/27, bukan susunan resmi satu pertandingan.
 
