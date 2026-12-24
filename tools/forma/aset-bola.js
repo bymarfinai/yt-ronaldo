@@ -4,11 +4,13 @@
   // benda berdiri di samping tokoh; tokoh digeser ke x, z
   const samping = (x, z = 0, putar = 0) => ['Berdiri di samping', U => U.berdiri({ x, z, putar })],
     // satu tangan: gagang tegak setinggi g dari dasar benda, digenggam di titik x, y, z; poros miring = [x, y, z]
-    satu = (nama, g, x = -.36, y = .86, z = .2, poros = [0, 1, 0], o = {}) => [nama, (U, V) => { U.berdiri(); const t = V(x, y, z), a = V(...poros).normalize(); U.pegang(x < 0 ? 'Right' : 'Left', t, a, { jari: V(x < 0 ? .25 : -.25, 0, 1), siku: V(x < 0 ? -1 : 1, -.6, -.4), kuat: .85, ...o }); return { p: t.clone().addScaledVector(a, -g), q: new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), a) }; }],
+    satu = (nama, g, x = -.36, y = .86, z = .2, poros = [0, 1, 0], o = {}) => [nama, (U, V) => { U.berdiri(); const t = V(x, y, z), a = V(...poros).normalize(); U.pegang(x < 0 ? 'Right' : 'Left', t, a, { jari: V(x < 0 ? .25 : -.25, 0, 1), siku: V(x < 0 ? -1 : 1, -.6, -.4), r: .014, ...o }); if (o.balik) a.negate(); return { p: U.hasil.titik.clone().addScaledVector(a, -g), q: new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), a) }; }],
+    // dua tangan di setir (jari-jari .15, pusat cx, cy, cz, condong 65°), sedikit di atas jam 9 dan jam 3
+    setir = (U, V, cx, cy, cz) => { const c = Math.cos(.45), n = Math.sin(.45); for (const s of ['Left', 'Right']) { const t = s === 'Left' ? 1 : -1; U.pegang(s, V(cx + t * .15 * c, cy + .136 * n, cz - .063 * n), V(-t * n, .906 * c, -.423 * c), { jari: V(-t * .3, 0, 1), siku: V(t, -.8, -.2), r: .014 }); } },
     // dua tangan: gagang tegak di x ±a setinggi g dari dasar benda; benda diletakkan di y, z
-    dua = (nama, a, g, y, z, o = {}, by = 0) => [nama, (U, V) => { U.berdiri(); for (const s of ['Left', 'Right']) { const t = s === 'Left' ? 1 : -1; U.pegang(s, V(t * a, y + g, z + by), V(0, 1, 0), { jari: V(-t * .25, 0, 1), siku: V(t, -.5, -.3), kuat: .8, jauh: .04, ...o }); } return V(0, y, z); }],
-    // menunjukkan kartu: kartu menempel di telapak yang menghadap ke depan
-    kartu = (nama, x, y, z) => [nama, (U, V) => { U.berdiri(); const t = V(x, y, z); U.pegang('Right', t, V(-1, 0, 0), { jari: V(0, 1, .08), siku: V(-1, -.7, -.2), kuat: .12, jauh: .042, maju: .1 }); return t.clone().add(V(0, -.05, 0)); }];
+    dua = (nama, a, g, y, z, o = {}, by = 0) => [nama, (U, V) => { U.berdiri(); for (const s of ['Left', 'Right']) { const t = s === 'Left' ? 1 : -1; U.pegang(s, V(t * a, y + g, z + by), V(0, 1, 0), { jari: V(-t * .25, 0, 1), siku: V(t, -.5, -.3), r: .013, ...o }); } return V(0, y, z); }],
+    // menunjukkan benda tipis ke depan: telapak menghadap depan, jari di belakang benda, jempol di mukanya. x, y, z = titik jempol; benda berdiri di bawahnya sejauh g
+    kartu = (nama, x, y, z, tebal = .009, g = .032, dx = 0) => [nama, (U, V) => { U.berdiri(); const t = V(x, y, z); U.jepit('Right', t, V(0, 0, 1), { tebal, siku: V(-1, -.7, -.2) }); return V(x + dx, y - g, z); }];
 root.YTAsetBola = [
   { kunci: 'stadion-bangku-cadangan', nama: 'Bangku cadangan', kelompok: 'Lapangan', fokus: [.1, 1.05, 0, 5.4],
     pose: [['Duduk', U => U.duduk({ x: -.86, y: .5, z: -.12, lantai: .14 })], ['Berdiri di depan', U => U.berdiri({ x: .43, z: 1.45 })]] },
@@ -19,7 +21,7 @@ root.YTAsetBola = [
   { kunci: 'kampung-gawang-bambu', nama: 'Gawang bambu kampung', kelompok: 'Masa kecil', fokus: [.1, .85, -.2, 4.6],
     pose: [['Berdiri di depan', U => U.berdiri({ x: -.5, z: .6 })]] },
   { kunci: 'piala-juara', nama: 'Piala juara', kelompok: 'Penghargaan', fokus: [0, .95, .05, 2.1],
-    pose: [['Pegang dua tangan', (U, V) => { U.berdiri(); const p = V(0, .6, .3); for (const s of ['Left', 'Right']) { const t = s === 'Left' ? 1 : -1; U.pegang(s, p.clone().add(V(t * .211, .335, 0)), V(0, 1, 0), { jari: V(-t * .25, 0, 1), siku: V(t, -.5, -.3), kuat: .7, jauh: .045 }); } return p; }],
+    pose: [['Pegang dua tangan', (U, V) => { U.berdiri(); const p = V(0, .6, .3); for (const s of ['Left', 'Right']) { const t = s === 'Left' ? 1 : -1; U.pegang(s, p.clone().add(V(t * .211, .335, 0)), V(0, 1, 0), { jari: V(-t * .25, 0, 1), siku: V(t, -.5, -.3), r: .013 }); } return p; }],
       ['Berdiri di samping', (U, V) => { U.berdiri({ x: -.25 }); return V(.45, 0, .1); }]] },
   { kunci: 'pers-meja-latar', nama: 'Meja jumpa pers', kelompok: 'Jumpa pers', fokus: [.2, 1.1, -.5, 4.8],
     pose: [['Duduk', U => U.duduk({ x: -.6, y: .365, z: -.63 })], ['Berdiri di samping', U => U.berdiri({ x: 2.0, z: .2 })]] },
@@ -45,8 +47,8 @@ root.YTAsetBola = [
   { kunci: 'kampung-pagar-bambu', nama: 'Pagar bambu', kelompok: 'Masa kecil', fokus: [.3, .85, 0, 4], pose: [samping(1.85), ['Berdiri di belakang', U => U.berdiri({ x: 0, z: -.5 })]] },
   { kunci: 'kampung-tv-tabung', nama: 'TV tabung', kelompok: 'Masa kecil', fokus: [.4, .9, 0, 2.9], pose: [samping(1.1)] },
   /* piala dan penghargaan */
-  { kunci: 'piala-bola-emas', nama: 'Bola emas', kelompok: 'Penghargaan', fokus: [0, .95, .05, 2.1], pose: [satu('Pegang', .14), samping(.45)] },
-  { kunci: 'piala-sepatu-emas', nama: 'Sepatu emas', kelompok: 'Penghargaan', fokus: [0, .95, .05, 2.1], pose: [satu('Pegang', .14), samping(.45)] },
+  { kunci: 'piala-bola-emas', nama: 'Bola emas', kelompok: 'Penghargaan', fokus: [0, .95, .05, 2.1], pose: [satu('Pegang', .14, -.36, .86, .16, [0, 1, 0], { r: .016 }), samping(.45)] },
+  { kunci: 'piala-sepatu-emas', nama: 'Sepatu emas', kelompok: 'Penghargaan', fokus: [0, .95, .05, 2.1], pose: [satu('Pegang', .14, -.36, .86, .16, [0, 1, 0], { r: .016 }), samping(.45)] },
   { kunci: 'piala-medali-leher', nama: 'Medali di leher', kelompok: 'Penghargaan', fokus: [0, .95, .05, 2.1], pose: [['Dipakai', U => U.berdiri()]] },
   { kunci: 'piala-medali', nama: 'Medali di gantungan', kelompok: 'Penghargaan', fokus: [.2, .8, 0, 2.3], pose: [samping(.6)] },
   { kunci: 'piala-panggung-juara', nama: 'Panggung juara', kelompok: 'Penghargaan', fokus: [0, 1.05, 0, 4.6], pose: [['Juara satu', U => { U.berdiri(); U.G.position.y = .568; U.segar(); }], ['Juara dua', U => { U.berdiri({ x: -1.02 }); U.G.position.y = .428; U.segar(); }]] },
@@ -55,31 +57,31 @@ root.YTAsetBola = [
   { kunci: 'orang-sepatu-bola', nama: 'Sepatu bola', kelompok: 'Perlengkapan', fokus: [.15, .8, 0, 2.3], pose: [samping(.6)] },
   { kunci: 'orang-sarung-tangan', nama: 'Sarung tangan kiper', kelompok: 'Perlengkapan', fokus: [.15, .8, 0, 2.3], pose: [samping(.7)] },
   { kunci: 'orang-ban-kapten', nama: 'Ban kapten', kelompok: 'Perlengkapan', fokus: [0, .95, .05, 2.1], pose: [['Dipakai', (U, V) => { U.berdiri(); const a = U.pos('LeftArm'), b = U.pos('LeftForeArm'), d = a.clone().sub(b).normalize(), t = a.clone().lerp(b, .56).add(V(.008, .004, 0)); return { p: t.addScaledVector(d, -.038), q: new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d) }; }]] },
-  { kunci: 'orang-peluit', nama: 'Peluit', kelompok: 'Perlengkapan', fokus: [0, .95, .05, 2.1], pose: [satu('Pegang talinya', .36)] },
+  { kunci: 'orang-peluit', nama: 'Peluit', kelompok: 'Perlengkapan', fokus: [0, .95, .05, 2.1], pose: [satu('Pegang talinya', .36, -.36, .86, .16, [0, 1, 0], { r: .012 })] },
   { kunci: 'orang-kartu-kuning', nama: 'Kartu kuning', kelompok: 'Perlengkapan', fokus: [0, .95, .05, 2.1], pose: [kartu('Angkat kartu', -.42, 1.33, .06)] },
   { kunci: 'orang-kartu-merah', nama: 'Kartu merah', kelompok: 'Perlengkapan', fokus: [0, .95, .05, 2.1], pose: [kartu('Angkat kartu', -.42, 1.33, .06)] },
-  { kunci: 'orang-bendera-garis', nama: 'Bendera hakim garis', kelompok: 'Perlengkapan', fokus: [0, 1, .05, 2.4], pose: [satu('Angkat', .085, .44, 1.2, .1, [.15, 1, 0])] },
+  { kunci: 'orang-bendera-garis', nama: 'Bendera hakim garis', kelompok: 'Perlengkapan', fokus: [0, 1, .05, 2.4], pose: [satu('Angkat', .085, .4, 1.2, .1, [.15, 1, 0], { r: .017 })] },
   { kunci: 'orang-papan-pergantian', nama: 'Papan pergantian', kelompok: 'Perlengkapan', fokus: [0, .95, .05, 2.1], pose: [dua('Pegang dua tangan', .292, .22, .72, .22), samping(.75)] },
-  { kunci: 'orang-papan-jepit', nama: 'Papan jepit pelatih', kelompok: 'Perlengkapan', fokus: [0, .95, .05, 2.1], pose: [['Pegang', (U, V) => { U.berdiri(); const t = V(-.27, .92, .25); U.pegang('Right', t, V(0, 1, 0), { jari: V(.1, 0, 1), siku: V(-1, -.6, -.4), kuat: .8, jauh: .04 }); return t.clone().add(V(.135, -.16, 0)); }]] },
-  { kunci: 'orang-tas-medis', nama: 'Tas medis', kelompok: 'Perlengkapan', fokus: [.1, .85, 0, 2.4], pose: [['Bawa', (U, V) => { U.berdiri(); const t = V(-.46, .72, .02); U.pegang('Right', t, V(0, 0, 1), { jari: V(0, -1, .05), siku: V(-1, 0, -.6), kuat: .85, jauh: .04 }); return { p: t.clone().add(V(0, -.415, 0)), q: new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), -Math.PI / 2) }; }], samping(.75)] },
-  { kunci: 'orang-botol-minum', nama: 'Botol minum', kelompok: 'Perlengkapan', fokus: [0, .95, .05, 2.1], pose: [satu('Pegang', .108, -.36, .92, .2, [0, 1, 0], { jauh: .05, kuat: .55 }), samping(.45)] },
+  { kunci: 'orang-papan-jepit', nama: 'Papan jepit pelatih', kelompok: 'Perlengkapan', fokus: [0, .95, .05, 2.1], pose: [kartu('Tunjukkan', -.27, .98, .2, .016, .032, .03)] },
+  { kunci: 'orang-tas-medis', nama: 'Tas medis', kelompok: 'Perlengkapan', fokus: [.1, .85, 0, 2.4], pose: [['Bawa', (U, V) => { U.berdiri(); const t = V(-.375, .69, .02); U.pegang('Right', t, V(0, 0, 1), { jari: V(-.35, -1, .05), siku: V(-1, 0, -.6), r: .014 }); return { p: t.clone().add(V(0, -.415, 0)), q: new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), -Math.PI / 2) }; }], samping(.75)] },
+  { kunci: 'orang-botol-minum', nama: 'Botol minum', kelompok: 'Perlengkapan', fokus: [0, .95, .05, 2.1], pose: [satu('Pegang', .108, -.36, .92, .2, [0, 1, 0], { r: .035 }), samping(.45)] },
   /* pers */
-  { kunci: 'pers-kamera-tv', nama: 'Kamera TV', kelompok: 'Jumpa pers', fokus: [.1, .9, -.2, 3.2], pose: [['Operator', (U, V) => { U.berdiri({ z: -.82 }); for (const s of ['Left', 'Right']) { const t = s === 'Left' ? 1 : -1; U.pegang(s, V(t * .23, .93, -.5), V(0, 1, 0), { jari: V(-t * .25, 0, 1), siku: V(t, -.5, -.3), kuat: .8, jauh: .04 }); } }], samping(.95)] },
+  { kunci: 'pers-kamera-tv', nama: 'Kamera TV', kelompok: 'Jumpa pers', fokus: [.1, .9, -.2, 3.2], pose: [['Operator', (U, V) => { U.berdiri({ z: -.82 }); for (const s of ['Left', 'Right']) { const t = s === 'Left' ? 1 : -1; U.pegang(s, V(t * .23, .93, -.5), V(0, 1, 0), { jari: V(-t * .25, 0, 1), siku: V(t, -.5, -.3), r: .016 }); } }], samping(.95)] },
   { kunci: 'pers-kamera-wartawan', nama: 'Kamera wartawan', kelompok: 'Jumpa pers', fokus: [0, .95, .1, 2.1], pose: [dua('Memotret', .185, .09, .98, .3, {}, -.03), samping(.6)] },
-  { kunci: 'pers-mikrofon', nama: 'Mikrofon genggam', kelompok: 'Jumpa pers', fokus: [0, .95, .05, 2.1], pose: [satu('Pegang', .08, -.24, 1, .24, [.12, 1, -.12])] },
+  { kunci: 'pers-mikrofon', nama: 'Mikrofon genggam', kelompok: 'Jumpa pers', fokus: [0, .95, .05, 2.1], pose: [satu('Pegang', .08, -.24, 1, .22, [.12, 1, -.12], { r: .017 })] },
   { kunci: 'pers-meja-komentator', nama: 'Meja komentator', kelompok: 'Jumpa pers', fokus: [.2, .95, -.2, 4], pose: [['Duduk', U => U.duduk({ x: -.55, y: .365, z: -.69 })], samping(1.75)] },
   /* penonton */
   { kunci: 'penonton-bendera', nama: 'Bendera penonton', kelompok: 'Penonton', fokus: [.4, 1.25, 0, 3.6], pose: [satu('Kibarkan', .72, .38, .88, .19)] },
-  { kunci: 'penonton-syal', nama: 'Syal', kelompok: 'Penonton', fokus: [0, .95, .05, 2.1], pose: [['Bentangkan', (U, V) => { U.berdiri(); const y = 1.1, z = .24; for (const s of ['Left', 'Right']) { const t = s === 'Left' ? 1 : -1; U.pegang(s, V(t * .32, y, z), V(-t, 0, 0), { jari: V(0, 1, .35), siku: V(t, -.8, -.2), kuat: .85, jauh: .036 }); } return V(0, y - .22, z); }]] },
-  { kunci: 'penonton-terompet', nama: 'Terompet', kelompok: 'Penonton', fokus: [0, .95, .05, 2.2], pose: [satu('Pegang', .46, -.4, .95, .16, [.1, -.6, -.75], {}), samping(.55)] },
+  { kunci: 'penonton-syal', nama: 'Syal', kelompok: 'Penonton', fokus: [0, .95, .05, 2.1], pose: [['Bentangkan', (U, V) => { U.berdiri(); const y = 1.1, z = .24; for (const s of ['Left', 'Right']) { const t = s === 'Left' ? 1 : -1; U.pegang(s, V(t * .32, y, z), V(-t, 0, 0), { jari: V(0, .15, 1), siku: V(t, -.8, -.2), r: .014, tirai: true }); } return V(0, y - .22, z); }]] },
+  { kunci: 'penonton-terompet', nama: 'Terompet', kelompok: 'Penonton', fokus: [0, .95, .05, 2.2], pose: [satu('Pegang', .47, -.36, .95, .18, [-.1, .8, .5], { r: .018, balik: 1 }), samping(.55)] },
   { kunci: 'penonton-drum', nama: 'Drum', kelompok: 'Penonton', fokus: [.1, .85, 0, 2.7], pose: [['Berdiri di belakang', U => U.berdiri({ z: -.62 })], samping(.9)] },
-  { kunci: 'penonton-spanduk', nama: 'Spanduk kosong', kelompok: 'Penonton', fokus: [.1, .95, 0, 4], pose: [['Pegang satu ujung', (U, V) => { U.berdiri(); const t = V(-.36, .88, .2); U.pegang('Right', t, V(0, 1, 0), { jari: V(.25, 0, 1), siku: V(-1, -.6, -.4), kuat: .85 }); return V(-.36 - 1.35, .0, .2); }]] },
+  { kunci: 'penonton-spanduk', nama: 'Spanduk kosong', kelompok: 'Penonton', fokus: [.1, .95, 0, 4], pose: [['Pegang satu ujung', (U, V) => { U.berdiri(); const t = V(-.36, .88, .2); U.pegang('Right', t, V(0, 1, 0), { jari: V(.25, 0, 1), siku: V(-1, -.6, -.4), r: .014 }); const h = U.hasil.titik; return V(h.x - 1.35, 0, h.z); }]] },
   { kunci: 'penonton-pagar-pembatas', nama: 'Pagar pembatas', kelompok: 'Penonton', fokus: [.2, .85, 0, 3.6], pose: [['Berdiri di belakang', U => U.berdiri({ z: -.55 })], samping(1.6)] },
   /* kendaraan */
-  { kunci: 'kendaraan-mobil', nama: 'Mobil pemain', kelompok: 'Kendaraan', fokus: [.2, .85, 0, 5.4], pose: [['Menyetir', (U, V) => { U.duduk({ x: -.36, y: .56, z: -.46, lantai: .3, tangan: false }); for (const s of ['Left', 'Right']) { const t = s === 'Left' ? 1 : -1; U.pegang(s, V(-.36 + t * .15, .93, -.1), V(0, .9, -.42), { jari: V(-t * .3, 0, 1), siku: V(t, -.8, -.2), kuat: .8, jauh: .035 }); } }], samping(1.45, .5)] },
+  { kunci: 'kendaraan-mobil', nama: 'Mobil pemain', kelompok: 'Kendaraan', fokus: [.2, .85, 0, 5.4], pose: [['Menyetir', (U, V) => { U.duduk({ x: -.36, y: .56, z: -.46, lantai: .3, tangan: false }); setir(U, V, -.36, .93, -.1); }], samping(1.45, .5)] },
   { kunci: 'kendaraan-bus', nama: 'Bus tim', kelompok: 'Kendaraan', fokus: [.4, 1.5, 0, 10.5], pose: [['Berdiri di pintu', U => U.berdiri({ x: 2, z: 3.5, putar: .5 })], ['Duduk di dalam', U => U.duduk({ x: .86, y: 1.065, z: .72, lantai: .715 })]] },
   { kunci: 'kendaraan-ambulans', nama: 'Ambulans', kelompok: 'Kendaraan', fokus: [.3, 1.2, 0, 6.6], pose: [samping(1.6, 1.4)] },
-  { kunci: 'kendaraan-mobil-golf', nama: 'Mobil golf cedera', kelompok: 'Kendaraan', fokus: [.2, 1.05, -.3, 5.2], pose: [['Menyetir', (U, V) => { U.duduk({ x: -.3, y: .61, z: 0, lantai: .35, tangan: false }); for (const s of ['Left', 'Right']) { const t = s === 'Left' ? 1 : -1; U.pegang(s, V(-.3 + t * .15, .97, .37), V(0, .9, -.42), { jari: V(-t * .3, 0, 1), siku: V(t, -.8, -.2), kuat: .8, jauh: .035 }); } }], samping(1.35, .9)] },
+  { kunci: 'kendaraan-mobil-golf', nama: 'Mobil golf cedera', kelompok: 'Kendaraan', fokus: [.2, 1.05, -.3, 5.2], pose: [['Menyetir', (U, V) => { U.duduk({ x: -.3, y: .61, z: 0, lantai: .35, tangan: false }); setir(U, V, -.3, .97, .37); }], samping(1.35, .9)] },
   { kunci: 'kendaraan-pesawat', nama: 'Pesawat', kelompok: 'Kendaraan', fokus: [0, 2.3, 0, 16], pose: [samping(2.6, 5)] },
   { kunci: 'kendaraan-tangga-pesawat', nama: 'Tangga pesawat', kelompok: 'Kendaraan', fokus: [.2, 1.6, 0, 5.4], pose: [['Di atas', U => { U.berdiri({ z: -1.15 }); U.G.position.y = 1.612; U.segar(); }], samping(1.3, 1.2)] }
 ]; })(typeof window !== 'undefined' ? window : globalThis);
