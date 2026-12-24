@@ -10,6 +10,7 @@ Latar untuk kisah hidup satu tokoh: kampung kelahiran, rumah, lapangan pertama, 
 | `umum.js` | `asrama`, `kelas`, `gym-malam`, `bandara`, `rumah-sakit`: bisa dipakai cerita siapa saja |
 | `orang.js`, `pose.json` | menaruh orang: berdiri, duduk, melambai, atau satu kedip dari gerak bola yang sudah disetujui (`ambil-pose.cjs`) |
 | `tebing.js` | tebing datar yang pecah jadi batu retak (displacement mapping), merambat dari titik benturan. Contoh, belum dipasang di tempat mana pun |
+| `timbul.js` | permukaan yang benar-benar timbul (displacement): tanah lapangan bergundukan dengan cetakan sepatu dan genangan, laut berombak, tembok batu yang menonjol. Gambar dulu/sekarang: `pratinjau/timbul.jpg` |
 | `alat.js` | tanah berbukit, teras batu, atap genteng, ruangan berdinding lepas, perabot |
 | `panggung.js` | langit, matahari, suasana (`luar`, `sore`, `dalam`, `malam`), kamera |
 
@@ -20,6 +21,8 @@ node tempat/potret-tempat.cjs dist/tempat/cek.jpg madeira-kampung semua 700     
 node tempat/pratinjau-tempat.cjs tempat/cerita-ronaldo.json dist/tempat/hal dist/tempat/orang dist/npc/tokoh
 ```
 `node tempat/pratinjau-tebing.cjs dist/tebing dist/tempat/orang` membuat halaman contoh tebing. Tebingnya ±800 ribu segitiga (±400 ribu di HP), jadi pakai hanya untuk adegan dekat; tembok dan bukit jauh cukup gambar.
+
+Permukaan timbul hanya dipasang di bagian dekat kamera: `A.batuDekat(x, y, z, n)` memilih muka tembok mana yang digeser titiknya. Ombak bergerak lewat `S.gambar(detik)` (dari jam video, jadi hasil render selalu sama). `rakit(…, { hemat: true })` memakai petak lebih kasar untuk HP. Tanah lapangan tidak rata, jadi tinggi tokoh dan benda **selalu** dari `S.tinggi(x, z)`.
 
 Tokoh berdiri di `S.tinggi(x, z)`; titik yang aman ada di `S.berdiri`. Dinding yang menghalangi kamera ditulis di `sembunyi` tiap pandangan.
 
