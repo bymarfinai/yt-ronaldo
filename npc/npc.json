@@ -1,0 +1,295 @@
+{
+ "_": "Resep NPC: orang karangan. Isian badan dan muka sama dengan keluaran bola/alat/resep.cjs; `busana` dijelaskan di npc/README.md",
+ "NPC-wasit": {
+  "nama": "Wasit",
+  "kulit": "#c98a5c",
+  "rambut": "#1c1818",
+  "gaya": "cepak",
+  "garisRambut": "mundur",
+  "baju": "#e9d23a",
+  "celana": "#22242b",
+  "kausKaki": "#22242b",
+  "warnaKerah": "#22242b",
+  "sepatu": "#1d1d22",
+  "telinga": 1.25,
+  "skala": 1.02,
+  "wajah": {
+   "hidung": [
+    1.35,
+    1.15,
+    1.3
+   ],
+   "alis": 1.25,
+   "alisMiring": 0.4,
+   "bibir": "#a8634c",
+   "mata": 0.94
+  },
+  "kepala": {
+   "lebar": 1.03,
+   "rahang": 0.5
+  },
+  "raut": "stern",
+  "busana": {
+   "kerah": "#22242b",
+   "alas": "sepatu",
+   "tempel": [
+    {
+     "x": 0.05,
+     "y": 0.553,
+     "lebar": 0.021,
+     "tinggi": 0.022,
+     "warna": "#d9c02f"
+    }
+   ]
+  }
+ },
+ "NPC-pelatih": {
+  "nama": "Pelatih",
+  "kulit": "#e8ae84",
+  "rambut": "#a9a6a2",
+  "gaya": "sapuFade",
+  "penuh": true,
+  "arah": 1,
+  "baju": "#f4f2ec",
+  "warnaKerah": "#f4f2ec",
+  "sepatu": "#4a2f22",
+  "telinga": 1.3,
+  "gemuk": 0.12,
+  "perut": 0.35,
+  "skala": 1.03,
+  "wajah": {
+   "hidung": [
+    1.2,
+    1.2,
+    1.35
+   ],
+   "alis": 1.1,
+   "alisWarna": "#7d7a77",
+   "bibir": "#b9705a",
+   "cekung": 0.4
+  },
+  "kepala": {
+   "lebar": 1.04,
+   "rahang": 0.3
+  },
+  "brewok": {
+   "jenis": "penuh",
+   "kuat": 0.3,
+   "warna": "#a19d98"
+  },
+  "busana": {
+   "celana": {
+    "warna": "#2c3447"
+   },
+   "atasan": {
+    "warna": "#2c3447",
+    "kerah": "#242b3b",
+    "buka": [
+     0.468,
+     0.6,
+     0.04
+    ],
+    "kancing": [
+     0.452,
+     0.412
+    ],
+    "hem": 0.352,
+    "saku": [
+     [
+      0.058,
+      0.415,
+      0.024,
+      0.006
+     ]
+    ]
+   },
+   "kerah": "#f8f6f1",
+   "dasi": "#b0342f",
+   "alas": "sepatu",
+   "kacamata": "#2b2523"
+  }
+ },
+ "NPC-wartawan": {
+  "nama": "Wartawan",
+  "wanita": true,
+  "kulit": "#edb48c",
+  "rambut": "#3a2620",
+  "gaya": "botak",
+  "baju": "#8fc0dd",
+  "warnaKerah": "#8fc0dd",
+  "sepatu": "#f1eee6",
+  "telinga": 1.05,
+  "skala": 0.96,
+  "wajah": {
+   "hidung": [
+    0.8,
+    0.95,
+    0.95
+   ],
+   "alis": 0.75,
+   "alisLengkung": 0.4,
+   "bibir": "#c0605a",
+   "bibirTebal": 1.15,
+   "mata": 1.1,
+   "iris": "#6b4326"
+  },
+  "kepala": {
+   "lebar": 0.98,
+   "lancip": 0.04,
+   "rahang": -0.45,
+   "pipi": 0.1
+  },
+  "busana": {
+   "celana": {
+    "warna": "#5a4a3c",
+    "lebar": 0.97
+   },
+   "rompi": {
+    "warna": "#b9a077",
+    "saku": "#ad9368"
+   },
+   "kerah": "#a5cfe6",
+   "kalung": {
+    "tali": "#d2453a",
+    "luar": 0.0145,
+    "y": 0.485
+   },
+   "alas": "sepatu",
+   "sol": "#c9c4b8",
+   "rambut": {
+    "jenis": "bob",
+    "belah": 0.03
+   }
+  }
+ },
+ "NPC-ibu": {
+  "nama": "Ibu kampung",
+  "wanita": true,
+  "kulit": "#cf9264",
+  "rambut": "#241c1a",
+  "gaya": "botak",
+  "baju": "#3f9c8f",
+  "warnaKerah": "#3f9c8f",
+  "telinga": 1.0,
+  "gemuk": 0.25,
+  "perut": 0.2,
+  "skala": 0.93,
+  "wajah": {
+   "hidung": [
+    1.15,
+    0.9,
+    0.95
+   ],
+   "alis": 0.8,
+   "alisLengkung": 0.5,
+   "bibir": "#b85a50",
+   "bibirTebal": 1.1,
+   "mata": 1.05
+  },
+  "kepala": {
+   "lebar": 1.02,
+   "rahang": -0.35,
+   "pipi": 0.12
+  },
+  "busana": {
+   "atasan": {
+    "warna": {
+     "dasar": "#2f8f86",
+     "corak": "bunga",
+     "warna": "#f2c14e",
+     "warna2": "#f3ede0",
+     "tengah": "#c8453c"
+    },
+    "rok": true,
+    "hem": 0.062,
+    "lis": "#f2c14e",
+    "tebal": 0.012
+   },
+   "kerudung": {
+    "warna": "#f0dfc0",
+    "ciput": "#8a5a3c"
+   },
+   "alas": "sandal",
+   "warnaAlas": "#8a4b34",
+   "warnaTali": "#d9a441"
+  }
+ },
+ "NPC-anak": {
+  "nama": "Anak kampung",
+  "umur": "anak",
+  "kulit": "#b97c4f",
+  "rambut": "#1d1818",
+  "gaya": "acak",
+  "garisRambut": "poni",
+  "baju": "#ef8a3c",
+  "celana": "#3d6fa8",
+  "warnaKerah": "#ef8a3c",
+  "pola": "garisDada",
+  "warnaPola": "#f5f3ec",
+  "telinga": 1.35,
+  "wajah": {
+   "hidung": [
+    1.25,
+    0.9,
+    1.0
+   ],
+   "alis": 1,
+   "bibir": "#9d5a45"
+  },
+  "kepala": {
+   "lebar": 1.02,
+   "pipi": 0
+  },
+  "busana": {
+   "alas": "sandal",
+   "kakiPolos": true,
+   "warnaAlas": "#2f7fc4",
+   "warnaTali": "#f4f1e8",
+   "kerahBulat": "#f5f3ec"
+  }
+ },
+ "NPC-suporter": {
+  "nama": "Suporter",
+  "kulit": "#a96d44",
+  "rambut": "#1b1616",
+  "gaya": "cepak",
+  "baju": "#2467c9",
+  "warnaKerah": "#f5c21b",
+  "warnaSisi": "#f5c21b",
+  "sepatu": "#f1eee6",
+  "telinga": 1.2,
+  "gemuk": 0.45,
+  "perut": 0.8,
+  "skala": 1.0,
+  "wajah": {
+   "hidung": [
+    1.7,
+    1.05,
+    1.35
+   ],
+   "alis": 1.2,
+   "bibir": "#8f4f40",
+   "bibirTebal": 1.2,
+   "mata": 0.9
+  },
+  "kepala": {
+   "lebar": 1.07,
+   "rahang": 0.4
+  },
+  "kumis": "#1b1616",
+  "bentukKumis": "tebal",
+  "busana": {
+   "celana": {
+    "warna": "#3f618f"
+   },
+   "topi": {
+    "jenis": "bucket",
+    "warna": "#2467c9",
+    "lis": "#f5c21b"
+   },
+   "alas": "sepatu",
+   "sol": "#d8d3c8",
+   "kerahBulat": "#f5c21b"
+  }
+ }
+}

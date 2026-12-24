@@ -18,7 +18,7 @@ button[aria-pressed=true]{background:#d8322f;border-color:#d8322f;color:#fff}but
 @media(max-width:600px){#panggung{height:54vh;min-height:320px}nav{gap:6px;padding:10px 16px}#kelompok button{padding:4px 8px}header{padding:14px 16px 10px}footer{padding:10px 16px 32px}}
 </style></head><body><header><h1 id="nama">Aset cerita bola</h1><p id="ket">Memuat model…</p></header><div id="panggung"><canvas id="c" aria-label="Model 3D aset, bisa diputar"></canvas></div>
 <nav id="atur" aria-label="Pose dan arah kamera"></nav><nav id="kelompok" aria-label="Pilih kelompok"></nav><nav id="pilih" aria-label="Pilih aset"></nav>
-<footer><p>${A.length} benda, semuanya masih menunggu penilaian. Stadion dan ruang dalamnya ada di halaman lain.</p></footer>
+<footer><p>${A.length} benda, gayanya sudah disetujui. Stadion dan ruang dalamnya ada di halaman lain.</p></footer>
 ${['engine/three.iife.min.js', 'engine/three-gltf.iife.min.js', 'bola/muka-pahat.js', 'tools/forma/pose-uji.js', 'tools/forma/aset-bola.js', 'tools/forma/panggung-aset.js'].map(f => `<script>${js(f)}</script>`).join('\n')}
 <script>const GLB={${A.map(a => `"${a.kunci}":"${b64('assets/forma/' + a.kunci + '.glb')}"`).join(',')}},TOKOH="${b64('bola/tokoh/ronaldo.glb')}";</script>
 <script>{
