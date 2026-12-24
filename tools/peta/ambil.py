@@ -3,12 +3,12 @@
    python3 tools/peta/ambil.py <folder kerja> [id,…]          # ±6 menit untuk semua, ±4 GB
 Sumber (S3 publik, tanpa kunci): Overture Maps (bangunan, jalan, air, lahan, pohon, perabot jalan; isinya OpenStreetMap dan lainnya) dan
 Terrain Tiles (ketinggian). Hanya potongan berkas yang menyentuh kotak stadion yang diunduh. Titik tengah lapangan: titik.txt.
-Lanjutkan dengan: python3 -I tools/peta/padat.py <folder kerja> stadion/kota [id,…]"""
+Lanjutkan dengan: python3 -I tools/peta/padat.py <folder kerja> stadion/kota [id,…], lalu python3 -I tools/peta/kompleks.py <folder kerja> stadion/kota stadion/kompleks [id,…]"""
 import sys, os, re, io, json, math, time, pickle, urllib.request, numpy as np, pyarrow.parquet as pq
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 B = 'https://overturemaps-us-west-2.s3.amazonaws.com/'; RILIS = os.environ.get('RILIS', '2026-12-16.0'); R_KM = 2.4
 UMUM = ['id', 'names', 'subtype', 'class', 'geometry']
-LAPIS = {'land_use': ('base', UMUM), 'land': ('base', UMUM), 'water': ('base', UMUM), 'infrastructure': ('base', UMUM + ['height']),
+LAPIS = {'land_use': ('base', UMUM + ['source_tags', 'surface']), 'land': ('base', UMUM), 'water': ('base', UMUM), 'infrastructure': ('base', UMUM + ['height']),
          'segment': ('transportation', ['id', 'subtype', 'class', 'subclass', 'level_rules', 'road_flags', 'rail_flags', 'width_rules', 'geometry']),
          'building': ('buildings', UMUM + ['height', 'num_floors', 'is_underground', 'roof_shape', 'roof_color', 'facade_color'])}
 

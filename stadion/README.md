@@ -41,8 +41,8 @@ Setelah `rakit`, WAJIB panggil sekali `YTRuang.kosongkan(T, grupStadion, hasil)`
 Hasil `ruang.js`: `{ grup, pandangan: [{ kunci, nama, mata: [x,y,z], lihat: [x,y,z], fov }], berdiri: { kunci: [x,y,z,putar] } }`. Bagian yang boleh disembunyikan kamera bernama awalan `lepas_`.
 
 ## Lingkungan 2 km
-`panggung.tampil(resep, bufferKota)` memasang kota di sekeliling stadion; tanpa `bufferKota` lingkungan lama (rumah dan pohon di dekat stadion) tetap dipakai. Muat `stadion/lingkungan.js` sebelum `panggung-stadion.js`, dan ambil hanya `kota/<id>.kota` stadion yang dibuka (30–700 KB).
-Pandangan tambahan: `kota`, `kotaJauh`, `cakrawala`, `jalan`, `peta`. Opsi `tekstur` (bawaan 4096; HP: 2048).
+`panggung.tampil(resep, { kota: bufferKota, kompleks })` (atau cukup `bufferKota`) memasang kota di sekeliling stadion; tanpa `bufferKota` lingkungan lama (rumah dan pohon di dekat stadion) tetap dipakai. Muat `stadion/kompleks.js` dan `stadion/lingkungan.js` sebelum `panggung-stadion.js`, dan ambil hanya `kota/<id>.kota` (30–700 KB) dan `kompleks/<id>.json` (paling besar ±50 KB) stadion yang dibuka.
+Pandangan tambahan: `kota`, `kompleks` (hanya kalau ada stadion kecil, arena, atau lapangan besar di dekatnya), `kotaJauh`, `cakrawala`, `jalan`, `peta`. Opsi `tekstur` (bawaan 4096; HP: 2048).
 
 - **Dari peta asli:** letak dan bentuk bangunan, jalan, rel, jembatan, sungai, laut, taman, lapangan, tempat parkir, pohon dan lampu yang tercatat, tiang listrik, dan tinggi tanah.
 - **Perkiraan:** tinggi bangunan yang tidak tercatat (`tinggiAsli` di kepala berkas = bagian yang tinggi aslinya diketahui; di Indonesia hampir 0), warna dan jendela bangunan, mobil, orang, kereta, perahu, pohon di hutan dan taman, serta sisi mana yang jadi tribun utama (dianggap barat; ganti di tabel `UTAMA` di `padat.py`). Kelengkapan peta berbeda per kota.
@@ -55,7 +55,15 @@ Membuat ulang datanya (±10 menit, butuh ±4 GB sementara):
 pip install pyarrow numpy scipy pillow shapely
 python3 tools/peta/ambil.py <folder kerja> [id,…]                  # RILIS=… kalau rilis Overture yang tertulis sudah ditarik
 python3 -I tools/peta/padat.py <folder kerja> stadion/kota [id,…]
+python3 -I tools/peta/kompleks.py <folder kerja> stadion/kota stadion/kompleks [id,…]
 ```
 Stadion baru: tambahkan `id lintang bujur` titik tengah lapangannya ke `tools/peta/titik.txt`.
 
-**WAJIB mencantumkan sumber** di deskripsi video dan halaman yang memakai kota ini: "Data peta © kontributor OpenStreetMap, Overture Maps Foundation" (lisensi ODbL, berlaku juga untuk isi folder `kota/`). Ketinggian: Terrain Tiles (Mapzen/AWS Open Data).
+### Kompleks olahraga dan jalan di dekat stadion (`kompleks.js`)
+Stadion kecil bertribun undak, arena beratap, lapangan per olahraga (garis, gawang, net, ring, pagar jaring), kolam renang, jalan dengan kerb, trotoar, marka dan zebra (dalam ±386 satuan), gerbang, palang, pos jaga, lampu taman, bangku, gerobak, sepeda motor (Asia Tenggara).
+- **Dari peta asli:** letak dan bentuk luar stadion kecil, arena, lapangan, kolam, jalan, gerbang; jenis olahraga tiap lapangan kalau tercatat.
+- **Perkiraan:** tinggi dan jumlah undakan, sisi yang beratap, bentuk atap arena, warna kursi (warna stadion utama), warna lapangan, jumlah lajur jalan, jenis olahraga yang tidak tercatat (ditebak dari ukuran), letak lampu taman, bangku, dan gerobak. Tanah di bawah lapangan diratakan.
+- Tanpa `kompleks/<id>.json` jalannya tetap rinci, tetapi stadion kecil dan arena kembali menjadi gedung biasa.
+- Lihat dari dekat: `node stadion/potret-kota.cjs keluar.jpg gelora-bung-karno kompleks,118/5/-30/140/2/-120/60`
+
+**WAJIB mencantumkan sumber** di deskripsi video dan halaman yang memakai kota ini: "Data peta © kontributor OpenStreetMap, Overture Maps Foundation" (lisensi ODbL, berlaku juga untuk isi folder `kota/` dan `kompleks/`). Ketinggian: Terrain Tiles (Mapzen/AWS Open Data).
