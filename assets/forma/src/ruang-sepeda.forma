@@ -1,0 +1,12 @@
+# ruang-sepeda (dibuat oleh tools/forma/kit-ruang.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+kaki_0 = box(0.5,0.09,0.06) | bevel(sharp,0.02,segs=2) | move(0,-0.42,0.03) | add(box(0.5,0.09,0.06) | bevel(sharp,0.02,segs=2) | move(0,0.42,0.03)) | mat("rubber", color=(0.2,0.2157,0.2471), roughness=0.8)
+rangka_1 = box(0.09,0.8,0.08) | bevel(sharp,0.02,segs=2) | move(0,0,0.09) | add(tube([(0,0.12,0.1),(0,0.2,0.56)],r=0.035)) | add(tube([(0,-0.32,0.1),(0,-0.26,0.92)],r=0.035)) | add(tube([(0,-0.28,0.5),(0,0.16,0.34)],r=0.03)) | mat("paint", color=(0.1412,0.4039,0.7882), roughness=0.55)
+roda_gila_2 = cyl(0.2,0.07,segs=26,axis=x) | bevel(sharp,0.02,segs=3) | move(0,-0.34,0.33) | mat("paint", color=(0.9569,0.9451,0.9098), roughness=0.55)
+poros_3 = cyl(0.07,0.1,segs=16,axis=x) | bevel(sharp,0.01,segs=3) | move(0,-0.34,0.33) | mat("paint", color=(0.9686,0.749,0.1686), roughness=0.55)
+sadel_tiang_4 = tube([(0,0.19,0.5),(0,0.21,0.64)],r=0.022) | mat("steel", color=(0.7647,0.7961,0.8196), roughness=0.35)
+sadel_5 = sphere(1,segs=18) | scale(0.11,0.1,0.035) | move(0,0.26,0.665) | add(sphere(1,segs=16) | scale(0.045,0.15,0.03) | move(0,0.16,0.665)) | mat("black", color=(0.1333,0.1412,0.1647), roughness=0.6)
+setang_6 = tube([(-0.2,-0.12,1),(-0.2,-0.24,0.98),(0.2,-0.24,0.98),(0.2,-0.12,1)],r=0.017) | mat("black", color=(0.1333,0.1412,0.1647), roughness=0.6)
+layar_7 = box(0.2,0.04,0.14) | bevel(sharp,0.012,segs=2) | rot(-20,0,0) | move(0,-0.29,1.05) | mat("rubber", color=(0.2,0.2157,0.2471), roughness=0.8)
+engkol_8 = cyl(0.07,0.06,segs=16,axis=x) | bevel(sharp,0.01,segs=3) | move(0,-0.02,0.3) | add(tube([(0.05,-0.02,0.3),(0.07,-0.12,0.24)],r=0.014)) | add(tube([(-0.05,-0.02,0.3),(-0.07,0.08,0.36)],r=0.014)) | mat("steel", color=(0.7647,0.7961,0.8196), roughness=0.35)
+pedal_9 = box(0.1,0.08,0.03) | bevel(sharp,0.008,segs=2) | move(0.13,-0.12,0.24) | add(box(0.1,0.08,0.03) | bevel(sharp,0.008,segs=2) | move(-0.13,0.08,0.36)) | mat("black", color=(0.1333,0.1412,0.1647), roughness=0.6)

@@ -1,0 +1,10 @@
+# ruang-tempat-sampah (dibuat oleh tools/forma/kit-ruang.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+badan0_0 = box(0.44,0.44,0.72) | bevel(sharp,0.04,segs=2) | move(-0.27,0,0.39) | mat("rubber", color=(0.2,0.2157,0.2471), roughness=0.8)
+tutup0_1 = box(0.48,0.48,0.12) | bevel(sharp,0.04,segs=2) | move(-0.27,0,0.81) | mat("paint", color=(0.1843,0.5608,0.2902), roughness=0.7)
+lubang0_2 = box(0.26,0.02,0.09) | bevel(sharp,0.008,segs=2) | move(-0.27,-0.222,0.645) | mat("black", color=(0.1333,0.1412,0.1647), roughness=0.6)
+pelat0_3 = box(0.3,0.012,0.18) | bevel(sharp,0.004,segs=2) | move(-0.27,-0.224,0.39) | mat("paint", color=(0.1843,0.5608,0.2902), roughness=0.7)
+badan1_4 = box(0.44,0.44,0.72) | bevel(sharp,0.04,segs=2) | move(0.27,0,0.39) | mat("rubber", color=(0.2,0.2157,0.2471), roughness=0.8)
+tutup1_5 = box(0.48,0.48,0.12) | bevel(sharp,0.04,segs=2) | move(0.27,0,0.81) | mat("paint", color=(0.9686,0.749,0.1686), roughness=0.55)
+lubang1_6 = box(0.26,0.02,0.09) | bevel(sharp,0.008,segs=2) | move(0.27,-0.222,0.645) | mat("black", color=(0.1333,0.1412,0.1647), roughness=0.6)
+pelat1_7 = box(0.3,0.012,0.18) | bevel(sharp,0.004,segs=2) | move(0.27,-0.224,0.39) | mat("paint", color=(0.9686,0.749,0.1686), roughness=0.55)
