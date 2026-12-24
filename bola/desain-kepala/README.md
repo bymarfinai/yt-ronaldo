@@ -4,7 +4,7 @@ Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pema
 
 ## Katalog
 
-95 lembar PNG, 1920 × 1080, total 369 karakter (354 pemain + 15 pelatih) pada 32 batch. Nama di bawah kepala dan urutan pemain sama untuk tampak yang tersedia. 31 batch memiliki tiga tampak lengkap; batch cadangan + pelatih PSG memiliki tampak depan dan belakang, profil samping belum tersedia.
+104 lembar PNG, 1920 × 1080, total 402 karakter (387 pemain + 15 pelatih) pada 35 batch. Nama di bawah kepala dan urutan pemain sama untuk tampak yang tersedia. 34 batch memiliki tiga tampak lengkap; batch cadangan + pelatih PSG memiliki tampak depan dan belakang, profil samping belum tersedia.
 
 | Batch | Karakter | Depan | Samping (profil kiri) | Belakang |
 |---|---:|---|---|---|
@@ -40,6 +40,11 @@ Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pema
 | Bayern München — Cadangan + pelatih | 12 | [Depan](liga-jerman/2026-27/bayern-munich/cadangan-pelatih/depan.png) | [Samping](liga-jerman/2026-27/bayern-munich/cadangan-pelatih/samping.png) | [Belakang](liga-jerman/2026-27/bayern-munich/cadangan-pelatih/belakang.png) |
 | Borussia Dortmund — Cadangan + pelatih | 12 | [Depan](liga-jerman/2026-27/borussia-dortmund/cadangan-pelatih/depan.png) | [Samping](liga-jerman/2026-27/borussia-dortmund/cadangan-pelatih/samping.png) | [Belakang](liga-jerman/2026-27/borussia-dortmund/cadangan-pelatih/belakang.png) |
 | Paris Saint-Germain — Cadangan + pelatih | 12 | [Depan](liga-prancis/2026-27/paris-saint-germain/cadangan-pelatih/depan.png) | Belum tersedia | [Belakang](liga-prancis/2026-27/paris-saint-germain/cadangan-pelatih/belakang.png) |
+| Newcastle United — Starting XI | 11 | [Depan](liga-inggris/2026-27/newcastle-united/depan.png) | [Samping](liga-inggris/2026-27/newcastle-united/samping.png) | [Belakang](liga-inggris/2026-27/newcastle-united/belakang.png) |
+| Aston Villa — Starting XI | 11 | [Depan](liga-inggris/2026-27/aston-villa/depan.png) | [Samping](liga-inggris/2026-27/aston-villa/samping.png) | [Belakang](liga-inggris/2026-27/aston-villa/belakang.png) |
+| Brighton & Hove Albion — Starting XI | 11 | [Depan](liga-inggris/2026-27/brighton/depan.png) | [Samping](liga-inggris/2026-27/brighton/samping.png) | [Belakang](liga-inggris/2026-27/brighton/belakang.png) |
+
+Starting XI tambahan Premier League: [Newcastle United](https://www.newcastleunited.com/en/teams/mens-team), [Aston Villa](https://www.premierleague.com/en/clubs/7/squad/squad), [Brighton & Hove Albion](https://www.premierleague.com/en/clubs/36/brighton/squad). Pilihan referensi berdasarkan skuad resmi musim 2026/27 dan performa terbaru; diperiksa 25 Desember 2026 WIB.
 
 Starting XI Bundesliga dan Ligue 1: pilihan pemain ketika seluruh skuad fit, bukan susunan resmi satu laga. Sumber skuad resmi: [Bayern München](https://fcbayern.com/en/teams/first-team), [Borussia Dortmund](https://www.bvb.de/de/en/news/news-overview/news.html/2026/8/20/These-are-the-jersey-numbers-for-the-2026/27-season.html), [Paris Saint-Germain](https://www.psg.fr/en/mens-football/squad/season/2026-2027); diperiksa 25 Desember 2026 WIB.
 

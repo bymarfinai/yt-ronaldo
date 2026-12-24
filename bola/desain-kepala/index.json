@@ -5,8 +5,8 @@
     "width": 1920,
     "height": 1080
   },
-  "total_players": 354,
-  "total_sheets": 95,
+  "total_players": 387,
+  "total_sheets": 104,
   "batches": [
     {
       "id": "timnas-indonesia/batch-01",
@@ -929,10 +929,106 @@
         "side"
       ],
       "status": "partial"
+    },
+    {
+      "id": "liga-inggris/2026-27/newcastle-united",
+      "title": "Newcastle United — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Lukas Hornicek",
+        "Tino Livramento",
+        "Malick Thiaw",
+        "Sven Botman",
+        "Lewis Hall",
+        "Nico Gonzalez",
+        "Joelinton",
+        "Lewis Miley",
+        "Anthony Elanga",
+        "Harvey Barnes",
+        "Yoane Wissa"
+      ],
+      "roster_source": "https://www.newcastleunited.com/en/teams/mens-team",
+      "views": {
+        "front": "liga-inggris/2026-27/newcastle-united/depan.png",
+        "side": "liga-inggris/2026-27/newcastle-united/samping.png",
+        "rear": "liga-inggris/2026-27/newcastle-united/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/aston-villa",
+      "title": "Aston Villa — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Zion Suzuki",
+        "Matty Cash",
+        "Taylor Harwood-Bellis",
+        "Pau Torres",
+        "Ian Maatsen",
+        "Boubacar Kamara",
+        "Joao Gomes",
+        "John McGinn",
+        "Ibrahim Mbaye",
+        "Johan Manzambi",
+        "Nicolas Jackson"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/7/squad/squad",
+      "views": {
+        "front": "liga-inggris/2026-27/aston-villa/depan.png",
+        "side": "liga-inggris/2026-27/aston-villa/samping.png",
+        "rear": "liga-inggris/2026-27/aston-villa/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/brighton",
+      "title": "Brighton & Hove Albion — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Bart Verbruggen",
+        "Ferdi Kadioglu",
+        "Luka Vuskovic",
+        "Pascal Struijk",
+        "Olivier Boscagli",
+        "Chema Andres",
+        "Pascal Gross",
+        "Diego Gomez",
+        "Jack Hinshelwood",
+        "Maxim De Cuyper",
+        "Charalampos Kostoulas"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/36/brighton/squad",
+      "views": {
+        "front": "liga-inggris/2026-27/brighton/depan.png",
+        "side": "liga-inggris/2026-27/brighton/samping.png",
+        "rear": "liga-inggris/2026-27/brighton/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
     }
   ],
   "total_coaches": 15,
-  "total_characters": 369,
+  "total_characters": 402,
   "roster_sources": [
     "https://www.premierleague.com/en/news/4725682",
     "https://www.premierleague.com/en/managers",
@@ -945,6 +1041,9 @@
     "https://www.juventus.com/en/teams/first-team-men/squad/",
     "https://fcbayern.com/en/teams/first-team",
     "https://www.bvb.de/de/en/news/news-overview/news.html/2026/8/20/These-are-the-jersey-numbers-for-the-2026/27-season.html",
-    "https://www.psg.fr/en/mens-football/squad/season/2026-2027"
+    "https://www.psg.fr/en/mens-football/squad/season/2026-2027",
+    "https://www.newcastleunited.com/en/teams/mens-team",
+    "https://www.premierleague.com/en/clubs/7/squad/squad",
+    "https://www.premierleague.com/en/clubs/36/brighton/squad"
   ]
 }
