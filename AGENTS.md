@@ -40,3 +40,8 @@ node bola/galeri-tokoh.cjs dist/bola/resep.json dist/bola/tokoh dist/bola/galeri
 - Tidak ada bagian tokoh yang menembus benda, badan, atau tanah.
 - Tanpa logo, lambang, sponsor, atau merek. Tokoh adalah karikatur yang sopan; foto asli orang tidak diedit dan tidak disimpan di repo.
 - Repo publik: tidak ada key, data pribadi, kode CozyClay/Baku, atau isi skill motion-format.
+
+## Aset 3D (benda, tempat, perlengkapan)
+- Panduan lengkap: `tools/forma/PANDUAN-ASET.md`. Daftar rencana dan statusnya: `assets/forma/DAFTAR-ASET.md`.
+- Generator `tools/forma/kit-bola.mjs` (satu fungsi per aset) → `assets/forma/src/*.forma` → `assets/forma/*.glb`. Edit generatornya, bukan hasilnya.
+- 6 contoh sudah dibuat (24 Des 2026), **belum disetujui user**: jangan dipasang ke episode dan jangan membuat sisanya dulu.
