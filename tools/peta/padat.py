@@ -19,7 +19,7 @@ def wilayah(la, lo):
     G = {'GB': 'inggris', 'IE': 'inggris', **dict.fromkeys(['NL', 'BE', 'DE', 'DK', 'AT', 'CH', 'CZ', 'PL', 'SK', 'HU', 'SI'], 'eropa'), **dict.fromkeys(['SE', 'NO', 'RU', 'GE', 'RS'], 'utara'), 'FR': 'mediteran' if la < 44.5 else 'eropa', **dict.fromkeys(['PT', 'ES', 'IT', 'GR', 'HR', 'MC', 'TR'], 'mediteran'), **dict.fromkeys(['SA', 'QA', 'AE'], 'teluk'), **dict.fromkeys(['IR', 'EG', 'MA', 'DZ'], 'gurun'), **dict.fromkeys(['ID', 'MY', 'VN', 'TH'], 'tropis'), 'JP': 'jepang', 'KR': 'jepang', 'AU': 'amerika', 'US': 'amerika', 'CA': 'amerika', 'MX': 'latin', 'LA': 'latin', 'BR': 'latin', 'ZA': 'amerika', 'ZM': 'afrika', 'MW': 'afrika', 'AF': 'afrika'}
     return ne, G[ne]
 
-UTAMA = {}                            # id → 'balik' kalau tribun utama ternyata di sisi seberang
+UTAMA = {'estadio-municipal-braga': 'balik'}                            # id → 'balik' kalau tribun utama ternyata di sisi seberang
 
 class Tulis:
     def __init__(s): s.b = bytearray()

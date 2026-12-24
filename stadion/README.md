@@ -12,6 +12,8 @@ Satu mesin, banyak resep. Tiap stadion (3 fantasi + semua stadion asli yang dipa
 | `tekstur.js` | `YTTekstur`: tekstur semua permukaan dan helai rumput 3D di dekat kamera |
 | `suasana.js` | `YTSuasana`: langit berawan, pantulan langit, celah dan sudut yang menggelap, bayangan tajam di dekat kamera |
 | `hidup.js` | `YTHidup`: pohon, mobil, motor, bus yang rinci di dekat kamera, dan orang dari `npc/` |
+| `gerak-orang.json` | gerak jalan dan naik motor untuk orang di jalan (dari `alat/panggang-gerak.cjs`) |
+| `pratinjau-hp.cjs` | halaman uji kelancaran di HP (GBK, Anfield, Braga) |
 | `tebing.js` | `YTTebing`: tebing batu retak untuk ciri `tebing` (Braga) |
 | `kota/<id>.kota` | data peta 2 km tiap stadion, dibaca `lingkungan.js` |
 | `data/*.json` | resep; arti isiannya di `SKEMA.md`. `khusus.json` = perbaikan tangan per stadion, menimpa hasil riset |
@@ -68,7 +70,7 @@ Muat `stadion/tekstur.js` sebelum `panggung-stadion.js`; tanpa berkas itu tampil
 - Helai rumput 3D tumbuh di rumput sekitar kamera saja (tinggi kamera di bawah 16), bergoyang, dan mengambil warna serta tinggi dari tanah di bawahnya. `panggung.gambar(detik)` menggerakkannya; tanpa `detik` rumputnya diam.
 - Pilihan panggung: `{ helai: 1 }` kepadatan helai (0 = tanpa helai, ±1 juta segitiga pada 1; coba 0,35 di HP), `{ polos: true }` tanpa tekstur stadion dan helai.
 - Di luar panggung: `YTTekstur.pasang(T, kini)` setelah stadion lengkap, lalu `R = YTTekstur.rumput(T, renderer, kini, { helai })`, `R.perbarui(kamera, detik)` tiap gambar, `R.buang()`.
-- Semua tekstur perkiraan, bukan dari foto stadionnya. Tokoh, orang, dan mobil tidak diberi tekstur. `POLOS=1` pada alat potret = tanpa tekstur, untuk membandingkan. Contoh: `pratinjau-tekstur.jpg`.
+- Semua tekstur perkiraan, bukan dari foto stadionnya. `POLOS=1` pada alat potret = tanpa tekstur, untuk membandingkan. Contoh: `pratinjau-tekstur.jpg`.
 
 ### Kompleks olahraga dan jalan di dekat stadion (`kompleks.js`)
 Stadion kecil bertribun undak, arena beratap, lapangan per olahraga (garis, gawang, net, ring, pagar jaring), kolam renang, jalan dengan kerb, trotoar, marka dan zebra (dalam ±386 satuan), gerbang, palang, pos jaga, lampu taman, bangku, gerobak, sepeda motor (Asia Tenggara).
@@ -82,7 +84,7 @@ Stadion kecil bertribun undak, arena beratap, lapangan per olahraga (garis, gawa
 ## Langit, kedalaman, pohon, kendaraan, dan orang
 Muat berurutan: `tekstur.js`, `suasana.js`, `hidup.js`, `tebing.js`, `npc/penonton.js`, baru `panggung-stadion.js`. Kalau salah satunya tidak dimuat, bagian itu kembali ke bentuk lama. Contoh: `pratinjau-suasana.jpg`.
 ```js
-const P = await YTPenonton.siap(THREE, penontonJson);
+const P = await YTPenonton.siap(THREE, YTHidup.gabungGerak(penontonJson, gerakOrangJson));       // stadion/gerak-orang.json
 const S = await YTPanggungStadion(THREE, canvas, glb, { npc: { P, resep: penontonStadionJson } });   // resep boleh kosong
 await S.tampil(resep, { kota, kompleks }); S.lihat('jalan'); S.gambar(detik);                       // detik menggerakkan awan, daun, dan orang
 ```
@@ -90,4 +92,8 @@ await S.tampil(resep, { kota, kompleks }); S.lihat('jalan'); S.gambar(detik);   
 - **Kedalaman**: `YTSuasana.kedalaman` menggambar ke layar perantara lalu menggelapkan celah. HP yang berat: `{ kedalaman: false }`, `{ halus: 0 }` (tanpa penghalusan tepi), `{ bayanganDekat: 1024 }`, `{ langit: 1024 }`.
 - **Bayangan dekat** hanya hidup kalau kamera di bawah ±60 m dari tanah; bayangan gedung kota tetap dari gambar tanah.
 - **Benda dekat dan jauh**: yang dekat kamera memakai bentuk rinci (`JR` di `hidup.js` = jarak dan jumlah terbanyak), sisanya ringan.
-- **Orang**: 12 bentuk NPC penonton, kulit dan kerudung mengikuti resep penonton stadion itu. Mereka berdiri, bertepuk tangan, atau bersorak di tempat; belum ada gerak jalan. Pengendara motor memakai gerak duduk (tangan di pangkuan, tanpa helm). Orang yang terlalu dekat dengan tiang, bangku, pohon, atau kendaraan dibuang.
+- **Orang**: 12 bentuk NPC penonton, kulit dan kerudung mengikuti resep penonton stadion itu. Sebagian berdiri, sampai ±620 orang berjalan bolak-balik di halaman stadion, trotoar, dan jalan setapak lewat jalur yang bebas halangan. Letaknya hanya bergantung pada `detik`, jadi video yang digambar ulang hasilnya sama. Pengendara motor memakai helm dan memegang setang. Orang yang terlalu dekat dengan tiang, bangku, pohon, atau kendaraan dibuang. Mobil, motor, dan bus masih diam.
+- **Gerak jalan dan naik motor** ada di `gerak-orang.json` (dibuat `LEMBAR=dist/gerak.jpg node stadion/alat/panggang-gerak.cjs stadion/gerak-orang.json`). WAJIB digabung sebelum `siap` seperti contoh di atas; tanpa itu semua orang diam.
+- **Benda kecil**: kios jajan, gerobak, halte, dan patung punya bentuk rinci sendiri (`BENDA` di `hidup.js`); lampu, bangku, tong sampah, gerbang, dan alat olahraga mendapat bahan menurut warnanya (`kelas`: besi bercat, kayu, batu, papan, genteng). Patungnya bola perunggu di atas tiang, bukan orang.
+- **Tebing Braga**: tinggi puncaknya mengikuti lereng bukit asli (data ketinggian ±30 m, jadi hanya garis besarnya); retakan dan bentuk batunya karangan. Kotanya diputar 180° dengan `tools/peta/balik.py` supaya tebingnya ada di sisi bukit.
+- **Mode ringan (HP)**: `{ mutu: 'ringan' }`, atau `'otomatis'` (ringan di layar sentuh). Tanpa helai rumput, relief, dan kedalaman; benda per jenis dibatasi (`JATAH` di `lingkungan.js`). Segitiga GBK turun dari ±7,4 menjadi ±2,6 juta (`jalan`). Belum diukur di HP sungguhan. Halaman ujinya: `node stadion/pratinjau-hp.cjs dist/hp`.

@@ -60,12 +60,20 @@ vec3 tkB(vec3 vp, vec3 N, float l, vec2 u, float k, float fd) { vec2 dx = dFdx(u
 // berapa koordinat u bergeser kalau garis arah w (dari permukaan ke luar) masuk sedalam k
 vec2 tkM(vec3 vp, vec2 u, vec3 w, float k) { vec3 sx = dFdx(vp), sy = dFdy(vp), n = cross(sx, sy); vec2 ux = dFdx(u), uy = dFdy(u); float l = length(n); if (l < 1e-12) return vec2(0.); n /= l; if (dot(n, vp) > 0.) n = -n; float nw = dot(w, n); vec3 d = -(w / max(nw, .2) - n) * k, r1 = cross(sy, n), r2 = cross(n, sx); float det = dot(sx, r1); return abs(det) < 1e-12 ? vec2(0.) : (dot(d, r1) * ux + dot(d, r2) * uy) / det; }
 // relief sungguhan (parallax occlusion): permukaan datar tampak menonjol dan bercelah, dengan bayangannya sendiri. vp = letak di ruang kamera
-vec2 tkR(vec3 vp, float l, vec2 u, float k, vec3 L) { tkgx = dFdx(u); tkgy = dFdy(u); tkgh = 1.; vec2 du = tkM(vp, u, -normalize(vp), k), dl = tkM(vp, u, L, k); vec3 n = cross(dFdx(vp), dFdy(vp)); n *= dot(n, vp) > 0. ? -1. : 1.; float jr = length(vp), pd = clamp(1.5 - jr * .028, 0., 1.), px = max(length(tkgx), length(tkgy)); tkgo = true;
+vec2 tkR(vec3 vp, float l, vec2 u, float k, vec3 L) { tkgx = dFdx(u); tkgy = dFdy(u); tkgh = 1.;
+#ifdef TK_RINGAN
+  return u;
+#else
+  vec2 du = tkM(vp, u, -normalize(vp), k), dl = tkM(vp, u, L, k); vec3 n = cross(dFdx(vp), dFdy(vp)); n *= dot(n, vp) > 0. ? -1. : 1.; float jr = length(vp), pd = clamp(1.5 - jr * .028, 0., 1.), px = max(length(tkgx), length(tkgy)); tkgo = true;
   if (pd <= 0. || k < .018 || l < .5 || px > .05) return u; du *= pd; dl *= pd; float t = 0., d = 0., t0 = 0., d0 = 0.; const float J = 14.;
   for (float i = 0.; i <= J; i++) { t = i / J; d = 1. - textureGrad(tkA, vec3(u + du * t, l), tkgx, tkgy).g; if (t >= d) break; t0 = t; d0 = d; }
   float e = (d0 - t0) - (d - t); t = clamp(e > 1e-4 ? mix(t0, t, (d0 - t0) / e) : t, 0., 1.); vec2 q = u + du * t; float gl = 0.; if (dot(L, n) > 0.) for (float i = 1.; i < 6.; i++) { float s = t * (1. - i / 6.); gl = max(gl, s - 1. + textureGrad(tkA, vec3(q - dl * (t - s), l), tkgx, tkgy).g); }
-  tkgh = 1. - pd * (.5 * smoothstep(.02, .22, gl) + .2 * smoothstep(.35, 1., t)); return q; }
+  tkgh = 1. - pd * (.5 * smoothstep(.02, .22, gl) + .2 * smoothstep(.35, 1., t)); return q;
+#endif
+}
 `;
+  // versi ringan (HP): tanpa relief yang ditelusuri per titik; miring permukaan dari tekstur tetap ada
+  const glsl = () => (root.YTTekstur.ringan ? '\n#define TK_RINGAN\n' : '') + GLSL;
   const seragam = (s, T) => { s.uniforms.tkA = { value: ambil(T) }; };
   // bahan: [lapis, satuan per ulang, kuat warna, kuat relief]
   const B = { rumput: ['rumput', 2.1, .62, .05], garis: ['rumput', 2.1, .3, .04], beton: ['beton', 5, .5, .05], cat: ['plester', 4, .3, .035], catDalam: ['plester', 3, .16, .006], plafon: ['plester', 5, .1, .003], bata: ['bata', 2.3, .62, .05], atap: ['logam', 4, .5, .1], logam: ['logam', 2.4, .22, .03], kayu: ['kayu', 1.9, .62, .03], karpet: ['kain', 1.5, .4, .004], ubin: ['ubin', 2.8, .5, .03], karet: ['karet', 1.3, .55, .025], pasir: ['pasir', 2.6, .5, .05], paving: ['paving', 3.2, .55, .05], plastik: ['plastik', .9, .5, .012], daun: ['daun', 1.5, .8, .08], air: ['pasir', 5, .34, .3], batu: ['retak', 4.2, .6, .2] };
@@ -75,7 +83,7 @@ vTk = transformed;
 #ifdef USE_INSTANCING
  vTk *= length(instanceMatrix[0].xyz); vTk += fract(instanceMatrix[3].xyz * .37) * 5.;
 #endif` : '#include <project_vertex>\nvTk = (modelMatrix * vec4(transformed, 1.)).xyz;');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vTk; uniform vec4 tkP, tkQ;' + GLSL).replace('#include <color_fragment>', '#include <color_fragment>\nvec3 tkn = ' + (lokal ? 'tkN(vTk)' : 'tkNv(-vViewPosition)') + '; vec4 tkp = abs(tkn.y) > .72 ? tkQ : tkP;' + (m.vertexColors ? ' { float a = tkJ(diffuseColor.rgb, tkp.x, ' + ID.daun + '., ' + ID.kayu + '.); if (a != tkp.x) tkp = vec4(a, .6, .5, .02); }' : '') + ' vec2 tku = tkUv(vTk, tkn) * tkp.y; tku = tkR(-vViewPosition, tkp.x, tku, tkp.w * 1.7, directionalLights[0].direction); diffuseColor.rgb = tkW(diffuseColor.rgb, tkD(tkp.x, tku).r, tkp.z) * tkgh;').replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = tkB(-vViewPosition, normal, tkp.x, tku, tkp.w, faceDirection);'); }; return q; }
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vTk; uniform vec4 tkP, tkQ;' + glsl()).replace('#include <color_fragment>', '#include <color_fragment>\nvec3 tkn = ' + (lokal ? 'tkN(vTk)' : 'tkNv(-vViewPosition)') + '; vec4 tkp = abs(tkn.y) > .72 ? tkQ : tkP;' + (m.vertexColors ? ' { float a = tkJ(diffuseColor.rgb, tkp.x, ' + ID.daun + '., ' + ID.kayu + '.); if (a != tkp.x) tkp = vec4(a, .6, .5, .02); }' : '') + ' vec2 tku = tkUv(vTk, tkn) * tkp.y; tku = tkR(-vViewPosition, tkp.x, tku, tkp.w * 1.7, directionalLights[0].direction); diffuseColor.rgb = tkW(diffuseColor.rgb, tkD(tkp.x, tku).r, tkp.z) * tkgh;').replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = tkB(-vViewPosition, normal, tkp.x, tku, tkp.w, faceDirection);'); }; return q; }
   /* ---------- pilih bahan menurut bagian dan warnanya ---------- */
   function pilih(T, m, n) { const k = {}; m.color.getHSL(k, T.SRGBColorSpace); const { h, s, l } = k, hijau = h > .2 && h < .42 && s > .22, coklat = h > .03 && h < .13 && s > .28 && l < .68, bata = (h < .07 || h > .97) && s > .2 && s < .62 && l > .25 && l < .64, abuA = s < .2, bg = n.split(/[:*]/)[0];
     if (/^#58b7dd/.test(m.name)) return ['air'];
@@ -117,5 +125,5 @@ vec4 tanahL(vec2 g) { vec2 n = vec2(textureSize(p2, 0)), q = vec2(g.x, 1. - g.y)
     return { grup, perbarui(k, t = 0, mati) { if (mati) { grup.visible = false; return; } U.waktu.value = t; k.updateMatrixWorld(); k.getWorldDirection(v); const p = k.position, tanah = kini.kota ? kini.kota.tinggi(p.x, p.z) : 0, h = p.y - Math.max(tanah, 0), l = Math.hypot(v.x, v.z) || 1, maju = grupMaju(h, v, l); grup.visible = h < 16 && h > -3; grup.children.forEach((c, i) => { c.visible = i ? true : h < 6; }); U.pusat.value.set(p.x + v.x / l * maju, p.z + v.z / l * maju); }, buang() { kini.grup.remove(grup); for (const b of buatan) b.dispose(); P1.t.dispose(); if (P2) P2.t.dispose(); } };
     function grupMaju(h, v, l) { return Math.min(14, Math.max(2.5, v.y < -.05 ? Math.min(14, h * l / -v.y) * .75 : 4)); }
   }
-  root.YTTekstur = { GLSL, ID, seragam, ambil, pasang, rumput, kenakan };
+  root.YTTekstur = { ringan: false, get GLSL() { return glsl(); }, ID, seragam, ambil, pasang, rumput, kenakan };
 })(typeof window !== 'undefined' ? window : globalThis);

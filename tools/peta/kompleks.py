@@ -35,7 +35,7 @@ def kerjakan(a):
     baca = lambda f: pickle.load(open(f, 'rb')) if os.path.exists(f) else []
     utama = shapely.Polygon(K['petakAsli']).buffer(3) if K['petakAsli'] else O.buffer(120)
     lap, luasL = [], []
-    for r in baca(f'{D}/lu/per/{id}/land_use.pkl'):
+    for r in baca(f'{D}/lu/per/{id}/land_use.pkl') or baca(f'{D}/per/{id}/land_use.pkl'):
         k = r['class']
         if k not in ('pitch', 'track', 'stadium', 'recreation_ground', 'sports_centre'): continue
         g = lok(r['geometry'])
