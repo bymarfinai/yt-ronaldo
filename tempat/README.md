@@ -9,6 +9,7 @@ Latar untuk kisah hidup satu tokoh: kampung kelahiran, rumah, lapangan pertama, 
 | `madeira.js` | `madeira-kampung`, `madeira-rumah`, `madeira-lapangan`: satu lereng Funchal yang sama |
 | `umum.js` | `asrama`, `kelas`, `gym-malam`, `bandara`, `rumah-sakit`: bisa dipakai cerita siapa saja |
 | `orang.js`, `pose.json` | menaruh orang: berdiri, duduk, melambai, atau satu kedip dari gerak bola yang sudah disetujui (`ambil-pose.cjs`) |
+| `tebing.js` | tebing datar yang pecah jadi batu retak (displacement mapping), merambat dari titik benturan. Contoh, belum dipasang di tempat mana pun |
 | `alat.js` | tanah berbukit, teras batu, atap genteng, ruangan berdinding lepas, perabot |
 | `panggung.js` | langit, matahari, suasana (`luar`, `sore`, `dalam`, `malam`), kamera |
 
@@ -18,6 +19,8 @@ python3 npc/alat/racik-npc.py tempat/orang-ronaldo.json dist/tempat/orang semua
 node tempat/potret-tempat.cjs dist/tempat/cek.jpg madeira-kampung semua 700          # ORANG=berkas.glb@x/z/putar,…  BIDIK=x/y/z/x/y/z/fov
 node tempat/pratinjau-tempat.cjs tempat/cerita-ronaldo.json dist/tempat/hal dist/tempat/orang dist/npc/tokoh
 ```
+`node tempat/pratinjau-tebing.cjs dist/tebing dist/tempat/orang` membuat halaman contoh tebing. Tebingnya ±800 ribu segitiga (±400 ribu di HP), jadi pakai hanya untuk adegan dekat; tembok dan bukit jauh cukup gambar.
+
 Tokoh berdiri di `S.tinggi(x, z)`; titik yang aman ada di `S.berdiri`. Dinding yang menghalangi kamera ditulis di `sembunyi` tiap pandangan.
 
 ## Menambah tokoh lain
