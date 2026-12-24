@@ -1,0 +1,21 @@
+# Stadion
+
+Satu mesin, banyak resep. Tiap stadion (3 fantasi + semua stadion asli yang dipakai klub dan timnas di `bola/`) dirakit saat dibuka dari resepnya, jadi tidak ada GLB raksasa di repo.
+
+| Berkas | Isi |
+|---|---|
+| `rangka.js` | `YTRangka`: penumpuk bentuk `Tumpuk` (satu mesh per bahan) dan `denah` melengkung |
+| `stadion.js` | `YTStadion.rakit(T, resep, opsi)`: lapangan, tribun, kursi, atap, muka gedung, lingkungan, ciri khas |
+| `ruang.js` | `YTRuang.rakit(T, resep, letak, opsi)`: semua ruang di dalam gedung utama |
+| `data/*.json` | resep; arti isiannya di `SKEMA.md` |
+
+## Sambungan stadion ↔ ruang
+Meter untuk tokoh 1,75 m, y ke atas, lapangan 72 × 48 m di titik asal, tribun utama di z negatif dan menghadap +z.
+`letak` dikirim `stadion.js`:
+- `z0` = z bibir depan tribun utama (±-28). Jarak `d` dihitung ke belakang dari situ: `z = z0 - d`.
+- `y0` = tinggi lantai ruang (0, atau .72 kalau pemain turun tangga ke lapangan).
+- `tx` = x tengah terowongan pemain; lebar bersihnya 3,6, tinggi 2,7. `stadion.js` membuat dinding terowongan d -0,1 … 5,2 (bagian yang membelah tribun); `ruang.js` mulai dari d 5,2.
+- Kotak ruang: x -27 … 27, d 5,3 … 21,2, tinggi plafon paling banyak 3,2 dari `y0`. Tidak boleh keluar dari kotak ini. Di luar terowongan, bagian d 5,3 … 11 hanya setinggi 1 + d × .33.
+- `lounge` = null atau `{ d, y, lebar, dalam, tinggi }`: ruang VIP di atas, sisi depannya kaca menghadap lapangan (kacanya dibuat `stadion.js`).
+- `serambi` = null atau `{ z, lebar, dalam, tinggi }`: lorong penonton di bawah tribun seberang, terbuka ke +z.
+Hasil `ruang.js`: `{ grup, pandangan: [{ kunci, nama, mata: [x,y,z], lihat: [x,y,z], fov }], berdiri: { kunci: [x,y,z,putar] } }`. Bagian yang boleh disembunyikan kamera bernama awalan `lepas_`.
