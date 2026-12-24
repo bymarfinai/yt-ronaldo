@@ -8,6 +8,8 @@ Satu mesin, banyak resep. Tiap stadion (3 fantasi + semua stadion asli yang dipa
 | `stadion.js` | `YTStadion.rakit(T, resep, opsi)`: lapangan, tribun, kursi, atap, muka gedung, lingkungan, ciri khas |
 | `ruang.js` | `YTRuang.rakit(T, resep, letak, opsi)`: semua ruang di dalam gedung utama |
 | `panggung-stadion.js` | `YTPanggungStadion`: langit, matahari, kamera untuk potret dan halaman pratinjau |
+| `lingkungan.js` | `YTLingkungan`: kota di sekeliling stadion sampai 2 km (lihat bagian di bawah) |
+| `kota/<id>.kota` | data peta 2 km tiap stadion, dibaca `lingkungan.js` |
 | `data/*.json` | resep; arti isiannya di `SKEMA.md`. `khusus.json` = perbaikan tangan per stadion, menimpa hasil riset |
 
 ## Alat
@@ -16,6 +18,8 @@ KOLOM=3 node stadion/potret-stadion.cjs dist/stadion/cek.jpg gelora-bung-karno,a
 for i in 1 2 3; do node stadion/cek-potong.cjs $i/3 & done; wait         # WAJIB setelah mengubah stadion.js atau ruang.js: tidak ada bagian stadion yang memotong ruang dalam
 for i in 1 2 3; do node stadion/cek-ruang.cjs $i/3 & done; wait          # perabot bertabrakan, pintu terhalang, ruang menembus tribun
 for i in 1 2 3; do node stadion/cek-pandang.cjs $i/3 & done; wait       # kamera ruang nyangkut di dinding atau pintu (±2,5 menit)
+for i in 1 2 3 4; do node stadion/cek-kota.cjs $i/4 & done; wait         # lingkungan 2 km: benda di dalam bangunan atau stadion, melayang, kamera terhalang (±6 menit; FOTO=folder menyimpan foto kecil)
+node stadion/potret-kota.cjs dist/stadion/kota.jpg emirates-stadium,maracana kota,kotaJauh,cakrawala,jalan,peta 760   # RUANG=1 ikut merakit ruang dalam
 node stadion/pratinjau-stadion.cjs dist/stadion/pratinjau.html      # halaman putar untuk user
 ```
 Semua stadion (dibagi 24 per lembar, 3 proses bersamaan) selesai ±1,5 menit. Contoh hasil: `pratinjau.jpg` (luar) dan `pratinjau-ruang.jpg` (dalam). Pandangan ruang memakai kunci dari `ruang.js`: terowongan, lorong, ganti, tamu, medis, pers, lobi, lounge, serambi, dan seterusnya.
@@ -35,3 +39,23 @@ Meter untuk tokoh 1,75 m, y ke atas, lapangan 72 × 48 m di titik asal, tribun u
 Kalau tribun utama lebih tipis dari ruangnya, `gedungUtama` menutup sisanya dan lantai dasar muka gedung di jalur ruang (|x| < 28) dikosongkan.
 Setelah `rakit`, WAJIB panggil sekali `YTRuang.kosongkan(T, grupStadion, hasil)` sebelum ruang ditambahkan ke grup: bagian stadion yang masih masuk ruang dipotong. `panggung-stadion.js` sudah melakukannya.
 Hasil `ruang.js`: `{ grup, pandangan: [{ kunci, nama, mata: [x,y,z], lihat: [x,y,z], fov }], berdiri: { kunci: [x,y,z,putar] } }`. Bagian yang boleh disembunyikan kamera bernama awalan `lepas_`.
+
+## Lingkungan 2 km
+`panggung.tampil(resep, bufferKota)` memasang kota di sekeliling stadion; tanpa `bufferKota` lingkungan lama (rumah dan pohon di dekat stadion) tetap dipakai. Muat `stadion/lingkungan.js` sebelum `panggung-stadion.js`, dan ambil hanya `kota/<id>.kota` stadion yang dibuka (30–700 KB).
+Pandangan tambahan: `kota`, `kotaJauh`, `cakrawala`, `jalan`, `peta`. Opsi `tekstur` (bawaan 4096; HP: 2048).
+
+- **Dari peta asli:** letak dan bentuk bangunan, jalan, rel, jembatan, sungai, laut, taman, lapangan, tempat parkir, pohon dan lampu yang tercatat, tiang listrik, dan tinggi tanah.
+- **Perkiraan:** tinggi bangunan yang tidak tercatat (`tinggiAsli` di kepala berkas = bagian yang tinggi aslinya diketahui; di Indonesia hampir 0), warna dan jendela bangunan, mobil, orang, kereta, perahu, pohon di hutan dan taman, serta sisi mana yang jadi tribun utama (dianggap barat; ganti di tabel `UTAMA` di `padat.py`). Kelengkapan peta berbeda per kota.
+- **Di luar 2 km:** bentuk gunung dan laut asli sampai 14 km, tetapi pola kotanya cerminan dari dalam lingkaran, bukan kota sungguhan.
+- 3 stadion fantasi meminjam kota Melbourne, Sheffield, dan Garut.
+- Lapangan model 72 m, aslinya 105 m, jadi kota dikecilkan 72/105 supaya sebanding dengan stadion.
+
+Membuat ulang datanya (±10 menit, butuh ±4 GB sementara):
+```
+pip install pyarrow numpy scipy pillow shapely
+python3 tools/peta/ambil.py <folder kerja> [id,…]                  # RILIS=… kalau rilis Overture yang tertulis sudah ditarik
+python3 -I tools/peta/padat.py <folder kerja> stadion/kota [id,…]
+```
+Stadion baru: tambahkan `id lintang bujur` titik tengah lapangannya ke `tools/peta/titik.txt`.
+
+**WAJIB mencantumkan sumber** di deskripsi video dan halaman yang memakai kota ini: "Data peta © kontributor OpenStreetMap, Overture Maps Foundation" (lisensi ODbL, berlaku juga untuk isi folder `kota/`). Ketinggian: Terrain Tiles (Mapzen/AWS Open Data).
