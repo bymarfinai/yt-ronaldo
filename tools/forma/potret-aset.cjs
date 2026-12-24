@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), R = path.resolve(__dirname, '../..') + '/';
 const [,, O, DAFTAR = '', UK = 460] = process.argv, TOKOH = process.env.TOKOH || 'bola/tokoh/ronaldo.glb';
 (async () => { const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => /GL Driver/.test(m.text()) || console.log(m.text())); await p.setContent('<canvas id=c></canvas>');
-  for (const f of ['engine/three.iife.min.js', 'engine/three-gltf.iife.min.js', 'bola/muka-pahat.js', 'tools/forma/pose-uji.js', 'tools/forma/aset-bola.js', 'tools/forma/panggung-aset.js']) await p.addScriptTag({ path: R + f });
+  for (const f of ['engine/three.iife.min.js', 'engine/three-gltf.iife.min.js', 'bola/muka-pahat.js', 'tools/forma/pose-uji.js', 'tools/forma/aset-bola.js', 'tempat/topeng.js', 'tools/forma/panggung-aset.js']) await p.addScriptTag({ path: R + f });
   await p.exposeFunction('baca', f => fs.readFileSync(R + f).toString('base64'));
   const u = await p.evaluate(async ([TOKOH, DAFTAR, W, DEKAT, HERO]) => { const buf = async f => Uint8Array.from(atob(await baca(f)), c => c.charCodeAt(0)).buffer, c = document.querySelector('#c');
     const S = await YTPanggungAset(THREE, c, { glb: k => buf('assets/forma/' + k + '.glb'), tokoh: await buf(TOKOH) }), foto = []; S.ukuran(W, W);

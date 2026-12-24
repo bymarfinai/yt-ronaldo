@@ -19,7 +19,7 @@ button[aria-pressed=true]{background:#d8322f;border-color:#d8322f;color:#fff}but
 </style></head><body><header><h1 id="nama">Aset cerita bola</h1><p id="ket">Memuat model…</p></header><div id="panggung"><canvas id="c" aria-label="Model 3D aset, bisa diputar"></canvas></div>
 <nav id="atur" aria-label="Pose dan arah kamera"></nav><nav id="kelompok" aria-label="Pilih kelompok"></nav><nav id="pilih" aria-label="Pilih aset"></nav>
 <footer><p>${A.length} benda, gayanya sudah disetujui. Stadion dan ruang dalamnya ada di halaman lain.</p></footer>
-${['engine/three.iife.min.js', 'engine/three-gltf.iife.min.js', 'bola/muka-pahat.js', 'tools/forma/pose-uji.js', 'tools/forma/aset-bola.js', 'tools/forma/panggung-aset.js'].map(f => `<script>${js(f)}</script>`).join('\n')}
+${['engine/three.iife.min.js', 'engine/three-gltf.iife.min.js', 'bola/muka-pahat.js', 'tools/forma/pose-uji.js', 'tools/forma/aset-bola.js', 'tempat/topeng.js', 'tools/forma/panggung-aset.js'].map(f => `<script>${js(f)}</script>`).join('\n')}
 <script>const GLB={${A.map(a => `"${a.kunci}":"${b64('assets/forma/' + a.kunci + '.glb')}"`).join(',')}},TOKOH="${b64('bola/tokoh/ronaldo.glb')}";</script>
 <script>{
 const $ = q => document.querySelector(q), buf = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer, c = $('#c'), kotak = $('#panggung');
