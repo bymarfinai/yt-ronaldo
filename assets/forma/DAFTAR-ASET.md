@@ -1,6 +1,6 @@
 # Daftar aset cerita bola
 
-Tanda: **contoh** = sudah dibuat, menunggu persetujuan user · **siap** = disetujui atau sudah ada dan cocok. Semua yang direncanakan sudah dibuat (24 Des 2026).
+Tanda: **contoh** = sudah dibuat, menunggu persetujuan user · **siap** = disetujui atau sudah ada dan cocok. Terakhir diperbarui 24 Des 2026.
 
 | Kelompok | Aset |
 |---|---|
@@ -15,7 +15,8 @@ Tanda: **contoh** = sudah dibuat, menunggu persetujuan user · **siap** = disetu
 | Jumpa pers dan kamera | Meja dan papan latar (**siap**); kamera TV (**siap**); kamera wartawan (**siap**); mikrofon genggam (**siap**); meja komentator (**siap**) |
 | Penonton | Bendera polos (**siap**); syal (**siap**); terompet (**siap**); drum (**siap**); spanduk kosong (**siap**); pagar pembatas (**siap**) |
 | Kendaraan | Mobil pemain (**siap**); bus tim (**siap**); ambulans tanpa palang (**siap**); mobil golf cedera (**siap**); pesawat (**siap**); tangga pesawat (**siap**) |
-| Orang | 26 NPC dan penonton bergerak untuk ke-235 stadion di `npc/`. Disetujui: gaya, 6 NPC pertama, penonton. Menunggu persetujuan: 20 NPC berikutnya dan isi semua stadion |
+| Orang | 26 NPC dan penonton bergerak untuk ke-235 stadion di `npc/`. Semuanya **siap** (disetujui 24 Des 2026) |
+| Tempat cerita | 8 tempat untuk kisah Ronaldo di `tempat/` (**contoh**): kampung di lereng Funchal, isi rumah, lapangan klub pertama, bandara, asrama, kelas, ruang latihan malam, kamar rumah sakit; keluarga, guru, dokter, dan Ronaldo kecil sampai remaja |
 
 ## Batasan
 - `piala-medali-leher` dan `orang-ban-kapten` dibentuk mengikuti badan standar saat berdiri. Kalau tokohnya bergerak, tempelkan ke tulang dada dan lengan atas, lalu cek lagi tembusnya.

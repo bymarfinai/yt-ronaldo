@@ -1,0 +1,554 @@
+{
+ "_": "Orang untuk cerita Ronaldo, dibuat dengan npc/alat/racik-npc.py. Keluarga, guru, dan teman = orang karangan (bukan tiruan wajah aslinya). RONALDO-* = karikatur dari resep di bola/ dengan baju polos.",
+ "KELUARGA-ibu": {
+  "nama": "Ibu",
+  "wanita": true,
+  "kulit": "#e3aa80",
+  "rambut": "#4a2c1c",
+  "gaya": "botak",
+  "baju": "#c8473f",
+  "warnaKerah": "#c8473f",
+  "telinga": 1.05,
+  "gemuk": 0.2,
+  "perut": 0.15,
+  "skala": 0.93,
+  "wajah": {
+   "hidung": [
+    1.0,
+    0.95,
+    1.0
+   ],
+   "alis": 0.8,
+   "alisLengkung": 0.48,
+   "bibir": "#bd5a55",
+   "bibirTebal": 1.1,
+   "mata": 1.06
+  },
+  "kepala": {
+   "lebar": 1.01,
+   "rahang": -0.35,
+   "pipi": 0.12
+  },
+  "busana": {
+   "atasan": {
+    "warna": {
+     "dasar": "#c8473f",
+     "corak": "bunga",
+     "warna": "#f6ead2",
+     "warna2": "#f0b04a",
+     "tengah": "#7a2a2a"
+    },
+    "rok": true,
+    "hem": 0.15,
+    "lengan": 0.1,
+    "tebal": 0.011
+   },
+   "kerahBulat": "#f6ead2",
+   "rambut": {
+    "jenis": "bob",
+    "belah": 0.03,
+    "panjang": 0.71
+   },
+   "alas": "sandal",
+   "kakiPolos": true,
+   "warnaAlas": "#6b3a2a",
+   "warnaTali": "#a8623c"
+  }
+ },
+ "KELUARGA-bapak": {
+  "nama": "Bapak",
+  "kulit": "#d99a70",
+  "rambut": "#2a1e18",
+  "gaya": "rapi",
+  "baju": "#5f86a8",
+  "warnaKerah": "#5f86a8",
+  "sepatu": "#4a2f22",
+  "telinga": 1.3,
+  "gemuk": 0.1,
+  "perut": 0.3,
+  "skala": 1.0,
+  "wajah": {
+   "hidung": [
+    1.25,
+    1.05,
+    1.15
+   ],
+   "alis": 1.25,
+   "bibir": "#a8644e",
+   "mata": 1.0,
+   "kerut": 0.4
+  },
+  "kepala": {
+   "lebar": 1.02,
+   "rahang": 0.2
+  },
+  "brewok": {
+   "jenis": "penuh",
+   "kuat": 0.95,
+   "warna": "#2a1e18"
+  },
+  "janggut": true,
+  "busana": {
+   "celana": {
+    "warna": "#6b5a44"
+   },
+   "atasan": {
+    "warna": {
+     "dasar": "#4f7fa6",
+     "corak": "kotak",
+     "warna": "#dfe8ec"
+    },
+    "kerah": "#4f7fa6",
+    "buka": [
+     0.56,
+     0.61,
+     0.03
+    ],
+    "kancing": [
+     0.535,
+     0.495,
+     0.455,
+     0.415
+    ],
+    "hem": 0.36,
+    "lengan": 0.1
+   },
+   "alas": "sepatu",
+   "sol": "#2b2523"
+  }
+ },
+ "KELUARGA-kakak-putra": {
+  "nama": "Kakak laki-laki",
+  "umur": "remaja",
+  "kulit": "#dba077",
+  "rambut": "#2a1c16",
+  "gaya": "acak",
+  "baju": "#e8b04a",
+  "celana": "#4a6078",
+  "warnaKerah": "#ffffff",
+  "sepatu": "#f1eee6",
+  "telinga": 1.25,
+  "wajah": {
+   "hidung": [
+    1.1,
+    0.95,
+    1.0
+   ],
+   "alis": 1.05,
+   "bibir": "#ad6a55"
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "pipi": 0
+  },
+  "busana": {
+   "celana": {
+    "warna": "#4a6078"
+   },
+   "kerahBulat": "#ffffff",
+   "alas": "sepatu",
+   "sol": "#c9c4b8"
+  }
+ },
+ "KELUARGA-kakak-putri": {
+  "nama": "Kakak perempuan",
+  "umur": "remaja",
+  "wanita": true,
+  "kulit": "#e3aa80",
+  "rambut": "#3a2218",
+  "gaya": "botak",
+  "baju": "#6fae9f",
+  "warnaKerah": "#6fae9f",
+  "sepatu": "#e9e4da",
+  "telinga": 1.05,
+  "wajah": {
+   "hidung": [
+    0.9,
+    0.9,
+    0.95
+   ],
+   "alis": 0.78,
+   "alisLengkung": 0.45,
+   "bibir": "#c0605a",
+   "bibirTebal": 1.1,
+   "mata": 1.07
+  },
+  "kepala": {
+   "lebar": 0.99,
+   "rahang": -0.38,
+   "pipi": 0
+  },
+  "busana": {
+   "celana": {
+    "warna": "#54678a",
+    "lebar": 0.97
+   },
+   "kerahBulat": "#f6ead2",
+   "rambut": {
+    "jenis": "kuncir",
+    "ikat": "#c8473f"
+   },
+   "alas": "sepatu",
+   "sol": "#c9c4b8"
+  }
+ },
+ "GURU": {
+  "nama": "Guru",
+  "wanita": true,
+  "kulit": "#efbf9a",
+  "rambut": "#6b4a34",
+  "gaya": "botak",
+  "baju": "#f6efe2",
+  "warnaKerah": "#f6efe2",
+  "sepatu": "#2a2020",
+  "telinga": 1.05,
+  "skala": 0.96,
+  "wajah": {
+   "hidung": [
+    0.95,
+    1.05,
+    1.05
+   ],
+   "alis": 0.8,
+   "alisLengkung": 0.4,
+   "bibir": "#b8585a",
+   "bibirTebal": 1.05,
+   "mata": 1.03
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "rahang": -0.35,
+   "pipi": 0.08
+  },
+  "busana": {
+   "celana": {
+    "warna": "#4a3f58"
+   },
+   "atasan": {
+    "warna": "#8a5f8f",
+    "kerah": "#785080",
+    "buka": [
+     0.455,
+     0.6,
+     0.036
+    ],
+    "kancing": [
+     0.438
+    ],
+    "hem": 0.355
+   },
+   "kerah": "#f6efe2",
+   "rambut": {
+    "jenis": "sanggul"
+   },
+   "kacamata": "#5a2f2f",
+   "alas": "sepatu"
+  }
+ },
+ "RONALDO-kampung": {
+  "kulit": "#dca47a",
+  "rambut": "#1b1613",
+  "gaya": "acak",
+  "wajah": {
+   "hidung": [
+    1.0175,
+    1.2100000000000002,
+    1.4375
+   ],
+   "alis": 1.25,
+   "alisMiring": 0.2,
+   "alisLengkung": 1,
+   "alisPanjang": 1.1,
+   "batang": 0.8,
+   "cuping": 0.9,
+   "ujung": 0.2,
+   "iris": "#8a6a3a",
+   "lipatMata": 0.8,
+   "mata": 0.98,
+   "mataY": 0.88,
+   "soket": 0.3,
+   "cekung": 0.6,
+   "lipatan": 0.7,
+   "belahDagu": 0.5,
+   "bibirTebal": 1.05,
+   "mulut": 1.3,
+   "senyum": 1.1,
+   "kerut": 0.3,
+   "alisWarna": "#1b1613",
+   "mulutRinci": true,
+   "hidungRinci": true,
+   "bibir": "#cd805a",
+   "jarak": 0.124,
+   "alisTinggi": -0.044
+  },
+  "kepala": {
+   "lebar": 0.988,
+   "tinggi": 1.036,
+   "rahang": 0.194,
+   "lancip": 0.026000000000000002,
+   "dagu": 0.06,
+   "tirus": 0.03,
+   "pipi": 0.049
+  },
+  "volume": 0.7,
+  "garisRambut": "poni",
+  "nama": "Ronaldo kecil di kampung",
+  "umur": "anak",
+  "baju": "#3f86c9",
+  "celana": "#c9b48a",
+  "warnaKerah": "#f4f1e8",
+  "warnaSisi": "#3f86c9",
+  "kausKaki": "#f4f1e8",
+  "sepatu": "#8a5a3c",
+  "busana": {
+   "alas": "sepatu",
+   "sol": "#e9e4da",
+   "kerahBulat": "#f4f1e8"
+  }
+ },
+ "RONALDO-klub": {
+  "kulit": "#dca47a",
+  "rambut": "#1b1613",
+  "gaya": "acak",
+  "wajah": {
+   "hidung": [
+    1.0175,
+    1.2100000000000002,
+    1.4375
+   ],
+   "alis": 1.25,
+   "alisMiring": 0.2,
+   "alisLengkung": 1,
+   "alisPanjang": 1.1,
+   "batang": 0.8,
+   "cuping": 0.9,
+   "ujung": 0.2,
+   "iris": "#8a6a3a",
+   "lipatMata": 0.8,
+   "mata": 0.98,
+   "mataY": 0.88,
+   "soket": 0.3,
+   "cekung": 0.6,
+   "lipatan": 0.7,
+   "belahDagu": 0.5,
+   "bibirTebal": 1.05,
+   "mulut": 1.3,
+   "senyum": 1.1,
+   "kerut": 0.3,
+   "alisWarna": "#1b1613",
+   "mulutRinci": true,
+   "hidungRinci": true,
+   "bibir": "#cd805a",
+   "jarak": 0.124,
+   "alisTinggi": -0.044
+  },
+  "kepala": {
+   "lebar": 0.988,
+   "tinggi": 1.036,
+   "rahang": 0.194,
+   "lancip": 0.026000000000000002,
+   "dagu": 0.06,
+   "tirus": 0.03,
+   "pipi": 0.049
+  },
+  "volume": 0.7,
+  "garisRambut": "poni",
+  "nama": "Ronaldo kecil di klub pertama",
+  "umur": "anak",
+  "baju": "#2f6fb8",
+  "celana": "#ffffff",
+  "warnaKerah": "#ffffff",
+  "warnaSisi": "#ffffff",
+  "kausKaki": "#2f6fb8",
+  "sepatu": "#23252b",
+  "busana": {
+   "alas": "bola",
+   "kerahBulat": "#ffffff"
+  }
+ },
+ "RONALDO-asrama": {
+  "kulit": "#dca47a",
+  "rambut": "#1b1613",
+  "gaya": "acak",
+  "wajah": {
+   "hidung": [
+    1.0175,
+    1.2100000000000002,
+    1.4375
+   ],
+   "alis": 1.25,
+   "alisMiring": 0.2,
+   "alisLengkung": 1,
+   "alisPanjang": 1.1,
+   "batang": 0.8,
+   "cuping": 0.9,
+   "ujung": 0.2,
+   "iris": "#8a6a3a",
+   "lipatMata": 0.8,
+   "mata": 0.98,
+   "mataY": 0.88,
+   "soket": 0.3,
+   "cekung": 0.6,
+   "lipatan": 0.7,
+   "belahDagu": 0.5,
+   "bibirTebal": 1.05,
+   "mulut": 1.3,
+   "senyum": 1.1,
+   "kerut": 0.3,
+   "alisWarna": "#1b1613",
+   "mulutRinci": true,
+   "hidungRinci": true,
+   "bibir": "#cd805a",
+   "jarak": 0.124,
+   "alisTinggi": -0.044
+  },
+  "kepala": {
+   "lebar": 0.988,
+   "tinggi": 1.036,
+   "rahang": 0.194,
+   "lancip": 0.026000000000000002,
+   "dagu": 0.06,
+   "tirus": 0.03,
+   "pipi": 0.049
+  },
+  "volume": 0.7,
+  "garisRambut": "lurus",
+  "nama": "Ronaldo remaja di akademi",
+  "umur": "remaja",
+  "baju": "#2f8f55",
+  "celana": "#23252b",
+  "warnaKerah": "#ffffff",
+  "warnaSisi": "#ffffff",
+  "pola": "belang",
+  "warnaPola": "#ffffff",
+  "kausKaki": "#2f8f55",
+  "sepatu": "#23252b",
+  "busana": {
+   "alas": "bola",
+   "kerahBulat": "#ffffff"
+  }
+ },
+ "RONALDO-sekolah": {
+  "kulit": "#dca47a",
+  "rambut": "#1b1613",
+  "gaya": "acak",
+  "wajah": {
+   "hidung": [
+    1.0175,
+    1.2100000000000002,
+    1.4375
+   ],
+   "alis": 1.25,
+   "alisMiring": 0.2,
+   "alisLengkung": 1,
+   "alisPanjang": 1.1,
+   "batang": 0.8,
+   "cuping": 0.9,
+   "ujung": 0.2,
+   "iris": "#8a6a3a",
+   "lipatMata": 0.8,
+   "mata": 0.98,
+   "mataY": 0.88,
+   "soket": 0.3,
+   "cekung": 0.6,
+   "lipatan": 0.7,
+   "belahDagu": 0.5,
+   "bibirTebal": 1.05,
+   "mulut": 1.3,
+   "senyum": 1.1,
+   "kerut": 0.3,
+   "alisWarna": "#1b1613",
+   "mulutRinci": true,
+   "hidungRinci": true,
+   "bibir": "#cd805a",
+   "jarak": 0.124,
+   "alisTinggi": -0.044
+  },
+  "kepala": {
+   "lebar": 0.988,
+   "tinggi": 1.036,
+   "rahang": 0.194,
+   "lancip": 0.026000000000000002,
+   "dagu": 0.06,
+   "tirus": 0.03,
+   "pipi": 0.049
+  },
+  "volume": 0.7,
+  "garisRambut": "lurus",
+  "nama": "Ronaldo remaja sehari-hari",
+  "umur": "remaja",
+  "baju": "#d9604a",
+  "celana": "#4a6078",
+  "warnaKerah": "#f4f1e8",
+  "warnaSisi": "#d9604a",
+  "kausKaki": "#2f8f55",
+  "sepatu": "#f1eee6",
+  "busana": {
+   "celana": {
+    "warna": "#4a6078"
+   },
+   "kerahBulat": "#f4f1e8",
+   "alas": "sepatu",
+   "sol": "#c9c4b8"
+  }
+ },
+ "DOKTER": {
+  "nama": "Dokter",
+  "kulit": "#e6b48c",
+  "rambut": "#8f8a84",
+  "gaya": "sapuFade",
+  "baju": "#bfe0e6",
+  "warnaKerah": "#bfe0e6",
+  "sepatu": "#3a3f48",
+  "telinga": 1.2,
+  "perut": 0.15,
+  "skala": 1.0,
+  "wajah": {
+   "hidung": [
+    1.1,
+    1.05,
+    1.1
+   ],
+   "alis": 1.05,
+   "alisWarna": "#7d7a77",
+   "bibir": "#b9705a",
+   "kerut": 0.4
+  },
+  "kepala": {
+   "lebar": 1.01,
+   "rahang": 0.1
+  },
+  "busana": {
+   "celana": {
+    "warna": "#4a5a6b"
+   },
+   "atasan": {
+    "warna": "#fbfbf8",
+    "kerah": "#eef0ee",
+    "buka": [
+     0.455,
+     0.6,
+     0.036
+    ],
+    "kancing": [
+     0.435,
+     0.395
+    ],
+    "hem": 0.345,
+    "saku": [
+     [
+      0.058,
+      0.43,
+      0.02,
+      0.006
+     ]
+    ]
+   },
+   "kerah": "#dff0f2",
+   "kacamata": "#3a3f48",
+   "alas": "sepatu"
+  },
+  "penuh": true,
+  "arah": 1
+ }
+}

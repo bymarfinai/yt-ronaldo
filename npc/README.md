@@ -1,6 +1,6 @@
 # NPC dan penonton
 
-Semua orang di folder ini karangan sendiri (bukan orang sungguhan), dibuat tanpa Tripo. Status: gaya, 6 NPC pertama (wasit, pelatih, wartawan, ibu, anak, suporter), dan penonton bergerak **disetujui user** 24 Des 2026. **20 NPC berikutnya dan isi ke-235 stadion belum disetujui**: jangan dipasang ke episode dulu.
+Semua orang di folder ini karangan sendiri (bukan orang sungguhan), dibuat tanpa Tripo. Status: ke-26 NPC, penonton bergerak, dan isi ke-235 stadion **disetujui user** 24 Des 2026.
 
 ## 26 NPC rinci
 Lapangan: wasit, hakim-garis, wasit-cadangan, pelatih, asisten-pelatih, medis, medis-putri, anak-gawang, anak-gawang-putri. Pers dan keamanan: keamanan, keamanan-putri, wartawan, fotografer, juru-kamera, komentator, komentator-putri. Kampung: ibu, bapak, penjaga-warung, kakek, nenek, anak, anak-putri, anak-sepeda. Suporter: suporter, suporter-putri. Id-nya berawalan `NPC-`. Gambar: `npc/pratinjau/semua-npc.jpg`.
