@@ -14,7 +14,7 @@ Satu mesin, banyak resep. Tiap stadion (3 fantasi + semua stadion asli yang dipa
 | `hidup.js` | `YTHidup`: pohon, mobil, motor, bus yang rinci di dekat kamera, dan orang dari `npc/` |
 | `gerak-orang.json` | gerak jalan dan naik motor untuk orang di jalan (dari `alat/panggang-gerak.cjs`) |
 | `pratinjau-hp.cjs` | halaman uji kelancaran di HP (GBK, Anfield, Braga) |
-| `tebing.js` | `YTTebing`: tebing batu retak untuk ciri `tebing` (Braga) |
+| `tebing.js` | `YTTebingStadion`: tebing batu retak untuk ciri `tebing` (Braga) |
 | `kota/<id>.kota` | data peta 2 km tiap stadion, dibaca `lingkungan.js` |
 | `data/*.json` | resep; arti isiannya di `SKEMA.md`. `khusus.json` = perbaikan tangan per stadion, menimpa hasil riset |
 
@@ -26,7 +26,7 @@ for i in 1 2 3; do node stadion/cek-ruang.cjs $i/3 & done; wait          # perab
 for i in 1 2 3; do node stadion/cek-pandang.cjs $i/3 & done; wait       # kamera ruang nyangkut di dinding atau pintu (±2,5 menit)
 for i in 1 2 3 4; do node stadion/cek-kota.cjs $i/4 & done; wait         # lingkungan 2 km: benda di dalam bangunan atau stadion, melayang, kamera terhalang (±6 menit; FOTO=folder menyimpan foto kecil)
 node stadion/potret-kota.cjs dist/stadion/kota.jpg emirates-stadium,maracana kota,kotaJauh,cakrawala,jalan,peta 760   # RUANG=1 ikut merakit ruang dalam
-node stadion/pratinjau-stadion.cjs dist/stadion/hal/index.html      # halaman putar untuk user
+node stadion/pratinjau-stadion.cjs dist/stadion/hal/index.html      # halaman putar untuk user (data kota digabung menjadi paket hal/kota/00.bin …)
 ```
 Semua stadion (dibagi 24 per lembar, 3 proses bersamaan) selesai ±1,5 menit. Contoh hasil: `pratinjau.jpg` (luar) dan `pratinjau-ruang.jpg` (dalam). Pandangan ruang memakai kunci dari `ruang.js`: terowongan, lorong, ganti, tamu, medis, pers, lobi, lounge, serambi, dan seterusnya.
 
@@ -45,6 +45,8 @@ Meter untuk tokoh 1,75 m, y ke atas, lapangan 72 × 48 m di titik asal, tribun u
 Kalau tribun utama lebih tipis dari ruangnya, `gedungUtama` menutup sisanya dan lantai dasar muka gedung di jalur ruang (|x| < 28) dikosongkan.
 Setelah `rakit`, WAJIB panggil sekali `YTRuang.kosongkan(T, grupStadion, hasil)` sebelum ruang ditambahkan ke grup: bagian stadion yang masih masuk ruang dipotong. `panggung-stadion.js` sudah melakukannya.
 Hasil `ruang.js`: `{ grup, pandangan: [{ kunci, nama, mata: [x,y,z], lihat: [x,y,z], fov }], berdiri: { kunci: [x,y,z,putar] } }`. Bagian yang boleh disembunyikan kamera bernama awalan `lepas_`.
+
+Tanpa kota, pohon di sekitar stadion memakai `tempat/pohon.js` (muat sebelum `stadion.js`). Di dalam kota dipakai pohon `hidup.js`, supaya tekstur dan cahayanya sama dengan sekelilingnya.
 
 ## Lingkungan 2 km
 `panggung.tampil(resep, { kota: bufferKota, kompleks })` (atau cukup `bufferKota`) memasang kota di sekeliling stadion; tanpa `bufferKota` lingkungan lama (rumah dan pohon di dekat stadion) tetap dipakai. Muat `stadion/kompleks.js` dan `stadion/lingkungan.js` sebelum `panggung-stadion.js`, dan ambil hanya `kota/<id>.kota` (30–700 KB) dan `kompleks/<id>.json` (paling besar ±50 KB) stadion yang dibuka.
@@ -82,7 +84,7 @@ Stadion kecil bertribun undak, arena beratap, lapangan per olahraga (garis, gawa
 **WAJIB mencantumkan sumber** di deskripsi video dan halaman yang memakai kota ini: "Data peta © kontributor OpenStreetMap, Overture Maps Foundation" (lisensi ODbL, berlaku juga untuk isi folder `kota/` dan `kompleks/`). Ketinggian: Terrain Tiles (Mapzen/AWS Open Data).
 
 ## Langit, kedalaman, pohon, kendaraan, dan orang
-Muat berurutan: `tekstur.js`, `suasana.js`, `hidup.js`, `tebing.js`, `npc/penonton.js`, baru `panggung-stadion.js`. Kalau salah satunya tidak dimuat, bagian itu kembali ke bentuk lama. Contoh: `pratinjau-suasana.jpg`.
+Muat berurutan: `tekstur.js`, `suasana.js`, `hidup.js`, `tebing.js`, `npc/penonton.js`, baru `panggung-stadion.js`. Kalau salah satunya tidak dimuat, bagian itu kembali ke bentuk lama. Contoh: `pratinjau-suasana.jpg`. `stadion/tebing.js` = `YTTebingStadion`; `tempat/tebing.js` = `YTTebing` (contoh yang pecah), jadi keduanya boleh dimuat bersama.
 ```js
 const P = await YTPenonton.siap(THREE, YTHidup.gabungGerak(penontonJson, gerakOrangJson));       // stadion/gerak-orang.json
 const S = await YTPanggungStadion(THREE, canvas, glb, { npc: { P, resep: penontonStadionJson } });   // resep boleh kosong

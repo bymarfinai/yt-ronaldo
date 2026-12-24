@@ -1,6 +1,6 @@
 /* Tebing batu untuk stadion yang berdiri di samping tebing (ciri 'tebing' di resep). Permukaan datar yang rapat titiknya digeser menurut bongkah dan celah batu
    (displacement), jadi lekuknya sungguhan dan ikut berbayang; serat halusnya dari bahan 'batu' di tekstur.js.
-     YTTebing.pasang(T, kini)   // sesudah YTStadion.rakit, sebelum YTTekstur.pasang: menggantikan batang batu polos buatan stadion.js di tempat yang sama */
+     YTTebingStadion.pasang(T, kini)   // sesudah YTStadion.rakit, sebelum YTTekstur.pasang: menggantikan batang batu polos buatan stadion.js di tempat yang sama */
 (function (root) {
   const WARNA = new Set(['9a9486', 'b0a998']), HIJAU = '6f9a4e', jepit = x => x < 0 ? 0 : x > 1 ? 1 : x, hl = (a, b, x) => { x = jepit((x - a) / (b - a)); return x * x * (3 - 2 * x); };
   const hs = (x, y, z) => { let h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(z | 0, 1274126177) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
@@ -25,5 +25,5 @@
     for (let k = 0; k < n.count; k++) { const y = g.attributes.normal.getY(k), f = hl(.72, .9, y + (lapis(P[3 * k] * .5, P[3 * k + 1] * .5, P[3 * k + 2] * .5) - .5) * .5) * hl(1, 5, P[3 * k + 1]); if (f > 0) { c.fromArray(C, 3 * k).lerp(CH, f * .92); c.toArray(C, 3 * k); } }
     const m = new T.Mesh(g, root.YTTekstur.kenakan(T, new T.MeshStandardMaterial({ vertexColors: true, roughness: .95 }), 'batu', 'batu')); m.name = 'tebing'; m.castShadow = m.receiveShadow = true; kini.grup.add(m); return m;
   }
-  root.YTTebing = { pasang };
+  root.YTTebingStadion = { pasang };
 })(typeof window !== 'undefined' ? window : globalThis);
