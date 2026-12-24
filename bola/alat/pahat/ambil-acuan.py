@@ -6,7 +6,10 @@ from scipy import ndimage as nd
 A=np.asarray(Image.open(sys.argv[1]).convert('RGB')).astype(float);D=sys.argv[2];ID=sys.argv[3:];os.makedirs(D,exist_ok=True)
 sat=A.max(2)-A.min(2);lum=A.mean(2);H,W=lum.shape
 putih=(lum>215)&(sat<26);bg=np.median(A[int(H*.02)+30:int(H*.05)+40,W//3:W//2].reshape(-1,3),0)
-latar=(np.abs(A-bg).max(2)<16);lb,n=nd.label(latar);besar=np.bincount(lb.ravel());latar=np.isin(lb,[i for i in range(1,n+1) if besar[i]>H*W*.02]);kep=nd.binary_opening(~latar,iterations=2);lk,_=nd.label(kep)
+hijau=bg[1]>200 and bg[0]<90 and bg[2]<90;latar=(np.abs(A-bg).max(2)<16);lb,n=nd.label(latar);besar=np.bincount(lb.ravel());latar=np.isin(lb,[i for i in range(1,n+1) if besar[i]>H*W*.02]);
+if hijau:                                                              # layar hijau: sela rambut ikut dibuang, pantulan hijau di tepi diganti warna dalam
+    latar=A[...,1]>np.maximum(A[...,0],A[...,2])*1.12+14;i_=nd.distance_transform_edt(nd.binary_dilation(latar,iterations=2),return_distances=False,return_indices=True);A=np.where(latar[...,None]|(nd.binary_dilation(latar,iterations=2)&(A[...,1]>A[...,0]))[...,None],A[i_[0],i_[1]],A);sat=A.max(2)-A.min(2);lum=A.mean(2)
+kep=nd.binary_opening(~latar,iterations=2);lk,_=nd.label(kep)
 mata=[];pm=nd.binary_opening((lum>185)&(sat<42)&~latar,iterations=1);gelap=lum<80;lm,nm=nd.label(pm)
 for i,q in enumerate(nd.find_objects(lm)):                              # putih mata: gumpal putih yang memeluk pupil gelap
     h,w=q[0].stop-q[0].start,q[1].stop-q[1].start
