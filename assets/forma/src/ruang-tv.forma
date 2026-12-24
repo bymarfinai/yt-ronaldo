@@ -1,0 +1,6 @@
+# ruang-tv (dibuat oleh tools/forma/kit-ruang.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+badan_0 = box(1.5,0.07,0.88) | bevel(sharp,0.02,segs=2) | move(0,0.045,1.59) | mat("black", color=(0.1333,0.1412,0.1647), roughness=0.6)
+layar_1 = box(1.42,0.02,0.8) | move(0,0.008,1.59) | mat("screen", color=(0.0863,0.1961,0.2902), roughness=0.25)
+gambar_2 = box(1.2,0.01,0.1) | move(0,-0.004,1.29) | add(box(0.55,0.01,0.4) | move(-0.32,-0.004,1.64)) | add(box(0.5,0.01,0.07) | move(0.35,-0.004,1.495)) | add(box(0.5,0.01,0.07) | move(0.35,-0.004,1.635)) | add(box(0.5,0.01,0.07) | move(0.35,-0.004,1.775)) | mat("screen", color=(0.3098,0.6902,0.8471), roughness=0.3)
+gantungan_3 = box(0.4,0.1,0.3) | bevel(sharp,0.01,segs=2) | move(0,0.1,1.59) | mat("rubber", color=(0.2,0.2157,0.2471), roughness=0.8)

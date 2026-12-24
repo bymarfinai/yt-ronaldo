@@ -1,0 +1,6 @@
+# ruang-lampu-studio (dibuat oleh tools/forma/kit-ruang.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+kaki_0 = tube([(0,0,0.38),(0.32,0,0.012)],r=0.013) | add(tube([(0,0,0.38),(-0.16,0.2771,0.012)],r=0.013)) | add(tube([(0,0,0.38),(-0.16,-0.2771,0.012)],r=0.013)) | add(cyl(0.017,1.75,segs=10,axis=z) | move(0,0,1.075)) | mat("black", color=(0.1333,0.1412,0.1647), roughness=0.6)
+kotak_1 = extrude2d([(-0.12,0),(0.12,0),(0.3,0.22),(-0.3,0.22)], z0=-0.2, z1=0.2) | rot(180,0,0) | move(0,0.08,0) | rot(0,0,0) | move(0,0.02,2) | mat("rubber", color=(0.2,0.2157,0.2471), roughness=0.8)
+cahaya_2 = box(0.56,0.02,0.37) | bevel(sharp,0.006,segs=2) | move(0,-0.125,2) | mat("skyglass", color=(1,0.9647,0.8471), roughness=0.4)
+kepala_3 = cyl(0.08,0.16,segs=16,axis=y) | bevel(sharp,0.02,segs=3) | move(0,0.16,2) | mat("black", color=(0.1333,0.1412,0.1647), roughness=0.6)

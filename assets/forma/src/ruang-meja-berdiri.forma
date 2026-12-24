@@ -1,0 +1,6 @@
+# ruang-meja-berdiri (dibuat oleh tools/forma/kit-ruang.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+muka_0 = cyl(0.34,0.04,segs=28) | bevel(sharp,0.012,segs=2) | move(0,0,0.88) | mat("paint", color=(0.9569,0.9451,0.9098), roughness=0.55)
+tiang_1 = cyl(0.035,0.86,segs=14,axis=z) | move(0,0,0.44) | add(cyl(0.24,0.03,segs=24,axis=z) | bevel(sharp,0.01,segs=3) | move(0,0,0.015)) | mat("rubber", color=(0.2,0.2157,0.2471), roughness=0.8)
+gelas_2 = cone(0.034,0.045,0.13,segs=12) | move(0.12,0.08,0.965) | add(cone(0.034,0.045,0.13,segs=12) | move(-0.13,0.02,0.965)) | mat("paint", color=(0.1412,0.4039,0.7882), roughness=0.55)
+kotak_3 = box(0.15,0.11,0.06) | bevel(sharp,0.01,segs=2) | move(0.02,-0.15,0.93) | mat("paint", color=(0.9686,0.749,0.1686), roughness=0.55)

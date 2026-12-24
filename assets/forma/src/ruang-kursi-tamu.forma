@@ -1,0 +1,6 @@
+# ruang-kursi-tamu (dibuat oleh tools/forma/kit-ruang.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+kaki_0 = tube([(-0.2,-0.16,0.012),(-0.2,-0.15,0.3),(-0.2,0.14,0.3),(-0.2,0.2,0.012)],r=0.016) | add(tube([(0.2,-0.16,0.012),(0.2,-0.15,0.3),(0.2,0.14,0.3),(0.2,0.2,0.012)],r=0.016)) | add(tube([(-0.2,0.1,0.3),(0.2,0.1,0.3)],r=0.014)) | mat("paint", color=(0.6824,0.7137,0.7412), roughness=0.55)
+dudukan_1 = box(0.48,0.4,0.07) | bevel(sharp,0.03,segs=2) | move(0,0,0.325) | mat("paint", color=(0.1412,0.4039,0.7882), roughness=0.55)
+sandaran_2 = box(0.48,0.07,0.42) | bevel(sharp,0.03,segs=2) | rot(-8,0,0) | move(0,0.22,0.67) | mat("paint", color=(0.1412,0.4039,0.7882), roughness=0.55)
+tiang_3 = tube([(-0.16,0.14,0.31),(-0.16,0.215,0.34),(-0.16,0.24,0.66)],r=0.015) | add(tube([(0.16,0.14,0.31),(0.16,0.215,0.34),(0.16,0.24,0.66)],r=0.015)) | mat("paint", color=(0.6824,0.7137,0.7412), roughness=0.55)
