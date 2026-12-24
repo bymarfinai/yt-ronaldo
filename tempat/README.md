@@ -12,6 +12,7 @@ Latar untuk kisah hidup satu tokoh: kampung kelahiran, rumah, lapangan pertama, 
 | `tebing.js` | tebing datar yang pecah jadi batu retak (displacement mapping), merambat dari titik benturan. Contoh, belum dipasang di tempat mana pun |
 | `timbul.js` | permukaan yang benar-benar timbul (displacement): tanah lapangan bergundukan dengan cetakan sepatu dan genangan, laut berombak, tembok batu yang menonjol. Gambar dulu/sekarang: `pratinjau/timbul.jpg` |
 | `pohon.js` | pohon fraktal: 8 jenis (rindang, jakaranda, naga, payung, cemara, sipres, gantung, pakis) yang tumbuh dari aturan cabang berulang. Gambar: `pratinjau/pohon.jpg` |
+| `topeng.js` | alpha masking: kartu tipis bergambar daun, rumput, dan bunga yang bagian kosongnya dilubangi. Dipakai `pohon.js`, rumput, pot bunga, dan pagar kawat. Dulu/sekarang: `pratinjau/topeng.jpg` |
 | `alat.js` | tanah berbukit, teras batu, atap genteng, ruangan berdinding lepas, perabot |
 | `panggung.js` | langit, matahari, suasana (`luar`, `sore`, `dalam`, `malam`), kamera |
 
@@ -26,6 +27,13 @@ node tempat/pratinjau-tempat.cjs tempat/cerita-ronaldo.json dist/tempat/hal dist
 Permukaan timbul hanya dipasang di bagian dekat kamera: `A.batuDekat(x, y, z, n)` memilih muka tembok mana yang digeser titiknya. Ombak bergerak lewat `S.gambar(detik)` (dari jam video, jadi hasil render selalu sama). `rakit(…, { hemat: true })` memakai petak lebih kasar untuk HP. Tanah lapangan tidak rata, jadi tinggi tokoh dan benda **selalu** dari `S.tinggi(x, z)`.
 
 Tokoh berdiri di `S.tinggi(x, z)`; titik yang aman ada di `S.berdiri`. Dinding yang menghalangi kamera ditulis di `sembunyi` tiap pandangan.
+
+## Topeng alpha
+- Muat `tempat/topeng.js` **sebelum** `tempat/pohon.js`. Tanpa berkas itu pohon memakai daun segitiga yang lama (`TOPENG=0` di alat potret).
+- Enam belas gambar (daun, jarum, tandan bunga, rumput, …) dilukis dari kode ke satu lembar 2048 (`YTTopeng.ukuran = 1024` untuk HP, ditulis sebelum tempat dirakit). Tidak ada berkas gambar.
+- Tepi halus butuh renderer `antialias: true`. Versi kecil tiap gambar dijaga luas isinya supaya tajuk tidak menipis dari jauh.
+- Rumput baru: `semai(A, { x, y, z, h, w, sel, ry })` di `alat.js`. Benda GLB bertopeng: `A.taruh` sudah memanggil `YTTopeng.halus`.
+- Pagar kawat: sesudah membangun `stadion-pagar-kawat` dari `kit-stadion.mjs`, jalankan `node tools/forma/topeng-kawat.mjs`.
 
 ## Pohon fraktal
 ```
