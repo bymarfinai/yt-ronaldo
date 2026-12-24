@@ -28,6 +28,8 @@ Meter untuk tokoh 1,75 m, y ke atas, lapangan 72 × 48 m di titik asal, tribun u
 - `tx` = x tengah terowongan pemain; lebar bersihnya 3,6, tinggi 2,7. `stadion.js` membuat dinding terowongan d -0,1 … 5,2 (bagian yang membelah tribun); `ruang.js` mulai dari d 5,2.
 - Kotak ruang: x -27 … 27, d 5,3 … 21,2, tinggi plafon paling banyak 3,2 dari `y0`. Tidak boleh keluar dari kotak ini. Di luar terowongan, bagian d 5,3 … 11 hanya setinggi 1 + d × .33.
 - `lounge` = null atau `{ d, y, lebar, dalam, tinggi }`: ruang VIP di atas, sisi depannya kaca menghadap lapangan (kacanya dibuat `stadion.js`).
+- `turun(x)` = seberapa jauh tribun utama melengkung mundur di x; ruang di ujung ikut mundur. Tanpa ini ruang menembus tribun yang melengkung.
 - `serambi` = null atau `{ z, lebar, dalam, tinggi }`: lorong penonton di bawah tribun seberang, terbuka ke +z.
 Kalau tribun utama lebih tipis dari ruangnya, `gedungUtama` menutup sisanya dan lantai dasar muka gedung di jalur ruang (|x| < 28) dikosongkan.
+Setelah `rakit`, WAJIB panggil sekali `YTRuang.kosongkan(T, grupStadion, hasil)` sebelum ruang ditambahkan ke grup: bagian stadion yang masih masuk ruang dipotong. `panggung-stadion.js` sudah melakukannya.
 Hasil `ruang.js`: `{ grup, pandangan: [{ kunci, nama, mata: [x,y,z], lihat: [x,y,z], fov }], berdiri: { kunci: [x,y,z,putar] } }`. Bagian yang boleh disembunyikan kamera bernama awalan `lepas_`.
