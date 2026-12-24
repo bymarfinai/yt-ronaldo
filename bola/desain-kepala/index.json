@@ -5,8 +5,8 @@
     "width": 1920,
     "height": 1080
   },
-  "total_players": 90,
-  "total_sheets": 24,
+  "total_players": 123,
+  "total_sheets": 33,
   "batches": [
     {
       "id": "timnas-indonesia/batch-01",
@@ -135,6 +135,112 @@
         "side": "green",
         "rear": "green"
       }
+    },
+    {
+      "id": "liga-inggris/2026-27/arsenal/cadangan-pelatih",
+      "title": "Arsenal — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Mikel Arteta",
+      "roster": [
+        "Mikel Arteta",
+        "Kepa Arrizabalaga",
+        "Ben White",
+        "Cristhian Mosquera",
+        "Piero Hincapie",
+        "Ezri Konsa",
+        "Myles Lewis-Skelly",
+        "Martin Zubimendi",
+        "Mikel Merino",
+        "Kai Havertz",
+        "Noni Madueke",
+        "Ethan Nwaneri"
+      ],
+      "views": {
+        "front": "liga-inggris/2026-27/arsenal/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/arsenal/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/arsenal/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/chelsea/cadangan-pelatih",
+      "title": "Chelsea — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Xabi Alonso",
+      "roster": [
+        "Xabi Alonso",
+        "Mike Penders",
+        "Wesley Fofana",
+        "Malo Gusto",
+        "Valentin Barco",
+        "Marco Palestra",
+        "Jordan Henderson",
+        "Jamie Gittens",
+        "Estevao",
+        "Emmanuel Emegha",
+        "Geovany Quenda",
+        "Danny Welbeck"
+      ],
+      "views": {
+        "front": "liga-inggris/2026-27/chelsea/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/chelsea/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/chelsea/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/liverpool/cadangan-pelatih",
+      "title": "Liverpool — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Andoni Iraola",
+      "roster": [
+        "Andoni Iraola",
+        "Giorgi Mamardashvili",
+        "Joe Gomez",
+        "Conor Bradley",
+        "Jeremy Jacquet",
+        "Kostas Tsimikas",
+        "Wataru Endo",
+        "Federico Chiesa",
+        "Cody Gakpo",
+        "Hugo Ekitike",
+        "Giovanni Leoni",
+        "Victor Munoz"
+      ],
+      "views": {
+        "front": "liga-inggris/2026-27/liverpool/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/liverpool/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/liverpool/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
     }
+  ],
+  "total_coaches": 3,
+  "total_characters": 126,
+  "roster_sources": [
+    "https://www.premierleague.com/en/news/4725682",
+    "https://www.premierleague.com/en/managers",
+    "https://www.premierleague.com/en/news/4763615/pochettino-agrees-to-become-head-coach"
   ]
 }
