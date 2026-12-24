@@ -12,6 +12,7 @@
 | `tim.js` | jersey kandang 61 timnas, dan pembaca semua berkas di atas |
 | `tokoh/ronaldo.glb` | Ronaldo pahatan Tripo, ber-rig, muka bisa berubah (disetujui disimpan 24 Des 2026); `ronaldo-ekspresi.jpg` = lembar mukanya, `ronaldo-gerak-bola.jpg`, `-2.jpg`, `-3.jpg` = lembar gerak bolanya |
 | `tokoh/messi.glb` | Messi, diracik dari badan Ronaldo **tanpa Tripo** (24 Des 2026); `messi.jpg` = bentuknya, `messi-ekspresi.jpg` = lembar mukanya, `messi-selebrasi.jpg` = selebrasinya. Mukanya dinilai user "jauh lebih mirip" (24 Des 2026) |
+| `tokoh/pemain/<id>.glb` | **90 pemain** dari gambar kiriman user, muka depan, samping, dan belakang mengikuti gambarnya (±2 MB per pemain). Disetujui user jadi stok pemain 24 Des 2026, sesudah cacatnya dibetulkan. `tokoh/pemain.jpg` = lembar semua mukanya |
 | `muka-pahat.js` | mesin ekspresi tokoh pahatan: 17 ekspresi, kedip, lirik, mulut bicara |
 | `bola.js` | bola klasik hitam-putih, gawang berjaring, dan pemutar gerak bola |
 | `gerak/ronaldo.json` | 24 gerak siap putar. **Semua disetujui user 24 Des 2026** untuk dipakai sebagai stok gerak: umpan dan oper (`umpan` = tahan lalu oper, oper, terobosan, umpanJauh, umpanLambung, umpanSilang), tembak (tendangan, sundul, salto), kiper (terbang = tepis atas, terbangBawah, terbangTangkap, tepisMistar, tinju, tangkap, selamatkan), olah bola (giring, juggling, tekel), reaksi (selebrasi, kecewa, protes, kalah, tepuk). Jangan ubah tampilannya tanpa izin user |
@@ -55,14 +56,16 @@ python3 bola/alat/pahat/racik-messi.py bola/tokoh/ronaldo.glb bola/tokoh/messi.g
 
 ### 90 pemain dari gambar user (depan, belakang, samping)
 
-Muka 90 pemain (2 lembar timnas Indonesia, Chelsea, Arsenal, Spurs, MU, City, Liverpool) dibentuk dari tiga gambar kiriman user. Gambarnya sendiri tidak disimpan di repo (`bola/alat/acuan/` tidak di-commit); hasil GLB-nya masih di `dist/` menunggu persetujuan user.
+Muka 90 pemain (2 lembar timnas Indonesia, Chelsea, Arsenal, Spurs, MU, City, Liverpool) dibentuk dari tiga gambar kiriman user. Gambarnya sendiri tidak disimpan di repo (`bola/alat/acuan/` tidak di-commit). Hasilnya ada di `tokoh/pemain/`: jangan ubah tampilannya tanpa izin user. Badan dan rangkanya sama dengan Ronaldo, jadi gerak dipanggang per pemain dengan `alat/panggang.cjs`.
 
 1. Potong lembar: `ambil-acuan.py` (depan), `ambil-belakang.py`, `ambil-samping.py`.
 2. `node bola/alat/resep.cjs dist/bola/resep.json`, wajib diulang setiap `acuan.json` berubah.
-3. `python3 bola/alat/pahat/racik.py dist/bola/resep.json <folder keluar> <id …>` (±45 detik per tokoh, 4 berjalan bersamaan).
+3. `python3 bola/alat/pahat/racik.py dist/bola/resep.json <folder keluar> <id …>` (±60 detik per tokoh, 4 berjalan bersamaan).
+4. `GLTF_MODULES=<folder>/node_modules node bola/alat/ringankan-pemain.mjs bola/tokoh/pemain <hasil racik.glb …>`: jala rambut disederhanakan, muka dan badan tidak disentuh. Hasil racik mentah (3–6 MB) jangan di-commit.
 
 - `samping.py`: rambut dari gabungan tiga gambar, profil batok, tengkuk, rahang, dan cat samping. Garis cukur yang salah terbaca diberi `"belakang": {"batas": [[x, y], …]}` di `acuan.json`.
 - `mulus.py`: kulit **satu warna dan halus seperti Ronaldo** (permintaan user 24 Des 2026); dari gambar hanya brewok, cukuran, dan tahi lalat yang diambil. `profil()` menyamakan hidung, bibir, dagu, dan dahi dengan siluet samping tanpa mengubah tampak depan.
+- Pilihan tambahan di `acuan.json`: `bintik` (bintik muka), `anting` (warna cincin di kedua kuping).
 - Batas yang diketahui: mata tampak lebih tipis dari samping daripada di gambar (gambarnya sedikit serong), ikal dan kepang tidak setajam gambar, rambut panjang dipendekkan supaya tidak menembus bahu.
 
 ## Gerak bola

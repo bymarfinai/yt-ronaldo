@@ -5,7 +5,8 @@ Repo cerita bola 3D, dipindah dari `YT-Perang/bola/` (24 Des 2026, permintaan us
 ## Mulai dari mana
 - Karakter: `bola/README.md` (data pemain, jersey, gerak) dan bagian "Racik karakter" di bawah.
 - Folder `engine/`, `tools/tripo/`, `assets/` adalah salinan dari YT-Perang yang dibutuhkan alat bola. Perubahan di sini tidak kembali ke sana.
-- Hasil kerja ada di `dist/` dan **tidak di-commit** (550 tokoh ±2 GB). Yang disimpan resepnya; tokohnya diracik ulang kapan saja.
+- **90 pemain siap pakai ada di `bola/tokoh/pemain/<id>.glb`** (disetujui user 24 Des 2026). Pilih dari sini dulu; jangan ubah tampilannya tanpa izin user.
+- Hasil kerja lain ada di `dist/` dan **tidak di-commit** (550 tokoh ±2 GB). Yang disimpan resepnya; tokohnya diracik ulang kapan saja.
 
 ## Racik karakter (tanpa Tripo)
 ```
@@ -20,7 +21,7 @@ node bola/galeri-tokoh.cjs dist/bola/resep.json dist/bola/tokoh dist/bola/galeri
 - Data ciri tiap pemain: `bola/pemain.js`. Muka yang disesuaikan dengan gambar kiriman user: `bola/alat/acuan.json` (menimpa data ciri). Gambar acuannya sendiri tidak disimpan di repo.
 - **Muka 1:1 dari gambar user** (90 pemain: 24 timnas, 22 Chelsea dan Arsenal, 44 Spurs, Man Utd, Man City, Liverpool): `python3 bola/alat/pahat/ambil-acuan.py lembar.webp bola/alat/acuan id1 … id12` memotong lembar 2 × 6 muka menjadi satu PNG per pemain (folder `bola/alat/acuan/` tidak di-commit). Kalau PNG pemain ada, `racik.py` otomatis memakai `acuan.py`: kontur kepala, rambut, alis, mulut, dan warna muka diambil dari gambar itu. Kalau tidak ada, pemain dibuat dari resep biasa dan **hasilnya kurang mirip**, jadi minta gambarnya lagi ke user. Baru berlaku untuk umur sekarang.
 - **Belakang kepala 1:1** (ke-90 pemain yang sama): `python3 bola/alat/pahat/ambil-belakang.py` memotong lembar "kepala belakang" menjadi `<id>.belakang.png` di folder yang sama, lalu `bola/alat/pahat/belakang.py` membacanya: batas cukur, bentuk helai, warna, gimbal, kuncir. Lembar periksanya: `python3 bola/alat/pahat/belakang.py bola/alat/acuan keluar.jpg id…`. Pilihan di `acuan.json`: `belakang.tonjol` (sanggul/kuncir), `belakang.batas` (garis rambut manual, kalau warna rambut sama dengan kulit), `belakang.botak`, `cermin` (kuncir yang mengintip di samping rahang dibuang).
-- **Samping kepala 1:1 dan kulit satu warna** (ke-90 pemain, 24 Des 2026, **belum disetujui user**): `ambil-samping.py` memotong lembar "kepala samping" menjadi `<id>.samping0.png` + `<id>.samping.npy`, lalu `samping.py` memakainya untuk rambut, batok, rahang, dan cat samping; `mulus.py` menjaga kulit tetap halus dan satu warna seperti Ronaldo. Diuji gerak: Haaland, van Dijk, Calafiori, Eze, 60/60 lulus. Rinciannya di `bola/README.md`.
+- **Samping kepala 1:1 dan kulit satu warna** (ke-90 pemain, **disetujui user 24 Des 2026** dengan syarat cacatnya dibetulkan; GLB-nya di `bola/tokoh/pemain/`): `ambil-samping.py` memotong lembar "kepala samping" menjadi `<id>.samping0.png` + `<id>.samping.npy`, lalu `samping.py` memakainya untuk rambut, batok, rahang, dan cat samping; `mulus.py` menjaga kulit tetap halus dan satu warna seperti Ronaldo. Diuji gerak: Haaland, van Dijk, Calafiori, Eze, 60/60 lulus. Rinciannya di `bola/README.md`.
 - Pilihan per pemain di `bola/alat/acuan.json` untuk muka 1:1:
   - `cara`: 2 dipakai hampir semua; 1 cara lama (jangan dipakai lagi, sampingnya cacat); 3 rambut pirang/cokelat muda di kulit terang.
   - `penuh`: belakang kepala tertutup rambut (tanpa ini: cukur tipis). `panjang`: tinggi ujung rambut panjang (satuan model, mis. 0,69). `lajur`: jumlah helai/gimbal di belakang.
@@ -32,7 +33,8 @@ node bola/galeri-tokoh.cjs dist/bola/resep.json dist/bola/tokoh dist/bola/galeri
 
 ## Status
 - Gerak Ronaldo (24) disetujui user. Muka Messi dinilai mirip; geraknya belum disetujui.
-- Karakter racikan (554 pemain, 46 di antaranya mengikuti gambar user: 24 timnas, 11 Chelsea, 11 Arsenal) dan versi umur: **belum disetujui user**. Ke-46 pemain itu sudah dicek keliling (10 arah). 15 gerak lulus uji di Pratama Arhan (versi mesin lama), Eberechi Eze dan Thom Haye (rambut panjang); pemain lain belum diuji geraknya. Setelah disetujui, simpan GLB ke-46 pemain di repo.
+- **90 pemain dari gambar user** (24 timnas, Arsenal, Chelsea, Spurs, Man Utd, Man City, Liverpool): disetujui user, cacatnya sudah dibetulkan, GLB-nya di `bola/tokoh/pemain/`. Gerak diuji di Haaland, van Dijk, Calafiori, Eze: 60/60 lulus; 86 pemain lain belum diuji geraknya, jadi panggang dan cek dulu sebelum dipakai. Belum dipasang ke episode.
+- Pemain racikan lain (tanpa gambar user) dan versi umur (`@anak`, `@remaja`, `@muda`): **belum disetujui user**.
 - Istilah: "umpan" untuk umpan jauh, silang, lambung, terobosan; bola pendek disebut "oper" (koreksi user).
 
 ## Aturan tetap
