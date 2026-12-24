@@ -5,8 +5,8 @@
     "width": 1920,
     "height": 1080
   },
-  "total_players": 321,
-  "total_sheets": 87,
+  "total_players": 354,
+  "total_sheets": 95,
   "batches": [
     {
       "id": "timnas-indonesia/batch-01",
@@ -781,7 +781,7 @@
         "Serhou Guirassy",
         "Fabio Silva"
       ],
-      "roster_source": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/8/20/These-are-the-jersey-numbers-for-the-2026-27-season.html",
+      "roster_source": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/8/20/These-are-the-jersey-numbers-for-the-2026/27-season.html",
       "views": {
         "front": "liga-jerman/2026-27/borussia-dortmund/depan.png",
         "side": "liga-jerman/2026-27/borussia-dortmund/samping.png",
@@ -825,10 +825,114 @@
         "side": "green",
         "rear": "green"
       }
+    },
+    {
+      "id": "liga-jerman/2026-27/bayern-munich/cadangan-pelatih",
+      "title": "Bayern München — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Vincent Kompany",
+      "roster": [
+        "Vincent Kompany",
+        "Jonas Urbig",
+        "Josip Stanisic",
+        "Minjae Kim",
+        "Hiroki Ito",
+        "Nathaniel Brown",
+        "Sacha Boey",
+        "Tom Bischof",
+        "Ismael Saibari",
+        "Serge Gnabry",
+        "Lennart Karl",
+        "Bara Sapoko Ndiaye"
+      ],
+      "roster_source": "https://fcbayern.com/en/teams/first-team",
+      "views": {
+        "front": "liga-jerman/2026-27/bayern-munich/cadangan-pelatih/depan.png",
+        "side": "liga-jerman/2026-27/bayern-munich/cadangan-pelatih/samping.png",
+        "rear": "liga-jerman/2026-27/bayern-munich/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-jerman/2026-27/borussia-dortmund/cadangan-pelatih",
+      "title": "Borussia Dortmund — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Niko Kovac",
+      "roster": [
+        "Niko Kovac",
+        "Alexander Meyer",
+        "Ramy Bensebaini",
+        "Daniel Svensson",
+        "Filippo Mane",
+        "Luca Reggiani",
+        "Emre Can",
+        "Marcel Sabitzer",
+        "Carney Chukwuemeka",
+        "Konstantinos Karetsas",
+        "Giannis Konstantelias",
+        "Mathis Albert"
+      ],
+      "roster_source": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/8/20/These-are-the-jersey-numbers-for-the-2026/27-season.html",
+      "views": {
+        "front": "liga-jerman/2026-27/borussia-dortmund/cadangan-pelatih/depan.png",
+        "side": "liga-jerman/2026-27/borussia-dortmund/cadangan-pelatih/samping.png",
+        "rear": "liga-jerman/2026-27/borussia-dortmund/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-prancis/2026-27/paris-saint-germain/cadangan-pelatih",
+      "title": "Paris Saint-Germain — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Luis Enrique",
+      "roster": [
+        "Luis Enrique",
+        "Matvey Safonov",
+        "Illia Zabarnyi",
+        "Lucas Beraldo",
+        "Lucas Hernandez",
+        "Lucas Digne",
+        "Warren Zaire-Emery",
+        "Senny Mayulu",
+        "Dro Fernandez",
+        "Maghnes Akliouche",
+        "Ferran Torres",
+        "Mika Godts"
+      ],
+      "roster_source": "https://www.psg.fr/en/mens-football/squad/season/2026-2027",
+      "views": {
+        "front": "liga-prancis/2026-27/paris-saint-germain/cadangan-pelatih/depan.png",
+        "rear": "liga-prancis/2026-27/paris-saint-germain/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "rear": "green"
+      },
+      "missing_views": [
+        "side"
+      ],
+      "status": "partial"
     }
   ],
-  "total_coaches": 12,
-  "total_characters": 333,
+  "total_coaches": 15,
+  "total_characters": 369,
   "roster_sources": [
     "https://www.premierleague.com/en/news/4725682",
     "https://www.premierleague.com/en/managers",
@@ -840,7 +944,7 @@
     "https://www.acmilan.com/en/teams/men-first-team",
     "https://www.juventus.com/en/teams/first-team-men/squad/",
     "https://fcbayern.com/en/teams/first-team",
-    "https://www.bvb.de/de/en/news/news-overview/news.html/2026/8/20/These-are-the-jersey-numbers-for-the-2026-27-season.html",
+    "https://www.bvb.de/de/en/news/news-overview/news.html/2026/8/20/These-are-the-jersey-numbers-for-the-2026/27-season.html",
     "https://www.psg.fr/en/mens-football/squad/season/2026-2027"
   ]
 }
