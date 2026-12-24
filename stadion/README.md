@@ -9,6 +9,7 @@ Satu mesin, banyak resep. Tiap stadion (3 fantasi + semua stadion asli yang dipa
 | `ruang.js` | `YTRuang.rakit(T, resep, letak, opsi)`: semua ruang di dalam gedung utama |
 | `panggung-stadion.js` | `YTPanggungStadion`: langit, matahari, kamera untuk potret dan halaman pratinjau |
 | `lingkungan.js` | `YTLingkungan`: kota di sekeliling stadion sampai 2 km (lihat bagian di bawah) |
+| `tekstur.js` | `YTTekstur`: tekstur semua permukaan dan helai rumput 3D di dekat kamera |
 | `kota/<id>.kota` | data peta 2 km tiap stadion, dibaca `lingkungan.js` |
 | `data/*.json` | resep; arti isiannya di `SKEMA.md`. `khusus.json` = perbaikan tangan per stadion, menimpa hasil riset |
 
@@ -58,6 +59,13 @@ python3 -I tools/peta/padat.py <folder kerja> stadion/kota [id,…]
 python3 -I tools/peta/kompleks.py <folder kerja> stadion/kota stadion/kompleks [id,…]
 ```
 Stadion baru: tambahkan `id lintang bujur` titik tengah lapangannya ke `tools/peta/titik.txt`.
+
+### Tekstur dan rumput (`tekstur.js`)
+Muat `stadion/tekstur.js` sebelum `panggung-stadion.js`; tanpa berkas itu tampilannya polos seperti dulu. 16 tekstur (rumput, beton, aspal, paving, bata, genteng, plester, logam, kayu, kain, karet, daun, pasir, plastik, ubin, kulit kayu) dibuat kode saat pertama dipakai, jadi tidak ada berkas gambar. Bahan dipilih dari nama bagian dan warnanya (`pilih` di `tekstur.js`; tanah dan gedung kota di shader `lingkungan.js`; jalan dan lapangan di `kompleks.js`).
+- Helai rumput 3D tumbuh di rumput sekitar kamera saja (tinggi kamera di bawah 16), bergoyang, dan mengambil warna serta tinggi dari tanah di bawahnya. `panggung.gambar(detik)` menggerakkannya; tanpa `detik` rumputnya diam.
+- Pilihan panggung: `{ helai: 1 }` kepadatan helai (0 = tanpa helai, ±1 juta segitiga pada 1; coba 0,35 di HP), `{ polos: true }` tanpa tekstur stadion dan helai.
+- Di luar panggung: `YTTekstur.pasang(T, kini)` setelah stadion lengkap, lalu `R = YTTekstur.rumput(T, renderer, kini, { helai })`, `R.perbarui(kamera, detik)` tiap gambar, `R.buang()`.
+- Semua tekstur perkiraan, bukan dari foto stadionnya. Tokoh, orang, dan mobil tidak diberi tekstur. `POLOS=1` pada alat potret = tanpa tekstur, untuk membandingkan. Contoh: `pratinjau-tekstur.jpg`.
 
 ### Kompleks olahraga dan jalan di dekat stadion (`kompleks.js`)
 Stadion kecil bertribun undak, arena beratap, lapangan per olahraga (garis, gawang, net, ring, pagar jaring), kolam renang, jalan dengan kerb, trotoar, marka dan zebra (dalam ±386 satuan), gerbang, palang, pos jaga, lampu taman, bangku, gerobak, sepeda motor (Asia Tenggara).
