@@ -3,19 +3,31 @@ import numpy as np
 from scipy import ndimage as nd
 from scipy.spatial import cKDTree
 sm=lambda a,b_,x:(lambda t:t*t*(3-2*t))(np.clip((np.asarray(x,float)-a)/(b_-a),0,1))
-gs=nd.gaussian_filter
+gs=nd.gaussian_filter;LENGKUNG=.017
 def polos(C,kulit,rambut,rata,boleh=1.,lembut=None):                       # C = gambar; kulit = warna kulit di gambar itu; rata = warna kulit tokoh; boleh = tempat bulu boleh ada; lembut = tempat cukuran (dibaurkan)
     lk=kulit.mean();dh=1-min(rambut.mean(),lk*.8)/lk;f=lambda A,s_,k=1.:sm(k*max(.09,.225*dh),(k+1)/2*max(.28,.58*dh),1-gs(A.mean(2),s_)/lk)*boleh
     b=f(C,1.)[...,None];O=rata*(1-b)+C*b
     if lembut is not None: H=np.stack([gs(C[...,i],7) for i in range(3)],-1);b=gs(f(H,3,.6),9)[...,None];O=O*(1-lembut[...,None])+(rata*(1-b)+H*b)*lembut[...,None]
     return O
+def bintik(B,A,K):                                                        # bintik di pipi dan hidung (hanya pemain ber-`bintik` di acuan.json): dibawa apa adanya di atas kulit yang sudah halus
+    H,W=K.shape;Y,X=np.mgrid[0:H,0:W];a=np.stack([gs(A[...,i],1.2) for i in range(3)],-1);r=a/(np.stack([gs(A[...,i],13) for i in range(3)],-1)+1);d=1-r.mean(2);ok=nd.binary_erosion(K,iterations=20)&(Y>545)&(Y<692)&(np.abs(X-400)<215)&~((np.abs(X-400)<88)&(Y>628))
+    for cx in(293,507): ok&=np.hypot(X-cx,Y-520)>84
+    l,n=nd.label((d>.016)&ok);u=np.bincount(l.ravel(),minlength=n+1);u[0]=0;m=gs(nd.binary_dilation((u[l]>14)&(u[l]<460),iterations=2).astype(float),1.2)[...,None];return B*(1-m+m*np.minimum(r,1)**1.5)
+_LP={}
+def lipatan(P,k,F):                                                       # lipatan jala bawaan pahatan Ronaldo di pipi dekat mulut: titiknya (sudah digabung) dan segitiga di daerah itu
+    if not _LP:
+        c=P[F].mean(1);n=np.cross(P[F][:,1]-P[F][:,0],P[F][:,2]-P[F][:,0]);r=np.flatnonzero((c[:,1]>.720)&(c[:,1]<.752)&(c[:,2]>.085)&(np.abs(c[:,0])<.055));d,i=cKDTree(c[r]).query(c[r],k=50);m=(n[r][i]*(d<.02)[...,None]).sum(1);m/=np.linalg.norm(m,axis=1)[:,None];nn=n[r]/(np.linalg.norm(n[r],axis=1)[:,None]+1e-15)
+        b=np.unique(k[F[r[(nn*m).sum(1)<.55]]]);_LP['v']=np.isin(k,b);_LP['t']=r
+    return _LP['v'],_LP['t']
+def ratakanLipatan(w0,P,k,F):                                             # titik lipatan diletakkan di permukaan mulus dari titik di sekelilingnya
+    v,_=lipatan(P,k,F);dk=(P[:,1]>.67)&(P[:,1]<.775)&(P[:,2]>.045)&(np.abs(P[:,0])<.10)&~v;Q=w0[dk];o=w0.copy();i=np.flatnonzero(v);d,j=cKDTree(Q[:,:2]).query(w0[i][:,:2],k=60);q=Q[j]-w0[i][:,None];h=.009;W=np.exp(-(d/h)**2)+1e-6;x,y=q[...,0]/h,q[...,1]/h;B=np.stack([np.ones_like(x),x,y,x*x,x*y,y*y],2);M=np.einsum('nki,nkj,nk->nij',B,B,W)+np.eye(6)*1e-4;r=np.einsum('nki,nk,nk->ni',B,q[...,2],W);o[i,2]+=np.linalg.solve(M,r[...,None])[:,0,0];return o
 def tanpaBrewok(C,kulit,mulai):                                             # pemain tanpa brewok: di muka bawah hanya tahi lalat/bintik kecil yang boleh ada
     Y=np.arange(C.shape[0])[:,None];l,n=nd.label((gs(C.mean(2),1)<.88*kulit.mean())&(Y>mulai));a=np.bincount(l.ravel(),minlength=n+1);a[0]=0;return 1-gs(nd.binary_dilation(a[l]>420,iterations=5).astype(float),2)*(Y>mulai)
 def profil(w0,s,P,kiri=.0):                                               # muka dari samping (dahi, pangkal hidung, hidung, bibir, dagu) mengikuti siluet gambar samping; dari depan tidak berubah
     SK=.0004;YM=.8136;y=w0[:,1];ax=np.abs(w0[:,0]);dc=YM-(s.ac.dagu-520)*SK;yy=np.arange(dc+.006,.866,.003);K=s.K0;zt=np.array([(520-np.argmax(K[int(520-(v-YM)/SK)]))*SK for v in yy]);kp=(P[:,1]>.655)&(np.abs(P[:,0])<.2)&(w0[:,2]>.03);t=kp&(ax<.016)
     zc=np.array([w0[t&(np.abs(y-v)<.004),2].max() if (t&(np.abs(y-v)<.004)).any() else np.nan for v in yy]);o=~np.isnan(zc);zc=np.interp(yy,yy[o],zc[o]);d=nd.gaussian_filter1d(np.clip(zt-zc,-.016,.016),1.2);tp=sm(yy[0]-.001,yy[0]+.012,yy)*(1-sm(.848,.866,yy));d=d*tp
     lb=nd.gaussian_filter1d(d,9);hd=np.exp(-((yy-.772)/.040)**4);sp=(d-lb)*np.maximum(hd,.35);f=lambda a:np.interp(y,yy,a,left=0,right=0)
-    o=w0.copy();o[:,2]+=(f(lb)*(1-sm(.045,.098,ax))+f(sp)*(1-sm(.014,.040,ax)))*kp*sm(.03,.06,w0[:,2]);return o
+    o=w0.copy();o[:,2]+=(f(lb)*(1-sm(.045,.098,ax))+f(sp)*(1-sm(.014,.040,ax)))*kp*sm(.03,.06,w0[:,2]);k=(P[:,1]>.655)&(np.abs(P[:,0])<.2);o[:,2]-=LENGKUNG*sm(.028,.088,ax)*sm(.695,.735,y)*(1-sm(.858,.888,y))*sm(.0,.045,w0[:,2])*k;return o          # pipi dan pelipis melengkung ke belakang: mata terlihat utuh dari samping
 def bukanBayangan(C,kulit,rambut=None):                                               # bayangan kulit lebih pekat warnanya daripada bulu: 0 di bayangan, 1 di bulu
     q=lambda a:(a[...,0]-a[...,2])/(a[...,0]+1)
     if rambut is not None and q(rambut)-q(kulit)>.08: return np.ones(C.shape[:2])          # bulu cokelat/merah sepekat bayangan: tidak bisa dibedakan dari warnanya
