@@ -13,17 +13,24 @@ pip install numpy scipy pillow scikit-image
 node bola/alat/resep.cjs dist/bola/resep.json
 python3 bola/alat/pahat/racik.py dist/bola/resep.json dist/bola/tokoh IDN-jay-idzes ARG-lionel-messi@anak      # atau: semua
 node bola/lembar-tokoh.cjs dist/bola/cek.jpg muka dist/bola/tokoh/IDN-jay-idzes.glb                              # muka | badan | tim
+node bola/putar360.cjs dist/bola/putar.jpg dist/bola/tokoh/IDN-jay-idzes.glb                                     # WAJIB: 8 arah + atas
 node bola/galeri-tokoh.cjs dist/bola/resep.json dist/bola/tokoh dist/bola/galeri/index.html
 ```
 - Umur: `@anak` (±9 th), `@remaja` (±15), `@muda` (±20), tanpa akhiran = sekarang. Tinggi badan ada di `extras.tokoh.skala` dalam GLB; adegan yang memasangnya. Rambut masa muda yang berbeda dari sekarang: tabel `DULU` di `racik.py` (perkiraan).
 - Data ciri tiap pemain: `bola/pemain.js`. Muka yang disesuaikan dengan gambar kiriman user: `bola/alat/acuan.json` (menimpa data ciri). Gambar acuannya sendiri tidak disimpan di repo.
-- **Muka 1:1 dari gambar user** (24 pemain timnas): `python3 bola/alat/pahat/ambil-acuan.py lembar.webp bola/alat/acuan id1 … id12` memotong lembar 2 × 6 muka menjadi satu PNG per pemain (folder `bola/alat/acuan/` tidak di-commit). Kalau PNG pemain ada, `racik.py` otomatis memakai `acuan.py`: kontur kepala, rambut, alis, mulut, dan warna muka diambil dari gambar itu. Kalau tidak ada, pemain dibuat dari resep biasa dan **hasilnya kurang mirip**, jadi minta gambarnya lagi ke user. Baru berlaku untuk umur sekarang.
+- **Muka 1:1 dari gambar user** (24 pemain timnas, 11 Chelsea, 11 Arsenal): `python3 bola/alat/pahat/ambil-acuan.py lembar.webp bola/alat/acuan id1 … id12` memotong lembar 2 × 6 muka menjadi satu PNG per pemain (folder `bola/alat/acuan/` tidak di-commit). Kalau PNG pemain ada, `racik.py` otomatis memakai `acuan.py`: kontur kepala, rambut, alis, mulut, dan warna muka diambil dari gambar itu. Kalau tidak ada, pemain dibuat dari resep biasa dan **hasilnya kurang mirip**, jadi minta gambarnya lagi ke user. Baru berlaku untuk umur sekarang.
+- Pilihan per pemain di `bola/alat/acuan.json` untuk muka 1:1:
+  - `cara`: 2 dipakai hampir semua; 1 cara lama (jangan dipakai lagi, sampingnya cacat); 3 rambut pirang/cokelat muda di kulit terang.
+  - `penuh`: belakang kepala tertutup rambut (tanpa ini: cukur tipis). `panjang`: tinggi ujung rambut panjang (satuan model, mis. 0,69). `lajur`: jumlah helai/gimbal di belakang.
+  - `aksen`: rambut boleh berwarna campur (pirang, cincin). `alisLepas`: rambut menyentuh ujung alis. `belakangKuping`: gimbal jatuh di belakang kuping.
+  - `nama` + `dasar`: pemain yang belum ada di `bola/pemain.js`; badannya disalin dari pemain `dasar` (tim yang sama).
+- Gambar hanya memperlihatkan depan. Samping dan belakang kepala adalah perkiraan, jadi **selalu cek keliling dengan `bola/putar360.cjs`** sebelum menunjukkan hasil ke user. Cacat yang pernah lolos karena hanya dilihat dari depan: garis sambungan di samping, gumpalan rambut di atas kuping, belakang seperti topi, warna kulit gelap di atas kuping.
 - Semua tokoh memakai rangka dan badan yang sama dengan `bola/tokoh/ronaldo.glb`, jadi gerak yang sudah ada langsung cocok. 15 gerak sudah diuji di badan anak (Messi) dan lolos gerbang `bola/alat/panggang.cjs`.
 - `bola/tokoh/ronaldo.glb` dan `messi.glb` adalah pahatan khusus dan tetap dipakai sebagai versi utama kedua pemain itu.
 
 ## Status
 - Gerak Ronaldo (24) disetujui user. Muka Messi dinilai mirip; geraknya belum disetujui.
-- Karakter racikan (550 pemain, 24 di antaranya mengikuti gambar user) dan versi umur: **belum disetujui user**. Muka 1:1 timnas: 15 gerak lulus uji di Pratama Arhan. Setelah disetujui, simpan GLB ke-24 pemain di repo.
+- Karakter racikan (554 pemain, 46 di antaranya mengikuti gambar user: 24 timnas, 11 Chelsea, 11 Arsenal) dan versi umur: **belum disetujui user**. Ke-46 pemain itu sudah dicek keliling (10 arah). 15 gerak lulus uji di Pratama Arhan (versi mesin lama), Eberechi Eze dan Thom Haye (rambut panjang); pemain lain belum diuji geraknya. Setelah disetujui, simpan GLB ke-46 pemain di repo.
 - Istilah: "umpan" untuk umpan jauh, silang, lambung, terobosan; bola pendek disebut "oper" (koreksi user).
 
 ## Aturan tetap
