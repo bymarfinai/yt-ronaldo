@@ -1,4 +1,4 @@
-// Cek ruang dalam tidak dipotong bagian stadion: node stadion/cek-ruang.cjs [bagian/jumlah]   (jalankan 3 bagian bersamaan: 1/3, 2/3, 3/3)
+// Cek ruang dalam tidak dipotong bagian stadion: node stadion/cek-potong.cjs [bagian/jumlah]   (jalankan 3 bagian bersamaan: 1/3, 2/3, 3/3)
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), A = path.join(__dirname, '..') + '/', baca = f => fs.readFileSync(A + f, 'utf8'), [a, n] = (process.argv[2] || '1/1').split('/').map(Number);
 const semua = ['fantasi', 'klub', 'timnas'].flatMap(f => JSON.parse(baca('stadion/data/' + f + '.json'))).filter((x, i) => i % n === a - 1), kh = JSON.parse(baca('stadion/data/khusus.json'));
 (async () => { const br = await chromium.launch(), p = await br.newPage(); p.on('pageerror', e => console.log('GALAT', e.message)); for (const f of ['engine/three.iife.min.js', 'engine/three-gltf.iife.min.js', 'bola/bola.js', 'stadion/rangka.js', 'stadion/stadion.js', 'stadion/ruang.js']) await p.addScriptTag({ content: baca(f) });

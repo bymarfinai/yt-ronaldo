@@ -13,7 +13,7 @@ Satu mesin, banyak resep. Tiap stadion (3 fantasi + semua stadion asli yang dipa
 ## Alat
 ```
 KOLOM=3 node stadion/potret-stadion.cjs dist/stadion/cek.jpg gelora-bung-karno,anfield luar,udara,tribun,lapangan,gawang,mulut 420
-for i in 1 2 3; do node stadion/cek-ruang.cjs $i/3 & done; wait         # WAJIB setelah mengubah stadion.js atau ruang.js: tidak ada bagian stadion yang memotong ruang dalam
+for i in 1 2 3; do node stadion/cek-potong.cjs $i/3 & done; wait         # WAJIB setelah mengubah stadion.js atau ruang.js: tidak ada bagian stadion yang memotong ruang dalam
 node stadion/pratinjau-stadion.cjs dist/stadion/pratinjau.html      # halaman putar untuk user
 ```
 Semua stadion (dibagi 24 per lembar, 3 proses bersamaan) selesai ±1,5 menit. Contoh hasil: `pratinjau.jpg` (luar) dan `pratinjau-ruang.jpg` (dalam). Pandangan ruang memakai kunci dari `ruang.js`: terowongan, lorong, ganti, tamu, medis, pers, lobi, lounge, serambi, dan seterusnya.
