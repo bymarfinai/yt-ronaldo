@@ -53,6 +53,18 @@ python3 bola/alat/pahat/racik-messi.py bola/tokoh/ronaldo.glb bola/tokoh/messi.g
 - Pemain kidal: `KIDAL=oper,tendangan,… node bola/alat/panggang.cjs …` (`alat/kidal.js`).
 - Gerak tetap wajib dipanggang ulang per tokoh supaya gerbang mutunya jalan dengan bentuk kepala yang baru.
 
+### 90 pemain dari gambar user (depan, belakang, samping)
+
+Muka 90 pemain (2 lembar timnas Indonesia, Chelsea, Arsenal, Spurs, MU, City, Liverpool) dibentuk dari tiga gambar kiriman user. Gambarnya sendiri tidak disimpan di repo (`bola/alat/acuan/` tidak di-commit); hasil GLB-nya masih di `dist/` menunggu persetujuan user.
+
+1. Potong lembar: `ambil-acuan.py` (depan), `ambil-belakang.py`, `ambil-samping.py`.
+2. `node bola/alat/resep.cjs dist/bola/resep.json`, wajib diulang setiap `acuan.json` berubah.
+3. `python3 bola/alat/pahat/racik.py dist/bola/resep.json <folder keluar> <id …>` (±45 detik per tokoh, 4 berjalan bersamaan).
+
+- `samping.py`: rambut dari gabungan tiga gambar, profil batok, tengkuk, rahang, dan cat samping. Garis cukur yang salah terbaca diberi `"belakang": {"batas": [[x, y], …]}` di `acuan.json`.
+- `mulus.py`: kulit **satu warna dan halus seperti Ronaldo** (permintaan user 24 Des 2026); dari gambar hanya brewok, cukuran, dan tahi lalat yang diambil. `profil()` menyamakan hidung, bibir, dagu, dan dahi dengan siluet samping tanpa mengubah tampak depan.
+- Batas yang diketahui: mata tampak lebih tipis dari samping daripada di gambar (gambarnya sedikit serong), ikal dan kepang tidak setajam gambar, rambut panjang dipendekkan supaya tidak menembus bahu.
+
 ## Gerak bola
 
 Umpan, tangkap, dan selamatkan memakai preset Tripo `football_*`; tendangan dan selebrasi dikarang sendiri, disambung dari preset `run`. Bola punya jalur sendiri, lalu kaki dan tangan yang dicocokkan ke bola. Tanpa kredit Tripo.

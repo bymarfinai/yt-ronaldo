@@ -10,7 +10,7 @@ sm=lambda a,b_,x:(lambda t:t*t*(3-2*t))(np.clip((np.asarray(x,float)-a)/(b_-a),0
 gs=nd.gaussian_filter
 RUANG=np.array([[.45,.70,.5],[.45,-1.4,.5],[.45,.70,-1.]])
 def bersihHijau(A,K):                                                     # pantulan layar hijau di tepi rambut terang diredam
-    m=(nd.distance_transform_edt(K)<26)&(A.max(2)-A.min(2)>45);A=A.copy();A[...,1]=np.where(m,np.minimum(A[...,1],A[...,0]*.80),A[...,1]);return A
+    dl=nd.distance_transform_edt(K);m=(dl<26)&(A.max(2)-A.min(2)>45);at=(dl>40)&(np.arange(len(K))[:,None]<np.where(K.any(1))[0][0]+230);q=np.percentile(A[at][:,1]/(A[at][:,0]+1),90) if at.sum()>500 else .8;A=A.copy();A[...,1]=np.where(m,np.minimum(A[...,1],A[...,0]*np.clip(q,.80,.89)),A[...,1]);return A
 def _gumpal(m,kena):                                                      # hanya gumpal yang menyentuh 'kena'
     l,n=nd.label(m);k=np.unique(l[kena&m]);return np.isin(l,k[k>0])
 class Belakang:
@@ -47,6 +47,7 @@ class Belakang:
         if panjang: k=np.pad(s.R,40);s.dR=((nd.distance_transform_edt(k)-nd.distance_transform_edt(~k))*SK)[40:-40,40:-40]
         s.hr=gs((dk/(dr+dk+1e-6)),2);s.C=s.A[s.i[0],s.i[1]];s.atas=(dl&s.v&(Y<330));e=gs(nd.distance_transform_edt(s.K)-nd.distance_transform_edt(~s.K),8);gy,gx=np.gradient(e);l=np.hypot(gx,gy)+1e-6;s.g=(gy/l,gx/l,nd.distance_transform_edt(s.K)-nd.distance_transform_edt(~s.K))
     def warnaKulit(s,q):                                                  # untuk batok: kuncir yang menutupi leher tidak ikut tercetak
+        if getattr(s,'Cm',None) is not None: return s.warna(q,s.Cm)          # sudah dibuat satu warna
         w=s.warna(q,getattr(s,'Ck',None))
         if getattr(s,'bawah',None) is None or s.botak: return w
         t=s.ambil(gs(s.bawah.astype(float),10),q)[:,None];return w*(1-t)+s.kulit*t
