@@ -1,7 +1,7 @@
 # Belakang kepala dari gambar kiriman user (bola/alat/acuan/<id>.belakang.png dari ambil-belakang.py). Dipakai acuan.py dan racik.py.
 # Yang dibaca: siluet tanpa telinga, daerah rambut tebal (V), cukur tipis (hanya warna), tinggi helai (dari terang gelapnya), dan warnanya.
 # Letaknya sejajar gambar depan: 1 px = 0,0004 satuan model, tengah mata (400,520); kolom kanan = kiri tokoh, sama dengan gambar depan.
-import numpy as np
+import os,numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 from scipy.cluster.vq import kmeans2
@@ -16,7 +16,12 @@ def _gumpal(m,kena):                                                      # hany
 class Belakang:
     def __init__(s,f,panjang=None,ambang=.45,botak=False,tonjol=(),beda=34,batas=None):
         a=np.asarray(Image.open(f)).astype(float);s.A=bersihHijau(a[...,:3],a[...,3]>127);K=nd.binary_opening(a[...,3]>127,iterations=2);H,W=K.shape;s.H,s.W=H,W;Y,X=np.mgrid[0:H,0:W];s.K0=K;L=s.A.mean(2);s.panjang=panjang;s.tonjol=tonjol;s.botak=botak
-        F=s.A@RUANG;bw=np.where(K[:,360:440].all(1))[0][-1];leher=K&(Y>bw-(58 if panjang else 120))&(Y<bw-18)&(np.abs(X-400)<90);np.random.seed(1);ck=kmeans2(F[leher],3,minit='++',seed=1)[0];s.kulit=np.median(s.A[leher],0)
+        F=s.A@RUANG;bw=np.where(K[:,360:440].all(1))[0][-1];leher=K&(Y>bw-(58 if panjang else 120))&(Y<bw-18)&(np.abs(X-400)<90);s.kulit=np.median(s.A[leher],0);np.random.seed(1);fd=f.replace('.belakang.png','.png');sk=leher
+        d_=None
+        if panjang and os.path.exists(fd):                                # leher tertutup rambut: warna kulit diambil dari pipi gambar depan
+            d_=np.asarray(Image.open(fd)).astype(float)[570:610,300:500,:3].reshape(-1,3);m_=np.median(d_,0)
+            if s.kulit.mean()<.62*m_.mean(): s.kulit=m_*.94;sk=K&(np.linalg.norm(s.A/(L[...,None]+1)-m_/(m_.mean()+1),axis=-1)<.16)&(L>.55*m_.mean())&(Y>bw-60)&(np.abs(X-400)<160);leher=sk;print('  leher tertutup rambut, kulit dari muka',f.split('/')[-1],int(sk.sum()))
+        ck=kmeans2(F[leher] if leher.sum()>300 or d_ is None else (d_*.94)@RUANG,3,minit='++',seed=1)[0]
         ku=(np.min([np.linalg.norm((F-c)*[.8,1,1],axis=-1) for c in ck],0)<beda)&K;kn=s.A*(s.kulit.mean()/(L[...,None]+1));ku|=(np.linalg.norm(kn-s.kulit,axis=-1)<(26 if panjang else 0))&(L>.40*s.kulit.mean())&K;lr=_gumpal(nd.binary_opening(ku,iterations=2),leher)       # kulit leher
         # telinga dibuang: garis dari atas telinga ke rahang; di rambut panjang hanya yang berwarna kulit
         s.w=np.zeros((2,H));s.telinga=[];y_=np.arange(H)

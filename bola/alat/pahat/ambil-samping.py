@@ -8,7 +8,7 @@ from scipy.interpolate import PchipInterpolator as Pc
 SINI=os.path.dirname(os.path.abspath(__file__));SK=.0004
 A=np.asarray(Image.open(sys.argv[1]).convert('RGB')).astype(float);D=sys.argv[2];ID=sys.argv[3:];H,W=A.shape[:2]
 latar=A[...,1]>np.maximum(A[...,0],A[...,2])*1.12+14;tepi=nd.binary_dilation(latar,iterations=2);i=nd.distance_transform_edt(tepi,return_distances=False,return_indices=True);A=np.where((latar|(tepi&(A[...,1]>A[...,0])))[...,None],A[i[0],i[1]],A)
-lb,n=nd.label(nd.binary_opening(~latar,iterations=1));lu=np.bincount(lb.ravel());bs=[k for k in range(1,n+1) if lu[k]>H*W*.012];ob=nd.find_objects(lb);bs.sort(key=lambda k:((ob[k-1][0].start+ob[k-1][0].stop)/2>H/2,ob[k-1][1].start));print(len(bs),'kepala');assert len(bs)==len(ID)
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from kepalaLembar import kepala;lb,bs,ob=kepala(latar,len(ID))
 def mata(a,m):                                                            # tengah bola mata: gumpal putih di paruh atas-kiri, digabung pupilnya
     h,w=m.shape;p=(a.min(2)>205)&(a.max(2)-a.min(2)<28)&m;p[:int(h*.38)]=0;p[int(h*.66):]=0;p[:,int(w*.42):]=0;l,n=nd.label(p);u=np.bincount(l.ravel());u[0]=0;o=[]
     for k in np.argsort(u)[::-1][:2]:
@@ -28,11 +28,16 @@ for k,j in zip(ID,bs):
     tl=np.load(TL) if os.path.exists(TL) else None;px,py=mx+.332*(dy-ty),my+.09*(dy-ty)
     if tl is None: r=(int(py-46),int(px-38));np.save(TL,g[r[0]:r[0]+92,r[1]:r[1]+76]);tl=np.load(TL)
     b=(-9,)
-    for yy in range(int(py-66),int(py-26)):
-        for xx in range(int(px-62),int(px-14)):
-            q=g[yy:yy+92,xx:xx+76]
-            if q.shape!=tl.shape: continue
-            c=(q*tl).sum()/np.sqrt((q*q).sum()*(tl*tl).sum());b=max(b,(c,yy+46,xx+38))
+    def cari(z):                                                          # kepala di lembar beda-beda besarnya: pola telinga diperbesar z kali
+        t_=tl if z==1 else nd.zoom(tl,z,order=1);hh,ww=t_.shape;d_=int(max(0,z-1)*40)+(0 if z==1 else 12);o=(-9,)
+        for yy in range(int(py-20-hh//2-d_),int(py+20-hh//2+d_)):
+            for xx in range(int(px-24-ww//2),int(px+24-ww//2+d_)):
+                q=g[max(yy,0):yy+hh,xx:xx+ww]
+                if q.shape!=t_.shape: continue
+                o=max(o,((q*t_).sum()/np.sqrt((q*q).sum()*(t_*t_).sum()),yy+hh//2,xx+ww//2))
+        return o
+    b=cari(1)
+    if b[0]<.6: b=max([b]+[cari(z) for z in(.88,.94,1.06,1.13,1.2)])
     ex,ey=(b[2],b[1]) if b[0]>.45 else (px,py)
     r=int(my-.115*(dy-ty));dh=np.where(m[r])[0][0];bl=[np.where(m[v])[0][-1] for v in range(int(my-.08*(dy-ty)),int(my+.02*(dy-ty)))]
     print('%-26s mata %.0f,%.0f dagu %.0f puncak %d s_atas %.2f | telinga %.2f (%.0f,%.0f) dahi %d belakang %.0f | F0 %d'%(k,my,mx,dy,ty,s1,b[0],ey,ex,dh,np.median(bl),F0))

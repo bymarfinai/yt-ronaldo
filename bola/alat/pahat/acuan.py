@@ -23,7 +23,8 @@ class Acuan:
             s.R[:330]|=nd.binary_fill_holes(s.R)[:330];t0=np.where(s.R.any(0),np.argmax(s.R,0),0);s.R|=s.K&(Y<t0[None])&(Y<330)                    # semua di atas garis rambut = rambut
             if cara==3: c_=nd.binary_closing(np.pad(s.R[:330],20),iterations=16)[20:-20,20:-20];s.R[:300]|=(nd.binary_fill_holes(c_)&s.K[:330]&(Y[:330]<t0[None]+150))[:300]&(Y[:300]<230)
             if alisLepas: s.R&=~(al&(np.abs(X-400)<214))                                                # rambut menyentuh ujung alis
-            if panjang: s.R|=g0&(Y>560)&(np.abs(X-400)>165)
+            if panjang:
+                bw_=bl is not None and gel[680:860,300:500].mean()>.22;s.R|=g0&(Y>560)&(np.abs(X-400)>np.where(bw_&(Y<870),222,165))          # berjambang tebal: tepi brewok bukan rambut
         s.botak=not s.R.any()
         if s.botak: s.R=np.zeros_like(s.K)
         s.rambut=s.kulit if s.botak else np.median(s.A[s.R],0) if cara==1 else np.percentile(s.A[s.R],42,axis=0)
@@ -147,6 +148,8 @@ class Acuan:
         return c
     def bakar(s,v0,p,F,n):                                                # peta rambut: 5 bidang (belakang, depan, dua sisi, atas) dalam satu petak n × n. Mengembalikan petak, letak titik, dan segitiga baru
         e=(v0[F].mean(1)-[0,.845,-.015])/[.127,.122,.127];a=np.abs(e)*[1.,1.,1.12];a[:,1]*=(e[:,1]>0);k=a.argmax(1);lab=np.where(k==2,np.where(e[:,2]<0,0,1),np.where(k==0,np.where(e[:,0]>0,2,3),4))
+        if s.sp is not None and s.panjang:                                 # rambut panjang: permukaan yang menghadap depan tidak dipanggang dari samping (helainya melar jadi garis)
+            nf=np.cross(v0[F[:,1]]-v0[F[:,0]],v0[F[:,2]]-v0[F[:,0]]);nf/=np.linalg.norm(nf,axis=1)[:,None]+1e-12;nf*=np.sign((nf*e).sum()) or 1;sk_=np.stack([-nf[:,2],nf[:,2],nf[:,0],-nf[:,0],nf[:,1]],1);lab=np.where(sk_[np.arange(len(F)),lab]<.45,sk_.argmax(1),lab)
         s_=n/1024*1024/.76;pj={0:(0,1,(.200,1.055),(.008,.012)),2:(2,1,(.175,1.055),(.413,.012)),3:(2,1,(.175,1.055),(.583,.012)),1:(0,1,(.200,1.055),(.008,.425)),4:(0,2,(.200,.140),(.413,.425))}
         T=np.zeros((n,n,3));ada=np.zeros((n,n));V=[];FF=[];UV=[];asal=[];m=7;bs=np.array([[i/m,j/m,(m-i-j)/m] for i in range(m+1) for j in range(m+1-i)]);dasar=0
         for l,(ax,ay,(ox,oy),(lx,ly)) in pj.items():

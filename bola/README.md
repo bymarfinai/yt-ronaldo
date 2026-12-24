@@ -65,8 +65,23 @@ Muka 90 pemain (2 lembar timnas Indonesia, Chelsea, Arsenal, Spurs, MU, City, Li
 
 - `samping.py`: rambut dari gabungan tiga gambar, profil batok, tengkuk, rahang, dan cat samping. Garis cukur yang salah terbaca diberi `"belakang": {"batas": [[x, y], …]}` di `acuan.json`.
 - `mulus.py`: kulit **satu warna dan halus seperti Ronaldo** (permintaan user 24 Des 2026); dari gambar hanya brewok, cukuran, dan tahi lalat yang diambil. `profil()` menyamakan hidung, bibir, dagu, dan dahi dengan siluet samping tanpa mengubah tampak depan.
-- Pilihan tambahan di `acuan.json`: `bintik` (bintik muka), `anting` (warna cincin di kedua kuping).
+- Pilihan tambahan di `acuan.json`: `bintik` (bintik muka), `anting` (warna cincin di kedua kuping), `antingBentuk` (`mutiara` = bola kecil).
+- `kepalaLembar.py`: mencari tiap kepala di lembar layar hijau, juga kalau dua kepala bersentuhan. Rambut yang lebih lebar dari bidang gambar dirapatkan di luar telinga (`rapat`), supaya siluetnya utuh.
+- Rambut panjang: tinggi ujungnya (`panjang`) diukur dari gambar belakang, dipendekkan kalau menyentuh bahu.
 - Batas yang diketahui: mata tampak lebih tipis dari samping daripada di gambar (gambarnya sedikit serong), ikal dan kepang tidak setajam gambar, rambut panjang dipendekkan supaya tidak menembus bahu.
+
+### Kepala baru dari `desain-kepala/`
+
+`desain-kepala/index.json` memuat 264 karakter dalam 23 lembar (tiap lembar: depan, samping, belakang). 90 sudah jadi (8 lembar lama), 174 sisanya (15 lembar: Real Madrid, Barcelona, Atletico Madrid, Inter, Milan, Juventus, serta cadangan dan pelatih) sedang dibuat dan **belum disetujui user**; jangan dipakai dan jangan di-commit GLB-nya sebelum disetujui. Id pelatih berawalan `PEL-`.
+
+Yang modular dan yang tidak:
+
+| Bagian | Dibuat terpisah per orang | Bisa ditukar sesudah jadi |
+|---|---|---|
+| Bentuk muka, rambut, brewok, telinga, anting, kulit | ya, dari 3 gambar | tidak, menyatu dalam satu jala |
+| Baju, celana, kaus kaki | ya (warna dan pola di resep) | lewat racik ulang |
+| Mata, alis, mulut (17 ekspresi) | mesin bersama, disetel per muka | ya, bergerak sendiri |
+| Badan, rangka, gerak | bersama untuk semua | ya, satu gerak untuk semua pemain |
 
 ## Gerak bola
 

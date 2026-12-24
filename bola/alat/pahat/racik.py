@@ -342,10 +342,11 @@ def ikutAcuan(ac,P2,n1,T,r):
 def selesaiAcuan(ac,P2,T,M_,R_,penuh,bagian):
     bl=ac.bl
     if ac.sp and ac.adaBrewok:                                                                 # gambar depan: di bawah garis dagu sewarna brewok, bukan warna leher
-        Hm,Wm=ac.muka.shape[:2];Ym,Xm=np.mgrid[0:Hm,0:Wm];L_=nd.gaussian_filter(ac.A.mean(2),2);gm=np.roll(L_,-4,0)-np.roll(L_,4,0);tm=ac.dagu-20-130*(np.abs(Xm-400)/200)**2;pt_=nd.binary_dilation((ac.A.min(2)>165)&(np.ptp(ac.A,axis=2)<45)|~ac.K,iterations=9);gm=np.where((np.abs(Ym-tm)<28+14*(np.abs(Xm-400)/200))&~pt_,gm,-99);bm=gm.argmax(0).astype(float);cm=np.arange(240,561)
+        Hm,Wm=ac.muka.shape[:2];Ym,Xm=np.mgrid[0:Hm,0:Wm];L_=nd.gaussian_filter(ac.A.mean(2),2);gm=np.roll(L_,-4,0)-np.roll(L_,4,0);tm=ac.dagu-20-130*(np.abs(Xm-400)/200)**2;pt_=nd.binary_dilation((ac.A.min(2)>165)&(np.ptp(ac.A,axis=2)<45)|~ac.K,iterations=9);gm=np.where((np.abs(Ym-tm)<28+14*(np.abs(Xm-400)/200))&~pt_,gm,-99);bm=gm.argmax(0).astype(float);cm=np.arange(240,561);sh_=gm[:,cm].max(0)>-99;bm[cm]=np.interp(cm,cm[sh_],nd.median_filter(bm[cm][sh_],9)) if sh_.any() else ac.dagu          # kolom di luar rahang ikut garis dagu terdekat
         bm=np.interp(np.arange(Wm),cm,nd.gaussian_filter1d(nd.median_filter(bm[cm],41),8));kd_=0 if ac.sp.lebat else 7
         if ac.sp.wBrewok is not None: m_=(Ym>bm[None]-15)&(Ym<bm[None]-4)&(np.abs(Xm-400)<80);ac.sp.wBrewok=.65*ac.sp.wBrewok+.35*np.median(ac.A[m_],0)
-        km=(sm(-10+kd_,-2+kd_,Ym-bm[None])*(1-sm(160,195,np.abs(Xm-400))))[...,None];ac.muka=ac.muka*(1-km)+(ac.sp.wBrewok if ac.sp.wBrewok is not None else ac.rata)*km
+        lb_=np.where(ac.K[int(ac.dagu)-110])[0];lb_=min(160,.5*(lb_[-1]-lb_[0])-45) if ac.sp.lebat and len(lb_) else 160          # brewok tipis: warna rata tidak naik ke sisi rahang
+        km=(sm(-10+kd_,-2+kd_,Ym-bm[None])*(1-sm(lb_,lb_+35,np.abs(Xm-400))))[...,None];ac.muka=ac.muka*(1-km)+(ac.sp.wBrewok if ac.sp.wBrewok is not None else ac.rata)*km
     if ac.sp and ac.adaBrewok:                                                                 # bekas mulut (digambar terpisah) dibersihkan dari sisa kumis yang melebur
         Hm,Wm=ac.muka.shape[:2];Ym,Xm=np.mgrid[0:Hm,0:Wm];gi=nd.binary_opening((ac.A.min(2)>165)&(np.ptp(ac.A,axis=2)<45)&(np.abs(Xm-400)<140)&(Ym>640)&(Ym<ac.dagu-90),iterations=4);l_,n_=nd.label(gi)
         if n_: u_=np.bincount(l_.ravel());u_[0]=0;gi=l_==u_.argmax();gi=nd.binary_dilation(np.roll(nd.binary_dilation(gi,iterations=13),6,0),np.ones((1,37)));km=nd.gaussian_filter(gi.astype(float),3)[...,None];ac.muka=ac.muka*(1-km)+ac.rata*km
@@ -375,10 +376,13 @@ def selesaiAcuan(ac,P2,T,M_,R_,penuh,bagian):
         n_=ke.max()+1;a_=np.zeros(n_,bool);b_=np.zeros(n_,bool);hp=F[:,:,1].max(1)>.65;a_[kk[depan]]=1;b_[kk[~depan&hp]]=1;vb=np.flatnonzero((a_&b_)[ke]&np.isin(np.arange(len(P2)),I[~depan&hp]));vb=vb[P2[vb,1]>.705];pb,_=ac.lengkung(P2[vb]);wr=np.stack([ac.ambil(ac.muka[...,i],pb,None) for i in range(3)],1);uu=np.round(U[vb]*N-.5).astype(int).clip(0,N-1);bd=wr-T[uu[:,1],uu[:,0]];o_=np.abs(bd).max(1)<140;qb=P2[vb][o_];bd=np.median(bd[o_][cKDTree(qb).query(qb,k=9)[1]],1);t=T[ada];T=T.copy();T[ada]=t+(rataSambungan(t,q2,qb,bd)-t)*(hs*bw_)[:,None];T=T[_i[0],_i[1]]
     w0,b0=ac.lengkung(P2);uv_=ac.uv(w0,1);w0=haluskan(w0,P,ke,I,normal,ulang=3,dekat=.028) if ac.sp else w0;w0=ac.masukkan(w0,P2,lo,h,None,P,ke,I) if ac.sp and hasattr(ac,'Vh') else w0;w0=profil(w0,ac.sp,P) if ac.sp else w0;w0=ratakanLipatan(w0,P,ke,I) if ac.sp else w0;w0=ac.kubah(w0,w0[:,2]) if ac.botak else w0;return ac.naik(w0,b0),np.concatenate([T,M_,R_],1),bagian,(depan,uv_)
 
-def anting(P2,warna):                                                                        # anting cincin di cuping kedua telinga
+def anting(P2,warna,bentuk=None):                                                            # anting di cuping kedua telinga: cincin, atau 'mutiara' (bola kecil)
     B=[];a=np.linspace(0,2*np.pi,25)[:-1];b=np.linspace(0,2*np.pi,9)[:-1];A_,B_=np.meshgrid(a,b,indexing='ij');ro,ri=.0100,.0024
     for sd in(-1,1):
-        t=P2[_telinga(P,.006)&(P[:,0]*sd>0)];lo_=t[t[:,1]<t[:,1].min()+.007].mean(0);x=(ro+ri*np.cos(B_))*np.cos(A_);y=(ro+ri*np.cos(B_))*np.sin(A_);z=ri*np.sin(B_);n=np.stack([np.cos(B_)*np.cos(A_),np.cos(B_)*np.sin(A_),np.sin(B_)],-1).reshape(-1,3);v=np.stack([x,y,z],-1).reshape(-1,3);g=np.radians(50)*sd;R_=np.array([[np.cos(g),0,np.sin(g)],[0,1,0],[-np.sin(g),0,np.cos(g)]]);v=v@R_.T+lo_-[0,.0055,0];n=n@R_.T
+        t=P2[_telinga(P,.006)&(P[:,0]*sd>0)];lo_=t[t[:,1]<t[:,1].min()+.007].mean(0)
+        if bentuk=='mutiara':
+            i,j=np.meshgrid(np.arange(9),np.arange(16),indexing='ij');n=np.stack([np.sin(i*np.pi/8)*np.cos(j*np.pi/8),np.cos(i*np.pi/8),np.sin(i*np.pi/8)*np.sin(j*np.pi/8)],-1).reshape(-1,3);v=n*.0078+lo_+[sd*.0026,.0040,.0030];i,j=(k.ravel() for k in np.meshgrid(np.arange(8),np.arange(16),indexing='ij'));q=lambda i,j:i*16+j%16;F=np.concatenate([np.stack([q(i,j),q(i+1,j),q(i+1,j+1)],1),np.stack([q(i,j),q(i+1,j+1),q(i,j+1)],1)]);c=np.cross(v[F[:,1]]-v[F[:,0]],v[F[:,2]]-v[F[:,0]]);F=F[np.linalg.norm(c,axis=1)>1e-9];c=np.cross(v[F[:,1]]-v[F[:,0]],v[F[:,2]]-v[F[:,0]]);F=F if (c*n[F[:,0]]).sum()>0 else F[:,::-1];B.append((v,F,n,np.tile([(JJ[1]+.5)/N/3,(JJ[0]+.5)/N],(len(v),1))));continue
+        x=(ro+ri*np.cos(B_))*np.cos(A_);y=(ro+ri*np.cos(B_))*np.sin(A_);z=ri*np.sin(B_);n=np.stack([np.cos(B_)*np.cos(A_),np.cos(B_)*np.sin(A_),np.sin(B_)],-1).reshape(-1,3);v=np.stack([x,y,z],-1).reshape(-1,3);g=np.radians(50)*sd;R_=np.array([[np.cos(g),0,np.sin(g)],[0,1,0],[-np.sin(g),0,np.cos(g)]]);v=v@R_.T+lo_-[0,.0055,0];n=n@R_.T
         i,j=np.meshgrid(np.arange(24),np.arange(8),indexing='ij');q=lambda i,j:((i%24)*8+j%8).ravel();F=np.concatenate([np.stack([q(i,j),q(i+1,j),q(i+1,j+1)],1),np.stack([q(i,j),q(i+1,j+1),q(i,j+1)],1)]);c=np.cross(v[F[:,1]]-v[F[:,0]],v[F[:,2]]-v[F[:,0]]);F=F if (c*n[F[:,0]]).sum()>0 else F[:,::-1];B.append((v,F,n,np.tile([(JJ[1]+.5)/N/3,(JJ[0]+.5)/N],(len(v),1))))
     return B
 def racik(id_,resep,keluar):
@@ -391,7 +395,7 @@ def racik(id_,resep,keluar):
     if ac: r['kulit']='#%02x%02x%02x'%tuple(int(v) for v in np.clip(ac.kulit/[1.02,.97,.90],0,255));r['rambut']='#%02x%02x%02x'%tuple(int(v) for v in ac.rambut);r['kepala']=dict(lebar=1,tinggi=1);r['telinga']=1.12;r['tahi']=None;r['kumis']=None;r['wajah']={**r['wajah'],'hidung':[1.05,1.2,1.2],'cekung':0,'ujung':0}
     T=warnai(r,u);P2=bentuk(P,Nr,{**r,'brewok':None} if ac else r,u);n1=normal(P2,I,ke);S=None if ac else rambut(r,rng);bagian=[]
     if ac: P2=halusMata(P2);P2=halusBatok(P2) if ac.cara>1 or ac.bl is not None else P2;P2=haluskan(halusPelipis(ac.sp.rapikanBatok(P2)),P,ke,I,normal) if ac.sp else P2;n1=normal(P2,I,ke);P2,T,bagian,depan=ikutAcuan(ac,P2,n1,T,r)
-    if ac and r.get('anting'): bagian=bagian+anting(P2,r['anting']);k_=max(3,RR);T[JJ[0]-k_:JJ[0]+k_+1,JJ[1]-k_:JJ[1]+k_+1]=hx(r['anting'])
+    if ac and r.get('anting'): bagian=bagian+anting(P2,r['anting'],r.get('antingBentuk'));k_=max(3,RR);T[JJ[0]-k_:JJ[0]+k_+1,JJ[1]-k_:JJ[1]+k_+1]=hx(r['anting'])
     if S:
         S,prof,halus,bebas=S;sg=I[(P2[I][:,:,1].min(1)>.80)&(np.abs(P2[I][:,:,0]).max(1)<.1245)];bs=np.array([[i/5,j/5,(5-i-j)/5] for i in range(6) for j in range(6-i)]);sp=(bs@P2[sg]).reshape(-1,3);sn=(bs@n1[sg]).reshape(-1,3);sn/=np.linalg.norm(sn,axis=1)[:,None]+1e-12;_,un=np.unique(np.round(sp/.0018),axis=0,return_index=True);sp=sp[un];sn=sn[un];tk=cKDTree(sp)
         def jarak(p): d,i=tk.query(p,k=6);w=1/(d+1e-5);return (w*np.einsum('nkj,nkj->nk',p[:,None]-sp[i],sn[i])).sum(1)/w.sum(1)
