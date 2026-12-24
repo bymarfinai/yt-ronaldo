@@ -283,7 +283,7 @@ def pakai(r,P3,N3):
             def g(p): y=p[:,1];r_,S=mendatar(p);tp=tepi(p);kr=ukK(y,S);m=np.maximum(umax(r_-kr,y-.996,.030),tp-y);m=m if pd_ else np.maximum(m,-np.maximum(r_-kr+.008,y-.95));yb=tp+.004-.46*(r_-S);br=np.maximum(np.abs(y-yb)*.88-.0042,np.maximum(r_-S-lb,S-.001-r_));return umin(m,br,.006)
             B.tambah([-.21,.83,-.22],[.21,1.005,.20],.0032,g,c['warna'],KEP,.6)
             if c.get('lis'):                                                          # pita: lembar tipis sendiri supaya tepinya lurus
-                def gp(p): r_,S=mendatar(p);k=r_-ukK(p[:,1],S);return np.maximum((k if pd_ else np.abs(k))-.0026,np.abs(p[:,1]-tepi(p)-.024)-.0085)
+                def gp(p): r_,S=mendatar(p);k=r_-ukK(p[:,1],S);return np.maximum(k-.0045 if pd_ else np.abs(k)-.0026,np.abs(p[:,1]-tepi(p)-.024)-.0085)
                 B.tambah([-.17,.86,-.18],[.17,.94,.16],.0026,gp,c['lis'],KEP,.4)
         if jn=='pet':
             tepi=lambda p:np.interp(depan(p),[-1,-.55,.1,1],[.846,.852,.870,.887])
