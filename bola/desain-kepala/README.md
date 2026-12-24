@@ -4,7 +4,7 @@ Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pema
 
 ## Katalog
 
-60 lembar PNG, 1920 × 1080, total 231 karakter (222 pemain + 9 pelatih) pada 20 batch. Nama di bawah kepala dan urutan pemain sama untuk ketiga tampak.
+69 lembar PNG, 1920 × 1080, total 264 karakter (255 pemain + 9 pelatih) pada 23 batch. Nama di bawah kepala dan urutan pemain sama untuk ketiga tampak.
 
 | Batch | Karakter | Depan | Samping (profil kiri) | Belakang |
 |---|---:|---|---|---|
@@ -28,6 +28,11 @@ Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pema
 | Real Madrid — Cadangan + pelatih | 12 | [Depan](liga-spanyol/2026-27/real-madrid/cadangan-pelatih/depan.png) | [Samping](liga-spanyol/2026-27/real-madrid/cadangan-pelatih/samping.png) | [Belakang](liga-spanyol/2026-27/real-madrid/cadangan-pelatih/belakang.png) |
 | FC Barcelona — Cadangan + pelatih | 12 | [Depan](liga-spanyol/2026-27/barcelona/cadangan-pelatih/depan.png) | [Samping](liga-spanyol/2026-27/barcelona/cadangan-pelatih/samping.png) | [Belakang](liga-spanyol/2026-27/barcelona/cadangan-pelatih/belakang.png) |
 | Atlético Madrid — Cadangan + pelatih | 12 | [Depan](liga-spanyol/2026-27/atletico-madrid/cadangan-pelatih/depan.png) | [Samping](liga-spanyol/2026-27/atletico-madrid/cadangan-pelatih/samping.png) | [Belakang](liga-spanyol/2026-27/atletico-madrid/cadangan-pelatih/belakang.png) |
+| Inter Milan — Starting XI | 11 | [Depan](liga-italia/2026-27/inter-milan/depan.png) | [Samping](liga-italia/2026-27/inter-milan/samping.png) | [Belakang](liga-italia/2026-27/inter-milan/belakang.png) |
+| AC Milan — Starting XI | 11 | [Depan](liga-italia/2026-27/ac-milan/depan.png) | [Samping](liga-italia/2026-27/ac-milan/samping.png) | [Belakang](liga-italia/2026-27/ac-milan/belakang.png) |
+| Juventus — Starting XI | 11 | [Depan](liga-italia/2026-27/juventus/depan.png) | [Samping](liga-italia/2026-27/juventus/samping.png) | [Belakang](liga-italia/2026-27/juventus/belakang.png) |
+
+Starting XI Serie A: pilihan pemain untuk referensi produksi, bukan susunan satu laga. Sumber skuad resmi [Inter Milan](https://www.inter.it/en/teams/first-team), [AC Milan](https://www.acmilan.com/en/teams/men-first-team), [Juventus](https://www.juventus.com/en/teams/first-team-men/squad/); diperiksa 25 Desember 2026 WIB.
 
 Starting XI Liga Spanyol merupakan pilihan pemain referensi musim 2026/27, bukan XI resmi pada satu laga. Sumber skuad resmi: [Real Madrid](https://www.realmadrid.com/en-US/football/first-team/players), [FC Barcelona](https://www.fcbarcelona.com/en/football/first-team/players), [Atlético Madrid](https://en.atleticodemadrid.com/jugadores-primer-equipo/); diperiksa 24 Desember 2026.
 

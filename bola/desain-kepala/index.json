@@ -5,8 +5,8 @@
     "width": 1920,
     "height": 1080
   },
-  "total_players": 222,
-  "total_sheets": 60,
+  "total_players": 255,
+  "total_sheets": 69,
   "batches": [
     {
       "id": "timnas-indonesia/batch-01",
@@ -531,16 +531,115 @@
         "side": "green",
         "rear": "green"
       }
+    },
+    {
+      "id": "liga-italia/2026-27/inter-milan",
+      "title": "Inter Milan — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Ivan Provedel",
+        "Benjamin Pavard",
+        "Manuel Akanji",
+        "Alessandro Bastoni",
+        "Djed Spence",
+        "Nicolo Barella",
+        "Hakan Calhanoglu",
+        "Petar Sucic",
+        "Federico Dimarco",
+        "Marcus Thuram",
+        "Lautaro Martinez"
+      ],
+      "roster_source": "https://www.inter.it/en/teams/first-team",
+      "views": {
+        "front": "liga-italia/2026-27/inter-milan/depan.png",
+        "side": "liga-italia/2026-27/inter-milan/samping.png",
+        "rear": "liga-italia/2026-27/inter-milan/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-italia/2026-27/ac-milan",
+      "title": "AC Milan — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Mike Maignan",
+        "Mario Gila",
+        "Koni De Winter",
+        "Strahinja Pavlovic",
+        "Diego Moreira",
+        "Luka Modric",
+        "Yunus Musah",
+        "Davide Bartesaghi",
+        "Adrien Rabiot",
+        "Christian Pulisic",
+        "Goncalo Ramos"
+      ],
+      "roster_source": "https://www.acmilan.com/en/teams/men-first-team",
+      "views": {
+        "front": "liga-italia/2026-27/ac-milan/depan.png",
+        "side": "liga-italia/2026-27/ac-milan/samping.png",
+        "rear": "liga-italia/2026-27/ac-milan/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-italia/2026-27/juventus",
+      "title": "Juventus — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Guglielmo Vicario",
+        "Pierre Kalulu",
+        "Gleison Bremer",
+        "Jhon Lucumi",
+        "Zeki Celik",
+        "Weston McKennie",
+        "Manuel Locatelli",
+        "Andrea Cambiaso",
+        "Francisco Conceicao",
+        "Kenan Yildiz",
+        "Randal Kolo Muani"
+      ],
+      "roster_source": "https://www.juventus.com/en/teams/first-team-men/squad/",
+      "views": {
+        "front": "liga-italia/2026-27/juventus/depan.png",
+        "side": "liga-italia/2026-27/juventus/samping.png",
+        "rear": "liga-italia/2026-27/juventus/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
     }
   ],
   "total_coaches": 9,
-  "total_characters": 231,
+  "total_characters": 264,
   "roster_sources": [
     "https://www.premierleague.com/en/news/4725682",
     "https://www.premierleague.com/en/managers",
     "https://www.premierleague.com/en/news/4763615/pochettino-agrees-to-become-head-coach",
     "https://www.realmadrid.com/en-US/football/first-team/players",
     "https://www.fcbarcelona.com/en/football/first-team/players",
-    "https://en.atleticodemadrid.com/jugadores-primer-equipo/"
+    "https://en.atleticodemadrid.com/jugadores-primer-equipo/",
+    "https://www.inter.it/en/teams/first-team",
+    "https://www.acmilan.com/en/teams/men-first-team",
+    "https://www.juventus.com/en/teams/first-team-men/squad/"
   ]
 }
