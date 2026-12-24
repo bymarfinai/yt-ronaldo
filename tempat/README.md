@@ -11,6 +11,7 @@ Latar untuk kisah hidup satu tokoh: kampung kelahiran, rumah, lapangan pertama, 
 | `orang.js`, `pose.json` | menaruh orang: berdiri, duduk, melambai, atau satu kedip dari gerak bola yang sudah disetujui (`ambil-pose.cjs`) |
 | `tebing.js` | tebing datar yang pecah jadi batu retak (displacement mapping), merambat dari titik benturan. Contoh, belum dipasang di tempat mana pun |
 | `timbul.js` | permukaan yang benar-benar timbul (displacement): tanah lapangan bergundukan dengan cetakan sepatu dan genangan, laut berombak, tembok batu yang menonjol. Gambar dulu/sekarang: `pratinjau/timbul.jpg` |
+| `pohon.js` | pohon fraktal: 8 jenis (rindang, jakaranda, naga, payung, cemara, sipres, gantung, pakis) yang tumbuh dari aturan cabang berulang. Gambar: `pratinjau/pohon.jpg` |
 | `alat.js` | tanah berbukit, teras batu, atap genteng, ruangan berdinding lepas, perabot |
 | `panggung.js` | langit, matahari, suasana (`luar`, `sore`, `dalam`, `malam`), kamera |
 
@@ -25,6 +26,16 @@ node tempat/pratinjau-tempat.cjs tempat/cerita-ronaldo.json dist/tempat/hal dist
 Permukaan timbul hanya dipasang di bagian dekat kamera: `A.batuDekat(x, y, z, n)` memilih muka tembok mana yang digeser titiknya. Ombak bergerak lewat `S.gambar(detik)` (dari jam video, jadi hasil render selalu sama). `rakit(…, { hemat: true })` memakai petak lebih kasar untuk HP. Tanah lapangan tidak rata, jadi tinggi tokoh dan benda **selalu** dari `S.tinggi(x, z)`.
 
 Tokoh berdiri di `S.tinggi(x, z)`; titik yang aman ada di `S.berdiri`. Dinding yang menghalangi kamera ditulis di `sembunyi` tiap pandangan.
+
+## Pohon fraktal
+```
+node tempat/potret-pohon.cjs dist/pohon/cek.jpg semua 1 2 400       # jenis, bibit, rinci (2 dekat, 1 sedang, 0 jauh), lebar; TINGKAT= DAUN=0 TUMBUH= DEKAT=1
+node tempat/pratinjau-pohon.cjs dist/pohon/hal                      # halaman untuk user: tumbuhkan, tingkat cabang, bibit baru
+```
+- Satu pohon: `YTPohon.buat(T, 'jakaranda', { benih, rinci, tumbuh: true })`, lalu `tumbuh(0…1)` dan `waktu(detik)` (angin). Banyak pohon: `YTPohon.tanam(T, [{ jenis, benih, rinci, x, y, z, ry, s }])`. Di tempat cerita cukup `tanam(A, jenis, x, y, z, { s, benih })`; rincinya dipilih menurut jarak.
+- Berat rinci 2: 14 sampai 196 ribu segitiga (cemara dan sipres paling berat, pakai rinci 1), rinci 1: 6 sampai 32 ribu, rinci 0: ±100.
+- Terpasang di Madeira (kampung, rumah, lapangan), kota di luar jendela, dan sekitar stadion. Letak jakaranda dan pohon naga di dekat lapangan dan rumah adalah perkiraan.
+- `pohon.js` dimuat sebelum `madeira.js`, `umum.js`, dan `stadion/stadion.js`. Tanpa berkas ini stadion kembali memakai pohon bulat yang lama.
 
 ## Menambah tokoh lain
 1. Cari sumber: kota dan rumah kelahiran, klub pertama, perpindahan, kejadian penting. Tulis mana yang pasti dan mana yang berbeda antar sumber.

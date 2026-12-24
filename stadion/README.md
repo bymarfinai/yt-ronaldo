@@ -35,3 +35,5 @@ Meter untuk tokoh 1,75 m, y ke atas, lapangan 72 × 48 m di titik asal, tribun u
 Kalau tribun utama lebih tipis dari ruangnya, `gedungUtama` menutup sisanya dan lantai dasar muka gedung di jalur ruang (|x| < 28) dikosongkan.
 Setelah `rakit`, WAJIB panggil sekali `YTRuang.kosongkan(T, grupStadion, hasil)` sebelum ruang ditambahkan ke grup: bagian stadion yang masih masuk ruang dipotong. `panggung-stadion.js` sudah melakukannya.
 Hasil `ruang.js`: `{ grup, pandangan: [{ kunci, nama, mata: [x,y,z], lihat: [x,y,z], fov }], berdiri: { kunci: [x,y,z,putar] } }`. Bagian yang boleh disembunyikan kamera bernama awalan `lepas_`.
+
+Pohon di sekitar stadion memakai `tempat/pohon.js` (muat sebelum `stadion.js`); letak kursi tidak berubah, sudah dicek di 235 stadion.
