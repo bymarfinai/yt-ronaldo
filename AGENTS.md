@@ -17,12 +17,13 @@ node bola/galeri-tokoh.cjs dist/bola/resep.json dist/bola/tokoh dist/bola/galeri
 ```
 - Umur: `@anak` (±9 th), `@remaja` (±15), `@muda` (±20), tanpa akhiran = sekarang. Tinggi badan ada di `extras.tokoh.skala` dalam GLB; adegan yang memasangnya. Rambut masa muda yang berbeda dari sekarang: tabel `DULU` di `racik.py` (perkiraan).
 - Data ciri tiap pemain: `bola/pemain.js`. Muka yang disesuaikan dengan gambar kiriman user: `bola/alat/acuan.json` (menimpa data ciri). Gambar acuannya sendiri tidak disimpan di repo.
+- **Muka 1:1 dari gambar user** (24 pemain timnas): `python3 bola/alat/pahat/ambil-acuan.py lembar.webp bola/alat/acuan id1 … id12` memotong lembar 2 × 6 muka menjadi satu PNG per pemain (folder `bola/alat/acuan/` tidak di-commit). Kalau PNG pemain ada, `racik.py` otomatis memakai `acuan.py`: kontur kepala, rambut, alis, mulut, dan warna muka diambil dari gambar itu. Kalau tidak ada, pemain dibuat dari resep biasa dan **hasilnya kurang mirip**, jadi minta gambarnya lagi ke user. Baru berlaku untuk umur sekarang.
 - Semua tokoh memakai rangka dan badan yang sama dengan `bola/tokoh/ronaldo.glb`, jadi gerak yang sudah ada langsung cocok. 15 gerak sudah diuji di badan anak (Messi) dan lolos gerbang `bola/alat/panggang.cjs`.
 - `bola/tokoh/ronaldo.glb` dan `messi.glb` adalah pahatan khusus dan tetap dipakai sebagai versi utama kedua pemain itu.
 
 ## Status
 - Gerak Ronaldo (24) disetujui user. Muka Messi dinilai mirip; geraknya belum disetujui.
-- Karakter racikan (550 pemain, 24 di antaranya mengikuti gambar user) dan versi umur: **belum disetujui user**.
+- Karakter racikan (550 pemain, 24 di antaranya mengikuti gambar user) dan versi umur: **belum disetujui user**. Muka 1:1 timnas: 15 gerak lulus uji di Pratama Arhan. Setelah disetujui, simpan GLB ke-24 pemain di repo.
 - Istilah: "umpan" untuk umpan jauh, silang, lambung, terobosan; bola pendek disebut "oper" (koreksi user).
 
 ## Aturan tetap

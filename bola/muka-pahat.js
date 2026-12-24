@@ -54,10 +54,10 @@
       if (L > .02) { const yy = cy - R + 2 * R * (L * .94 - .02) - tutup * R * .5, len = 26 - 26 * tutup + tutup * (lk > 0 ? -95 * lk : lk < 0 ? 60 * -lk : 34), ta = -10 + tutup * 14 * lk; g.save(); g.beginPath(); g.arc(cx, cy, R + 7, 0, 7); g.clip();
         g.fillStyle = kulit; g.beginPath(); if (tutup > .6) g.rect(cx - 200, cy - 200, 400, 400); else { garis(yy, len, ta); g.lineTo(cx + 200, cy - 200); g.lineTo(cx - 200, cy - 200); } g.fill();
         g.lineCap = 'round'; g.strokeStyle = TINTA; g.lineWidth = 12 + 3 * tutup; g.beginPath(); garis(yy, len, ta); g.stroke(); g.restore();
-        if (tutup < .5) { g.strokeStyle = lipat; g.lineWidth = 4; g.beginPath(); g.arc(cx, cy, R + 6, Math.PI * 1.12, Math.PI * 1.88); g.stroke(); } }
+        if (tutup < .5 && !D.grin) { g.strokeStyle = lipat; g.lineWidth = 4; g.beginPath(); g.arc(cx, cy, R + 6, Math.PI * 1.12, Math.PI * 1.88); g.stroke(); } }
       if (p.lb > .02 && tutup < .5) { const yy = cy + R - 2 * R * p.lb; g.save(); g.beginPath(); g.arc(cx, cy, R + 6, 0, 7); g.clip(); g.fillStyle = kulit; g.beginPath(); g.moveTo(cx - 200, yy + 24); g.quadraticCurveTo(cx, yy - 22, cx + 200, yy + 24); g.lineTo(cx + 200, cy + 200); g.lineTo(cx - 200, cy + 200); g.fill(); g.strokeStyle = TINTA; g.lineWidth = 5; g.beginPath(); g.moveTo(cx - 200, yy + 24); g.quadraticCurveTo(cx, yy - 22, cx + 200, yy + 24); g.stroke(); g.restore(); } };
 
-    const mulut = (p, talk) => { const cx = 500 + p.sk * .5, a = p.a - talk * 10 * (1 - p.g), b = Math.max(a, p.b + talk * 74 * (p.b - p.a > 40 ? .45 : 1)), w = p.w * (1 - talk * .16), xl = cx - w, xr = cx + w, sl = p.s + p.sk * .45, sr = p.s - p.sk, tm = (sl + sr) / 2, buka = b - a;
+    const mulut = (p, talk) => { const cx = (D.tengah || 500) + p.sk * .5, a = p.a - talk * 10 * (1 - p.g), b = Math.max(a, p.b + talk * 74 * (p.b - p.a > 40 ? .45 : 1)), w = p.w * (1 - talk * .16), xl = cx - w, xr = cx + w, sl = p.s + p.sk * .45, sr = p.s - p.sk, tm = (sl + sr) / 2, buka = b - a;
       const atas = () => g.bezierCurveTo(xl + w * .5, a + (a - tm) / 3, xr - w * .5, a + (a - tm) / 3, xr, sr), bawah = q => g.bezierCurveTo(xr - w * .28, q + (q - tm) / 3, xl + w * .28, q + (q - tm) / 3, xl, sl); g.lineJoin = g.lineCap = 'round';
       if (D.bibir && D.bibir.tebal > .05) { const q = D.bibir.tebal, ww = w * .16; g.save(); g.strokeStyle = g.fillStyle = D.bibir.warna; g.beginPath();   // bibir berwarna di belakang garis mulut, ikut gerak mulut
         if (buka > 6) { g.lineWidth = 8 + 44 * q; g.moveTo(xl, sl); atas(); bawah(b); g.closePath(); g.stroke(); }
@@ -66,13 +66,15 @@
         if (p.l > .05) { g.fillStyle = '#d4645a'; g.beginPath(); g.ellipse(cx, b + 8, w * .62, buka * .36 * p.l, 0, 0, 7); g.fill(); }
         const gg = Math.max(p.g, Math.min(.28, talk * .5)); if (gg > .03) { g.fillStyle = '#f4f1ec'; g.beginPath(); if (gg > .92) g.rect(cx - 300, a - 120, 600, 400); else { const q = buka * gg; g.moveTo(xl, sl - 60); g.lineTo(xl, sl + q * .5); g.bezierCurveTo(xl + w * .5, a + (a - tm) / 3 + q, xr - w * .5, a + (a - tm) / 3 + q, xr, sr + q * .5); g.lineTo(xr, sr - 60); } g.fill();
           g.fillStyle = 'rgba(90,60,50,.16)'; g.beginPath(); g.moveTo(xl, sl); atas(); g.lineTo(xr, sr + 9); g.bezierCurveTo(xr - w * .5, a + (a - tm) / 3 + 13, xl + w * .5, a + (a - tm) / 3 + 13, xl, sl + 9); g.fill(); }
+        if (D.grin && p.g > .9 && p.k < .1) for (const d of [-1, 1]) { const X = d < 0 ? xl : xr, Y = d < 0 ? sl : sr; g.fillStyle = '#3d1a17'; g.beginPath(); g.moveTo(X + d * 9, Y - 30); g.lineTo(X - d * w * .10, a - 20); g.quadraticCurveTo(X - d * w * .13, a + buka * .3, X - d * w * .32, b + 12); g.lineTo(X + d * 9, b + 20); g.fill(); }   // sudut mulut gelap
         if (p.k > .4) { g.strokeStyle = 'rgba(80,45,38,.6)'; g.lineWidth = 4; const q = (a + b) / 2; g.beginPath(); g.moveTo(xl, (sl + q) / 2); g.quadraticCurveTo(cx, q + (q - tm) * .4, xr, (sr + q) / 2); g.stroke(); g.lineWidth = 3; for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(cx + i * w * .25, a - 30); g.lineTo(cx + i * w * .25, b + 30); g.stroke(); } }
         g.restore(); g.strokeStyle = TINTA; g.lineWidth = 8; g.beginPath(); g.moveTo(xl, sl); atas(); bawah(b); g.closePath(); g.stroke(); }
       else { g.strokeStyle = TINTA; g.lineWidth = 11; g.beginPath(); g.moveTo(xl, sl); atas(); g.stroke(); }
-      g.strokeStyle = lipatB; g.lineWidth = 6; if (buka < 90) { g.beginPath(); g.moveTo(cx - 40, b + 40); g.quadraticCurveTo(cx, b + 48, cx + 40, b + 40); g.stroke(); } };   // bayang di bawah bibir
+      g.strokeStyle = lipatB; g.lineWidth = 6; if (buka < 90 && !D.grin) { g.beginPath(); g.moveTo(cx - 40, b + 40); g.quadraticCurveTo(cx, b + 48, cx + 40, b + 40); g.stroke(); } };   // bayang di bawah bibir
 
-    let kini = { ...MUKA.neutral }, lalu = null, sidik = '';
-    const pose = (t, o = {}) => { const tj = MUKA[o.expr] || MUKA.neutral, dt = lalu === null || o.langsung ? 9 : Math.min(.1, Math.max(0, t - lalu)), k = 1 - Math.exp(-dt * 11); lalu = t; for (const q in kini) kini[q] += (tj[q] - kini[q]) * k;
+    const RAUT = !D.grin ? MUKA : Object.fromEntries(Object.entries(MUKA).map(([k, v]) => [k, k === 'grin' ? { ...v, ...D.grin } : { ...v, s: v.s + D.geser, a: v.a + D.geser, b: v.b + D.geser }]));   // muka dari gambar acuan: letak mulut sendiri
+    let kini = { ...RAUT.neutral }, lalu = null, sidik = '';
+    const pose = (t, o = {}) => { const tj = RAUT[o.expr] || RAUT.neutral, dt = lalu === null || o.langsung ? 9 : Math.min(.1, Math.max(0, t - lalu)), k = 1 - Math.exp(-dt * 11); lalu = t; for (const q in kini) kini[q] += (tj[q] - kini[q]) * k;
       const f = t % 3.7, kd = o.langsung ? 0 : Math.max(0, 1 - Math.abs(f - 3.2) / .09), talk = o.talk || 0, [lx, ly] = o.look || [0, 0], s = JSON.stringify([Object.values(kini).map(v => +v.toFixed(2)), +kd.toFixed(2), +talk.toFixed(2), +lx.toFixed(2), +ly.toFixed(2)]); if (s === sidik) return; sidik = s;
       g.setTransform(SK, 0, 0, SK, 0, 0); g.clearRect(0, 0, 1000, 1000); mata(kini, 0, lx, ly, kd); mata(kini, 1, lx, ly, kd); mulut(kini, talk); tx.needsUpdate = true; bentukAlis(kini); };
     pose(0, { langsung: true }); return { pose, mesh: M, alis };
