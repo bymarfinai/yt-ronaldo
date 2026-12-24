@@ -1,0 +1,53 @@
+# Pustaka desain kepala pemain bola
+
+Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pemain di proyek YT Ronaldo. Gambar asli hasil generasi dipertahankan, bukan model GLB atau render rotasi 3D yang presisi.
+
+## Katalog
+
+69 lembar PNG, 1920 × 1080, total 264 karakter (255 pemain + 9 pelatih) pada 23 batch. Nama di bawah kepala dan urutan pemain sama untuk ketiga tampak.
+
+| Batch | Karakter | Depan | Samping (profil kiri) | Belakang |
+|---|---:|---|---|---|
+| Timnas Indonesia — Batch 01 | 12 | [Depan](timnas-indonesia/batch-01/depan.png) | [Samping](timnas-indonesia/batch-01/samping.png) | [Belakang](timnas-indonesia/batch-01/belakang.png) |
+| Timnas Indonesia — Batch 02 | 12 | [Depan](timnas-indonesia/batch-02/depan.png) | [Samping](timnas-indonesia/batch-02/samping.png) | [Belakang](timnas-indonesia/batch-02/belakang.png) |
+| Arsenal | 11 | [Depan](liga-inggris/2026-27/arsenal/depan.png) | [Samping](liga-inggris/2026-27/arsenal/samping.png) | [Belakang](liga-inggris/2026-27/arsenal/belakang.png) |
+| Chelsea | 11 | [Depan](liga-inggris/2026-27/chelsea/depan.png) | [Samping](liga-inggris/2026-27/chelsea/samping.png) | [Belakang](liga-inggris/2026-27/chelsea/belakang.png) |
+| Liverpool | 11 | [Depan](liga-inggris/2026-27/liverpool/depan.png) | [Samping](liga-inggris/2026-27/liverpool/samping.png) | [Belakang](liga-inggris/2026-27/liverpool/belakang.png) |
+| Manchester City | 11 | [Depan](liga-inggris/2026-27/manchester-city/depan.png) | [Samping](liga-inggris/2026-27/manchester-city/samping.png) | [Belakang](liga-inggris/2026-27/manchester-city/belakang.png) |
+| Manchester United | 11 | [Depan](liga-inggris/2026-27/manchester-united/depan.png) | [Samping](liga-inggris/2026-27/manchester-united/samping.png) | [Belakang](liga-inggris/2026-27/manchester-united/belakang.png) |
+| Tottenham Hotspur | 11 | [Depan](liga-inggris/2026-27/tottenham-hotspur/depan.png) | [Samping](liga-inggris/2026-27/tottenham-hotspur/samping.png) | [Belakang](liga-inggris/2026-27/tottenham-hotspur/belakang.png) |
+| Arsenal — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/arsenal/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/arsenal/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/arsenal/cadangan-pelatih/belakang.png) |
+| Chelsea — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/chelsea/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/chelsea/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/chelsea/cadangan-pelatih/belakang.png) |
+| Liverpool — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/liverpool/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/liverpool/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/liverpool/cadangan-pelatih/belakang.png) |
+| Manchester City — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/manchester-city/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/manchester-city/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/manchester-city/cadangan-pelatih/belakang.png) |
+| Manchester United — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/manchester-united/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/manchester-united/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/manchester-united/cadangan-pelatih/belakang.png) |
+| Tottenham Hotspur — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/tottenham-hotspur/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/tottenham-hotspur/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/tottenham-hotspur/cadangan-pelatih/belakang.png) |
+| Real Madrid — Starting XI | 11 | [Depan](liga-spanyol/2026-27/real-madrid/depan.png) | [Samping](liga-spanyol/2026-27/real-madrid/samping.png) | [Belakang](liga-spanyol/2026-27/real-madrid/belakang.png) |
+| FC Barcelona — Starting XI | 11 | [Depan](liga-spanyol/2026-27/barcelona/depan.png) | [Samping](liga-spanyol/2026-27/barcelona/samping.png) | [Belakang](liga-spanyol/2026-27/barcelona/belakang.png) |
+| Atlético Madrid — Starting XI | 11 | [Depan](liga-spanyol/2026-27/atletico-madrid/depan.png) | [Samping](liga-spanyol/2026-27/atletico-madrid/samping.png) | [Belakang](liga-spanyol/2026-27/atletico-madrid/belakang.png) |
+| Real Madrid — Cadangan + pelatih | 12 | [Depan](liga-spanyol/2026-27/real-madrid/cadangan-pelatih/depan.png) | [Samping](liga-spanyol/2026-27/real-madrid/cadangan-pelatih/samping.png) | [Belakang](liga-spanyol/2026-27/real-madrid/cadangan-pelatih/belakang.png) |
+| FC Barcelona — Cadangan + pelatih | 12 | [Depan](liga-spanyol/2026-27/barcelona/cadangan-pelatih/depan.png) | [Samping](liga-spanyol/2026-27/barcelona/cadangan-pelatih/samping.png) | [Belakang](liga-spanyol/2026-27/barcelona/cadangan-pelatih/belakang.png) |
+| Atlético Madrid — Cadangan + pelatih | 12 | [Depan](liga-spanyol/2026-27/atletico-madrid/cadangan-pelatih/depan.png) | [Samping](liga-spanyol/2026-27/atletico-madrid/cadangan-pelatih/samping.png) | [Belakang](liga-spanyol/2026-27/atletico-madrid/cadangan-pelatih/belakang.png) |
+| Inter Milan — Starting XI | 11 | [Depan](liga-italia/2026-27/inter-milan/depan.png) | [Samping](liga-italia/2026-27/inter-milan/samping.png) | [Belakang](liga-italia/2026-27/inter-milan/belakang.png) |
+| AC Milan — Starting XI | 11 | [Depan](liga-italia/2026-27/ac-milan/depan.png) | [Samping](liga-italia/2026-27/ac-milan/samping.png) | [Belakang](liga-italia/2026-27/ac-milan/belakang.png) |
+| Juventus — Starting XI | 11 | [Depan](liga-italia/2026-27/juventus/depan.png) | [Samping](liga-italia/2026-27/juventus/samping.png) | [Belakang](liga-italia/2026-27/juventus/belakang.png) |
+
+Starting XI Serie A: pilihan pemain untuk referensi produksi, bukan susunan satu laga. Sumber skuad resmi [Inter Milan](https://www.inter.it/en/teams/first-team), [AC Milan](https://www.acmilan.com/en/teams/men-first-team), [Juventus](https://www.juventus.com/en/teams/first-team-men/squad/); diperiksa 25 Desember 2026 WIB.
+
+Starting XI Liga Spanyol merupakan pilihan pemain referensi musim 2026/27, bukan XI resmi pada satu laga. Sumber skuad resmi: [Real Madrid](https://www.realmadrid.com/en-US/football/first-team/players), [FC Barcelona](https://www.fcbarcelona.com/en/football/first-team/players), [Atlético Madrid](https://en.atleticodemadrid.com/jugadores-primer-equipo/); diperiksa 24 Desember 2026.
+
+Cadangan + pelatih: 11 pemain pilihan yang bukan bagian dari lembar XI sebelumnya, serta satu pelatih di kiri atas. Roster berdasarkan [daftar skuad 2026/27](https://www.premierleague.com/en/news/4725682) dan [daftar pelatih](https://www.premierleague.com/en/managers), diperiksa 24 Desember 2026. Pelatih Manchester United adalah [Mauricio Pochettino](https://www.premierleague.com/en/news/4763615/pochettino-agrees-to-become-head-coach) sejak 18 November 2026. Batch Liga Spanyol menggunakan sumber resmi klub masing-masing di atas (pelatih Mourinho, Flick, dan Simeone). Bukan daftar pemain cadangan resmi pertandingan tertentu.
+
+Timnas Indonesia: dua lembar depan menggunakan latar abu-abu terang dari hasil awal; semua lembar samping dan belakang serta seluruh lembar Liga Inggris menggunakan latar hijau. Starting XI Liga Inggris merupakan pilihan referensi musim 2026/27, bukan susunan resmi satu pertandingan.
+
+## Standar batch berikutnya
+
+- Kepala saja, tetap dalam lembar berkelompok (11–12 pemain), tanpa dipisah per pemain.
+- Tiga PNG 1920 × 1080 per folder: `depan.png`, `samping.png`, `belakang.png`.
+- Latar hijau polos, pencahayaan merata, gaya dan skala kepala konsisten, nama di bawah tiap kepala.
+- Pertahankan susunan grid, urutan, nama, rambut dan bentuk wajah pada tiga tampak; samping menghadap kiri.
+- Tambah folder baru sesuai timnas/kompetisi/musim/klub/batch, jangan timpa gambar lama tanpa persetujuan.
+- Perbarui tabel katalog dan `index.json` pada commit yang sama. Untuk klub, simpan XI awal di folder klub dan batch cadangan + pelatih di subfolder `cadangan-pelatih`. Batch tambahan berikutnya gunakan subfolder baru.
+- Ini referensi generatif visual; cek konsistensi antartampak sebelum dipakai untuk pemodelan 3D.
+
+Batch awal dibuat 24 Desember 2026.
