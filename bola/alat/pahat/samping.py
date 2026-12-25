@@ -30,7 +30,7 @@ def garisCukur(A,K,kulit):                                                # gari
     return o
 class Samping:
     garis=False                                                           # opsi 'garis' di acuan.json
-    paletRambut=False;tambal=None;polos=False;sanggul=None                             # opsi 'paletRambut' (true, 'pirang', 'uban', 'dua'), 'tambal', dan 'polos' (gimbal tanpa ujung pirang)
+    tepiHalus=False;paletRambut=False;tambal=None;polos=False;sanggul=None                             # opsi 'paletRambut' (true, 'pirang', 'uban', 'dua'), 'tambal', dan 'polos' (gimbal tanpa ujung pirang)
     def __init__(s,f,dagu,puncak,penuh,panjang=None,tonjol=(),ambang=.45,botak=False,gimbal=False,rapi=False):
         a=np.asarray(Image.open(f+'.samping0.png')).astype(float);v=np.load(f+'.samping.npy');_,_,my,mx,dy,ty,ex,ey,dh,_,_=v;ku=ex-22;kf=.140/np.clip(ku-dh,150,176);s.kf=kf;s.tonjol=tonjol;s.gimbal=gimbal
         H,W=1010,1120;s.H,s.W=H,W;Y,X=np.mgrid[0:H,0:W];ka=(520-puncak)/(my-ty) if puncak>4 else 2.2;kb=(dagu-520)/(dy-my);r=np.where(Y<520,my+(Y-520)/ka,my+(Y-520)/kb);z=(KZ-X)*SK;c=ku-(z+.027)/kf
@@ -150,7 +150,7 @@ class Samping:
             n_=min(len(cb),len(cs));w=sm(-10,10,cb[:n_].mean(1)-cs[:n_].mean(1))[:,None];cb[:n_]=cs[:n_]*(1-w)+cb[:n_]*w                # yang lebih terang: bayangan tepi gambar tidak ikut
             u=sm(.55,.74,xc)[...,None];b.Cm=b.Cm*(1-u)+cb[:,None]*u;u=sm(np.minimum(xr-165,ki-20),np.minimum(xr-85,ki+30),xs)[...,None];s.S[:n_]=s.S[:n_]*(1-u[:n_])+cb[:n_,None]*u[:n_]
         if s.cepakHalus and getattr(s,'_bt',None):                        # batok di bawah rambut cepak: warna cukuran di batasnya diteruskan ke atas, bukan warna dahi di sebelahnya
-            e,q=s._bt;xi=np.maximum(np.arange(W),e+16);r_=(q+12).clip(0,H-1).astype(int);c_=s.S[r_[xi],xi];c_=np.stack([nd.gaussian_filter1d(c_[:,i],10) for i in range(3)],-1);u=(sm(e-14,e+6,X)*(1-sm(q[None]-2,q[None]+16,Y)))[...,None];s.S=s.S*(1-u)+c_[None]*u
+            e,q=s._bt;xi=np.maximum(np.arange(W),e+16);q=np.minimum(q,ry-45);r_=(q+12).clip(0,H-1).astype(int);c_=s.S[r_[xi],xi];c_=np.stack([nd.gaussian_filter1d(c_[:,i],10) for i in range(3)],-1);u=(sm(e-14,e+6,X)*(1-sm(q[None]-2,q[None]+16,Y)))[...,None];s.S=s.S*(1-u)+c_[None]*u
         if s.gimbal: w=gs(nd.binary_erosion(V,iterations=3).astype(float),3)[...,None];w=w*sm(5,45,X-55*s.sapu*(Y>s.kuping[0]-60)-(KZ-(((KZ-np.where(V[int(520-(.845-YM)/SK)])[0][:1])*SK-.026).max(initial=-.02))/SK))[...,None];w=w*(1-sm(*((-70,-20) if s.sapu else (-130,-70)),Y-(520-(b.panjang-YM)/SK)))[...,None];s.S=s.S*(1-w)+np.median(s.C[300:380,350:650],(0,1))*.62*w                # kulit di sela untai gelap
         d1=(Y>640)&(Y<ac.dagu-25)&ok&(X<s.kuping[1]-70);Yf,Xf=np.mgrid[0:ac.H,0:ac.W];d2=(Yf>640)&(Yf<ac.dagu-25)&nd.binary_erosion(ac.K,iterations=9)&(np.abs(Xf-400)>130);q1=np.percentile(s.S[d1],10,axis=0);q2=np.percentile(ac.A[d2],10,axis=0)
         if max(q1.mean(),q2.mean())<ac.kulit.mean()*.62: g_=1-sm(.35,.80,s.S.mean(2)/ac.kulit.mean());s.S=(s.S+(q2-q1).clip(-30,30)*g_[...,None]).clip(4,255)           # brewok samping sewarna brewok depan
@@ -254,7 +254,7 @@ class Samping:
             v=s.b.dV>0;b2=np.where(v.any(0),s.b.H-1-np.argmax(v[::-1],0),0);isi=lambda b,a:nd.gaussian_filter1d(np.interp(np.arange(len(b)),a,b[a]),4);l=lambda b,H:ed(np.arange(H)[:,None]<b[None])*SK;k=np.flatnonzero(s.V.any(0)&(X>e+4));s._jc=l(isi(bt,k)*(X>e)+s.H*(X<=e),s.H),l(isi(b2,np.flatnonzero(b2)[12:-12]),s.b.H)          # semua yang di atas batas cukur dihitung rambut
         f=lambda m,q:nd.map_coordinates(m,q,order=1,mode='nearest');u=w[:,2]/np.maximum(w[:,1]+w[:,2],1e-6);return f(s._jc[0],s.letak(p))*(1-u)+f(s._jc[1],s.ac.px(p))*u
     @property
-    def cepakHalus(s): return bool(getattr(s.ac,'gradasi',False) and s.ac.tebal<=.6 and s.b.panjang is None)
+    def cepakHalus(s): return bool(getattr(s.ac,'gradasi',False) and (s.ac.tebal<=.6 or s.tepiHalus) and s.b.panjang is None)          # opsi 'tepiHalus': rambut tebal pun menipis ke cukurannya
     @property
     def urai(s): return s.b.panjang is not None and not s.gimbal            # rambut panjang terurai
     def arah(s):
