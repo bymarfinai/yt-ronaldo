@@ -86,9 +86,15 @@ Koordinatnya piksel gambar acuan yang sudah diluruskan (depan dan belakang seleb
 
 ### Kepala baru dari `desain-kepala/`
 
-`desain-kepala/index.json` memuat 264 karakter dalam 23 lembar (tiap lembar: depan, samping, belakang). 90 sudah jadi (8 lembar lama), 174 sisanya (15 lembar: Real Madrid, Barcelona, Atletico Madrid, Inter, Milan, Juventus, serta cadangan dan pelatih) sudah diracik semua, 41 yang cacat sudah dibetulkan (25 Des 2026), tapi **belum disetujui user**; jangan dipakai dan jangan di-commit GLB-nya sebelum disetujui. 90 pemain lama sudah diracik ulang dengan dagu dari `ambil-dagu.py` dan GLB-nya di `tokoh/pemain/` sudah diganti (disetujui user 25 Des 2026); semua lulus uji 15 gerak (1350/1350). Id pelatih berawalan `PEL-`.
+`desain-kepala/index.json` memuat 264 karakter dalam 23 lembar (tiap lembar: depan, samping, belakang). 90 sudah jadi (8 lembar lama), 174 sisanya (15 lembar: Real Madrid, Barcelona, Atletico Madrid, Inter, Milan, Juventus, serta cadangan dan pelatih) sudah diracik semua, 40 yang cacat sudah dibetulkan (25 Des 2026), tapi **belum disetujui user**; jangan dipakai dan jangan di-commit GLB-nya sebelum disetujui. 90 pemain lama sudah diracik ulang dengan dagu dari `ambil-dagu.py` dan GLB-nya di `tokoh/pemain/` sudah diganti (disetujui user 25 Des 2026); semua lulus uji 15 gerak (1350/1350). Id pelatih berawalan `PEL-`.
 
 Jas untuk pelatih: `python3 bola/alat/pahat/jas.py <masuk.glb> <keluar.glb> '{"jas":"#2b3244","dasi":"#8a2f35"}'` memasang jas, kerah, kemeja, dasi, celana panjang, dan sepatu sebagai potongan sendiri yang ikut tulang; badan yang tertutup dibuang. Dijalankan pada hasil racik mentah, sebelum diringankan. Sudah diuji di satu pelatih (15/15 gerak lulus) dan **belum disetujui user**.
+
+**Baju ikut angin dan gerakan** (25 Des 2026):
+- Pemain: `YTAngin.baju` dari `angin/README.md`. Sudah dicoba di pemain stok dan pemain baru; GLB tidak perlu diracik ulang.
+- Pelatih berjas: `bola/jas-angin.js` (muat sesudah `angin/angin.js`), `const J = YTJasAngin.pasang(THREE, gltf.scene)` lalu `J.waktu(t)` tiap frame. Memakai `YTAngin.angin` yang sama, jadi satu setelan angin berlaku untuk semua. Ujung jas dan tutup sakunya bergerak; dasi (terjepit jas) dan celana panjang tidak. Lengan direnggangkan sedikit kalau tangannya turun di samping jas; tanpa ini tangan masuk ke jas sampai 4,9 cm di gerak `kalah`, jadi **selalu pakai modul ini untuk tokoh berjas**, juga tanpa angin (`kuat: 0`). Diuji 14 gerak × 4 arah angin: 0 cm masuk tangan. **Belum disetujui user.**
+- `YTBola.TAMBAHAN` (di `tim.js`): 83 karakter dari gambar user yang belum ada di `pemain.js`. `YTBola.resep(id)` mengenali mereka, jadi kostum dan angin langsung jalan. Nomor punggungnya kosong karena belum dicek; isi lewat `YTBola.resep(id, tim, nomor)`.
+- Belum bergerak: rambut.
 
 Yang modular dan yang tidak:
 

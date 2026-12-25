@@ -123,10 +123,28 @@
   const KLUB = {};
   for (const [klub, isi] of Object.entries(root.YTPindahBola)) for (const q of isi.split(', ')) { const [id, no] = q.split(' '), r = PEMAIN[id]; if (!r) throw new Error('bola/pindah.js: id tak dikenal ' + id); r.klub = klub; if (no) { r.nomorKlub = no.replace('~', ''); r.nomorKlubRagu = no.endsWith('~'); } if (klub) (KLUB[klub] = KLUB[klub] || []).push(id); }
   for (const id of root.YTPensiunTimnas) PEMAIN[id].pensiunTimnas = true;
+  // Punya karakter sendiri (bola/alat/acuan.json) tapi belum ada di bola/pemain.js: klub menurut lembar desain-kepala, * = kiper, nomor sengaja kosong (belum dicek). Tidak masuk PEMAIN supaya mesin racik tidak berubah.
+  const TAMBAHAN = {}, NAMA_BEDA = {'CZE-antonin-kinsky': 'Antonín Kinský', 'NED-jan-paul-van-hecke': 'Jan Paul van Hecke', 'ENG-myles-lewis-skelly': 'Myles Lewis-Skelly'};
+  for (const [klub, isi] of Object.entries({
+    '': 'IDN-jordi-amat',
+    'Chelsea': 'FRA-maxence-lacroix ENG-levi-colwill NED-jorrel-hato BEL-romeo-lavia BEL-mike-penders* FRA-wesley-fofana FRA-malo-gusto ARG-valentin-barco ITA-marco-palestra ENG-jordan-henderson ENG-jamie-gittens NED-emmanuel-emegha POR-geovany-quenda ENG-danny-welbeck',
+    'Tottenham Hotspur': 'CZE-antonin-kinsky* NED-jan-paul-van-hecke POR-mateus-fernandes ENG-james-maddison ENG-dominic-solanke SVK-martin-dubravka* ARG-marcos-senesi ENG-tosin-adarabioyo ITA-destiny-udogie ENG-archie-gray ENG-conor-gallagher',
+    'Manchester United': 'BEL-senne-lammens* ENG-luke-shaw ENG-karl-darlow* ENG-harry-maguire FRA-leny-yoro DEN-patrick-dorgu ENG-mason-mount NED-joshua-zirkzee',
+    'Real Madrid': 'CIV-yan-diomande ESP-alvaro-carreras',
+    'Arsenal': 'ESP-kepa-arrizabalaga* ENG-ben-white ESP-cristhian-mosquera ENG-myles-lewis-skelly ENG-ethan-nwaneri',
+    'Liverpool': 'ENG-joe-gomez NIR-conor-bradley FRA-jeremy-jacquet ITA-giovanni-leoni ESP-victor-munoz',
+    'Manchester City': 'ARG-geronimo-rulli* UZB-abdukodir-khusanov BRA-vitor-reis ENG-rico-lewis ARG-claudio-echeverri MAR-ayyoub-bouaddi',
+    'Barcelona': 'ESP-eric-garcia ESP-alejandro-balde BRA-gabriel-jesus POL-wojciech-szczesny* ESP-gerard-martin ESP-xavi-espart ESP-marc-bernal',
+    'Atletico Madrid': 'ESP-marcos-llorente ESP-pablo-barrios ESP-alex-baena ARG-juan-musso* ESP-marc-pubill ESP-dani-martinez MEX-obed-vargas ESP-rodrigo-mendoza USA-johnny-cardoso ESP-koke ARG-giuliano-simeone',
+    'Inter Milan': 'ITA-ivan-provedel* FRA-benjamin-pavard ENG-djed-spence',
+    'AC Milan': 'ESP-mario-gila BEL-koni-de-winter BEL-diego-moreira ITA-davide-bartesaghi',
+    'Juventus': 'ITA-guglielmo-vicario* FRA-pierre-kalulu BRA-gleison-bremer COL-jhon-lucumi TUR-zeki-celik ITA-andrea-cambiaso',
+  })) for (const q of isi.split(' ')) { const id = q.replace('*', ''), tim = id.slice(0, 3); let n = 7; for (const c of id) n = n * 31 + c.charCodeAt(0) >>> 0;
+    TAMBAHAN[id] = { nama: NAMA_BEDA[id] || id.slice(4).split('-').map(a => a[0].toUpperCase() + a.slice(1)).join(' '), tim: JERSEY[tim] ? tim : klub, negara: JERSEY[tim] ? JERSEY[tim][0] : '', klub, posisi: q.endsWith('*') ? 'kiper' : 'pemain', nomor: '', sepatu: SEPATU[n % 8] }; }
   /* resep(id)            = jersey timnas
      resep(id, 'klub')    = jersey klubnya sekarang
      resep(id, 'Arsenal') atau resep(id, 'BRA', 9) = jersey tim mana pun, nomor boleh diganti */
-  const resep = (id, tim, nomor) => { const r = PEMAIN[id], t = tim === 'klub' ? r.klub : tim || r.tim, b = baju(t, r.posisi === 'kiper', nomor || (t === r.klub && r.nomorKlub) || r.nomor); if (!b) throw new Error('jersey belum ada: ' + (t || r.nama + ' sedang tanpa klub')); return { ...r, ...b }; };
-  root.YTBola = { PEMAIN, TIM, KLUB, JERSEY, JERSEY_KLUB: root.YTKlubBola, resep, baju, asal: t => BELUM.includes(t) || root.YTKlubBolaBelum.includes(t) ? 'B' : 'S' };
+  const resep = (id, tim, nomor) => { const r = PEMAIN[id] || TAMBAHAN[id]; if (!r) throw new Error('tidak ada di bola/pemain.js atau TAMBAHAN: ' + id); const t = tim === 'klub' ? r.klub : tim || r.tim, b = baju(t, r.posisi === 'kiper', nomor || (t === r.klub && r.nomorKlub) || r.nomor); if (!b) throw new Error('jersey belum ada: ' + (t || r.nama + ' sedang tanpa klub')); return { ...r, ...b }; };
+  root.YTBola = { PEMAIN, TAMBAHAN, TIM, KLUB, JERSEY, JERSEY_KLUB: root.YTKlubBola, resep, baju, asal: t => BELUM.includes(t) || root.YTKlubBolaBelum.includes(t) ? 'B' : 'S' };
   if (root.YTRagamTripo) Object.assign(root.YTRagamTripo.RESEP, PEMAIN);
 })(typeof window !== 'undefined' ? window : globalThis);
