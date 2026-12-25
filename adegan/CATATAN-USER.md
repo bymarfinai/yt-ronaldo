@@ -1,6 +1,6 @@
 # Catatan user untuk semua adegan cerita (WAJIB dibaca sebelum menulis naskah atau membuat adegan)
 
-Berkas uji yang disebut di sini (`bingkai.js`, `uji-gaya.js`, `uji-kecil.js`, `suara.py`) masih di branch `claude/bola-interior`, belum di `main`.
+Berkas uji yang disebut di sini (`bingkai.js`, `duduk.js`, `uji-his.js`, `uji-kecil.js`, `uji-bangku.js`, `skor.py`) masih di branch `claude/bola-interior`, belum di `main`.
 
 Dikumpulkan 25 Des 2026 dari seluruh koreksi user, supaya tidak perlu diulang. Berlaku untuk semua sesi. Kalau user memberi koreksi baru, **tambahkan ke sini di hari yang sama**. Kalau dua catatan bertentangan, yang terbaru menang.
 Tanda: **[user]** = permintaan user. **[temuan]** = hasil cek kita. **[usulan]** = saran asisten, belum disetujui.
@@ -62,6 +62,10 @@ Di dalam ruangan: minimal dua hal kecil yang bergerak (tirai, uap makanan, lampu
 ## 6. Tidak ada yang tembus, duduk harus benar
 **[user]** Banyak aset tembus dan posisi duduk tidak benar.
 - Duduk: pantat dan paha menempel di dudukan, lutut menekuk kira-kira siku-siku, telapak kaki di lantai, punggung dekat sandaran, kursi dekat meja, dan orangnya jelas lebih rendah daripada saat berdiri.
+- **[user]** (25 Des 2026) **"Itu duduknya masih pada ngambang."** Penyebabnya: tinggi kursi terbagi skala badan dua kali (makin kecil orangnya, makin melayang) dan pose lamanya bersandar miring, bukan duduk. Pakai **`adegan/duduk.js`** untuk semua orang duduk, jangan `U.duduk({ maju: .34 })`. Cek dari samping, bukan dari depan saja.
+- **[user]** (25 Des 2026) **"Itu tangan megang sendok/garpunya juga salah."** Sendok dan garpu: telapak menghadap ke **bawah**, jari menutup ke gagang, telunjuk di atas gagang, ujungnya sampai ke piring. Contohnya di `uji-his.js` (`sendok`).
+- Tokoh kita berjari empat (jempol dan tiga jari). Hitungan "tiga" = tiga jari terbuka semua, jempol dilipat.
+- Anak kecil di kursi orang dewasa diberi bantal supaya sampai ke meja; kursi dirapatkan ke meja.
 - Tangan: benda digenggam di gagangnya, tidak menggantung di ujung jari. Lengan tidak masuk ke badan. Tangan di paha santai dan tidak kembar kiri-kanan.
 - Makanan benar-benar dimakan: sendok berisi, sampai ke mulut, piringnya berkurang.
 - Wajib sebelum ditunjukkan: jalankan pengecek tembus (`kampung/cek-tembus.cjs` untuk tempat dan orang; ukur jarak benda di tangan ke badan), lalu potret dekat **minimal dua arah** di tiap orang, kursi, dan benda yang dipegang. Lulus angka saja belum cukup.
@@ -82,8 +86,8 @@ Di dalam ruangan: minimal dua hal kecil yang bergerak (tirai, uap makanan, lampu
 - Jangan ada adegan yang isinya satu benda di lantai kosong; dunianya dulu, benda belakangan.
 - Patokan ±2 detik per gambar milik video pendek YT-Perang, **tidak dipakai** di sini. Tempo kita mengikuti panduan gaya.
 
-## 8. Cacat uji HIS yang harus dibetulkan
-Dilihat ulang 25 Des 2026 dari `cerita.his` (`uji-gaya.js`):
+## 8. Cacat uji HIS versi pertama
+**Sudah dikerjakan ulang** 25 Des 2026 di `uji-his.js`, menunggu dinilai user. Daftarnya disimpan sebagai contoh yang tidak boleh terulang:
 | Detik | Cacat |
 |---|---|
 | 1-4 | lapangan pertandingan kosong: satu anak, tanpa teman, lawan, atau wasit; tanpa angin |
@@ -95,10 +99,10 @@ Dilihat ulang 25 Des 2026 dari `cerita.his` (`uji-gaya.js`):
 | 17-19 | ibu dan kakak di undakan: kaki dan paha tidak terbaca duduk, tangan satunya menempel di pinggang |
 | semua | udara diam: baju, daun, dan debu tidak bergerak |
 
-Papan ukur di `uji-kecil.js` juga belum punya angka dan tulisan cm.
+Papan ukur di `uji-kecil.js` sekarang punya angka, garis tiap sentimeter, dan judul "HEIGHT cm".
 
 ## 9. Musik dan efek suara
-**[user]** Uji `kecil` dinilai merusak suasana. **[temuan]** Penyebab yang terlihat di `suara.py`:
+**[user]** Uji `kecil` dinilai merusak suasana. **[temuan]** Penyebab yang terlihat di versi pertama (`suara.py`, sudah diganti `skor.py`):
 - semua alat musiknya bunyi buatan komputer, jadi terdengar seperti gim, bukan film;
 - petikan lucu dipasang di adegan anak yang diejek, padahal perasaannya sakit hati;
 - musik berganti jenis hampir di tiap adegan (lucu, sedih, ketukan, lucu lagi), jadi suasananya tidak pernah sempat terbentuk;

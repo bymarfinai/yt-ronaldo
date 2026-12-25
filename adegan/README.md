@@ -4,11 +4,15 @@
 
 Status: **uji coba, belum disetujui user, belum dipasang ke episode.** User minta pratinjau dulu, bukan MP4 (25 Des 2026).
 
-Cerita ujinya satu kejadian nyata yang dituturkan dua cara (`uji-gaya.js`), ±21 detik:
-- `his`: ada narator, kamera bergerak, teks Inggris 1 sampai 3 kata.
-- `fdor`: **ditolak user** (tidak cocok dengan ceritanya, sudut kameranya belum mengikuti FDOR). Diganti `kecil`.
+Dua uji yang berlaku sekarang:
+- `his` (`uji-his.js`), 21,2 detik: narator, kamera bergerak, teks Inggris 1 sampai 3 kata, lapangan yang hidup (kawan, lawan, wasit, warga, angin).
+- `bangku` (`uji-bangku.js`), 54,1 detik, gaya FDOR tanpa kata: dibuka dengan Ronaldo yang dicadangkan, lalu masuk ke masa kecil (`kecil`), lalu kembali ke stadion.
 
-Sumber cerita: [artikel Ronaldo di The Players' Tribune](https://www.theplayerstribune.com/articles/cristiano-ronaldo-madrid-english). Yang ada di sumber: umur 7, bapaknya selalu sendirian di pinggir lapangan, tiap malam bapaknya bercerita jumlah gol, ibu dan kakaknya akhirnya datang dan melambai saat pemanasan. **Tambahan kita**: hitungan jari, warna, dan tribun yang kosong. Tidak ada klaim dia mencetak gol atau menang hari itu.
+Sumber cerita: [artikel Ronaldo di The Players' Tribune](https://www.theplayerstribune.com/articles/cristiano-ronaldo-madrid-english). Yang ada di sumber: umur 7, bapaknya selalu sendirian di pinggir lapangan, tiap malam bapaknya bercerita jumlah gol, ibu dan kakaknya akhirnya datang dan melambai saat pemanasan. **Tambahan kita**: hitungan jari, warna seragam, kawan, lawan, wasit, dan warga di undakan (orang karangan). Tidak ada klaim dia mencetak gol atau menang hari itu.
+
+## Pembuka `bangku`
+- **Ada di sumber**: 16 besar Piala Dunia, 6 Desember 2022, Portugal 6-1 Swiss. Ronaldo dicadangkan, penggantinya Gonçalo Ramos mencetak tiga gol, Ronaldo masuk sekitar menit 72-73. Sumber: [ESPN](https://global.espn.com/football/story/_/id/37634630/portugal-ramos-replaces-ronaldo-scores-world-cup-hat-trick), [SCMP](https://www.scmp.com/sport/football/article/3202323/fifa-world-cup-2022-ronaldo-less-portugal-beats-switzerland-6-1), [Sky Sports](https://www.skysports.com/football/news/12098/12761464/world-cup-2022-portugal-6-1-switzerland-goncalo-ramos-nets-hat-trick-as-dropped-cristiano-ronaldo-watches-on).
+- **Tambahan kita**: raut dan sikap semua orang, siapa duduk di sebelahnya, layar SUBSTITUTES, papan pergantian yang jadi kembaran papan ukur, dan bahwa ia teringat masa kecilnya. Stadionnya umum, bukan Lusail. Nomor 15 (Leão) dan 16 (Vitinha) belum dicek ke sumber.
 
 ## `kecil` ("Too Small"), 33,6 detik, tanpa kata
 Permintaan user: sudut dan bingkai persis FDOR, gaya bertuturnya sama, tetapi orang dan asetnya 3D milik kita. Tanggapan user (25 Des 2026): sudut dan gayanya sudah pas, tetapi ceritanya diganti ke konflik pemain terkenal. Alur, tokoh, dan tempatnya milik kita sendiri; tidak ada bidikan atau cerita FDOR yang disalin.
@@ -22,20 +26,31 @@ Permintaan user: sudut dan bingkai persis FDOR, gaya bertuturnya sama, tetapi or
 | `aktor.js` | badan dan muka: campuran pose, lirikan mata lalu kepala, kedipan, napas, gerak bibir |
 | `lensa.js` | fokus buram, celah menggelap, warna suasana, bintik film |
 | `bingkai.js` | cetakan sudut kamera dan pengukurnya |
-| `uji-gaya.js` | cerita uji `his` dan `fdor` |
+| `duduk.js` | duduk sungguhan: pantat menempel, lutut menekuk di tepi dudukan |
+| `tangan.js` | telapak ke titik tertentu, melipat dan meluruskan jari |
+| `udara.js` | kelopak, daun, dan debu yang terbawa angin |
+| `stadion-adegan.js` | stadion berisi penonton sebagai tempat adegan |
+| `uji-his.js` | cerita uji `his` |
+| `uji-bangku.js` | cerita uji `bangku` |
 | `uji-kecil.js` | cerita uji `kecil` |
 | `render.cjs` | lembar gambar diam atau bingkai |
-| `suara.py` | musik dan efek suara buatan sendiri (numpy), dicampur dengan narator |
+| `orkes.py` | memainkan not kita dengan rekaman alat musik sungguhan |
+| `skor.py` | lagu, bunyi, dan campuran suara untuk `his` dan `bangku` |
 | `pratinjau.py` | satu folder halaman yang bisa diputar (gambar + suara + teks); terbitkan sebagai artifact, jangan dikirim sebagai kartu berkas |
 | `gabung.py` | MP4; jalankan hanya kalau user minta |
 
 ```
 node adegan/render.cjs lembar dist/adegan/cek.jpg his 0.5,6.3,15.3 640
 node adegan/render.cjs bingkai dist/adegan/p-his his 0 255 640 12
-python3 adegan/suara.py his dist/adegan/suara/his.wav dist/adegan/suara/narator.mp3
-python3 adegan/pratinjau.py dist/adegan/halaman his=dist/adegan/p-his,dist/adegan/suara/his.wav kecil=dist/adegan/p-kecil,dist/adegan/suara/kecil.wav
+node adegan/render.cjs bingkai dist/adegan/p-bangku bangku 0 649 640 12
+python3 adegan/skor.py his dist/adegan/suara/his.wav dist/adegan/suara/narator.mp3
+python3 adegan/skor.py bangku dist/adegan/suara/bangku.wav
+python3 adegan/pratinjau.py dist/adegan/halaman bangku=dist/adegan/p-bangku,dist/adegan/suara/bangku.wav his=dist/adegan/p-his,dist/adegan/suara/his.wav
 ```
 - Orangnya diambil dari `dist/tempat/orang/` dan `dist/npc/tokoh/` (tidak di-commit, racik dulu; caranya di `tempat/README.md` dan `npc/README.md`).
-- Waktu bunyi di `suara.py` ditulis mengikuti bidikan di `uji-gaya.js` dan `uji-kecil.js`. Kalau bidikan digeser, geser keduanya.
+- Warga di undakan: `node kampung/keluarga.cjs dist/adegan/warga.json POR-diogo-dalot POR-bernardo-silva`, lalu `python3 npc/alat/racik-npc.py dist/adegan/warga.json dist/adegan/warga POR-diogo-dalot+kakek POR-bernardo-silva+nenek POR-bernardo-silva+bapak POR-diogo-dalot+ibu`. Orang karangan, bukan keluarga pemainnya.
+- Bunyi: `npm pack game-sound-effects` (CC0 1.0; asalnya Kenney, OpenGameArt, dan sebagian Freesound), salin yang disebut di `skor.py` dari `public/sounds/` ke `dist/adegan/bunyi/`. Jangan jalankan skrip paketnya.
+- Alat musik: `apt-get install fluidsynth musescore-general-soundfont-lossless` (MuseScore General, lisensi MIT). Lagunya buatan sendiri.
+- Waktu bunyi di `skor.py` ditulis mengikuti bidikan di `uji-his.js`, `uji-bangku.js`, dan `uji-kecil.js`. Kalau bidikan digeser, geser keduanya.
 - Narator uji dari ElevenLabs paket gratis (izin user, 391 kredit). Cek izin pakainya sebelum ada yang tayang.
-- Gawang di `madeira-lapangan` menghadap ke luar; di sini diputar saat adegan dimuat. Belum dibetulkan di `tempat/madeira.js` karena itu milik sesi lain.
+- Gawang di `madeira-lapangan` menghadap ke luar; di sini diputar saat adegan dimuat. Sudah dibetulkan di branch `claude/bola-aset`; kalau branch itu masuk ke `main`, hapus pembaliknya di `uji-his.js`. Kursi makan `madeira-rumah` juga digeser rapat ke meja di adegan ini saja.

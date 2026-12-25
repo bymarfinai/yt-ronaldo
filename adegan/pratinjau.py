@@ -4,7 +4,7 @@ Dibuka lewat halaman (artifact atau server), bukan dari kartu berkas di aplikasi
 import sys, os, glob, json, subprocess
 from PIL import Image
 from gabung import TEKS
-JUDUL = dict(his='HIS style', fdor='FDOR style', kecil='FDOR style'); KET = dict(his='Ada narator, kamera bergerak, teks kecil', fdor='Tanpa kata, kamera tenang, warna yang bercerita', kecil='Too Small: tanpa kata, sudut kamera mengikuti ukuran FDOR')
+JUDUL = dict(his='HIS style', fdor='FDOR style', kecil='FDOR style', bangku='FDOR style'); KET = dict(bangku='Tanpa kata: dari bangku cadangan ke masa kecil, lalu masuk lapangan', his='Ada narator, kamera bergerak, teks kecil', fdor='Tanpa kata, kamera tenang, warna yang bercerita', kecil='Too Small: tanpa kata, sudut kamera mengikuti ukuran FDOR')
 o = sys.argv[1]; os.makedirs(o, exist_ok=True); fps = 12; D = []; W, H, KL, BR = 640, 360, 3, 4
 for a in sys.argv[2:]:
     if a.startswith('fps='): fps = int(a[4:]); continue
