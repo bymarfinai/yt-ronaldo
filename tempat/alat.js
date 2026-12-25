@@ -9,8 +9,8 @@
   const derau = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); return (hs(i, j) * (1 - a) + hs(i + 1, j) * a) * (1 - b) + (hs(i, j + 1) * (1 - a) + hs(i + 1, j + 1) * a) * b; };
 
   /* ---------- atap limas bergenteng: alas w × d di ketinggian y, lebih `t` ke luar ---------- */
-  function atapLimas(B, w, d, y, tg, c, { t = .4, genteng = true, pelana = false } = {}) {
-    const X = w / 2 + t, Z = d / 2 + t, pjg = X >= Z, m = pelana ? 0 : Math.min(X, Z), R = pjg ? [[-(X - m), y + tg, 0], [X - m, y + tg, 0]] : [[0, y + tg, -(Z - m)], [0, y + tg, Z - m]], S = [[-X, y, Z], [X, y, Z], [X, y, -Z], [-X, y, -Z]], c2 = gelap(c, .14);
+  function atapLimas(B, w, d, y, tg, c, { t = .4, tw = t, genteng = true, pelana = false } = {}) {   // tw = juluran ke samping (rumah deret: tidak menjulur ke atap tetangga)
+    const X = w / 2 + tw, Z = d / 2 + t, pjg = w >= d, m = pelana ? 0 : Math.min(X, Z), R = pjg ? [[-(X - m), y + tg, 0], [X - m, y + tg, 0]] : [[0, y + tg, -(Z - m)], [0, y + tg, Z - m]], S = [[-X, y, Z], [X, y, Z], [X, y, -Z], [-X, y, -Z]], c2 = gelap(c, .14);
     const sisi = pjg ? [[S[0], S[1], R[1], R[0]], [S[2], S[3], R[0], R[1]], [S[1], S[2], R[1]], [S[3], S[0], R[0]]] : [[S[0], S[1], R[1]], [S[2], S[3], R[0]], [S[1], S[2], R[0], R[1]], [S[3], S[0], R[1], R[0]]];
     sisi.forEach((L, k) => { if (pelana && L.length === 3) return; B.poli(c, L); if (!genteng) return; const a = L[0], b = L[1], pj = Math.hypot(b[0] - a[0], b[2] - a[2]), n = Math.round(pj / .38), nrm = V.norm(V.silang(V.sub(b, a), V.sub(L[2], a))), o = V.kali(nrm, nrm[1] < 0 ? -.02 : .02);
       const p3 = L.length === 4 ? L[3] : L[2], p2 = L[2], e = V.norm(V.sub(b, a)), sA = V.sub(p3, a), da = sA[0] * e[0] + sA[2] * e[2], sB = V.sub(p2, a), db = sB[0] * e[0] + sB[2] * e[2], naik = V.sub(sA, V.kali(e, da));
