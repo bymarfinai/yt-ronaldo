@@ -1,0 +1,124 @@
+# Catatan user untuk semua adegan cerita (WAJIB dibaca sebelum menulis naskah atau membuat adegan)
+
+Berkas uji yang disebut di sini (`bingkai.js`, `uji-gaya.js`, `uji-kecil.js`, `suara.py`) masih di branch `claude/bola-interior`, belum di `main`.
+
+Dikumpulkan 25 Des 2026 dari seluruh koreksi user, supaya tidak perlu diulang. Berlaku untuk semua sesi. Kalau user memberi koreksi baru, **tambahkan ke sini di hari yang sama**. Kalau dua catatan bertentangan, yang terbaru menang.
+Tanda: **[user]** = permintaan user. **[temuan]** = hasil cek kita. **[usulan]** = saran asisten, belum disetujui.
+
+## 1. Pilih gaya dari ceritanya
+Panduan lengkap bidikan, kamera, narasi, dan temponya: **`GAYA-FDOR.md`** dan **`GAYA-HIS.md`**. Baca panduan gaya yang dipakai sebelum mulai.
+
+| | FDOR (tanpa kata) | HIS (pakai narator) |
+|---|---|---|
+| Cocok untuk | konflik, rumor, persaingan, kepindahan, kekalahan yang memang terjadi **[user]** | adegan indah, haru, dramatis, kenangan, keluarga **[user]** |
+| Tokoh | pemain yang **sudah terkenal** dan langsung dikenali **[user]** | boleh masa kecil atau orang biasa, karena narator yang menjelaskan siapa dia |
+| Pembuka | **langsung ke konfliknya**, tanpa perkenalan **[user]** | tenggat atau taruhan di kalimat pertama, tanpa sapaan |
+| Kamera | diam, sudut persis cetakan `bingkai.js` **[user]** | melayang halus, lewat bahu, ada benda buram di depan, satu bidikan berisi dua hal |
+
+- Uji `kecil` ("Too Small"): sudut dan gayanya **sudah pas** menurut user, tetapi ceritanya kurang mengikat karena penonton tidak tahu anak itu siapa. Sudutnya dipakai terus, ceritanya diganti.
+- Uji `fdor` yang pertama ditolak: ceritanya tidak cocok untuk gaya tanpa kata.
+
+## 2. Cerita gaya FDOR
+- **[user]** Pemain terkenal, versi dewasa yang mudah dikenali, muncul sejak gambar pertama.
+- **[user]** Detik pertama sudah konflik.
+- **[user]** Sudut kamera 1:1 dengan FDOR, gaya bertuturnya sama; bedanya orang dan semua aset kita 3D.
+- **[temuan]** Dari 157 judul FDOR yang dicatat, 94 menyebut nama orang terkenal dan 121 menyebut orang atau klub terkenal. Kira-kira 70 berisi konflik, kepergian, krisis, atau pertanyaan "kenapa" (hitungan kata kunci, jadi perkiraan). Tiga yang paling banyak ditonton justru kisah hidup lengkap (Ronaldo dua kali, Messi). Jadi **nama terkenal** syarat utamanya, konflik bahan yang paling sering.
+- **[temuan]** Dari 6 video yang dibedah, 4 dibuka dengan masalah dan 2 dibuka hangat. Semuanya tanpa logo atau sapaan.
+- **[usulan]** Masa kecil tetap bisa, asal dibuka dulu dengan tokoh dewasanya di tengah konflik, baru mundur ke masa kecil.
+- **[usulan]** Uji 3 detik: tunjukkan gambar pertama saja. Kalau orang tidak bisa menjawab "ini siapa" dan "masalahnya apa", ganti pembukanya.
+- Informasi ditempel di benda (papan skor, koran, layar HP, papan taktik), bukan keterangan panjang.
+- **Kejadian nyata harus ada sumbernya.** Rumor ditulis sebagai rumor, dengan sumber, dan tidak digambarkan sebagai fakta. Jangan mengarang ucapan, pikiran, atau kelakuan buruk orang sungguhan.
+- Alur, adegan, dan lelucon FDOR tidak disalin; yang diikuti sudut kamera dan cara bertuturnya.
+
+## 3. Suasana harus hidup (catatan user untuk HIS, berlaku untuk semua)
+**[user]** Lingkungan kurang mendukung: harus ada embusan angin, suasana hujan, atau orang sekitar yang hidup. Tiap adegan luar ruangan wajib punya:
+1. **Udara**: angin yang terlihat di baju, rambut, daun, rumput, bendera, atau debu (`angin/`, `tempat/pohon.js`, `vfx/`).
+2. **Cuaca atau waktu yang ikut perasaan cerita**: hujan, kabut, senja, mendung (`latar/efek.js`). Kalau hujan, tanah dan baju ikut basah.
+3. **Orang sekitar yang punya kegiatan sendiri**: teman setim, lawan, wasit, penonton, orang lewat (`npc/`). Lapangan pertandingan tidak boleh berisi satu anak saja, kecuali sepinya memang inti cerita. Itu pun tetap ada tanda hidup.
+4. **Bunyi yang cocok** dengan ketiganya.
+
+Di dalam ruangan: minimal dua hal kecil yang bergerak (tirai, uap makanan, lampu, layar TV, bayangan orang lewat).
+
+## 4. Benda harus menjelaskan dirinya
+- **[user]** Aset harus rinci. Contoh: papan ukur tinggi badan harus langsung terbaca sebagai penggaris, ada garis ukurnya dan tulisan **cm**.
+- Penggaris: garis tiap 1 cm, lebih panjang tiap 5 cm, angka tiap 10 cm, tulisan `cm`, dan skalanya cocok dengan tinggi tokohnya. Aturan lama "tanpa angka dan tulisan" **tidak berlaku** untuk benda yang memang punya angka; yang tetap dilarang logo, merek, dan lambang.
+- Uji: potret bendanya sendirian. Kalau orang tidak bisa menyebut namanya, bendanya belum selesai.
+- Tulisan di layar dan di benda berbahasa Inggris.
+- Tidak boleh datar: tekstur, kedalaman, dan muka karakter (aturan lengkap di `AGENTS.md`).
+- Benda dan orang cocok dengan tempat ceritanya (keluarga Ronaldo orang Madeira, bukan kampung Indonesia).
+
+## 5. Gerakan
+**[user]** Gerakan harus halus dan wajar, memakai yang terbaru. Di YT-Perang sudah banyak.
+- **[temuan]** Uji HIS **belum** memakai yang terbaru. Isinya pose diam buatan tangan yang dicampur, ditambah beberapa gerak bola (`bola/gerak/ronaldo.json`). Itu sebabnya terlihat kaku.
+- Urutan mencari gerak:
+  1. **101 gerak Tripo** di YT-Perang, `assets/gerak/tripo/`. Repo ini baru punya 10 di antaranya; salin yang dibutuhkan (repo milik user, tidak memakai kredit). Yang berguna: `walk`, `run`, `turn`, `wait`, `look_around`, `standing_relax`, `sit`, `fold_arms`, `clap`, `cheer`, `greet_01`-`04`, `wave_goodbye_01`-`02`, `hug`, `laugh_01`-`02`, `agree`, `angry_01`-`03`, `complain_01`-`02`, `frustrated_01`-`02`, `depressed`, `cry`, `sob`, `scared_01`-`02`, `victory_celebration`, `warm_up`, `lift_heavy`, `make_a_call_01`-`02`.
+  2. 17 klip `assets/gerak/v3/` (sudah ada di repo ini): `jalan-*`, `joging`, `sprint`, `mulai-lari`, `lari-berhenti`, `menunggu`, `lihat-sekeliling`, dan lain-lain.
+  3. 24 gerak bola Ronaldo di `bola/gerak/ronaldo.json` untuk bermain bola.
+  4. Pose buatan sendiri hanya untuk yang tidak ada, misalnya jari menghitung.
+- Dipasang lewat `engine/gerak-lapis.js` (`tokoh` → `rig` → `alihkan`), jangan disalin langsung; contoh `npc/uji-gerak.cjs`, panduan `docs/GERAK-3D.md` di YT-Perang. `engine/gerak-lapis.js` di YT-Perang **sudah berbeda** dari salinan di sini; bandingkan dulu.
+- Tidak ada orang yang berdiri diam seperti patung: selalu ada pindah berat badan, napas, dan lirikan. Dua orang tidak boleh bergerak serempak.
+- Perpindahan antargerak dihaluskan. Kaki yang menapak tidak boleh meluncur.
+
+## 6. Tidak ada yang tembus, duduk harus benar
+**[user]** Banyak aset tembus dan posisi duduk tidak benar.
+- Duduk: pantat dan paha menempel di dudukan, lutut menekuk kira-kira siku-siku, telapak kaki di lantai, punggung dekat sandaran, kursi dekat meja, dan orangnya jelas lebih rendah daripada saat berdiri.
+- Tangan: benda digenggam di gagangnya, tidak menggantung di ujung jari. Lengan tidak masuk ke badan. Tangan di paha santai dan tidak kembar kiri-kanan.
+- Makanan benar-benar dimakan: sendok berisi, sampai ke mulut, piringnya berkurang.
+- Wajib sebelum ditunjukkan: jalankan pengecek tembus (`kampung/cek-tembus.cjs` untuk tempat dan orang; ukur jarak benda di tangan ke badan), lalu potret dekat **minimal dua arah** di tiap orang, kursi, dan benda yang dipegang. Lulus angka saja belum cukup.
+
+## 7. Wajah, suara, dan hasil
+- **[user]** Ekspresi natural; musik dan efek suara harus memperdalam suasana. Musik dan efek suara buatan sendiri; narator ElevenLabs hanya setelah user mengizinkan kreditnya.
+- **[user]** (25 Des 2026) **Musik dan efek suara uji FDOR "masih off banget, ngerusak suasana".** Gaya tanpa kata bergantung penuh pada suara, jadi suara yang salah merusak seluruh adegan. Aturan musik dan efek suaranya di bagian 9.
+- **[user]** Naskah kedua gaya berbeda; jangan memaksakan satu naskah untuk dua gaya.
+- **[user]** Tunjukkan pratinjau yang bisa diputar, jangan render MP4 dulu.
+- Tunjukkan gambar dan tunggu persetujuan sebelum dipasang ke episode.
+
+- **[temuan]** Uji 126 gerak di 418 tokoh (sesi aset, 25 Des 2026, `npc/README.md` di branch `claude/bola-aset`): pemain lulus 98,7%, warga dewasa 90%, anak 88,8%, **ibu dan nenek hanya 71,8%** (tangan masuk gaun, termasuk saat duduk). Orang bergaun wajib dicek dekat.
+
+### Dari seri YT-Perang (user yang sama; berlaku selama tidak bertentangan dengan catatan di atas)
+- **[user]** Yang diomongin harus sama dengan yang disorot: "narasinya bahas tank, tapi kameranya nyorot benda lain".
+- Urutan kerja: papan cerita → disetujui user → baru animasi.
+- **[user]** Kamera yang disukai terasa hadir di dunianya: mengikuti dari bawah belakang dengan getar halus, atau diam di jalur benda yang lewat. Zoom cepat ke wajah, memutari benda, dan sejenisnya dinilai "B aja". Untuk FDOR tetap pakai kamera diam.
+- Jangan ada adegan yang isinya satu benda di lantai kosong; dunianya dulu, benda belakangan.
+- Patokan ±2 detik per gambar milik video pendek YT-Perang, **tidak dipakai** di sini. Tempo kita mengikuti panduan gaya.
+
+## 8. Cacat uji HIS yang harus dibetulkan
+Dilihat ulang 25 Des 2026 dari `cerita.his` (`uji-gaya.js`):
+| Detik | Cacat |
+|---|---|
+| 1-4 | lapangan pertandingan kosong: satu anak, tanpa teman, lawan, atau wasit; tanpa angin |
+| 4-6 | ayah berdiri kaku seperti patung sebelum tepuk tangan |
+| 7-8 | ibu dan kakak lebih mirip berdiri daripada duduk; bagian pucat terlihat di rambut belakang ibu |
+| 8,7-11 | anak seperti berdiri di depan kursi; kedua tangan menempel di paha dengan bentuk kembar; bahu dan lengan ayah menekuk aneh |
+| 11-13 | garpu menggantung di ujung jari; lengan menjulur kaku ke depan; makanan tidak sampai ke mulut |
+| 13-15 | latar kosong sampai cakrawala, tanpa orang |
+| 17-19 | ibu dan kakak di undakan: kaki dan paha tidak terbaca duduk, tangan satunya menempel di pinggang |
+| semua | udara diam: baju, daun, dan debu tidak bergerak |
+
+Papan ukur di `uji-kecil.js` juga belum punya angka dan tulisan cm.
+
+## 9. Musik dan efek suara
+**[user]** Uji `kecil` dinilai merusak suasana. **[temuan]** Penyebab yang terlihat di `suara.py`:
+- semua alat musiknya bunyi buatan komputer, jadi terdengar seperti gim, bukan film;
+- petikan lucu dipasang di adegan anak yang diejek, padahal perasaannya sakit hati;
+- musik berganti jenis hampir di tiap adegan (lucu, sedih, ketukan, lucu lagi), jadi suasananya tidak pernah sempat terbentuk;
+- terlalu banyak bunyi kecil: desis saat tangan bergerak, derit, goresan, dan napas yang terdengar palsu.
+
+Aturan sesudah ini **[usulan, menunggu dinilai user]**:
+1. **Satu cerita, satu lagu.** Satu nada dasar, satu tema pendek, dua atau tiga alat. Temanya tumbuh bersama cerita, bukan ganti lagu tiap adegan.
+2. Musik mengikuti **perasaan tokoh utama**, bukan leluconnya. Saat ia ditertawakan, musiknya tetap di pihak dia.
+3. Alat musik dari **rekaman alat sungguhan** yang lisensinya bebas dipakai. Lagunya tetap buatan sendiri.
+4. Efek suara hanya untuk hal yang **terlihat atau penting**, 1-2 bunyi per bidikan. Tidak ada desis untuk tangan yang bergerak.
+5. Suasana ruang (angin malam, gema lorong, riuh stadion jauh) menyambung terus di bawah adegan, tidak putus di tiap potongan.
+6. Musik masuk dan keluar pelan. Potongan tajam hanya untuk satu momen hening.
+7. Volume: musik di bawah, bunyi penting di depan. Tidak ada yang mengagetkan.
+8. Asisten tidak bisa mendengar. Ia hanya bisa mengukur, jadi **user yang menilai** dan statusnya tidak boleh ditulis "sudah pas" sebelum itu.
+
+## Daftar cek sebelum menunjukkan adegan ke user
+- [ ] Gayanya cocok dengan ceritanya (bagian 1); untuk FDOR, tokoh dan konfliknya jelas di 3 detik pertama
+- [ ] Kejadiannya punya sumber; rumor disebut rumor
+- [ ] Ada angin atau cuaca, dan orang sekitar yang hidup
+- [ ] Setiap benda penting dikenali tanpa penjelasan
+- [ ] Gerak diambil dari stok terbaru, tidak ada yang mematung, kaki tidak meluncur
+- [ ] Duduk benar, genggaman benar, tidak ada yang tembus, sudah dilihat dekat dari dua arah
+- [ ] Musik dan bunyi mengikuti bagian 9: satu lagu, di pihak tokoh utama, bunyi sedikit dan nyata
