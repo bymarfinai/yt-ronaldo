@@ -1,0 +1,213 @@
+{
+ "_": "Orang untuk naskah kursi (adegan/NASKAH-KURSI.md). Fotografer = orang karangan: python3 npc/alat/racik-npc.py adegan/orang-kursi.json dist/adegan/kursi KURSI-foto-a KURSI-foto-b KURSI-foto-c KURSI-foto-d. Pelatih = karikatur Fernando Santos dari ciri umum (rambut perak disisir ke belakang, jas gelap), kemiripannya belum dinilai user: python3 adegan/pelatih-jas.py adegan/orang-kursi.json dist/adegan/kursi KURSI-pelatih",
+ "KURSI-pelatih": {
+  "nama": "Pelatih (karikatur Fernando Santos)",
+  "kulit": "#dfa27c",
+  "rambut": "#b4b1ac",
+  "gaya": "sisir",
+  "penuh": true,
+  "baju": "#f4f2ec",
+  "warnaKerah": "#f4f2ec",
+  "sepatu": "#1d1a1a",
+  "telinga": 1.35,
+  "gemuk": 0.1,
+  "perut": 0.4,
+  "skala": 1.0,
+  "wajah": {
+   "hidung": [
+    1.2,
+    1.25,
+    1.4
+   ],
+   "alis": 1.15,
+   "alisWarna": "#77726c",
+   "bibir": "#b06a58",
+   "cekung": 0.75,
+   "kerut": 1.0,
+   "lipatan": 1.0,
+   "mata": 0.92,
+   "iris": "#4a3527"
+  },
+  "kepala": {
+   "lebar": 1.02,
+   "rahang": 0.18,
+   "tirus": 0.03
+  },
+  "jas": {
+   "jas": "#1d2230",
+   "celana": "#1d2230",
+   "dasi": "#7d2430",
+   "sepatu": "#1d1a1a",
+   "kemeja": "#f3efe6"
+  }
+ },
+ "KURSI-foto-a": {
+  "nama": "Fotografer a",
+  "kulit": "#efbd97",
+  "rambut": "#7a4a28",
+  "gaya": "acak",
+  "baju": "#3a3f47",
+  "warnaKerah": "#3a3f47",
+  "sepatu": "#8a5a3a",
+  "telinga": 1.15,
+  "skala": 1.01,
+  "wajah": {
+   "hidung": [
+    1.05,
+    1.2,
+    1.4
+   ],
+   "alis": 1.15,
+   "bibir": "#bd705a",
+   "mata": 0.98,
+   "iris": "#5f8fb8"
+  },
+  "kepala": {
+   "lebar": 0.99,
+   "rahang": 0.1
+  },
+  "busana": {
+   "celana": {
+    "warna": "#8b7a5e"
+   },
+   "rompi": {
+    "warna": "#2f7fc4",
+    "saku": "#2a72b1"
+   },
+   "kerahBulat": "#30353c",
+   "alas": "sepatu",
+   "sol": "#d8d3c8"
+  },
+  "brewok": {
+   "jenis": "penuh",
+   "kuat": 0.6,
+   "warna": "#6b4022"
+  }
+ },
+ "KURSI-foto-b": {
+  "nama": "Fotografer b",
+  "kulit": "#8a5637",
+  "rambut": "#17120f",
+  "gaya": "cepak",
+  "baju": "#e7e3d8",
+  "warnaKerah": "#e7e3d8",
+  "sepatu": "#8a5a3a",
+  "telinga": 1.15,
+  "skala": 1.04,
+  "wajah": {
+   "hidung": [
+    1.5,
+    1.0,
+    1.2
+   ],
+   "alis": 1.15,
+   "bibir": "#6b3f33",
+   "mata": 0.98,
+   "iris": "#2a1a12"
+  },
+  "kepala": {
+   "lebar": 0.99,
+   "rahang": 0.1
+  },
+  "busana": {
+   "celana": {
+    "warna": "#30343c"
+   },
+   "rompi": {
+    "warna": "#2f7fc4",
+    "saku": "#2a72b1"
+   },
+   "kerahBulat": "#d6d1c4",
+   "alas": "sepatu",
+   "sol": "#d8d3c8"
+  }
+ },
+ "KURSI-foto-c": {
+  "nama": "Fotografer c",
+  "kulit": "#d9a071",
+  "rambut": "#2a2523",
+  "gaya": "botak",
+  "baju": "#6e2f34",
+  "warnaKerah": "#6e2f34",
+  "sepatu": "#8a5a3a",
+  "telinga": 1.15,
+  "skala": 0.99,
+  "wajah": {
+   "hidung": [
+    1.35,
+    1.1,
+    1.3
+   ],
+   "alis": 1.15,
+   "bibir": "#bd705a",
+   "mata": 0.98,
+   "iris": "#3b2a1e"
+  },
+  "kepala": {
+   "lebar": 0.99,
+   "rahang": 0.1
+  },
+  "busana": {
+   "celana": {
+    "warna": "#4a4f57"
+   },
+   "rompi": {
+    "warna": "#2f7fc4",
+    "saku": "#2a72b1"
+   },
+   "kerahBulat": "#5d272b",
+   "alas": "sepatu",
+   "sol": "#d8d3c8",
+   "kacamata": "#22201f"
+  },
+  "gemuk": 0.25,
+  "perut": 0.5,
+  "kumis": "#4a4340",
+  "bentukKumis": "tebal"
+ },
+ "KURSI-foto-d": {
+  "nama": "Fotografer d",
+  "kulit": "#efb893",
+  "rambut": "#a5673a",
+  "gaya": "botak",
+  "baju": "#49576b",
+  "warnaKerah": "#49576b",
+  "sepatu": "#8a5a3a",
+  "telinga": 1.15,
+  "skala": 0.95,
+  "wajah": {
+   "hidung": [
+    0.8,
+    0.95,
+    0.95
+   ],
+   "alis": 0.75,
+   "bibir": "#c0605a",
+   "mata": 1.08,
+   "iris": "#5b7f56",
+   "bibirTebal": 1.1
+  },
+  "kepala": {
+   "lebar": 0.98,
+   "rahang": -0.45,
+   "lancip": 0.04,
+   "pipi": 0.1
+  },
+  "busana": {
+   "celana": {
+    "warna": "#2b2f38"
+   },
+   "rompi": {
+    "warna": "#2f7fc4",
+    "saku": "#2a72b1"
+   },
+   "kerahBulat": "#3e4a5c",
+   "alas": "sepatu",
+   "sol": "#d8d3c8",
+   "rambut": {
+    "jenis": "kuncir"
+   }
+  },
+  "wanita": true
+ }
+}

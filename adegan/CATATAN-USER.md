@@ -133,7 +133,7 @@ Aturan sesudah ini **[usulan, menunggu dinilai user]**:
 - [ ] Naskah lolos saringan ide dan uji naskah di `RESEP.md` (bagian 1 dan 6)
 - [ ] FDOR: tanpa masa kecil, saingannya muncul di layar, tiap adegan menggeser kedudukan (`CERITA-FDOR.md`)
 - [ ] Orang yang bersorak atau berdekatan tidak saling menembus (ukur jarak tangan ke kepala tetangganya)
-- [ ] Kejadiannya punya sumber; rumor disebut rumor
+- [ ] Kejadiannya punya sumber; rumor disebut rumor. Cek juga **raut dan reaksi** tokohnya saat kejadian itu (Ronaldo hampir digambar murung saat gol Ramos, padahal ia ikut merayakan)
 - [ ] Ada angin atau cuaca, dan orang sekitar yang hidup
 - [ ] Setiap benda penting dikenali tanpa penjelasan
 - [ ] Gerak diambil dari stok terbaru, tidak ada yang mematung, kaki tidak meluncur

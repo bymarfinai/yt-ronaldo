@@ -4,7 +4,8 @@
 
 Status: **uji coba, belum disetujui user, belum dipasang ke episode.** User minta pratinjau dulu, bukan MP4 (25 Des 2026).
 
-Dua uji yang berlaku sekarang:
+Uji yang berlaku sekarang:
+- `kursi` (`uji-kursi.js`), 45 detik, gaya FDOR tanpa kata: bagian R dan E dari `NASKAH-KURSI.md` ("Who Took Ronaldo's Seat?"). 14 bidikan, kamera diam. **Belum dinilai user.**
 - `his` (`uji-his.js`), 21,2 detik: narator, kamera bergerak, teks Inggris 1 sampai 3 kata, lapangan yang hidup (kawan, lawan, wasit, warga, angin).
 - `bangku` (`uji-bangku.js`), 54,1 detik, gaya FDOR tanpa kata: dibuka dengan Ronaldo yang dicadangkan, lalu masuk ke masa kecil (`kecil`), lalu kembali ke stadion. **Ceritanya ditolak user** (25 Des 2026: FDOR jangan diubah ke masa kecil). Bangku, stadion, dan kameranya tetap dipakai; cerita penggantinya `NASKAH-KURSI.md`.
 
@@ -13,6 +14,12 @@ Sumber cerita: [artikel Ronaldo di The Players' Tribune](https://www.theplayerst
 ## Pembuka `bangku`
 - **Ada di sumber**: 16 besar Piala Dunia, 6 Desember 2022, Portugal 6-1 Swiss. Ronaldo dicadangkan, penggantinya Gonçalo Ramos mencetak tiga gol, Ronaldo masuk sekitar menit 72-73. Sumber: [ESPN](https://global.espn.com/football/story/_/id/37634630/portugal-ramos-replaces-ronaldo-scores-world-cup-hat-trick), [SCMP](https://www.scmp.com/sport/football/article/3202323/fifa-world-cup-2022-ronaldo-less-portugal-beats-switzerland-6-1), [Sky Sports](https://www.skysports.com/football/news/12098/12761464/world-cup-2022-portugal-6-1-switzerland-goncalo-ramos-nets-hat-trick-as-dropped-cristiano-ronaldo-watches-on).
 - **Tambahan kita**: raut dan sikap semua orang, siapa duduk di sebelahnya, layar SUBSTITUTES, papan pergantian yang jadi kembaran papan ukur, dan bahwa ia teringat masa kecilnya. Stadionnya umum, bukan Lusail. Nomor 15 (Leão) dan 16 (Vitinha) belum dicek ke sumber.
+
+## Orang dan alat `kursi`
+- Fotografer (4 orang karangan) dan pelatih (karikatur Fernando Santos dari ciri umum, **kemiripannya belum dinilai**): resep dan perintahnya di `orang-kursi.json`. Pelatihnya lewat `pelatih-jas.py` supaya jasnya jas terpisah yang sudah disetujui, bukan jas NPC (kemejanya menembus di depan).
+- Kamera fotografer menempel di badannya; ada dua pose, memotret dan diturunkan ke dada (`foto(...)`, pilihan `w`).
+- Tayangan ulang di layar stadion digambar langsung dari adegan 3D kecil (`ulang`).
+- Kilatan kamera paling banyak dua kali per detik, supaya aman untuk mata.
 
 ## `kecil` ("Too Small"), 33,6 detik, tanpa kata
 Permintaan user: sudut dan bingkai persis FDOR, gaya bertuturnya sama, tetapi orang dan asetnya 3D milik kita. Tanggapan user (25 Des 2026): sudut dan gayanya sudah pas, tetapi ceritanya diganti ke konflik pemain terkenal. Alur, tokoh, dan tempatnya milik kita sendiri; tidak ada bidikan atau cerita FDOR yang disalin.
@@ -31,11 +38,13 @@ Permintaan user: sudut dan bingkai persis FDOR, gaya bertuturnya sama, tetapi or
 | `udara.js` | kelopak, daun, dan debu yang terbawa angin |
 | `stadion-adegan.js` | stadion berisi penonton sebagai tempat adegan |
 | `uji-his.js` | cerita uji `his` |
+| `uji-kursi.js` | cerita uji `kursi` |
 | `uji-bangku.js` | cerita uji `bangku` |
+| `pelatih-jas.py` | tokoh berjas dari resep saja |
 | `uji-kecil.js` | cerita uji `kecil` |
 | `render.cjs` | lembar gambar diam atau bingkai |
 | `orkes.py` | memainkan not kita dengan rekaman alat musik sungguhan |
-| `skor.py` | lagu, bunyi, dan campuran suara untuk `his` dan `bangku` |
+| `skor.py` | lagu, bunyi, dan campuran suara untuk `his`, `kursi`, dan `bangku` |
 | `pratinjau.py` | satu folder halaman yang bisa diputar (gambar + suara + teks); terbitkan sebagai artifact, jangan dikirim sebagai kartu berkas |
 | `gabung.py` | MP4; jalankan hanya kalau user minta |
 
@@ -45,7 +54,9 @@ node adegan/render.cjs bingkai dist/adegan/p-his his 0 255 640 12
 node adegan/render.cjs bingkai dist/adegan/p-bangku bangku 0 649 640 12
 python3 adegan/skor.py his dist/adegan/suara/his.wav dist/adegan/suara/narator.mp3
 python3 adegan/skor.py bangku dist/adegan/suara/bangku.wav
-python3 adegan/pratinjau.py dist/adegan/halaman bangku=dist/adegan/p-bangku,dist/adegan/suara/bangku.wav his=dist/adegan/p-his,dist/adegan/suara/his.wav
+node adegan/render.cjs bingkai dist/adegan/b-kursi kursi 0 540 640 12
+python3 adegan/skor.py kursi dist/adegan/suara/kursi.wav
+python3 adegan/pratinjau.py dist/adegan/halaman kursi=dist/adegan/b-kursi,dist/adegan/suara/kursi.wav his=dist/adegan/p-his,dist/adegan/suara/his.wav
 ```
 - Orangnya diambil dari `dist/tempat/orang/` dan `dist/npc/tokoh/` (tidak di-commit, racik dulu; caranya di `tempat/README.md` dan `npc/README.md`).
 - Warga di undakan: `node kampung/keluarga.cjs dist/adegan/warga.json POR-diogo-dalot POR-bernardo-silva`, lalu `python3 npc/alat/racik-npc.py dist/adegan/warga.json dist/adegan/warga POR-diogo-dalot+kakek POR-bernardo-silva+nenek POR-bernardo-silva+bapak POR-diogo-dalot+ibu`. Orang karangan, bukan keluarga pemainnya.

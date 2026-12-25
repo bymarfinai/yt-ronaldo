@@ -1,5 +1,5 @@
 """Musik dan bunyi adegan uji (aturan: adegan/CATATAN-USER.md bagian 9). Satu cerita satu lagu, lagunya buatan kita, alatnya rekaman sungguhan (orkes.py), bunyinya rekaman CC0.
-     python3 adegan/skor.py bangku keluar.wav      python3 adegan/skor.py his keluar.wav narator.mp3
+     python3 adegan/skor.py bangku keluar.wav (atau kursi)      python3 adegan/skor.py his keluar.wav narator.mp3
    Bunyi dibaca dari dist/adegan/bunyi/*.mp3 (tidak di-commit). Ambil: npm pack game-sound-effects, lalu salin berkas yang disebut di bawah dari public/sounds/. Rincian lisensi: adegan/README.md.
    Asisten tidak bisa mendengar hasilnya; angka yang dicetak cuma ukuran keras-pelan. User yang menilai."""
 import sys, os, subprocess, numpy as np
@@ -123,10 +123,50 @@ def his(nr, dur=21.2):
     G = dict(piano=1.6, cello=.85, viola=.75, biola=.6, biola2=.8, bas=.8)
     return O, H, G, L, LT, [(14.7, 16.62)], suara, [(0, .8), (3.4, .8), (6.7, .85), (13, .8), (16.6, .6), (18.9, .62), (20.1, 1.15), (21.2, 1.15)]
 
+def kursi(dur=45.):
+    # 0 dinding punggung, 3.2 Ronaldo, 6 dari matanya, 9 pelatih, 11.55 gol, 13.8 ia ikut senang, 15.5 bangku melompat (17.3 ia duduk lagi), 19.2 nomor 26, 23 layar, 27.2 pelatih melirik, 30.2 Ronaldo membalas, 34.8 gol kedua, 38.8 pemanasan, 41.7 senyum
+    O = Orkes(dur + 3); P = 'piano'
+    for a, b in ((0, 3.1), (3.2, 5.9), (6, 8.9), (9, 11.4), (13.8, 15.6), (15.7, 17.4), (17.45, 19.1), (19.2, 21.1), (21.15, 22.9), (23, 25), (25.05, 27.1), (27.2, 30.1), (30.2, 33.6), (35.3, 37), (37.05, 38.7), (38.8, 40.7), (40.75, 42.5), (42.55, 47)): O.pedal(P, a, b)
+    # denyut rendah yang tidak berubah: menunggu
+    denyut = lambda t0, t1, b, k, d=.4: [(O.main('cello', t0 + i * d, b, d * .55, k + (i % 4 == 0) * 10), O.main(P, t0 + i * d, b - 12, d * .8, k - 32 + (i % 4 == 0) * 6)) for i in range(int((t1 - t0 - .05) / d) + 1)]
+    denyut(0, 6, 50, 62); O.main('bas', 0, 38, 5.9, 58); O.main(P, 1.6, 69, 1.4, 38); O.main(P, 2.4, 72, .8, 38)
+    frase(O, P, 3.35, .8, TEMA[:3], 52); O.main('viola', 3.3, 57, 2.6, 54)                       # temanya dikenalkan bersama mukanya
+    denyut(6, 9, 46, 62); O.main('bas', 6, 34, 2.95, 58); akord(O, 'viola', 6, 2.95, (53, 58), 56); frase(O, P, 6.5, .72, [(72, 1), (69, 1), (67, 1)], 44)
+    denyut(9, 11.4, 43, 66); O.main('bas', 9, 31, 2.4, 62); akord(O, 'viola', 9, 2.4, (55, 58), 58); O.main('getar', 10, 62, 1.5, 54); O.main('timpani', 9.05, 43, 2, 50)
+    # gol pertama: satu akord besar, bukan sorak; lalu tinggal piano
+    O.main('timpani', 11.55, 38, 2, 74); O.main('bas', 11.55, 34, 2.2, 78); O.main('cello', 11.55, 46, 2.2, 76); akord(O, 'viola', 11.55, 2.2, (53, 58), 74); akord(O, 'biola', 11.55, 2.2, (62, 65), 72); O.main('tiup', 11.55, 46, 2.1, 66)
+    akord(O, P, 13.9, 1.6, (38, 45), 36); frase(O, P, 14.0, .5, TEMA[:3], 52)
+    akord(O, P, 15.8, 1.5, (34, 41), 38); O.main('cello', 15.8, 46, 1.6, 60); frase(O, P, 16.1, .66, [(65, 1), (67, 1)], 44); akord(O, P, 17.5, 1.5, (36, 43), 38); O.main('cello', 17.45, 48, 1.7, 60); frase(O, P, 17.7, .66, [(64, 1), (62, 1)], 42); akord(O, 'viola', 15.8, 3.3, (57, 62), 54)
+    # nomor 26: temanya yang sama, sekarang terang dan milik orang lain
+    for t, d, b, c in ((19.2, 1.95, 41, (57, 60, 65, 69)), (21.15, 1.8, 46, (58, 62, 65, 70))): O.main('bas', t, b - 12, d, 70); O.main('cello', t, b, d, 68); akord(O, 'viola', t, d + .05, c[:2], 66); akord(O, 'biola', t, d + .05, c[2:], 64); akord(O, P, t, d, (b - 12, b, c[1]), 50)
+    frase(O, 'biola2', 19.3, .48, TEMA[:7], 74, 0, 1.12); frase(O, P, 19.3, .48, TEMA[:7], 52, 12)
+    # tayangan ulang: denyutnya kembali, lebih rendah
+    denyut(23, 27.1, 43, 66); O.main('bas', 23, 31, 2, 64); O.main('bas', 25.05, 33, 2.05, 66); akord(O, 'viola', 23, 2.05, (55, 58), 60); akord(O, 'viola', 25.05, 2.05, (55, 61), 62); O.main(P, 23.4, 70, 1.4, 44); O.main(P, 25.4, 69, 1.4, 46)
+    # saling lirik: nyaris diam, satu nada panjang
+    O.main('bas', 27.2, 38, 5.6, 58); O.main('cello', 27.2, 50, 3, 54); O.main('viola', 28.2, 57, 4.4, 54); O.main('viola', 30.7, 58, 1.6, 52); O.main(P, 28.25, 74, 1.6, 42); O.main(P, 30.85, 73, 1.6, 44); O.main(P, 32.5, 69, 1.2, 38); denyut(30.6, 32.4, 50, 52, .6)
+    # gol kedua, lalu fotografer terakhir: temanya turun dan tidak selesai
+    O.main('getar', 33.9, 62, .9, 54); O.main('timpani', 34.8, 38, 2, 66); O.main('bas', 34.8, 34, 2.2, 72); O.main('cello', 34.8, 46, 2.2, 70); akord(O, 'viola', 34.8, 2.3, (53, 58), 66); akord(O, 'biola', 34.8, 1.6, (62, 65), 60)
+    akord(O, P, 35.7, 1.3, (34, 41), 36); frase(O, P, 35.9, .7, [(74, 1), (72, 1)], 46); akord(O, P, 37.1, 1.5, (38, 45), 36); O.main('cello', 37.05, 50, 1.6, 56); frase(O, P, 37.3, .7, [(69, 1), (67, 1)], 42)
+    # pemanasan: temanya kembali ke dia, akord akhirnya belum pulang
+    denyut(38.8, 43.8, 50, 68)
+    for t, d, b, c in ((38.8, 1.9, 38, (50, 57, 62, 65)), (40.75, 1.75, 46, (53, 58, 62, 65)), (42.55, 2.4, 45, (52, 57, 61, 64))): O.main('bas', t, b - (12 if b > 42 else 0), d, 68); akord(O, 'viola', t, d + .05, c[:2], 64); akord(O, 'biola', t, d + .05, c[2:], 60); akord(O, P, t, d, (b - 12 if b > 42 else b, c[0]), 48)
+    frase(O, P, 38.95, .56, [(69, 1), (72, 1), (74, 2), (72, 1), (69, 1.4), (69, 3)], 58); frase(O, 'biola2', 40.75, .56, [(72, 1), (69, 1.6), (69, 3)], 62, 0, 1.12)
+    K = [(0, .1), (3, .3), (5.9, .36), (9, .4), (11.2, .62), (11.6, .85), (12.6, .6), (13.7, .1), (15.6, .1), (16.5, .34), (18.8, .3), (19.4, .6), (21.4, .7), (22.8, .4), (23.2, .3), (26.8, .5), (27.4, .22), (30, .3), (32.4, .26), (33.4, .06), (34.7, .4), (35, .72), (36, .4), (38.4, .12), (39.2, .42), (41, .56), (43, .6), (44.6, .2)]
+    for a in ('cello', 'viola', 'biola', 'biola2', 'bas', 'tiup', 'getar'): O.napas(a, K)
+    H = O.bunyi(); L = Lapis(dur); LT = Lapis(dur)
+    G = dict(piano=1.7, cello=.95, viola=.85, biola=.6, biola2=.8, bas=.85, tiup=.55, timpani=.8, getar=.5)
+    # stadion menyambung terus; waktu tinggal mukanya, riuhnya teredam seperti dari balik dinding
+    riuh(LT, [(0, -13), (3, -14), (5.9, -16), (6.1, -12), (11.5, -13), (11.75, -4), (12.4, -1), (13.7, -4), (15.5, -5), (17.2, -7), (17.9, -26), (19.1, -28), (19.3, -5), (22.8, -9), (23.2, -15), (29.9, -18), (33.7, -18), (34.75, -17), (35.0, -6), (35.8, -4), (38.4, -11), (41.5, -12), (43.6, -14), (45, -20)])
+    riuh(LT, [(0, -90), (17.2, -90), (17.8, -7), (19.1, -9), (19.4, -90), (45, -90)], 420)
+    s = L.sekali
+    for i, (t, d, p) in enumerate(((.5, -9, -.3), (1.15, -10, .5), (1.85, -10, -.6), (2.55, -8, 0), (3.55, -9, -.4), (4.95, -9, .4), (7.1, -13, -.4), (8.6, -14, .3), (9.7, -17, -.6), (11.3, -10, 0), (12.75, -11, -.4), (13.2, -12, .4), (19.7, -10, .4), (20.8, -10, -.4), (21.9, -14, .2), (34.25, -8, 0), (36.1, -19, -.5))): s(f'camera-{2 + i % 2}', t, d, p, 1 + .06 * ((i * 7) % 5 - 2))
+    [s(f'footstep_grass_00{i % 4}', 11.85 + i * .11, -16, -.6 + .2 * i) for i in range(6)]; [s(f'footstep_grass_00{i % 4}', 36.85 + i * .48, -13 - i, .05) for i in range(4)]; [s(f'footstep_grass_00{i % 4}', 19.25 + i * .29, -15, -.1) for i in range(3)]; s('impactPlank_medium_002', 15.65, -17, .3, rendah=2500); s('footstep_wood_001', 15.9, -16, .5)
+    return O, H, G, L, LT, [(33.2, 33.85)], None, [(0, .85), (11, .95), (12, 1.05), (13.8, .8), (19.2, 1), (23, .95), (27.2, .8), (33, .75), (34.8, .95), (37, .8), (39, .95), (45, 1)]
+
 if __name__ == '__main__':
     nama, keluar = sys.argv[1:3]; nr = None
     if len(sys.argv) > 3: b = subprocess.run(['ffmpeg', '-v', 'error', '-i', sys.argv[3], '-af', 'atempo=1.12', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout; nr = np.frombuffer(b, 'f4').astype(float); nr = nr / np.abs(nr).max() * .8
-    O, H, G, L, LT, hening, suara, ayun = his(nr) if nama == 'his' else bangku(); n = L.n; t = L.t
+    O, H, G, L, LT, hening, suara, ayun = his(nr) if nama == 'his' else dict(bangku=bangku, kursi=kursi)[nama](); n = L.n; t = L.t
     kering = sum(H[a][:n] * G.get(a, .8) for a in H if a in ('piano', 'harpa', 'timpani')); gesek = sum(H[a][:n] * G.get(a, .8) for a in H if a not in ('piano', 'harpa', 'timpani'))
     print('rms per alat', ' '.join(f"{a} {20 * np.log10(np.sqrt((H[a] ** 2).mean()) + 1e-9):.0f}" for a in H))
     M = gema(saring(kering, 'low', 7500, 1), 2.6, .42, 4000) + gema(saring(gesek, 'low', 6500, 1), 3.0, .5, 4200); M = saring(M, 'high', 32)

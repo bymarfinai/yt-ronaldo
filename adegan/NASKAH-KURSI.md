@@ -1,6 +1,6 @@
 # Usulan naskah gaya FDOR: "Who Took Ronaldo's Seat?"
 
-**Status: usulan ketiga, belum disetujui user.** Belum ada yang dianimasikan. 3,5 menit, tanpa kata, tanpa masa kecil. Usulan kedua ditulis ulang dengan resep `RESEP.md` karena pembukanya langsung membocorkan jawabannya, tiga golnya terasa sama, dan pertanyaan judul tidak pernah dijawab.
+**Status: usulan ketiga.** User minta pratinjau 45 detik pertama (25 Des 2026); bagian R dan E sudah dibuat di `uji-kursi.js`, **belum dinilai user**. Sisanya belum dianimasikan. 3,5 menit, tanpa kata, tanpa masa kecil. Usulan kedua ditulis ulang dengan resep `RESEP.md` karena pembukanya langsung membocorkan jawabannya, tiga golnya terasa sama, dan pertanyaan judul tidak pernah dijawab.
 
 - **Pertanyaan judul**: siapa yang mengambil kursi Ronaldo?
 - **Jawaban yang meleset dari dugaan**: tidak ada. Yang kehilangan tempat justru dua pelatihnya.
@@ -15,12 +15,12 @@
 | 3-6 | Kamera menyelinap di sela lensa: Ronaldo, duduk di kursi cadangan, memakai rompi | Kenapa dia duduk? |
 | 6-9 | Dari matanya, di sela bahu fotografer: nomor 26 kecil berlari di lapangan | Siapa itu? |
 | 9-11 | Pelatih berdiri membelakangi kursi. Papan pergantian tersandar di kakinya | Dia yang memutuskan? |
-| 11-15 | Stadion meledak. GOL. **Semua lensa berputar serentak** ke lapangan. Ronaldo tertinggal dalam gelap | Terus dia gimana? |
+| 11-15 | Stadion meledak. GOL. **Semua lensa berputar serentak** ke lapangan. Ronaldo ikut senang, tetapi tidak ada lagi yang memotretnya | Terus dia gimana? |
 
 ## E: Eskalasi (0:15-0:45)
 | Waktu | Gambar | Sambungan |
 |---|---|---|
-| 0:15 | Bangku melompat. Ronaldo di sela kaki orang-orang yang bersorak; nomor 26 dikerubungi | karena itu |
+| 0:15 | Bangku melompat, **Ronaldo ikut melompat**, lalu duduk lagi lebih dulu daripada temannya; nomor 26 dikerubungi | karena itu |
 | 0:23 | Layar stadion: papan 7 merah dan muka kesalnya di laga sebelumnya. Pelatih melirik, Ronaldo membalas | itu sebabnya |
 | 0:34 | Gol kedua. Satu fotografer masih tertinggal di depan Ronaldo, lalu ia pun berbalik dan pergi. Ronaldo pemanasan, tersenyum tipis | tetapi |
 
@@ -64,8 +64,8 @@ Dari ringkasan hasil pencarian, 25 Des 2026. Hanya halaman Goal soal Santos yang
 
 **Masih harus dicek**: Ronaldo main penuh lawan Spanyol; reaksi Ronaldo di tiap gol tahun 2022; siapa saja yang duduk di mana.
 **Jangan salah gambar**: menit 81 Ronaldo digantikan Ruben Neves menurut satu laporan, bukan Ramos. Jadi keduanya tidak bertukar langsung di laga itu.
-**Penting untuk adegan 0:15**: belum ada sumber soal apa yang dilakukan Ronaldo saat gol pertama. Kalau rekamannya memperlihatkan ia ikut bersorak, gambarnya harus mengikuti itu, bukan duduk diam.
-**Tambahan kita, bukan fakta**: lensa berputar serentak di tiap gol, fotografer terakhir yang pergi, kursi kosong yang ditunggu kamera, pelatih kedua melirik papan pergantian; kursinya selalu kursi yang sama, tayangan ulang di layar stadion, saling tatap dengan pelatih, posisi duduk Ronaldo saat tiap gol, lampu padam.
+**Adegan 0:15 (diperbaiki 25 Des 2026)**: menurut [NBC Sports Philadelphia](https://www.nbcsportsphiladelphia.com/world-cup/cristiano-ronaldo-cheers-teammates-from-bench-checks-in-late-during-portugals-win/263233/) Ronaldo ikut merayakan gol pertama Ramos dan memang bersorak untuk timnya dari bangku; kabar sebaliknya di media sosial disebut keliru. Jadi ia **tidak boleh** digambar duduk murung saat gol. Dibaca dari ringkasan pencarian: halaman aslinya belum bisa dibuka dari sini. Laporan NBC lain menyebut ia sempat tampak datar saat disorot.
+**Tambahan kita, bukan fakta**: lensa berputar serentak di tiap gol, fotografer terakhir yang pergi, kursi kosong yang ditunggu kamera, pelatih kedua melirik papan pergantian; kursinya selalu kursi yang sama, tayangan ulang di layar stadion, saling tatap dengan pelatih, Ronaldo duduk lagi lebih dulu, posisi duduknya, kata-kata PREVIOUS MATCH di layar, papan 7 yang tersandar, lampu padam.
 **Tidak boleh**: menggambarkan Ronaldo dan Ramos bermusuhan. Tidak ada sumbernya; yang direbut tempatnya, bukan orangnya.
 
 ## Yang perlu dibuat
