@@ -1,34 +1,41 @@
-"""Pratinjau yang bisa diputar di browser (satu berkas HTML: gambar kecil + suara + teks), tanpa membuat MP4.
-   python3 adegan/pratinjau.py keluar.html his=folder,suara.wav fdor=folder,suara.wav [fps=12]"""
-import sys, io, glob, json, base64, subprocess
+"""Pratinjau yang bisa diputar di browser (gambar kecil + suara + teks), tanpa membuat MP4. Hasilnya satu folder: index.html, lembar gambar, suara.
+   python3 adegan/pratinjau.py folder_keluar his=folder,suara.wav fdor=folder,suara.wav [fps=12]
+Dibuka lewat halaman (artifact atau server), bukan dari kartu berkas di aplikasi: di situ pemutarnya tidak jalan."""
+import sys, os, glob, json, subprocess
 from PIL import Image
 from gabung import TEKS
-JUDUL = dict(his='HIS style', fdor='FDOR style'); KET = dict(his='Pakai narator, kamera bergerak, ada teks kecil', fdor='Tanpa kata, kamera tenang, warna yang bercerita')
-keluar = sys.argv[1]; fps = 12; D = []
-b64 = lambda b: base64.b64encode(b).decode()
+JUDUL = dict(his='HIS style', fdor='FDOR style'); KET = dict(his='Ada narator, kamera bergerak, teks kecil', fdor='Tanpa kata, kamera tenang, warna yang bercerita')
+o = sys.argv[1]; os.makedirs(o, exist_ok=True); fps = 12; D = []; W, H, KL, BR = 640, 360, 3, 4
 for a in sys.argv[2:]:
     if a.startswith('fps='): fps = int(a[4:]); continue
-    g, r = a.split('='); map_, wav = r.split(','); G = []
-    for f in sorted(glob.glob(map_ + '/*.jpg')): o = io.BytesIO(); Image.open(f).convert('RGB').save(o, 'WEBP', quality=74, method=4); G.append(b64(o.getvalue()))
-    s = subprocess.run(['ffmpeg', '-v', 'error', '-i', wav, '-af', 'loudnorm=I=-15:TP=-1.5:LRA=14', '-ar', '44100', '-b:a', '128k', '-f', 'mp3', '-'], capture_output=True, check=True).stdout
-    D.append(dict(id=g, judul=JUDUL[g], ket=KET[g], teks=TEKS[g], gambar=G, suara=b64(s)))
-HTML = """<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pratinjau HIS dan FDOR</title><style>
-*{box-sizing:border-box}body{margin:0;background:#14161a;color:#e9e6df;font:16px/1.45 system-ui,sans-serif;display:flex;justify-content:center}main{width:min(1000px,100%);padding:16px}
-.gaya{display:flex;gap:8px;margin-bottom:12px}.gaya button{flex:1;text-align:left;padding:10px 14px;border:1px solid #363a43;border-radius:8px;background:#1d2026;color:inherit;font:inherit;cursor:pointer}.gaya button small{display:block;color:#a5a49e;font-size:13px}.gaya button[aria-pressed=true]{border-color:#e8b45a;background:#2a261d}
+    g, r = a.split('='); map_, wav = r.split(','); F = sorted(glob.glob(map_ + '/*.jpg')); n = KL * BR; L = []
+    for k in range(0, len(F), n):
+        im = Image.new('RGB', (W * KL, H * BR))
+        for i, f in enumerate(F[k:k + n]): im.paste(Image.open(f).convert('RGB').resize((W, H)), (i % KL * W, i // KL * H))
+        L.append(f'{g}-{k // n:02d}.webp'); im.save(f'{o}/{L[-1]}', quality=78, method=4)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', 'loudnorm=I=-15:TP=-1.5:LRA=14', '-ar', '44100', '-b:a', '128k', f'{o}/{g}.mp3'], check=True)
+    D.append(dict(id=g, judul=JUDUL[g], ket=KET[g], teks=TEKS[g], n=len(F), lembar=L, suara=g + '.mp3'))
+HTML = """<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Pratinjau gaya HIS dan FDOR</title><meta name="claude:search" content="Pemutar pratinjau animasi 3D pendek tentang anak pemain bola dan keluarganya, dalam dua gaya: HIS dengan narator dan FDOR tanpa kata. Ada tombol ganti gaya, putar, jeda, dan geser. Nama lain: animatic, video preview, storyboard player."><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;background:#17191b;color:#f1f0ec;font:16px/1.45 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:16px}button{font:inherit;cursor:pointer;color:inherit}
+.gaya{display:flex;gap:8px;margin-bottom:12px}.gaya button{flex:1;text-align:start;padding:10px 14px;border:0;border-radius:8px;background:#26292c}.gaya small{display:block;color:#b9b8b2;font-size:13px}.gaya [aria-pressed=true]{background:#1f5fbf}.gaya [aria-pressed=true] small{color:#dfe9f8}
 .layar{position:relative;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;cursor:pointer}canvas{width:100%;height:100%;display:block}
-.teks{position:absolute;left:0;right:0;bottom:7%;text-align:center;font-weight:700;font-size:clamp(15px,3.6vw,34px);text-shadow:0 0 6px #000,0 1px 3px #000,0 0 2px #000;color:#fff;pointer-events:none}
-.main{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;border:0;background:#e8b45a;color:#14161a;font-size:28px;cursor:pointer}.main[hidden]{display:none}
-.bawah{display:flex;align-items:center;gap:12px;margin-top:12px}.bawah button{min-width:92px;padding:9px 14px;border:0;border-radius:8px;background:#e8b45a;color:#14161a;font:600 15px system-ui;cursor:pointer}input{flex:1;accent-color:#e8b45a;min-width:0}output{font-variant-numeric:tabular-nums;color:#a5a49e;min-width:84px;text-align:right}button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
-</style></head><body><main><div class="gaya" id="gaya"></div><div class="layar" id="layar"><canvas id="k" width="640" height="360"></canvas><div class="teks" id="teks"></div><button class="main" id="besar" aria-label="Putar">&#9654;</button></div>
-<div class="bawah"><button id="putar">Putar</button><input id="geser" type="range" min="0" max="1000" value="0" aria-label="Posisi"><output id="jam"></output></div></main><script>
-const FPS=__FPS__,D=__DATA__,$=i=>document.getElementById(i),c=$('k').getContext('2d');let A,S,kini,posisi=0,mulai=0,main=false,ke=0;
-const biner=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer,dur=()=>kini.gambar.length/FPS,waktu=()=>main?Math.min(dur(),posisi+A.currentTime-mulai):posisi;
-D.forEach(d=>{const b=document.createElement('button');b.innerHTML=d.judul+'<small>'+d.ket+'</small>';b.onclick=()=>pilih(d);d.tombol=b;$('gaya').append(b)});
-function siap(d){return d.img||(d.img=d.gambar.map(g=>{const i=new Image();i.src='data:image/webp;base64,'+g;return i}))}
-function pilih(d){henti();kini=d;posisi=0;siap(d);D.forEach(x=>x.tombol.setAttribute('aria-pressed',x===d));const i=d.img[0];i.complete?gambar():i.onload=gambar}
-function gambar(){const t=waktu(),i=kini.img[Math.min(kini.img.length-1,Math.floor(t*FPS+1e-4))];if(i.complete&&i.naturalWidth)c.drawImage(i,0,0,640,360);const s=kini.teks.find(x=>t>=x[0]&&t<x[1]);$('teks').textContent=s?s[2]:'';$('geser').value=t/dur()*1000;$('jam').textContent=t.toFixed(1)+' / '+dur().toFixed(1)}
-function henti(){ke++;if(main)posisi=waktu();main=false;if(S){try{S.stop()}catch(e){}S=null}$('putar').textContent='Putar';$('besar').hidden=false}
-async function putar(){const n=++ke;A=A||new (window.AudioContext||window.webkitAudioContext)();A.resume();if(!kini.bunyi)kini.bunyi=await A.decodeAudioData(biner(kini.suara));if(n!==ke)return;if(posisi>=dur()-.05)posisi=0;S=A.createBufferSource();S.buffer=kini.bunyi;S.connect(A.destination);S.start(0,posisi);mulai=A.currentTime;main=true;$('putar').textContent='Jeda';$('besar').hidden=true;(function ulang(){if(!main||n!==ke)return;gambar();if(waktu()>=dur()-.01){henti();return}requestAnimationFrame(ulang)})()}
-const ganti=()=>main?(henti(),gambar()):putar();$('putar').onclick=ganti;$('layar').onclick=ganti;$('geser').oninput=e=>{const p=main;henti();posisi=e.target.value/1000*dur();gambar();if(p)putar()};pilih(D[0]);
-</script></body></html>"""
-open(keluar, 'w').write(HTML.replace('__FPS__', str(fps)).replace('__DATA__', json.dumps(D))); print(keluar, f'{len(open(keluar).read()) / 1e6:.1f} MB', [len(d['gambar']) for d in D])
+#teks{position:absolute;inset:auto 0 7%;text-align:center;font-weight:700;font-size:clamp(16px,3.6vw,34px);text-shadow:0 0 6px #000,0 1px 3px #000,0 0 2px #000;color:#fff;pointer-events:none}
+#besar{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:#1f5fbf;color:#fff;font-size:15px;font-weight:600}#besar[hidden]{display:none}
+.bawah{display:flex;align-items:center;gap:12px;margin-top:12px}#putar{min-width:92px;min-height:44px;border:0;border-radius:8px;background:#1f5fbf;color:#fff;font-weight:600}#geser{flex:1;height:44px;accent-color:#5b97ea}#jam{font-variant-numeric:tabular-nums;color:#b9b8b2;min-width:84px;text-align:end}#pesan{color:#ffc9b8;min-height:1.5em;margin:6px 0}button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style></head><body><main><div class="gaya" id="gaya"></div><div class="layar" id="layar"><canvas id="k" width="640" height="360"></canvas><div id="teks"></div><button id="besar">Memuat</button></div>
+<div class="bawah"><button id="putar" disabled>Putar</button><input id="geser" type="range" min="0" max="1000" value="0" aria-label="Posisi"><span id="jam"></span></div><p id="pesan" role="status"></p></main><script>{
+const FPS=__FPS__,KL=__KL__,N=__N__,D=__DATA__,$=i=>document.getElementById(i),c=$('k').getContext('2d'),bunyi=new Audio();let kini,posisi=0,mulai=0,main=false,bersuara=false,ke=0;
+const dur=()=>kini.n/FPS,waktu=()=>!main?posisi:Math.min(dur(),bersuara?bunyi.currentTime:posisi+(performance.now()-mulai)/1000),pesan=s=>$('pesan').textContent=s;
+const muat=d=>d.janji||(d.selesai=0,d.img=d.lembar.map(()=>new Image()),d.janji=Promise.all(d.img.map((i,k)=>new Promise((ya,tidak)=>{i.onload=()=>{d.selesai++;if(d===kini&&!d.siap)$('besar').textContent=Math.round(d.selesai/d.img.length*100)+'%';ya()};i.onerror=()=>tidak(Error('gambar '+(k+1)));i.src=d.lembar[k]})).concat(fetch(d.suara).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{d.url=URL.createObjectURL(b)}).catch(()=>{d.url=d.suara}))).then(()=>{d.siap=true}));
+D.forEach(d=>{const b=document.createElement('button'),s=document.createElement('small');b.textContent=d.judul;s.textContent=d.ket;b.append(s);b.onclick=()=>pilih(d);d.tombol=b;$('gaya').append(b)});
+function gambar(){const t=waktu(),f=Math.min(kini.n-1,Math.floor(t*FPS+1e-4)),i=kini.img[Math.floor(f/N)],k=f%N;if(i.complete&&i.naturalWidth)c.drawImage(i,k%KL*640,Math.floor(k/KL)*360,640,360,0,0,640,360);const s=kini.teks.find(x=>t>=x[0]&&t<x[1]);$('teks').textContent=s?s[2]:'';$('geser').value=t/dur()*1000;$('jam').textContent=t.toFixed(1)+' / '+dur().toFixed(1)}
+function henti(){ke++;if(main)posisi=waktu();main=false;bunyi.pause();$('putar').textContent='Putar';$('besar').hidden=false}
+async function pilih(d){henti();kini=d;posisi=0;pesan('');D.forEach(x=>x.tombol.setAttribute('aria-pressed',x===d));$('putar').disabled=true;$('besar').textContent='Memuat';$('teks').textContent='';try{await muat(d)}catch(e){d.janji=null;if(d===kini){$('besar').textContent='Ulangi';pesan('Gagal memuat '+e.message+'. Tekan Ulangi.')}return}if(d!==kini)return;bunyi.src=d.url;bunyi.load();$('putar').disabled=false;$('besar').textContent='Putar';gambar()}
+function putar(){const n=++ke;if(posisi>=dur()-.05)posisi=0;bersuara=false;mulai=performance.now();main=true;$('putar').textContent='Jeda';$('besar').hidden=true;pesan('');
+try{bunyi.currentTime=posisi}catch(e){}const p=bunyi.play();if(p)p.then(()=>{if(n!==ke)return;if(Math.abs(bunyi.currentTime-waktu())>.08)bunyi.currentTime=waktu();bersuara=true}).catch(e=>{if(n===ke&&main)pesan('Gambar jalan, tapi suaranya ditolak browser ('+e.name+').')});
+(function ulang(){if(!main||n!==ke)return;gambar();if(waktu()>=dur()-.04||(bersuara&&bunyi.ended)){posisi=dur();main=false;henti();gambar();return}requestAnimationFrame(ulang)})()}
+const ganti=()=>{if(!kini.siap){if(!kini.janji)pilih(kini);return}if(main){henti();gambar()}else putar()};$('putar').onclick=ganti;$('layar').onclick=ganti;$('geser').oninput=e=>{if(!kini.siap)return;const p=main;henti();posisi=e.target.value/1000*dur();gambar();if(p)putar()};
+pilih(D[0]).then(()=>muat(D[1]||D[0]).catch(()=>{D[1].janji=null}));
+}</script></body></html>"""
+for k, v in dict(__FPS__=fps, __KL__=KL, __N__=KL * BR, __DATA__=json.dumps(D)).items(): HTML = HTML.replace(k, str(v))
+open(o + '/index.html', 'w').write(HTML); print(o, f'{sum(os.path.getsize(f) for f in glob.glob(o + "/*")) / 1e6:.1f} MB', len(glob.glob(o + '/*')), 'berkas')

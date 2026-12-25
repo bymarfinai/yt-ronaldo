@@ -16,14 +16,14 @@ Sumber cerita: [artikel Ronaldo di The Players' Tribune](https://www.theplayerst
 | `uji-gaya.js` | dua cerita uji |
 | `render.cjs` | lembar gambar diam atau bingkai |
 | `suara.py` | musik dan efek suara buatan sendiri (numpy), dicampur dengan narator |
-| `pratinjau.py` | satu berkas HTML yang bisa diputar (gambar + suara + teks) |
+| `pratinjau.py` | satu folder halaman yang bisa diputar (gambar + suara + teks); terbitkan sebagai artifact, jangan dikirim sebagai kartu berkas |
 | `gabung.py` | MP4; jalankan hanya kalau user minta |
 
 ```
 node adegan/render.cjs lembar dist/adegan/cek.jpg his 0.5,6.3,15.3 640
 node adegan/render.cjs bingkai dist/adegan/p-his his 0 255 640 12
 python3 adegan/suara.py his dist/adegan/suara/his.wav dist/adegan/suara/narator.mp3
-python3 adegan/pratinjau.py dist/adegan/pratinjau.html his=dist/adegan/p-his,dist/adegan/suara/his.wav fdor=dist/adegan/p-fdor,dist/adegan/suara/fdor.wav
+python3 adegan/pratinjau.py dist/adegan/halaman his=dist/adegan/p-his,dist/adegan/suara/his.wav fdor=dist/adegan/p-fdor,dist/adegan/suara/fdor.wav
 ```
 - Orangnya diambil dari `dist/tempat/orang/` dan `dist/npc/tokoh/` (tidak di-commit, racik dulu; caranya di `tempat/README.md` dan `npc/README.md`).
 - Waktu bunyi di `suara.py` ditulis mengikuti bidikan di `uji-gaya.js`. Kalau bidikan digeser, geser keduanya.
