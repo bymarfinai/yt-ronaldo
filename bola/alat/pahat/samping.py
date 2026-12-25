@@ -30,6 +30,7 @@ def garisCukur(A,K,kulit):                                                # gari
     return o
 class Samping:
     garis=False                                                           # opsi 'garis' di acuan.json
+    rambutTinggi=False                                                    # opsi: rambut setinggi afro; gambar puncak baru dipakai di dekat pucuknya, dindingnya tetap dari gambar samping dan belakang
     tepiHalus=False;paletRambut=False;tambal=None;polos=False;sanggul=None                             # opsi 'paletRambut' (true, 'pirang', 'uban', 'dua'), 'tambal', dan 'polos' (gimbal tanpa ujung pirang)
     def __init__(s,f,dagu,puncak,penuh,panjang=None,tonjol=(),ambang=.45,botak=False,gimbal=False,rapi=False):
         a=np.asarray(Image.open(f+'.samping0.png')).astype(float);v=np.load(f+'.samping.npy');_,_,my,mx,dy,ty,ex,ey,dh,_,_=v;ku=ex-22;kf=.140/np.clip(ku-dh,150,176);s.kf=kf;s.tonjol=tonjol;s.gimbal=gimbal
@@ -213,7 +214,7 @@ class Samping:
         ax=np.abs(X[:,0]);rd=np.hypot(X[:,0],X[:,2]+.02)-.062;zz=X[:,2];jm=np.interp(zz,[-.04,-.02,0,.02,.06,.10],[.715,.709,.695,.685,.675,.666]);jd=.668+np.clip(.055-zz,0,.08)*.80;o[:,1]+=np.maximum(jd-jm,0)*sm(.004,.018,rd)*(1-sm(jd,.768,y))*(ax<.2)*(zz>-.04)*(y>.655)          # garis rahang naik miring ke telinga
         e=sm(.109,.121,ax)*(ax<.2)*(X[:,2]>-.066)*(X[:,2]<.03)*sm(.735,.750,y)*(1-sm(.850,.862,y));o[:,2]+=e*(.14*(X[:,2]+.022)-.002);o[:,1]+=e*.05*(y-.800);return o                       # daun telinga sebesar gambar
     def bobot(s,p,n=8):                                                   # bobot gambar: depan, samping, belakang, puncak
-        e=(p-[0,.845,-.018])/[.127,.127,.122];e[:,1]=np.maximum(e[:,1],0)*sm(.90,.95,p[:,1]);e/=np.linalg.norm(e,axis=1)[:,None]+1e-6;w=np.stack([np.maximum(e[:,2],0)**n,np.abs(e[:,0])**n,np.maximum(-e[:,2],0)**n,(np.maximum(e[:,1],0)*.92)**n],1)+1e-12
+        tg=max(0,YM-(np.argmax(s.V.sum(1)>12)-520)*SK-.945) if s.rambutTinggi else 0;e=(p-[0,.845,-.018])/[.127,.127*(1+tg/.10),.122];e[:,1]=np.maximum(e[:,1],0)*sm(.90+tg,.95+tg,p[:,1]);e/=np.linalg.norm(e,axis=1)[:,None]+1e-6;w=np.stack([np.maximum(e[:,2],0)**n,np.abs(e[:,0])**n,np.maximum(-e[:,2],0)**n,(np.maximum(e[:,1],0)*.92)**n],1)+1e-12
         return w/w.sum(1)[:,None]
     def letak(s,p): r=520-(p[:,1]-YM)/SK;return np.stack([r,KZ-p[:,2]/SK])
     def puncak(s,p):

@@ -94,6 +94,8 @@ Muka 90 pemain (2 lembar timnas Indonesia, Chelsea, Arsenal, Spurs, MU, City, Li
 | Cukuran samping bergaris, hilang, atau berjumbai di pelipis | `gradasi: true`: cukurannya melandai mengikuti gambar, habis di setinggi kuping |
 | Rambut cepak seperti memakai topi, atau tepi bawahnya bergerigi | `gradasi: true` bersama `tebal` 0.6 ke bawah: rambutnya menipis halus sampai menyatu dengan cukuran |
 | Rambut lebih tebal dari itu, tapi tepinya masih tegas di atas cukuran | `gradasi: true, tepiHalus: true` |
+| Rambut setinggi afro dan ada garis tegak melingkar di dekat pucuknya | `rambutTinggi: true` |
+| Rambut gelap yang pinggirnya kebagian warna kulit (cokelat kemerahan) | `paletRambut: true` |
 | Orang berumur kelihatan kemudaan karena keriputnya ikut terhapus | `kerut: 1` (lipatan dahi, sudut mata, dan pipi dari gambar; jangan untuk yang brewoknya penuh, tepi brewok jadi tergores) |
 | Belakang kepala menonjol karena siluet di gambar samping berlekuk | `tambal: {siluetSamping: [["+", [x,y], …]]}` |
 | Poni menyiku di sudut dahi | `sudutDepan` lebih kecil dari 2.7 (makin kecil makin bulat; Evanilson 1.9) |
