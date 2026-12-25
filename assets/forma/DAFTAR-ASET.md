@@ -1,6 +1,6 @@
 # Daftar aset cerita bola
 
-Tanda: **contoh** = sudah dibuat, menunggu persetujuan user · **siap** = disetujui atau sudah ada dan cocok. Terakhir diperbarui 24 Des 2026.
+Tanda: **contoh** = sudah dibuat, menunggu persetujuan user · **siap** = disetujui atau sudah ada dan cocok. Terakhir diperbarui 25 Des 2026.
 
 | Kelompok | Aset |
 |---|---|
@@ -18,6 +18,10 @@ Tanda: **contoh** = sudah dibuat, menunggu persetujuan user · **siap** = disetu
 | Kendaraan | Mobil pemain (**siap**); bus tim (**siap**); ambulans tanpa palang (**siap**); mobil golf cedera (**siap**); pesawat (**siap**); tangga pesawat (**siap**) |
 | Orang | 26 NPC dan penonton bergerak untuk ke-235 stadion di `npc/`. Semuanya **siap** (disetujui 24 Des 2026) |
 | Tempat cerita | 8 tempat untuk kisah Ronaldo di `tempat/` (**contoh**): kampung di lereng Funchal, isi rumah, lapangan klub pertama, bandara, asrama, kelas, ruang latihan malam, kamar rumah sakit; keluarga, guru, dokter, dan Ronaldo kecil sampai remaja |
+| Tempat umum | 9 tempat karier dan 6 kampung halaman di `latar/` (**contoh**) |
+| Cuaca dan efek | 10 jenis di `latar/efek.js` (**contoh**) |
+| Alat penjelas | Garis arah umpan, papan taktik 3D, peta karier, perbandingan angka di `latar/penjelas.js` (**contoh**) |
+| Baju lain | 7 jenis di `kostum/balut.js` (**contoh**) |
 
 ## Batasan
 - `piala-medali-leher` dan `orang-ban-kapten` dibentuk mengikuti badan standar saat berdiri. Kalau tokohnya bergerak, tempelkan ke tulang dada dan lengan atas, lalu cek lagi tembusnya.

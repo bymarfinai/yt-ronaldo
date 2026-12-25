@@ -26,3 +26,8 @@ Potret: `node kostum/potret-kostum.cjs` (cara pakai di atas berkasnya; bisa juga
 
 ## Baju yang berkibar
 Pakai `YTAngin.baju` (`angin/README.md`) sebagai pengganti `YTKostum.pasang`; pilihannya sama. Tanpa itu kostum tetap seperti di atas.
+
+## Baju di luar pertandingan (`balut.js`)
+`YTBalut.pakai(THREE, gltf.scene, resep, { jenis: 'jaket' })` menggantikan `YTKostum.pasang`. Jenis: `jaket`, `latihan`, `hoodie`, `tebal`, `rompi`, `santai`, `cedera`; pilihan warnanya ada di atas berkas. Gambar: `pratinjau/baju-lain.jpg`. **Belum disetujui user**.
+- Kainnya lapisan sungguhan yang ikut tulang, jadi ikut semua gerak; belum ikut angin (`angin/`).
+- Perkiraan: potongan dan warnanya rancangan umum, bukan tiruan baju tim mana pun.
