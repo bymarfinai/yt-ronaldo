@@ -76,6 +76,9 @@ Muka 90 pemain (2 lembar timnas Indonesia, Chelsea, Arsenal, Spurs, MU, City, Li
 | Langit tembus di garis rambut | Cek dengan `node bola/alat/lubang.cjs a.glb …` (daftar sudut kamera yang bolong; celah antar-untai gimbal dan di bawah poni itu wajar) |
 | Bekas gelap di pelipis (ujung alis atau sisa rambut di gambar samping ikut jadi kulit) | `tambal` dengan sisi `noda`: `{"noda": [["+", [x, y], [x, y], …]]}` dalam titik gambar samping |
 | Alis dobel, kepotong, atau nyatu dengan rambut | `alisLepas: true` (poni dipotong di atas alis); kalau belum cukup, `alisTitik` untuk bentuk alisnya |
+| Rahang terpotong atau dagu kepanjangan | `daguDi: <baris dagu di gambar depan>`, lalu jalankan ulang `ambil-dagu.py` |
+| Garis kuping tercetak di pelipis, atau muka samping bergeser naik | `sampingTitik`: `{"mata": <baris>, "telinga": [x, y]}` dalam titik `<id>.samping0.png`, lalu jalankan ulang `ambil-samping.py` dan `ambil-dagu.py` |
+| Brewok tipis di garis rahang jadi blok tebal di pipi | `brewok.jenis: "garis"`; ujung kumis yang dobel ditandai `tambal` sisi `noda` |
 | Telinga ketinggian, kulit di bawahnya melar | `telingaTitik`: `[baris, setengah lebar]`. Terjadi kalau rambut lebih lebar dari telinga, sehingga rambutnya yang terbaca sebagai telinga |
 | Garis oranye di rambut pelipis | `paletRambut: true` |
 | Bercak sewarna kulit di rambut pirang | `paletRambut: "pirang"` |
