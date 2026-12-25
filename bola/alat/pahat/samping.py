@@ -136,6 +136,9 @@ class Samping:
         if getattr(ac,'gradasi',False) and getattr(s,'tel',None) is not None:   # daun telinga dan bayangannya bukan cukuran: daerahnya diisi dari sekelilingnya
             m_=nd.binary_dilation(s.tel,iterations=16);i_=nd.distance_transform_edt(m_,return_distances=False,return_indices=True);q=s.S[i_[0],i_[1]];q=np.stack([gs(q[...,i],20) for i in range(3)],-1);m_=gs(m_.astype(float),5)[...,None];s.S=s.S*(1-m_)+q*m_
         s.S=polos(s.S,ac.kulit,hb,ac.rata,bl_,lb_,gs(((Y>ry+25)&~((X<360)&(Y>ac.mulut[0]-120)&(Y<ac.mulut[1]+26))&(X<rx+10)).astype(float),5) if ac.brewokPutih else None,ry+75*sm(rx+25,rx+95,X[:1]) if getattr(ac,'gradasi',False) else None)
+        if getattr(ac,'kerut',0):                                         # opsi `kerut`: lipatan yang sama di gambar samping (dahi, sudut mata, pipi)
+            from mulus import kerut;kr=s.K0&~nd.binary_dilation(V,iterations=16)&~nd.binary_dilation(~s.K0,iterations=9)&(X<rx-55)&(Y<ac.dagu-60)&(np.hypot(X-300,Y-520)>78)&~((X<372)&(Y>ac.alisAtas-6)&(Y<475))&~((X<345)&(Y>470)&(Y<ac.mulut[0]-8)&(X<300))&~((X<350)&(Y>ac.mulut[0]-26))
+            s.S=kerut(s.S,s.A,kr.astype(float),ac.kerut)
         if s.lebat:                                                       # bayangan rahang di belakang brewok bukan brewok
             u=nd.binary_opening((gs(s.S.mean(2),4)<.90*ac.rata.mean())&(Y>ry+130)&(Y<ry+230)&(X<rx),iterations=6);xb=X[u]
             if len(xb)>900: xb=np.percentile(xb,99);t=(sm(xb+3,xb+13,X)*np.maximum(sm(ry+15,ry+30,Y),sm(rx-10,rx+30,X)*s.botak)*(1-sm(rx-15,rx+10,X)*(not s.botak)))[...,None];s.S=s.S*(1-t)+ac.rata*t

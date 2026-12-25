@@ -17,6 +17,9 @@ def bintik(B,A,K):                                                        # bint
     H,W=K.shape;Y,X=np.mgrid[0:H,0:W];a=np.stack([gs(A[...,i],1.2) for i in range(3)],-1);r=a/(np.stack([gs(A[...,i],13) for i in range(3)],-1)+1);d=1-r.mean(2);ok=nd.binary_erosion(K,iterations=20)&(Y>545)&(Y<692)&(np.abs(X-400)<215)&~((np.abs(X-400)<88)&(Y>628))
     for cx in(293,507): ok&=np.hypot(X-cx,Y-520)>84
     l,n=nd.label((d>.016)&ok);u=np.bincount(l.ravel(),minlength=n+1);u[0]=0;m=gs(nd.binary_dilation((u[l]>14)&(u[l]<460),iterations=2).astype(float),1.2)[...,None];return B*(1-m+m*np.minimum(r,1)**1.5)
+def kerut(B,A,M,kuat=1.):                                                  # opsi `kerut` (orang berumur): lipatan dahi, mata, dan pipi dibawa dari gambar A sebagai garis halus di atas kulit B yang sudah satu warna; M = kulit yang boleh berkerut (0..1)
+    ada=nd.binary_erosion(M>.5,iterations=3);w=gs(ada.astype(float),11)+1e-6;a=np.stack([gs(A[...,i],1.4) for i in range(3)],-1);b=np.stack([gs(A[...,i]*ada,11)/w for i in range(3)],-1);r=np.where(ada[...,None],a/(b+1),1.)
+    r=1-(1-r).clip(0,.30)*kuat*1.25;r=1-(1-r)*sm(.012,.05,1-r.mean(2))[...,None];m=gs(ada.astype(float),5)[...,None];m=(m-.5).clip(0,.5)*2;return B*(1-m+m*r)
 _LP={}
 def lipatan(P,k,F):                                                       # lipatan jala bawaan pahatan Ronaldo di pipi dekat mulut: titiknya (sudah digabung) dan segitiga di daerah itu
     if not _LP:

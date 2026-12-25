@@ -213,6 +213,10 @@ class Acuan:
             B=polos(B,s.kulit,s.rambut,s.rata,bl_,sm(150,185,np.abs(X-400))*(1-sm(500,560,Y)),pt)
         if getattr(s,'bintik',False): from mulus import bintik;B=bintik(B,s.A,s.K)
         if (s.tambal or {}).get('nodaDepan'): t=nd.gaussian_filter(tambal(np.zeros(s.K.shape,bool),s.tambal,'nodaDepan',np.ones(s.K.shape,bool)).astype(float),6)[...,None];B=B*(1-t)+s.rata*t          # opsi: kerutan yang tertinggal jadi goresan disapu warna kulit (satuan gambar depan)
+        if getattr(s,'kerut',0) and s.sp is not None:                     # dahi, sudut mata, dan lipatan pipi; alis, mata, hidung, mulut, dan rambut tidak ikut
+            from mulus import kerut;m0,m1,m2,m3=s.mulut;kr=nd.binary_erosion(s.K,iterations=10)&~nd.binary_dilation(s.R,iterations=16)&(Y<s.dagu-60)&~((np.abs(np.abs(X-400)-112)<92)&(Y>s.alisAtas-6)&(Y<475))&~((np.abs(X-400)<92)&(Y>470)&(Y<m0-8))&~((Y>m0-26)&(Y<m1+26)&(X>m2-26)&(X<m3+26))
+            for cx in(293,507): kr&=np.hypot(X-cx,(Y-520))>80
+            B=kerut(B,s.A,kr.astype(float),s.kerut)
         ks_=s.adaBrewok not in(None,False,'janggutKecil')
         if s.adaBrewok=='janggutKecil': ks_=(B.mean(2)[(Y>s.mulut[0]-45)&(Y<s.mulut[0]-30)&(np.abs(X-400)<80)]<.80*np.mean(s.rata)).mean()>.04          # ada kumis di gambar
         sm_=s.sudutMulut or (0 if ks_ else 72);sb_=0 if s.sudutMulut else 8
