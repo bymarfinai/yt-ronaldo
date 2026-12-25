@@ -68,8 +68,9 @@ _mo.meshopt_simplifyWithAttributes.restype=ctypes.c_size_t;_z,_p,_f=ctypes.c_siz
 def sederhana(V,N,K,F,galat,sisa=.05):                                                  # kurangi segitiga selama bentuk, arah permukaan, dan warnanya tetap (meshoptimizer)
     i=F.ravel().astype(np.uint32).copy();v=V.astype('<f4').copy();a=np.ascontiguousarray(np.concatenate([N,K/255],1).astype('<f4'));w=np.array([.35]*3+[1.2]*3,'<f4');d=np.zeros(len(i),np.uint32)
     n=_mo.meshopt_simplifyWithAttributes(d.ctypes.data,i.ctypes.data,len(i),v.ctypes.data,len(v),12,a.ctypes.data,24,w.ctypes.data,6,None,int(len(i)*sisa)//3*3,galat,0,None);return d[:n].reshape(-1,3).astype(np.int64)
+JENIS=dict(polos=0,kaos=1,rib=2,celana=3,katun=4,wol=5,pet=6,bucket=7,beludru=8,kerudung=9,rambut=10,kulit=11,sepatu=12,karet=13,rompi=14,tenun=15,handuk=16)      # bahan, sama dengan JENIS di npc/serat.js
 class Busana:
-    galat=.0016
+    galat=.0016;j='katun'                                                             # j = bahan bagian yang sedang dibuat
     def __init__(s,bd): s.bd=bd;s.L=[]
     def tambah(s,a,b,h,f,warna,bobot,halus=.7,cermin=False,licin=0,utuh=False):
         a,b=np.array(a,float),np.array(b,float);p,sh,lo=kisi(a,b,h);S=f(p).reshape(sh);S=nd.gaussian_filter(np.clip(S,-.02,.02),halus) if halus else S
@@ -80,18 +81,18 @@ class Busana:
         if np.einsum('ij,ij->i',np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]]),n[t].sum(1)).sum()<0: t=t[:,::-1]
         cl=warna(v) if callable(warna) else np.tile(hx(warna),(len(v),1)).astype(float);w=bobot(v)
         for m in ((1,-1) if cermin else (1,)):
-            M=np.array([m,1,1]);ww=w if m==1 else w[:,TUKAR];s.L.append((v*M,n*M,cl,ww,t if m==1 else t[:,::-1]))
+            M=np.array([m,1,1]);ww=w if m==1 else w[:,TUKAR];s.L.append((v*M,n*M,cl,ww,t if m==1 else t[:,::-1],np.full(len(v),JENIS[s.j])))
     # bobot
     def ikut(s,sel,k=24,lebar=.03):
         m=np.flatnonzero(sel);tk=cKDTree(s.bd.P[m])
         def f(v): d,i=tk.query(v,k=k);w=np.exp(-((d-d[:,:1])/lebar)**2);w/=w.sum(1)[:,None];return np.einsum('nk,nkj->nj',w,s.bd.mW[m[i]])
         return f
     def hasil(s):
-        o=0;V=[];N=[];K=[];WW=[];F=[]
-        for v,n,c,w,t in s.L: V.append(v);N.append(n);K.append(c);WW.append(w);F.append(t+o);o+=len(v)
+        o=0;V=[];N=[];K=[];WW=[];F=[];Z=np.concatenate([a[5] for a in s.L])
+        for v,n,c,w,t,_ in s.L: V.append(v);N.append(n);K.append(c);WW.append(w);F.append(t+o);o+=len(v)
         w=np.concatenate(WW);j=np.argsort(-w,1)[:,:4];w=np.take_along_axis(w,j,1);w/=w.sum(1)[:,None]
         V,N,K,F=[np.concatenate(a) for a in(V,N,K,F)];F=sederhana(V,N,K,F,s.galat)
-        pk,iv=np.unique(F,return_inverse=True);return V[pk],N[pk],K[pk],j[pk],w[pk],iv.reshape(-1,3)
+        pk,iv=np.unique(F,return_inverse=True);return V[pk],N[pk],K[pk],j[pk],w[pk],iv.reshape(-1,3),Z[pk]
 TUKAR=[nmj.index(n.replace('Left','#').replace('Right','Left').replace('#','Right')) for n in nmj]
 def satu(*n):
     w=np.zeros(len(nmj));[w.__setitem__(nmj.index(a),b) for a,b in n];return lambda v:np.tile(w,(len(v),1))
@@ -130,7 +131,7 @@ def pakai(r,P3,N3):
         return f
     # ---- sarung atau kain panjang
     if b.get('sarung'):
-        c=b['sarung'];hs=c.get('hem',.070);hA=b.get('atasan',{}).get('hem',.355);pg=c.get('pinggang',.436);tbs=c.get('tebal',.0105)
+        B.j='tenun';c=b['sarung'];hs=c.get('hem',.070);hA=b.get('atasan',{}).get('hem',.355);pg=c.get('pinggang',.436);tbs=c.get('tebal',.0105)
         def g(p):
             y=p[:,1];a=np.arctan2(p[:,0],p[:,2]+.022);k=sm(.44,.06,y);lp=1+.030*k*np.cos(7*a+.8)+.018*k*np.sin(4*a+1);el=(np.sqrt((p[:,0]/((.097+.040*k)*lp))**2+((p[:,2]+.022)/((.080+.034*k)*lp))**2)-1)*(.080+.034*k);t=umin(np.maximum(dB(p,'torso')-tbs,.405-y),np.maximum(el,y-.425),.02)
             if c.get('gulung',True): t=umin(t,np.maximum(dB(p,'torso')-tbs-.007,np.abs(y-pg+.010)-.0085),.006)
@@ -139,15 +140,16 @@ def pakai(r,P3,N3):
         B.tambah([-.17,hs-.006,-.16],[.17,pg+.006,.13],.0036,g,warnaKain({**c['warna'],'bawah':1} if isinstance(c['warna'],dict) else c['warna']),bobotRok(torso));buang|=~LENGAN&(Y0>hs+.045)&(Y0<.418)&~SEPATU
     # ---- celana panjang
     if b.get('celana'):
-        c=b['celana'];lbr=c.get('lebar',1);R_=[.054,.0535*lbr,.050*lbr,.0455*lbr,.0465*lbr];ba=c.get('sampai',.052)
+        B.j='wol' if b.get('atasan',{}).get('buka') else 'celana';c=b['celana'];lbr=c.get('lebar',1);R_=[.054,.0535*lbr,.050*lbr,.0455*lbr,.0465*lbr];ba=c.get('sampai',.052)
         def f(p):
             q=np.abs(p)*[1,0,0]+p*[0,1,1];k=rantai(q,KK,R_)+.0012*np.sin(p[:,1]*210+q[:,0]*60)*(sm(.13,.09,p[:,1])+np.exp(-((p[:,1]-.235)/.02)**2));o=umin(np.maximum(k,p[:,1]-.405),np.maximum(dB(p,'torso')-.0035,np.maximum(.375-p[:,1],p[:,1]-.415)),.012);d=p[:,1]-ba;o=np.maximum(o,-d);return np.maximum(o,-np.maximum(k+.007,d-.02))
         def bw(v): w=kiri(v*np.where(v[:,:1]<0,-1,1)*[1,0,0]+v*[0,1,1]);kn=w[:,TUKAR];t=sm(-.012,.012,v[:,0])[:,None];return w*t+kn*(1-t)
         B.tambah([-.155,ba-.006,-.11],[.155,.432,.075],H,f,warnaKain(c['warna']),bw);buang|=KAKI&(Y0>ba+.036)&(Y0<.395)&~SEPATU
+    B.j='polos'
     if b.get('sabuk'): B.tambah([-.12,.40,-.12],[.12,.44,.09],.0032,lambda p:np.maximum(dB(p,'torso')-.0085,np.abs(p[:,1]-.418)-.0085),b['sabuk'],torso);B.tambah([-.02,.40,.03],[.02,.436,.09],.0022,lambda p:np.maximum(dB(p,'torso')-.0115,np.maximum(np.abs(p[:,1]-.418)-.0095,np.abs(p[:,0])-.012)),'#d9b95a',torso,.4)
     # ---- atasan berlengan (jas, jaket, kemeja, gamis)
     if b.get('atasan'):
-        c=b['atasan'];tb=c.get('tebal',.011);hem=c.get('hem',.355);sm_=c.get('lengan',.187);buka=c.get('buka');rok=c.get('rok');rl=c.get('jariLengan',.0400);kan=c.get('kancing')
+        B.j='wol' if b['atasan'].get('buka') else 'katun';c=b['atasan'];tb=c.get('tebal',.011);hem=c.get('hem',.355);sm_=c.get('lengan',.187);buka=c.get('buka');rok=c.get('rok');rl=c.get('jariLengan',.0400);kan=c.get('kancing')
         def muka(p): return -np.maximum(np.maximum(np.abs(p[:,0])-np.interp(p[:,1],[buka[0],buka[1],.70],[.0,buka[2],buka[2]*1.25]),buka[0]-p[:,1]),.0-p[:,2])       # bukaan depan berbentuk V
         def dasar(p):
             t=dB(p,'torso')-tb;y=p[:,1]
@@ -178,26 +180,31 @@ def pakai(r,P3,N3):
         if buka and c.get('kerah'):                                                    # kelepak jas
             def g(p): e=np.interp(p[:,1],[buka[0],buka[1],.70],[.0,buka[2],buka[2]*1.25]);q=np.abs(p[:,0]);lb=np.interp(p[:,1],[buka[0],buka[1]-.045,buka[1]-.03,.66],[.004,.034,.026,.022]);return np.maximum(np.maximum(dB(p,'torso')-tb-.0065,tb-.004-dB(p,'torso')),np.maximum(np.maximum(e-.001-q,q-e-lb),np.maximum(buka[0]+.004-p[:,1],np.maximum(p[:,1]-.632,.005-p[:,2]))))
             B.tambah([-.09,buka[0]-.005,0],[.09,.645,.10],.0030,g,c['kerah'],torso,.5)
+        jl=B.j;B.j='polos'
         for y in kan or []: B.tambah([-.012,y-.01,.02],[.012,y+.01,.12],.0018,lambda p,y=y:np.maximum(dB(p,'torso')-tb-.0045,np.hypot(p[:,0],p[:,1]-y)-.0062),c.get('warnaKancing','#2a2423'),torso,.3)
+        B.j=jl
         for (x_,y_,lw,lh) in c.get('saku',[]):
             B.tambah([x_-lw-.006,y_-lh-.006,.0],[x_+lw+.006,y_+lh+.006,.13],.0026,lambda p:np.maximum(np.maximum(np.abs(dasar(p))-.0045,0-p[:,2]),np.maximum(np.abs(p[:,0]-x_)-lw,np.abs(p[:,1]-y_)-lh)),c.get('warnaSaku') or c['kerah'],torso,.4,cermin=c.get('sakuDua',True))
     # ---- kerah kemeja/polo dan dasi
     if b.get('kerah'):
-        kc=b['kerah']
+        B.j='rib';kc=b['kerah']
         def g(p):
             a=np.degrees(np.arctan2(np.abs(p[:,0]),p[:,2]+.02));bw_=np.interp(a,[0,16,34,60,180],[.640,.606,.622,.628,.630]);at=np.interp(a,[0,20,60,180],[.646,.652,.658,.662]);d=dB(p,'badan');return np.maximum(np.maximum(d-.0095,-.001-d),np.maximum(np.maximum(bw_-p[:,1],p[:,1]-at),np.radians(4-a)*.06))
         B.tambah([-.10,.60,-.11],[.10,.672,.09],.0026,g,kc,B.ikut(~LENGAN&(Y0>.58)&(Y0<.67)),.6)
+    B.j='kaos'
     for c in b.get('tempel',[]):                                                       # saku atau tempelan kecil di dada
         B.tambah([c['x']-c['lebar']-.01,c['y']-c['tinggi']-.01,0],[c['x']+c['lebar']+.01,c['y']+c['tinggi']+.01,.12],.0024,lambda p:np.maximum(np.maximum(np.abs(dB(p,'torso'))-c.get('tebal',.0042),-p[:,2]),kotak(p*[1,1,0],[c['x'],c['y'],0],[c['lebar'],c['tinggi'],.1],.004)),c['warna'],torso,.4,cermin=c.get('dua',False))
     if b.get('kerahBulat'):
+        B.j='rib'
         def g(p): a=np.degrees(np.arctan2(np.abs(p[:,0]),p[:,2]+.02));y0=np.interp(a,[0,40,90,180],[.6235,.633,.644,.648]);d=dB(p,'badan');return np.maximum(np.maximum(d-.0068,-.003-d),np.abs(p[:,1]-y0)-.0092)
         B.tambah([-.10,.605,-.11],[.10,.672,.09],.0026,g,b['kerahBulat'],B.ikut(~LENGAN&(Y0>.58)&(Y0<.67)),.7)
     if b.get('dasi'):
+        B.j='tenun'
         def g(p): y=p[:,1];lb=np.interp(y,[.42,.445,.60,.612,.628,.634],[.002,.0165,.0085,.0075,.0125,.0125]);return np.maximum(dB(p,'torso')-.0075-.004*sm(.606,.614,y),np.maximum(np.abs(p[:,0])-lb,np.maximum(y-.634,.42-y)))
         B.tambah([-.03,.415,.0],[.03,.645,.10],.0024,g,warnaKain(b['dasi']),torso,.4)
     # ---- rompi
     if b.get('rompi'):
-        c=b['rompi'];hm=c.get('hem',.385)
+        B.j='rompi' if b['rompi'].get('garis') else 'katun';c=b['rompi'];hm=c.get('hem',.385)
         def dsr(p): y=p[:,1];lv=.0985+.006*sm(.44,hm,y);el=(np.sqrt((p[:,0]/lv)**2+((p[:,2]+.018)/.082)**2)-1)*.082;return umin(np.maximum(dB(p,'torso')-.0115,.41-y),np.maximum(el,y-.455),.02)
         def g(p):
             y=p[:,1];q=np.abs(p[:,0]);d=dsr(p);o=np.maximum(np.maximum(d,-d-.014+.012*0),np.maximum(hm-y,y-.628));e=np.interp(y,[hm,.52,.63],[.012,.014,.044]);o=np.maximum(o,-np.maximum(q-e,-p[:,2]));lub=np.interp(y,[.50,.54,.60,.63],[.12,.0885,.080,.078]);return np.maximum(o,(q-lub)*.9)
@@ -209,7 +216,7 @@ def pakai(r,P3,N3):
             B.tambah([x_-lw-.01,y_+lh-.016,.0],[x_+lw+.01,y_+lh+.008,.12],.0024,lambda p:np.maximum(np.maximum(np.abs(dsr(p))-.0092,-p[:,2]),kotak(p*[1,1,0],[x_,y_+lh-.004,0],[lw+.0015,.0075,.1],.002)),c['warna'],torso,.4,cermin=True)
     # ---- celemek: kain di depan badan, tali leher, tali pinggang
     if b.get('celemek'):
-        c=b['celemek'];hc=c.get('hem',.235);ts=c.get('luar',.0085)
+        B.j='katun';c=b['celemek'];hc=c.get('hem',.235);ts=c.get('luar',.0085)
         def dsc(p): y=p[:,1];k=sm(.44,hc,y);el=(np.sqrt((p[:,0]/(.104+.016*k))**2+((p[:,2]+.018)/(.082+.012*k))**2)-1)*.082;return umin(np.maximum(dB(p,'torso')-ts,.41-y),np.maximum(el,y-.455),.02)
         def g(p): y=p[:,1];q=np.abs(p[:,0]);d=dsc(p);lb=np.interp(y,[hc,.44,.475,.565],[.088,.088,.058,.050]);return np.maximum(np.maximum(np.maximum(d-.0015,-d-.0055),np.maximum(q-lb,.004-p[:,2])),np.maximum(hc-y,y-.565))
         B.tambah([-.10,hc-.004,-.0],[.10,.572,.13],.0028,g,warnaKain(c['warna']),bobotRok(torso),.5)
@@ -218,12 +225,12 @@ def pakai(r,P3,N3):
         B.tambah([-.055,.32,.0],[.055,.385,.13],.0026,lambda p:np.maximum(np.maximum(np.abs(dsc(p))-.0052,-p[:,2]),kotak(p*[1,1,0],[0,.352,0],[.040,.026,.1])),c.get('saku','#ffffff'),bobotRok(torso),.4)
     # ---- handuk kecil di bahu kiri
     if b.get('handuk'):
-        c=b['handuk'];lh_=c.get('luar',.010)
+        B.j='handuk';c=b['handuk'];lh_=c.get('luar',.010)
         def g(p): d=np.minimum(dB(p,'badan'),bd.jarak(p,'semua'));pj=np.where(p[:,2]>-.02,.497,.520);return np.maximum(np.maximum(d-lh_-.0055,lh_-.0015-d),np.maximum(np.abs(p[:,0]-.066)-.0195,pj-p[:,1]))
         def wh(v): o=np.tile(hx(c['warna']),(len(v),1)).astype(float);m=((v[:,1]>.507)&(v[:,1]<.516)&(v[:,2]>-.02))|((v[:,1]>.530)&(v[:,1]<.539)&(v[:,2]<-.02));o[m]=hx(c['garis']);return o
         B.tambah([.036,.49,-.13],[.096,.66,.12],.0026,g,wh,torso,.5,utuh=True)
     if b.get('kalung'):                                                                # tali leher + kartu kosong
-        c=b['kalung'];ly=c.get('luar',.0135);yk=c.get('y',.475)
+        B.j='polos';c=b['kalung'];ly=c.get('luar',.0135);yk=c.get('y',.475)
         def g(p): y=p[:,1];q=np.abs(p[:,0]);xx=np.interp(y,[yk+.03,.60,.645],[.004,.046,.055]);return np.maximum(np.maximum(dB(p,'badan')-ly-.0025,ly-.001-dB(p,'badan')),np.maximum(np.abs(q-xx)-.0038,np.maximum(yk+.025-y,y-.648)))
         B.tambah([-.07,yk,-.02],[.07,.66,.12],.0024,g,c['tali'],torso,.4)
         zz=float((bd.P[(X0<.02)&(np.abs(Y0-yk)<.02)&(Z0>0)][:,2]).max())+ly+.004
@@ -234,7 +241,7 @@ def pakai(r,P3,N3):
     if sk!=1: w=sm(.655,.70,Y0)*(X0<.2);Pk=P3.copy();m=w>.999;Pk[m]=PV+(P3[m]-PV)/sk;P3=Pk;bd=B.bd=Badan(P3,N3)
     # ---- kerudung
     if b.get('kerudung'):
-        c=b['kerudung'];s_=P3[KEPALA&(X0<.11)]
+        B.j='kerudung';c=b['kerudung'];s_=P3[KEPALA&(X0<.11)]
         def g(p):
             y=p[:,1];x=p[:,0];z=p[:,2];q=np.abs(x);kp=(((np.abs(p-[0,.842,-.022])/[.146,.146,.148])**2.35).sum(1)**(1/2.35)-1)*.14;dg=(np.sqrt((x/.118)**2+((y-.745)/.105)**2+((z-.004)/.118)**2)-1)*.11;k=umin(kp,dg,.03)
             lh=rantai(p,[[0,.72,-.012],[0,.64,-.02]],[.086,.086]);k=umin(k,lh,.03);d=dB(p,'torso')-.027;l=rantai(np.abs(p)*[1,0,0]+p*[0,1,1],[LG[0],[.135,.548,-.025]],[.056,.062]);t=umin(d,l,.03)+.0035*np.cos(9*np.arctan2(x,z+.02))*sm(.61,.52,y)
@@ -249,7 +256,7 @@ def pakai(r,P3,N3):
         buang|=(Y0>.60)&(X0<.2)&((X0>.1155)|(Z0<.01)|(Y0>.930)|(Y0<.665));
     # ---- rambut perempuan (selubung sendiri, garis rambut mulus)
     if b.get('rambut'):
-        c=b['rambut'];jn=c['jenis'];RB=hx(r['rambut']);bl=c.get('belah',.03);pj=c.get('panjang',.715)
+        B.j='rambut';c=b['rambut'];jn=c['jenis'];RB=hx(r['rambut']);bl=c.get('belah',.03);pj=c.get('panjang',.715)
         def alurR(p): a=np.arctan2(p[:,0]-bl*.5,p[:,2]+.02);return (.65*np.cos(a*19+1.1*np.sin(p[:,1]*30))+.35*np.cos(a*31+2+1.5*np.sin(p[:,1]*22+1)))*sm(.965,.90,p[:,1])
         kul=lambda p:(((np.abs(p-[0,.845,-.020])/[.1405,.1405,.1465])**2.6).sum(1)**(1/2.6)-1)*.135
         def g(p):
@@ -269,19 +276,35 @@ def pakai(r,P3,N3):
         if jn=='bob': buang|=KEPALA&((X0>.1165)|((Z0<-.03)&(Y0>.765)))
     # ---- topi
     if b.get('topi'):
-        c=b['topi'];jn=c['jenis'];tp=c.get('tinggi',.905);sk=1.16
-        rg=lambda p:nrm(p-[0,.845,-.015]);maj=0
+        # topi mengikuti kepala di bawahnya: R_(arah) = jarak selubung cembung kepala dari pusat, S_(sudut) = penampang mendatar terlebar di tinggi topi
+        from scipy.spatial import ConvexHull
+        B.j=dict(peci='beludru').get(b['topi']['jenis'],b['topi']['jenis']);c=b['topi'];jn=c['jenis'];pd_=c.get('padat');pt=np.array([0,.850,-.012]);q_=bd.sp[(bd.sp[:,1]>.843)&(np.abs(bd.sp[:,0])<.2)];q_=np.concatenate([q_,q_*[-1,1,1]]);hl_=ConvexHull(np.concatenate([q_,q_*[1,0,1]+[0,.80,0]])-pt).equations
+        nA,nE=97,49;ga=np.linspace(-np.pi,np.pi,nA);ge=np.linspace(-.35,np.pi/2,nE);A_,E_=np.meshgrid(ga,ge,indexing='ij');u_=np.stack([np.sin(A_)*np.cos(E_),np.sin(E_),np.cos(A_)*np.cos(E_)],-1).reshape(-1,3)
+        un=u_@hl_[:,:3].T;TR=np.where(un>1e-6,-hl_[:,3]/np.maximum(un,1e-6),9.).min(1).reshape(nA,nE);TR=R.nd.gaussian_filter(np.concatenate([TR[:-1]]*3),(1.6,1.6),mode='nearest')[nA-1:2*nA-1]
+        k_=(q_[:,1]>.86)&(q_[:,1]<.935);h2=ConvexHull(q_[k_][:,[0,2]]-pt[[0,2]]).equations;un=np.stack([np.sin(ga),np.cos(ga)],1)@h2[:,:2].T;TS=np.where(un>1e-6,-h2[:,2]/np.maximum(un,1e-6),9.).min(1);TS=R.nd.gaussian_filter1d(TS[:-1],1.6,mode='wrap');TS=np.append(TS,TS[0])
+        def luarK(p): v=p-pt;r_=np.linalg.norm(v,axis=1)+1e-9;return r_-R.nd.map_coordinates(TR,[(np.arctan2(v[:,0],v[:,2])+np.pi)/(2*np.pi)*(nA-1),(np.arcsin(np.clip(v[:,1]/r_,-1,1))-ge[0])/(ge[-1]-ge[0])*(nE-1)],order=1,mode='nearest')
+        def mendatar(p): z=p[:,2]-pt[2];return np.hypot(p[:,0],z),np.interp(np.arctan2(p[:,0],z),ga,TS)
+        def depan(p): z=p[:,2]-pt[2];return z/(np.hypot(p[:,0],z)+1e-6)                 # 1 = dahi, -1 = tengkuk
         if jn=='bucket':
-            def g(p): y=p[:,1];x,z=p[:,0],p[:,2]+.015;r_=np.sqrt(x*x+z*z);kr=np.interp(y,[tp,.99],[.149,.122]);m=np.maximum(umax(r_-kr,y-.998+1.6*r_*r_,.035),tp-y);m=np.maximum(m,-np.maximum(r_-kr+.010,y-.955));yb=tp+.010-(r_-.142)*.95;br=np.maximum(np.abs(y-yb)*.72-.0042,np.maximum(r_-c.get('pinggir',.188),.139-r_));return umin(m,br,.006)
-            B.tambah([-.21,.865,-.22],[.21,1.0,.20],.0038,g,(lambda v:np.where((np.abs(v[:,1]-tp-.024)<.0085)[:,None],hx(c['lis']),hx(c['warna']))) if c.get('lis') else c['warna'],KEP,.6)
+            lb=c.get('pinggir',.050);tepi=lambda p:.882+.011*depan(p);ukK=lambda y,S:S+np.interp(y,[.87,.985],[.0075,-.012])
+            def g(p): y=p[:,1];r_,S=mendatar(p);tp=tepi(p);kr=ukK(y,S);m=np.maximum(umax(r_-kr,y-.996,.030),tp-y);m=m if pd_ else np.maximum(m,-np.maximum(r_-kr+.008,y-.95));yb=tp+.004-.46*(r_-S);br=np.maximum(np.abs(y-yb)*.88-.0042,np.maximum(r_-S-lb,S-.001-r_));return umin(m,br,.006)
+            B.tambah([-.21,.83,-.22],[.21,1.005,.20],.0032,g,c['warna'],KEP,.6)
+            if c.get('lis'):                                                          # pita: lembar tipis sendiri supaya tepinya lurus
+                def gp(p): r_,S=mendatar(p);k=r_-ukK(p[:,1],S);return np.maximum(k-.0045 if pd_ else np.abs(k)-.0026,np.abs(p[:,1]-tepi(p)-.024)-.0085)
+                B.tambah([-.17,.86,-.18],[.17,.94,.16],.0026,gp,c['lis'],KEP,.4)
         if jn=='pet':
-            kr_=c.get('rapat',1.)
-            def g(p): p=(p-[0,0,-.015])*[kr_,1,kr_]+[0,0,-.015];y=p[:,1];n_=(nrm(p-[0,.850,-.015])-1.145)*.125;m=np.maximum(n_,tp-y);m=np.maximum(m,-np.maximum(n_+.010,y-.95));x,z=p[:,0],p[:,2];yy=tp+.010-1.9*x*x-.42*np.maximum(0,z-.10);lid=np.maximum(np.abs(y-yy)-.0042,np.maximum(np.sqrt((x/.108)**2+((z-.09)/.135)**2)*.11-.11,.10-z));kc=np.linalg.norm(p-[0,.995,-.015],axis=1)-.009;return np.minimum(umin(m,lid,.006),kc)
-            B.tambah([-.16,tp-.055,-.175],[.16,1.012,.235],.0036,g,(lambda v:np.where(((v[:,2]>.128)&(v[:,1]<tp+.02))[:,None],hx(c['lis']),hx(c['warna']))) if c.get('lis') else c['warna'],KEP,.6)
+            tepi=lambda p:np.interp(depan(p),[-1,-.55,.1,1],[.846,.852,.870,.887])
+            def g(p):
+                x,y,z=p.T;d=luarK(p);k=d-.0075-.011*sm(.90,.985,y)-.006*sm(.3,.95,depan(p))*sm(.885,.93,y);m=np.maximum(k,tepi(p)-y);m=m if pd_ else np.maximum(m,-np.maximum(k+.009,y-.95))
+                return np.minimum(m,np.linalg.norm((p-[0,.9905,-.012])*[1,1.5,1],axis=1)-.0105)
+            def lidah(p): x,y,z=p.T;yy=.8935-1.9*x*x-.25*np.maximum(0,z-.095);return np.maximum(np.abs(y-yy)*.94-.0042,np.maximum((np.sqrt((x/.101)**2+((z-.080)/.125)**2)-1)*.10,np.maximum(.05-z,-luarK(p)-.002)))
+            B.tambah([-.16,.835,-.175],[.16,1.006,.16],.0032,g,c['warna'],KEP,.6);B.tambah([-.115,.85,.04],[.115,.905,.215],.0026,lidah,c.get('lis') or c['warna'],KEP,.5)
         if jn=='peci':
-            tp=c.get('tinggi',.858);at=c.get('atas',.982)
-            def g(p): y=p[:,1];r_=np.sqrt((p[:,0]/.1310)**2+((p[:,2]+.0135)/.1375)**2);kr=np.interp(y,[tp,at],[1.,.94]);m=np.maximum(np.maximum((r_-kr)*.146,y-at-.05*p[:,2]),tp+.10*np.maximum(0,p[:,2])-y);return np.maximum(m,-np.maximum((r_-kr)*.146+.009,y-.962))
-            B.tambah([-.17,.86,-.19],[.17,1.01,.16],.0034,g,c['warna'],KEP,.55)
+            tepi=lambda p:.882+.010*depan(p)
+            def g(p): y=p[:,1];r_,S=mendatar(p);kr=S+np.interp(y,[.87,.995],[.0055,-.002]);m=np.maximum(umax(r_-kr,y-.991-.05*p[:,2],.010),tepi(p)-y);return np.maximum(m,-np.maximum(r_-kr+.008,y-.968))
+            B.tambah([-.17,.85,-.19],[.17,1.012,.16],.0032,g,c['warna'],KEP,.55)
+        r['_topi']=lambda v:(lambda q:q[:,1]>tepi(q)+.010)(PV+(v-PV)/sk);buang|=KEPALA&(P3[:,1]>tepi(P3)+.010)                                            # rambut dan batok di bawah topi tidak ikut digambar
+    B.j='polos'
     # ---- headset: bando, dua bantalan kuping, mikrofon kecil
     if b.get('headset'):
         c=b['headset'];at=c.get('tinggi',.992);lx_=c.get('lebar',.139);yk_=.800;a_=np.radians(np.linspace(0,180,19));bn_=np.stack([lx_*np.cos(a_),yk_+.03+(at-yk_-.03)*np.sin(a_)**.85,np.full(19,-.018)],1)
@@ -305,9 +328,10 @@ def pakai(r,P3,N3):
             return o
         B.tambah([-.082,.81,.04],[.082,.85,.13],.0014,g,'#241a18',KEP,.3)
     if sk!=1:
-        for i in range(awal,len(B.L)): v,n,c,w,t=B.L[i];k=sm(.655,.70,v[:,1])[:,None];B.L[i]=(v*(1-k)+(PV+(v-PV)*sk)*k,n,c,w,t)
+        for i in range(awal,len(B.L)): v,*x=B.L[i];k=sm(.655,.70,v[:,1])[:,None];B.L[i]=(v*(1-k)+(PV+(v-PV)*sk)*k,*x)
         bd=B.bd=bd0;P3=bd0.P
     # ---- alas kaki
+    B.j='karet'
     if b.get('alas')=='sandal':
         tk=cKDTree(P3[(Y0<.05)&KAKI&(P[:,0]>0)][:,[0,2]])
         from scipy import ndimage as nd
@@ -327,7 +351,7 @@ def tulis(f,r):
     nb=R.normal(P3,I,ke);w=KEPALA*sm(.662,.675,Y0)*(1-sm(.770,.790,Y0))*(1-sm(.110,.116,X0))
     if r['busana'].get('kakiPolos'): w=np.maximum(w,KAKI*sm(.05,.066,Y0)*(1-sm(.245,.262,Y0)))
     N3=N3*(1-w[:,None])+nb*w[:,None];N3/=np.linalg.norm(N3,axis=1)[:,None]+1e-12;vN=g['bufferViews'][g['accessors'][pr['attributes']['NORMAL']]['bufferView']].get('byteOffset',0);BIN[vN:vN+12*len(P)]=N3.astype('<f4').tobytes()      # arah permukaan dihitung ulang: goresan tengkuk dan pipi hilang
-    (V,N,K,Jn,Wn,T),buang=pakai(r,P3,N3);mu=[n for n in g['nodes'] if n.get('name')=='muka'][0]['extras']['muka']
+    (V,N,K,Jn,Wn,T,Zn),buang=pakai(r,P3,N3);mu=[n for n in g['nodes'] if n.get('name')=='muka'][0]['extras']['muka']
     if r.get('wanita'):
         for k in mu['alis']:
             n=len(k)
@@ -340,10 +364,12 @@ def tulis(f,r):
         if dt=='u1': q['normalized']=True
         if mm: q.update(min=a.min(0).tolist(),max=a.max(0).tolist())
         g['accessors'].append(q);return len(g['accessors'])-1
-    bg=np.concatenate([buang,np.zeros(int(F.max())+1-len(buang),bool)]);pr['indices']=taruh(F[~bg[F].all(1)],'<u4','SCALAR')
+    bg=np.concatenate([buang,np.zeros(int(F.max())+1-len(buang),bool)]);
+    if '_topi' in r: Pr=acc(pr['attributes']['POSITION']).astype(float)[len(buang):len(bg)];bg[len(buang):]|=r.pop('_topi')(Pr)                # helai rambut (titik tambahan) di dalam topi
+    pr['indices']=taruh(F[~bg[F].all(1)],'<u4','SCALAR')
     lin=SRGB(np.clip(K,0,255));g['materials'].append(dict(name='busana',pbrMetallicRoughness=dict(metallicFactor=0,roughnessFactor=.85)))
     # tanpa celah: bobot 4 tulang, warna linear per titik
-    g['meshes'].append(dict(name='busana',primitives=[dict(attributes=dict(POSITION=taruh(V,'<f4','VEC3',True),NORMAL=taruh(N,'<f4','VEC3'),COLOR_0=taruh(np.concatenate([lin*255+.5,np.full((len(V),1),255)],1),'u1','VEC4'),JOINTS_0=taruh(Jn,'<u2','VEC4'),WEIGHTS_0=taruh(Wn,'<f4','VEC4')),indices=taruh(T,'<u4','SCALAR'),material=len(g['materials'])-1)]))
+    g['meshes'].append(dict(name='busana',primitives=[dict(attributes=dict(POSITION=taruh(V,'<f4','VEC3',True),NORMAL=taruh(N,'<f4','VEC3'),COLOR_0=taruh(np.concatenate([lin*255+.5,Zn[:,None]],1),'u1','VEC4'),JOINTS_0=taruh(Jn,'<u2','VEC4'),WEIGHTS_0=taruh(Wn,'<f4','VEC4')),indices=taruh(T,'<u4','SCALAR'),material=len(g['materials'])-1)]))
     g['nodes'].append(dict(name='busana',mesh=len(g['meshes'])-1,skin=bn.get('skin',0)));i=len(g['nodes'])-1;ib=g['nodes'].index(bn);ind=[n for n in g['nodes'] if ib in n.get('children',[])];(ind[0]['children'] if ind else g['scenes'][0]['nodes']).append(i)
     while len(BIN)%4: BIN.append(0)
     g['buffers']=[dict(byteLength=len(BIN))];j=json.dumps(g,separators=(',',':')).encode();j+=b' '*(-len(j)%4);open(f,'wb').write(struct.pack('<III',0x46546C67,2,28+len(j)+len(BIN))+struct.pack('<II',len(j),0x4E4F534A)+j+struct.pack('<II',len(BIN),0x004E4942)+bytes(BIN));return len(V),len(T)

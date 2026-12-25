@@ -17,6 +17,13 @@ Generatornya dibagi per kelompok, semua memakai alat di `alat-forma.mjs`: `kit-b
 
 Aset baru: tambah satu fungsi di kit yang cocok dan satu baris di `aset-bola.js`. Pose siap pakai di sana: `samping` (berdiri di sebelah), `satu` (pegang satu tangan), `dua` (dua tangan), `kartu`. Titik genggam paling jauh ±.4 dari bahu; tangan tidak bisa melewati atas kepala. Jangan memakai kepalan tetap: `U.pegang(…, { r })` menutup jari sampai menyentuh gagang setebal `r`, `U.jepit` untuk benda tipis (kartu, papan) dengan telapak menghadap ke arah muka benda.
 
+## Tekstur prosedural
+`serat-benda.js` menghitung kain, rajutan, kulit, kayu, bambu, tali, cat, logam, emas, plastik, karet, ban, tembok, bata, genteng, daun, kertas, bodi mobil, panel pesawat, seng, marmer, dan seterusnya langsung di kartu grafis. Warna di GLB tetap polos.
+- Pakai: muat `npc/serat.js`, lalu `serat-benda.js`, lalu `YTSeratBenda.pasang(THREE, gltf.scene, kunci)` sekali sebelum dirender. `panggung-aset.js` dan `foto-npc.cjs` sudah memakainya. `POLOS=1` pada `potret-aset.cjs` = tanpa tekstur, untuk membandingkan.
+- Bahan dipilih dari nama bahan GLB (`UMUM`), lalu ditimpa per benda menurut warnanya (`BAHAN`). Benda baru: tambah satu baris di `BAHAN`, lalu potret dekat dari dua arah.
+- Potongan yang tidak tersambung punya sumbu sendiri (serat mengikuti panjangnya). Papan yang digabung menjadi satu bentuk dibaca sebagai satu bilah.
+- Pola halus hilang sendiri di kejauhan. Beratnya saat benda memenuhi layar: ±1,6–2 kali tanpa tekstur (diukur di mesin tanpa kartu grafis). Pantulan pada emas, logam, dan cat mobil adalah langit tiruan, bukan pantulan adegan.
+
 ## Kontrak
 - Meter; x = lebar, y = kedalaman, depan di -y, z = atas, tapak di z = 0. Di Three.js depan menjadi +z. Tokoh diperbesar ke 1,75 m (`data.k` di `bola/bola.js`).
 - Bola dan gawang tetap dari `bola/bola.js`.
