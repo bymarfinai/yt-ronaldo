@@ -80,7 +80,10 @@ def susut(t):   # kulit di balik baju dikecilkan, sama dengan npc/jaga.js
 def uji(p, G, jarak=.25, jaga=False):
     t = Tokoh(p); ut = t.utama; pk = t.pakai; k = 176.9; tangan = np.array([bool(re.search(r'Hand|ForeArm', u)) for u in ut]); kep = np.array([bool(re.search(r'Head|Neck', u)) for u in ut]); lengan = np.array([bool(re.search(r'Arm|Hand|Shoulder', u)) for u in ut]); rng = np.random.default_rng(1)
     pilih = lambda m, n: (lambda i: i if len(i) <= n else np.sort(rng.choice(i, n, replace=False)))(np.flatnonzero(m & pk))
-    iT = pilih(tangan & (t.B == 0), 420); iS = pilih(~lengan, 7000); iK = pilih((ut == 'Head') & (t.B != 2) & (t.P[:, 1] < .80), 420); iBdn = pilih(~kep & ~lengan, 5000); LS = luas(t, iS, ~lengan); LB = luas(t, iBdn, ~kep & ~lengan); kain = (t.B == 1).any()
+    # kulit yang terbungkus baju tidak dihitung: tangan di dalam gaun harus diukur ke kain, bukan ke kaki di dalamnya
+    bungkus = np.zeros(len(ut), bool)
+    if (t.B == 1).any(): iq = pilih(t.B == 1, 3000); Lq = luas(t, iq, t.B == 1); calon = np.flatnonzero((t.B == 0) & pk & ~lengan & ~np.array([bool(re.search('Head|Foot|Toe', u)) for u in ut])); bungkus[calon[np.concatenate([di_dalam(t.P[c], t.P[iq], Lq) for c in np.array_split(calon, 1 + len(calon) // 2000)]) > .5]] = True
+    iT = pilih(tangan & (t.B == 0), 420); iS = pilih(~lengan & ~bungkus, 7000); iK = pilih((ut == 'Head') & (t.B != 2) & (t.P[:, 1] < .80), 420); iBdn = pilih(~kep & ~lengan & ~bungkus, 5000); LS = luas(t, iS, ~lengan & ~bungkus); LB = luas(t, iBdn, ~kep & ~lengan & ~bungkus); kain = (t.B == 1).any()
     if kain:
         iC = pilih(t.B == 1, 9000); iU = pilih((t.B == 0) & ~np.array([bool(re.search('Hand|Foot|Toe|Head|Neck', u)) for u in ut]), 9000)   # tangan, kaki, dan kepala memang keluar dari bukaan baju
     if jaga and (t.B == 1).any(): susut(t)
@@ -115,6 +118,7 @@ def uji(p, G, jarak=.25, jaga=False):
 
 if __name__ == '__main__':
     os.environ.setdefault('OMP_NUM_THREADS', '1'); keluar, ger, *T = sys.argv[1:]; G = {} if os.environ.get('JAGA') else muat(ger.split(',')); pilih = os.environ.get('GERAK'); G = {n: g for n, g in G.items() if not pilih or n in pilih.split(',')}; jg = os.environ.get('JAGA'); H = json.load(open(keluar)) if os.path.exists(keluar) else {}
+    LW = {os.path.basename(p)[:-4]: set(m) for p, m in json.load(open(os.environ['LEWATI']))} if os.environ.get('LEWATI') else {}   # LEWATI=tugas.json: gerak yang tidak perlu diuji lagi
     for p in T:
         n = os.path.basename(p)[:-4]
         if n in H: continue
@@ -123,6 +127,6 @@ if __name__ == '__main__':
             G = {}
             for m, x in json.load(open(f'{jg}/{n}.json')).items():
                 nt = len(x['tulang']); G[m] = (x, x); x['_q'] = np.frombuffer(base64.b64decode(x['q']), np.int16).reshape(-1, nt, 4) / 32767.; x['_h'] = np.frombuffer(base64.b64decode(x['h']), np.float32).reshape(-1, 3).astype(float); x['_b'] = np.frombuffer(base64.b64decode(x['b']), np.float32).reshape(-1, 7).astype(float) if x.get('b') else None; x['jr'] = x.get('jari2')
-        try: H[n] = uji(p, G, float(os.environ.get('JARAK', .25)), bool(jg))
+        try: H[n] = uji(p, {m: g for m, g in G.items() if m not in LW.get(n, ())}, float(os.environ.get('JARAK', .25)), bool(jg))
         except Exception as e: print('GALAT', n, repr(e)[:200], flush=True); continue
         json.dump(H, open(keluar + '.tmp', 'w')); os.replace(keluar + '.tmp', keluar)
