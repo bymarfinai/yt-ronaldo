@@ -33,7 +33,7 @@ node bola/galeri-tokoh.cjs dist/bola/resep.json dist/bola/tokoh dist/bola/galeri
 
 ## Status
 - Gerak Ronaldo (24) disetujui user. Muka Messi dinilai mirip; geraknya belum disetujui.
-- **90 pemain dari gambar user** (24 timnas, Arsenal, Chelsea, Spurs, Man Utd, Man City, Liverpool): disetujui user, cacatnya sudah dibetulkan, GLB-nya di `bola/tokoh/pemain/`. Gerak diuji di Haaland, van Dijk, Calafiori, Eze: 60/60 lulus; 86 pemain lain belum diuji geraknya, jadi panggang dan cek dulu sebelum dipakai. Belum dipasang ke episode.
+- **90 pemain dari gambar user** (24 timnas, Arsenal, Chelsea, Spurs, Man Utd, Man City, Liverpool): disetujui user, cacatnya sudah dibetulkan, GLB-nya di `bola/tokoh/pemain/`. Diracik ulang 25 Des 2026 supaya dagu dan panjang mukanya sesuai gambar (diganti atas izin user). Ke-90 pemain lulus uji 15 gerak (1350/1350). Belum dipasang ke episode.
 - Pemain racikan lain (tanpa gambar user) dan versi umur (`@anak`, `@remaja`, `@muda`): **belum disetujui user**.
 - Istilah: "umpan" untuk umpan jauh, silang, lambung, terobosan; bola pendek disebut "oper" (koreksi user).
 

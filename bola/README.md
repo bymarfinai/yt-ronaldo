@@ -72,7 +72,7 @@ Muka 90 pemain (2 lembar timnas Indonesia, Chelsea, Arsenal, Spurs, MU, City, Li
 
 ### Kepala baru dari `desain-kepala/`
 
-`desain-kepala/index.json` memuat 264 karakter dalam 23 lembar (tiap lembar: depan, samping, belakang). 90 sudah jadi (8 lembar lama), 174 sisanya (15 lembar: Real Madrid, Barcelona, Atletico Madrid, Inter, Milan, Juventus, serta cadangan dan pelatih) sedang dibuat dan **belum disetujui user**; jangan dipakai dan jangan di-commit GLB-nya sebelum disetujui. 90 pemain lama diracik sebelum `ambil-dagu.py` ada, jadi mukanya sedikit kepanjangan. User minta dibetulkan juga (24 Des 2026): racik ulang ke `dist/bola/lama90`, cek per tim, lalu ganti GLB di `tokoh/pemain/` (penggantian disetujui user 24 Des 2026). Id pelatih berawalan `PEL-`.
+`desain-kepala/index.json` memuat 264 karakter dalam 23 lembar (tiap lembar: depan, samping, belakang). 90 sudah jadi (8 lembar lama), 174 sisanya (15 lembar: Real Madrid, Barcelona, Atletico Madrid, Inter, Milan, Juventus, serta cadangan dan pelatih) sedang dibuat dan **belum disetujui user**; jangan dipakai dan jangan di-commit GLB-nya sebelum disetujui. 90 pemain lama sudah diracik ulang dengan dagu dari `ambil-dagu.py` dan GLB-nya di `tokoh/pemain/` sudah diganti (disetujui user 25 Des 2026); semua lulus uji 15 gerak (1350/1350). Id pelatih berawalan `PEL-`.
 
 Yang modular dan yang tidak:
 
