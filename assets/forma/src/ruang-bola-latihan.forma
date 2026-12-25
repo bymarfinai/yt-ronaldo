@@ -1,0 +1,6 @@
+# ruang-bola-latihan (dibuat oleh tools/forma/kit-ruang.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+besar_0 = sphere(1,segs=28) | scale(0.32,0.32,0.31) | move(-0.3,0.05,0.31) | mat("paint", color=(0.1412,0.4039,0.7882), roughness=0.55)
+garis_1 = torus(0.2946,0.008,segs=28) | move(-0.3,0.05,0.19) | add(torus(0.318,0.008,segs=28) | move(-0.3,0.05,0.31)) | add(torus(0.2946,0.008,segs=28) | move(-0.3,0.05,0.43)) | mat("paint", color=(0.9686,0.749,0.1686), roughness=0.55)
+sedang_2 = sphere(1,segs=24) | scale(0.22,0.22,0.215) | move(0.3,-0.05,0.215) | mat("paint", color=(0.9412,0.4863,0.1647), roughness=0.55)
+beban_3 = sphere(1,segs=18) | scale(0.1,0.1,0.1) | move(0.14,-0.36,0.1) | add(sphere(1,segs=18) | scale(0.1,0.1,0.1) | move(0.36,-0.42,0.1)) | mat("black", color=(0.1333,0.1412,0.1647), roughness=0.6)

@@ -1,0 +1,5 @@
+# ruang-bangku (dibuat oleh tools/forma/kit-ruang.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+dudukan_0 = box(1.6,0.12,0.05) | bevel(sharp,0.015,segs=2) | move(0,-0.13,0.335) | add(box(1.6,0.12,0.05) | bevel(sharp,0.015,segs=2) | move(0,0,0.335)) | add(box(1.6,0.12,0.05) | bevel(sharp,0.015,segs=2) | move(0,0.13,0.335)) | mat("oak", color=(0.8275,0.6039,0.3451), roughness=0.75)
+kaki_1 = tube([(-0.62,-0.17,0.015),(-0.62,-0.12,0.3)],r=0.02) | add(tube([(-0.62,0.17,0.015),(-0.62,0.12,0.3)],r=0.02)) | add(box(0.05,0.36,0.03) | bevel(sharp,0.008,segs=2) | move(-0.62,0,0.3)) | add(tube([(0.62,-0.17,0.015),(0.62,-0.12,0.3)],r=0.02)) | add(tube([(0.62,0.17,0.015),(0.62,0.12,0.3)],r=0.02)) | add(box(0.05,0.36,0.03) | bevel(sharp,0.008,segs=2) | move(0.62,0,0.3)) | mat("paint", color=(0.6824,0.7137,0.7412), roughness=0.55)
+palang_2 = tube([(-0.62,0,0.29),(0.62,0,0.29)],r=0.016) | mat("paint", color=(0.6824,0.7137,0.7412), roughness=0.55)

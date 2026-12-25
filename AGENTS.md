@@ -1,0 +1,55 @@
+# YT Bola: baca ini dulu
+
+Repo cerita bola 3D, dipindah dari `YT-Perang/bola/` (24 Des 2026, permintaan user). Berlaku untuk semua asisten. Jawab user dalam bahasa Indonesia santai.
+
+## Mulai dari mana
+- Karakter: `bola/README.md` (data pemain, jersey, gerak) dan bagian "Racik karakter" di bawah.
+- Folder `engine/`, `tools/tripo/`, `assets/` adalah salinan dari YT-Perang yang dibutuhkan alat bola. Perubahan di sini tidak kembali ke sana.
+- Hasil kerja ada di `dist/` dan **tidak di-commit** (550 tokoh ±2 GB). Yang disimpan resepnya; tokohnya diracik ulang kapan saja.
+
+## Racik karakter (tanpa Tripo)
+```
+pip install numpy scipy pillow scikit-image
+node bola/alat/resep.cjs dist/bola/resep.json
+python3 bola/alat/pahat/racik.py dist/bola/resep.json dist/bola/tokoh IDN-jay-idzes ARG-lionel-messi@anak      # atau: semua
+node bola/lembar-tokoh.cjs dist/bola/cek.jpg muka dist/bola/tokoh/IDN-jay-idzes.glb                              # muka | badan | tim
+node bola/putar360.cjs dist/bola/putar.jpg dist/bola/tokoh/IDN-jay-idzes.glb                                     # WAJIB: 8 arah + atas
+node bola/galeri-tokoh.cjs dist/bola/resep.json dist/bola/tokoh dist/bola/galeri/index.html
+```
+- Umur: `@anak` (±9 th), `@remaja` (±15), `@muda` (±20), tanpa akhiran = sekarang. Tinggi badan ada di `extras.tokoh.skala` dalam GLB; adegan yang memasangnya. Rambut masa muda yang berbeda dari sekarang: tabel `DULU` di `racik.py` (perkiraan).
+- Data ciri tiap pemain: `bola/pemain.js`. Muka yang disesuaikan dengan gambar kiriman user: `bola/alat/acuan.json` (menimpa data ciri). Gambar acuannya sendiri tidak disimpan di repo.
+- **Muka 1:1 dari gambar user** (90 pemain: 24 timnas, 22 Chelsea dan Arsenal, 44 Spurs, Man Utd, Man City, Liverpool): `python3 bola/alat/pahat/ambil-acuan.py lembar.webp bola/alat/acuan id1 … id12` memotong lembar 2 × 6 muka menjadi satu PNG per pemain (folder `bola/alat/acuan/` tidak di-commit). Kalau PNG pemain ada, `racik.py` otomatis memakai `acuan.py`: kontur kepala, rambut, alis, mulut, dan warna muka diambil dari gambar itu. Kalau tidak ada, pemain dibuat dari resep biasa dan **hasilnya kurang mirip**, jadi minta gambarnya lagi ke user. Baru berlaku untuk umur sekarang.
+- **Belakang kepala 1:1** (ke-90 pemain yang sama): `python3 bola/alat/pahat/ambil-belakang.py` memotong lembar "kepala belakang" menjadi `<id>.belakang.png` di folder yang sama, lalu `bola/alat/pahat/belakang.py` membacanya: batas cukur, bentuk helai, warna, gimbal, kuncir. Lembar periksanya: `python3 bola/alat/pahat/belakang.py bola/alat/acuan keluar.jpg id…`. Pilihan di `acuan.json`: `belakang.tonjol` (sanggul/kuncir), `belakang.batas` (garis rambut manual, kalau warna rambut sama dengan kulit), `belakang.botak`, `cermin` (kuncir yang mengintip di samping rahang dibuang).
+- Pilihan per pemain di `bola/alat/acuan.json` untuk muka 1:1:
+  - `cara`: 2 dipakai hampir semua; 1 cara lama (jangan dipakai lagi, sampingnya cacat); 3 rambut pirang/cokelat muda di kulit terang.
+  - `penuh`: belakang kepala tertutup rambut (tanpa ini: cukur tipis). `panjang`: tinggi ujung rambut panjang (satuan model, mis. 0,69). `lajur`: jumlah helai/gimbal di belakang.
+  - `aksen`: rambut boleh berwarna campur (pirang, cincin). `alisLepas`: rambut menyentuh ujung alis. `belakangKuping`: gimbal jatuh di belakang kuping.
+  - `nama` + `dasar`: pemain yang belum ada di `bola/pemain.js`; badannya disalin dari pemain `dasar` (tim yang sama).
+- Gambar memperlihatkan depan dan belakang. Samping kepala tetap perkiraan (belum ada gambarnya), jadi **selalu cek keliling dengan `bola/putar360.cjs`** sebelum menunjukkan hasil ke user. Cacat yang pernah lolos karena hanya dilihat dari depan: garis sambungan di samping, gumpalan rambut di atas kuping, belakang seperti topi, warna kulit gelap di atas kuping.
+- Semua tokoh memakai rangka dan badan yang sama dengan `bola/tokoh/ronaldo.glb`, jadi gerak yang sudah ada langsung cocok. 15 gerak sudah diuji di badan anak (Messi) dan lolos gerbang `bola/alat/panggang.cjs`.
+- `bola/tokoh/ronaldo.glb` dan `messi.glb` adalah pahatan khusus dan tetap dipakai sebagai versi utama kedua pemain itu.
+
+## Status
+- Gerak Ronaldo (24) disetujui user. Muka Messi dinilai mirip; geraknya belum disetujui.
+- Karakter racikan (554 pemain, 46 di antaranya mengikuti gambar user: 24 timnas, 11 Chelsea, 11 Arsenal) dan versi umur: **belum disetujui user**. Ke-46 pemain itu sudah dicek keliling (10 arah). 15 gerak lulus uji di Pratama Arhan (versi mesin lama), Eberechi Eze dan Thom Haye (rambut panjang); pemain lain belum diuji geraknya. Setelah disetujui, simpan GLB ke-46 pemain di repo.
+- Istilah: "umpan" untuk umpan jauh, silang, lambung, terobosan; bola pendek disebut "oper" (koreksi user).
+
+## Aturan tetap
+- Tanpa Tripo untuk karakter baru (keputusan user). Tanya dulu sebelum memakai kredit ElevenLabs.
+- Selalu tunjukkan gambar dan tunggu persetujuan sebelum dipasang ke episode.
+- Tidak ada bagian tokoh yang menembus benda, badan, atau tanah.
+- Tanpa logo, lambang, sponsor, atau merek. Tokoh adalah karikatur yang sopan; foto asli orang tidak diedit dan tidak disimpan di repo.
+- Repo publik: tidak ada key, data pribadi, kode CozyClay/Baku, atau isi skill motion-format.
+
+## Aset 3D (benda, tempat, perlengkapan)
+- Panduan lengkap: `tools/forma/PANDUAN-ASET.md`. Daftar rencana dan statusnya: `assets/forma/DAFTAR-ASET.md`.
+- Generator `tools/forma/kit-*.mjs` (satu fungsi per aset) → `assets/forma/src/*.forma` → `assets/forma/*.glb`. Edit generatornya, bukan hasilnya.
+- **Stadion** (`stadion/README.md`): satu mesin `stadion/stadion.js` merakit 235 stadion dari resep `stadion/data/*.json` (3 fantasi, 232 asli milik klub dan timnas di `bola/`). Ruang dalamnya dari `stadion/ruang.js`. Ubah resepnya atau `khusus.json`, bukan membuat GLB stadion. Bentuk umum mengikuti hasil riset; detail (warna kursi, muka gedung, lingkungan) banyak yang perkiraan, tingkat yakinnya ada di `yakin`. Kota 2 km di sekelilingnya: `stadion/lingkungan.js` + `stadion/kota/`; stadion kecil, arena, lapangan, dan jalan rinci di kompleksnya: `stadion/kompleks.js` + `stadion/kompleks/` (lihat `stadion/README.md`). Tekstur dan rumput 3D: `stadion/tekstur.js`. Langit berawan, bayangan, dan kedalaman: `stadion/suasana.js`; pohon, mobil, motor, bus: `stadion/hidup.js`; orang di jalan memakai NPC dari `npc/` (permintaan user) dan sebagian berjalan (gerak di `stadion/gerak-orang.json`, WAJIB digabung dengan `YTHidup.gabungGerak`); versi ringan untuk HP: `mutu: 'ringan'` di panggung; tebing Braga: `stadion/tebing.js`. Lingkungan, tekstur, dan suasana ini **belum disetujui user**.
+- **Muka gedung dan selasar** (`stadion/selasar.js`): kaca tembus pandang, gerbang, lorong penonton, dan aula masuk yang menyambung ke lobi asli, di ke-235 stadion. Dibuat ulang karena user menilai bagian luar yang lama jelek dan datar. **Belum disetujui user**.
+- **Stadion dan ruang dalamnya sudah disetujui user** (24 Des 2026). 58 benda lain (lapangan, latihan, kampung, piala, perlengkapan, pers, penonton, kendaraan; gambar `assets/forma/semua-aset.jpg`) juga sudah disetujui.
+- **Tekstur prosedural benda** (`tools/forma/serat-benda.js`, muat setelah `npc/serat.js`): `YTSeratBenda.pasang(THREE, gltf.scene, kunci)` untuk ke-58 benda; GLB-nya tidak berubah. Contoh kiri polos, kanan bertekstur: `assets/forma/serat-benda.jpg`. **Belum disetujui user**, belum dipasang di `tempat/` dan episode.
+- **Kostum rinci pemain** (`kostum/README.md`): `YTKostum.pasang(THREE, gltf.scene, YTBola.resep(id, tim))` untuk jersey, celana, kaus kaki, sepatu, dan sarung tangan kiper; jersey tim lain bisa dipasang tanpa meracik ulang GLB. **Belum disetujui user**, belum dipasang di `tempat/` dan episode.
+- **NPC dan penonton tribun** (`npc/README.md`): 26 NPC, penonton bergerak, dan isi ke-235 stadion menurut warna tim (`npc/isi-stadion.js`). **Semuanya sudah disetujui user** (24 Des 2026). Kalau `stadion/` berubah, kursi penonton dihitung ulang (caranya di README itu). Topi (pet, bucket, peci) dibentuk ulang setelahnya karena user menilainya aneh; topi baru **belum disetujui user**. Tekstur prosedural kain, rambut, dan kulit (`npc/serat.js`) **sudah disetujui user** (25 Des 2026).
+- **Tempat cerita** (`tempat/README.md`): kota kelahiran, rumah, lapangan klub pertama, asrama, kelas, dan seterusnya untuk naskah satu tokoh. Pertama: Ronaldo, 8 adegan (`tempat/cerita-ronaldo.json`), **belum disetujui user**.
+- **Pohon fraktal** (`tempat/pohon.js`, 8 jenis) dan **permukaan timbul** (tanah, laut, tembok batu, tembok gang, gunung, selimut): sudah terpasang di tempat cerita, sekitar stadion, dan `kampung-tembok-gang`. **Sudah disetujui user** (24 Des 2026).
+- **Alpha masking** (`tempat/topeng.js`): daun kedelapan pohon fraktal, rumput, pot bunga, dan pagar kawat (`tools/forma/topeng-kawat.mjs`). Pohon di kota sekitar stadion punya cara sendiri di `stadion/hidup.js`. **Belum disetujui user**.

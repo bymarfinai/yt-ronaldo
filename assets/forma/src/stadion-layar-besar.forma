@@ -1,0 +1,8 @@
+# stadion-layar-besar (dibuat oleh tools/forma/kit-stadion.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+badan_0 = box(12,0.9,5.4) | bevel(sharp,0.15,segs=3) | move(0,0,0) | mat("rubber", color=(0.2,0.2157,0.2471), roughness=0.8)
+layar_1 = box(11.3,0.1,4.7) | bevel(sharp,0.03,segs=3) | move(0,-0.45,0) | mat("glass", color=(0.102,0.1529,0.2), roughness=0.3)
+lis_2 = box(11.6,0.14,0.14) | bevel(sharp,0.03,segs=3) | move(0,-0.46,-2.42) | add(box(11.6,0.14,0.14) | bevel(sharp,0.03,segs=3) | move(0,-0.46,2.42)) | add(box(0.14,0.14,4.9) | bevel(sharp,0.03,segs=3) | move(-5.72,-0.46,0)) | add(box(0.14,0.14,4.9) | bevel(sharp,0.03,segs=3) | move(5.72,-0.46,0)) | mat("paint", color=(0.9686,0.749,0.1686), roughness=0.55)
+gantungan_3 = tube([(-4.5,0.2,2.6),(-4.5,1.2,4.2)],r=0.12) | add(tube([(-1.5,0.2,2.6),(-1.5,1.2,4.2)],r=0.12)) | add(tube([(1.5,0.2,2.6),(1.5,1.2,4.2)],r=0.12)) | add(tube([(4.5,0.2,2.6),(4.5,1.2,4.2)],r=0.12)) | mat("paint", color=(0.9569,0.9451,0.9098), roughness=0.55)
+belakang_4 = box(1.8,0.2,3.6) | bevel(sharp,0.06,segs=3) | move(-4.6,0.5,0) | add(box(1.8,0.2,3.6) | bevel(sharp,0.06,segs=3) | move(-2.3,0.5,0)) | add(box(1.8,0.2,3.6) | bevel(sharp,0.06,segs=3) | move(0,0.5,0)) | add(box(1.8,0.2,3.6) | bevel(sharp,0.06,segs=3) | move(2.3,0.5,0)) | add(box(1.8,0.2,3.6) | bevel(sharp,0.06,segs=3) | move(4.6,0.5,0)) | mat("paint", color=(0.6824,0.7137,0.7412), roughness=0.55)
+speaker_5 = box(0.7,0.7,2.2) | bevel(sharp,0.08,segs=3) | move(-6.5,0,-0.4) | add(box(0.7,0.7,2.2) | bevel(sharp,0.08,segs=3) | move(6.5,0,-0.4)) | mat("black", color=(0.1333,0.1412,0.1647), roughness=0.6)

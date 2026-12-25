@@ -1,0 +1,256 @@
+{
+ "_": "Gerak bersenjata = klip dasar (kaki & badan) + sikap senjata (st.sikap; badan atas diatur engine lewat IK dua tangan). sikap: nama, atau [[pecahan 0..1, nama], ...]. laju = tembakan per detik.",
+ "berdiri-siaga": {
+  "dasar": "menunggu",
+  "sikap": "siaga",
+  "catatan": "Berdiri jaga, laras ke bawah."
+ },
+ "berdiri-sandang": {
+  "dasar": "menunggu",
+  "sikap": "sandang",
+  "catatan": "Berdiri, senapan menyilang di dada."
+ },
+ "berdiri-bidik": {
+  "dasar": "menunggu",
+  "sikap": "bidik",
+  "catatan": "Berdiri membidik."
+ },
+ "berdiri-tembak": {
+  "dasar": "menunggu",
+  "sikap": "tembak",
+  "catatan": "Berdiri menembak satu-satu."
+ },
+ "awas-sekeliling": {
+  "dasar": "lihat-sekeliling",
+  "sikap": "siaga",
+  "catatan": "Menoleh waspada sambil siaga."
+ },
+ "angkat-bidik-tembak": {
+  "dasar": "menunggu",
+  "sikap": [
+   [
+    0,
+    "siaga"
+   ],
+   [
+    0.2,
+    "bidik"
+   ],
+   [
+    0.45,
+    "tembak"
+   ],
+   [
+    0.82,
+    "siaga"
+   ]
+  ],
+  "catatan": "Dari siaga: angkat, bidik, tembak, turun lagi."
+ },
+ "kuda-kuda-bidik": {
+  "dasar": "kuda-kuda",
+  "sikap": "bidik",
+  "catatan": "Kuda-kuda tempur, membidik."
+ },
+ "kuda-kuda-tembak": {
+  "dasar": "kuda-kuda",
+  "sikap": "tembak",
+  "catatan": "Kuda-kuda tempur, menembak."
+ },
+ "tembak-cepat": {
+  "dasar": "kuda-kuda",
+  "sikap": "tembak",
+  "laju": 3.2,
+  "catatan": "Tembakan beruntun cepat."
+ },
+ "tembak-pinggul": {
+  "dasar": "kuda-kuda",
+  "sikap": "tembak-pinggul",
+  "laju": 2,
+  "catatan": "Menembak dari pinggul."
+ },
+ "patroli": {
+  "dasar": "jalan-waspada",
+  "sikap": "siaga",
+  "catatan": "Jalan patroli, laras ke bawah."
+ },
+ "patroli-bidik": {
+  "dasar": "jalan-waspada",
+  "sikap": "bidik",
+  "catatan": "Maju pelan sambil membidik."
+ },
+ "maju-tembak": {
+  "dasar": "jalan-waspada",
+  "sikap": "tembak",
+  "catatan": "Maju sambil menembak."
+ },
+ "serbu-tembak-pinggul": {
+  "dasar": "jalan-gagah",
+  "sikap": "tembak-pinggul",
+  "laju": 2.2,
+  "catatan": "Maju cepat menembak dari pinggul."
+ },
+ "jalan-sandang": {
+  "dasar": "jalan-gagah",
+  "sikap": "sandang",
+  "catatan": "Jalan tegap, senapan di dada."
+ },
+ "baris-sandang": {
+  "dasar": "baris",
+  "sikap": "sandang",
+  "catatan": "Baris-berbaris bersenjata."
+ },
+ "mengendap-siaga": {
+  "dasar": "mengendap",
+  "sikap": "siaga",
+  "catatan": "Mengendap merunduk, senapan siap."
+ },
+ "mengendap-bidik": {
+  "dasar": "mengendap",
+  "sikap": "bidik",
+  "catatan": "Mengendap sambil membidik."
+ },
+ "mundur-tembak": {
+  "dasar": "jalan-mundur",
+  "sikap": "tembak",
+  "catatan": "Mundur sambil menembak (tembakan perlindungan)."
+ },
+ "geser-bidik": {
+  "dasar": "jalan-samping",
+  "sikap": "bidik",
+  "catatan": "Melangkah ke samping sambil membidik."
+ },
+ "takut-siaga": {
+  "dasar": "jalan-takut",
+  "sikap": "siaga",
+  "catatan": "Maju ragu-ragu, senapan dipeluk."
+ },
+ "pincang-siaga": {
+  "dasar": "pincang",
+  "sikap": "siaga",
+  "catatan": "Prajurit terluka tetap membawa senapan."
+ },
+ "lari-sandang": {
+  "dasar": "joging",
+  "sikap": "sandang",
+  "catatan": "Lari kecil, senapan di dada."
+ },
+ "lari-siaga": {
+  "dasar": "joging",
+  "sikap": "siaga",
+  "catatan": "Lari kecil, laras ke bawah."
+ },
+ "sprint-sandang": {
+  "dasar": "sprint",
+  "sikap": "sandang",
+  "catatan": "Lari kencang membawa senapan."
+ },
+ "mulai-lari-sandang": {
+  "dasar": "mulai-lari",
+  "sikap": [
+   [
+    0,
+    "siaga"
+   ],
+   [
+    0.3,
+    "sandang"
+   ]
+  ],
+  "catatan": "Dari diam langsung lari, senapan diangkat ke dada."
+ },
+ "lari-berhenti-bidik": {
+  "dasar": "lari-berhenti",
+  "sikap": [
+   [
+    0,
+    "sandang"
+   ],
+   [
+    0.55,
+    "bidik"
+   ]
+  ],
+  "catatan": "Lari, berhenti, langsung membidik."
+ },
+ "lompat-rintangan-sandang": {
+  "dasar": "lompat-rintangan",
+  "sikap": "sandang",
+  "catatan": "Melompati rintangan sambil membawa senapan."
+ },
+ "merunduk-siaga": {
+  "dasar": "merunduk",
+  "sikap": "siaga",
+  "catatan": "Merunduk berlindung, senapan siap."
+ },
+ "merunduk-bidik": {
+  "dasar": "merunduk",
+  "sikap": [
+   [
+    0,
+    "siaga"
+   ],
+   [
+    0.5,
+    "bidik"
+   ]
+  ],
+  "catatan": "Merunduk lalu membidik."
+ },
+ "jongkok-bidik": {
+  "dasar": "jongkok",
+  "sikap": [
+   [
+    0,
+    "siaga"
+   ],
+   [
+    0.5,
+    "bidik"
+   ]
+  ],
+  "catatan": "Turun jongkok lalu membidik."
+ },
+ "jongkok-tembak": {
+  "dasar": "jongkok",
+  "sikap": [
+   [
+    0,
+    "siaga"
+   ],
+   [
+    0.45,
+    "tembak"
+   ]
+  ],
+  "catatan": "Turun jongkok lalu menembak."
+ },
+ "tiarap-bidik": {
+  "dasar": "tiarap",
+  "sikap": [
+   [
+    0,
+    "siaga"
+   ],
+   [
+    0.6,
+    "bidik"
+   ]
+  ],
+  "catatan": "Menjatuhkan diri tiarap lalu membidik."
+ },
+ "tiarap-tembak": {
+  "dasar": "tiarap",
+  "sikap": [
+   [
+    0,
+    "siaga"
+   ],
+   [
+    0.55,
+    "tembak"
+   ]
+  ],
+  "catatan": "Tiarap lalu menembak."
+ }
+}

@@ -1,0 +1,5 @@
+# kampung-bola-plastik (dibuat oleh tools/forma/kit-tempat.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+bola_0 = sphere(1,segs=28) | scale(0.11,0.11,0.11) | move(0,0,0.11) | mat("paint", color=(0.9569,0.9451,0.9098), roughness=0.55)
+garis_1 = torus(0.1035,0.0075,segs=32) | rot(90,0,0) | move(0,0,0.11) | add(torus(0.1035,0.0075,segs=32) | rot(90,0,60) | move(0,0,0.11)) | add(torus(0.1035,0.0075,segs=32) | rot(90,0,120) | move(0,0,0.11)) | mat("paint", color=(0.8471,0.1961,0.1843), roughness=0.6)
+kutub_2 = sphere(1,segs=18) | scale(0.036,0.036,0.012) | move(0,0,0.012) | add(sphere(1,segs=18) | scale(0.036,0.036,0.012) | move(0,0,0.208)) | mat("paint", color=(0.8471,0.1961,0.1843), roughness=0.6)

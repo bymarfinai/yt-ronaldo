@@ -1,0 +1,7 @@
+# ruang-meja-rendah (dibuat oleh tools/forma/kit-ruang.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+muka_0 = cyl(0.42,0.04,segs=32) | bevel(sharp,0.012,segs=2) | move(0,0,0.32) | mat("oak", color=(0.8275,0.6039,0.3451), roughness=0.75)
+kaki_1 = tube([(0.2,0,0.3),(0.3,0,0.012)],r=0.018) | add(tube([(-0.1,0.1732,0.3),(-0.15,0.2598,0.012)],r=0.018)) | add(tube([(-0.1,-0.1732,0.3),(-0.15,-0.2598,0.012)],r=0.018)) | mat("oak", color=(0.6039,0.3843,0.2118), roughness=0.75)
+vas_2 = revolve([(0,0.34),(0.05,0.34),(0.07,0.4),(0.035,0.47),(0.045,0.5),(0,0.5)], segs=16) | mat("paint", color=(0.1412,0.4039,0.7882), roughness=0.55)
+daun_3 = sphere(1,segs=10) | scale(0.02,0.06,0.012) | rot(60,0,-90) | move(0.05,0,0.55) | add(sphere(1,segs=10) | scale(0.02,0.06,0.012) | rot(60,0,-29.9956) | move(0.025,0.0433,0.55)) | add(sphere(1,segs=10) | scale(0.02,0.06,0.012) | rot(60,0,30.0088) | move(-0.025,0.0433,0.55)) | add(sphere(1,segs=10) | scale(0.02,0.06,0.012) | rot(60,0,90.0133) | move(-0.05,0,0.55)) | add(sphere(1,segs=10) | scale(0.02,0.06,0.012) | rot(60,0,150.0177) | move(-0.025,-0.0433,0.55)) | add(sphere(1,segs=10) | scale(0.02,0.06,0.012) | rot(60,0,210.0221) | move(0.025,-0.0433,0.55)) | mat("paint", color=(0.2353,0.6039,0.298), roughness=0.8)
+cangkir_4 = cyl(0.035,0.06,segs=14,axis=z) | bevel(sharp,0.008,segs=3) | move(0.22,0.1,0.37) | add(cyl(0.035,0.06,segs=14,axis=z) | bevel(sharp,0.008,segs=3) | move(-0.2,-0.14,0.37)) | mat("paint", color=(0.9569,0.9451,0.9098), roughness=0.55)

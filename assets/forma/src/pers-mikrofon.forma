@@ -1,0 +1,8 @@
+# pers-mikrofon (dibuat oleh tools/forma/kit-orang.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+gagang_0 = revolve([(0,0),(0.014,0),(0.016,0.006),(0.017,0.2),(0.026,0.235),(0,0.238)], segs=22) | mat("black", color=(0.1333,0.1412,0.1647), roughness=0.6)
+kubus_1 = box(0.075,0.075,0.07) | bevel(sharp,0.012,segs=3) | move(0,0,0.235) | mat("paint", color=(0.1412,0.4039,0.7882), roughness=0.55)
+lis_2 = box(0.077,0.077,0.012) | bevel(sharp,0.003,segs=3) | move(0,0,0.235) | mat("paint", color=(0.9686,0.749,0.1686), roughness=0.55)
+kepala_3 = sphere(1,segs=22) | scale(0.042,0.042,0.046) | move(0,0,0.31) | mat("rubber", color=(0.2,0.2157,0.2471), roughness=0.8)
+cincin_4 = torus(0.041,0.005,segs=26) | move(0,0,0.305) | mat("steel", color=(0.7647,0.7961,0.8196), roughness=0.35)
+tombol_5 = box(0.012,0.008,0.024) | bevel(sharp,0.002,segs=3) | move(0,-0.0165,0.165) | mat("paint", color=(0.8471,0.1961,0.1843), roughness=0.6)

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+output/
+__pycache__/
+*.mp4
+*.wav
+bola/alat/acuan/
