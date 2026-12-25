@@ -14,13 +14,13 @@ def bersihHijau(A,K):                                                     # pant
 def _gumpal(m,kena):                                                      # hanya gumpal yang menyentuh 'kena'
     l,n=nd.label(m);k=np.unique(l[kena&m]);return np.isin(l,k[k>0])
 class Belakang:
-    def __init__(s,f,panjang=None,ambang=.45,botak=False,tonjol=(),beda=34,batas=None):
+    def __init__(s,f,panjang=None,ambang=.45,botak=False,tonjol=(),beda=34,batas=None,tengkuk=None,leherTutup=False,cukur=False):
         a=np.asarray(Image.open(f)).astype(float);s.A=bersihHijau(a[...,:3],a[...,3]>127);K=nd.binary_opening(a[...,3]>127,iterations=2);H,W=K.shape;s.H,s.W=H,W;Y,X=np.mgrid[0:H,0:W];s.K0=K;L=s.A.mean(2);s.panjang=panjang;s.tonjol=tonjol;s.botak=botak
         F=s.A@RUANG;bw=np.where(K[:,360:440].all(1))[0][-1];leher=K&(Y>bw-(58 if panjang else 120))&(Y<bw-18)&(np.abs(X-400)<90);s.kulit=np.median(s.A[leher],0);np.random.seed(1);fd=f.replace('.belakang.png','.png');sk=leher
         d_=None
         if panjang and os.path.exists(fd):                                # leher tertutup rambut: warna kulit diambil dari pipi gambar depan
             d_=np.asarray(Image.open(fd)).astype(float)[570:610,300:500,:3].reshape(-1,3);m_=np.median(d_,0)
-            if s.kulit.mean()<.62*m_.mean(): s.kulit=m_*.94;sk=K&(np.linalg.norm(s.A/(L[...,None]+1)-m_/(m_.mean()+1),axis=-1)<.16)&(L>.55*m_.mean())&(Y>bw-60)&(np.abs(X-400)<160);leher=sk;print('  leher tertutup rambut, kulit dari muka',f.split('/')[-1],int(sk.sum()))
+            if leherTutup or s.kulit.mean()<.62*m_.mean(): s.kulit=m_*.94;sk=K&(np.linalg.norm(s.A/(L[...,None]+1)-m_/(m_.mean()+1),axis=-1)<.16)&(L>.55*m_.mean())&(Y>bw-60)&(np.abs(X-400)<160);leher=sk;print('  leher tertutup rambut, kulit dari muka',f.split('/')[-1],int(sk.sum()))
         ck=kmeans2(F[leher] if leher.sum()>300 or d_ is None else (d_*.94)@RUANG,3,minit='++',seed=1)[0]
         ku=(np.min([np.linalg.norm((F-c)*[.8,1,1],axis=-1) for c in ck],0)<beda)&K;kn=s.A*(s.kulit.mean()/(L[...,None]+1));ku|=(np.linalg.norm(kn-s.kulit,axis=-1)<(26 if panjang else 0))&(L>.40*s.kulit.mean())&K;lr=_gumpal(nd.binary_opening(ku,iterations=2),leher)       # kulit leher
         # telinga dibuang: garis dari atas telinga ke rahang; di rambut panjang hanya yang berwarna kulit
@@ -47,9 +47,11 @@ class Belakang:
         if botak or s.Et<.012: s.botak=True;s.dV=np.zeros((H,W))-9;s.penuh=False;s.C=s.A[s.i[0],s.i[1]];return
         k=np.sqrt(gs(np.where(dl,s.hp,0)**2,8)/(gs(dl.astype(float),8)+1e-3));v=k>s.Et*ambang;v=nd.binary_closing(np.pad(v&s.K,30),iterations=14)[30:-30,30:-30]&s.K;v|=s.K&(Y<np.where(v.any(0),np.argmax(v,0),0)[None]);hr=np.median(F[atas],0);kl=(F*[.8,1,1]);dr=np.linalg.norm(F-hr,axis=-1);dk=np.min([np.linalg.norm(F-c,axis=-1) for c in ck],0);v&=gs((dk/(dr+dk+1e-6)),4)>.33;v=nd.binary_opening(np.pad(v,30,mode='edge'),iterations=9)[30:-30,30:-30]&s.K;v=_gumpal(v,Y<300);v=nd.binary_fill_holes(v);v=(gs(np.where(s.K,v,0).astype(float),9)/(gs(s.K.astype(float),9)+1e-3)>.5)&s.K;v=nd.binary_fill_holes(v)
         if panjang: v|=s.R&(Y>300);v&=s.R|(Y<520)
+        if tengkuk:                                                      # rambut pendek yang turun menutup tengkuk: daerah bawah ikut selama warnanya masih warna rambut (0..1, makin kecil makin turun)
+            hw=gs((dk/(dr+dk+1e-6)),4);lb=np.array([np.where(q)[0][[0,-1]] if q.any() else (400,400) for q in s.K]);tg=(X>lb[:,:1]+6)&(X<lb[:,1:]-6);v|=(hw>tengkuk)&s.K&(Y>400)&tg;v=nd.binary_closing(np.pad(v,30),iterations=12)[30:-30,30:-30]&s.K;v=nd.binary_opening(np.pad(v,30,mode='edge'),iterations=10)[30:-30,30:-30]&s.K;v=nd.binary_fill_holes(_gumpal(v,Y<300))
         if batas: bt=np.interp(np.arange(W),*zip(*batas));s.bawah=Y>bt[None];v=s.K&~s.bawah
         s.v=v;s.dV=np.where(v,nd.distance_transform_edt(np.pad(v|~s.K,1))[1:-1,1:-1],-nd.distance_transform_edt(~v))*SK                 # jarak ke batas cukur (bukan ke siluet)
-        s.penuh=v[600:680,340:460].mean()>.5
+        s.penuh=v[600:680,340:460].mean()>.5 and not cukur                # 'cukur': samping kepala dicukur walau rambut belakangnya turun ke tengkuk
         if panjang: k=np.pad(s.R,40);s.dR=((nd.distance_transform_edt(k)-nd.distance_transform_edt(~k))*SK)[40:-40,40:-40]
         s.hr=gs((dk/(dr+dk+1e-6)),2);
         if panjang and np.median(s.hr[nd.binary_erosion(s.R,iterations=15)])<.68: s.hr=np.maximum(s.hr,gs(nd.binary_erosion(s.R,iterations=4).astype(float),2)*.88)          # rambut pirang mirip kulit: masker rambut yang dipercaya

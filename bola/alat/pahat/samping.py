@@ -213,7 +213,7 @@ class Samping:
             k=.014;t=np.minimum(S,jd)-np.maximum(k-np.abs(S-jd),0)**2/(4*k)+.0012;w_=sm(.045,.065,np.abs(x))*sm(.825,.840,y)*(1-sm(.0,.02,z))*sm(-.010,-.005,m);S=np.where(w_>0,np.minimum(S,t+.02*(1-w_)),S)
         for x_,y_,rj,jn in b.tonjol:                                       # cepol / kuncir
             a=np.stack([(x_-400)*SK,YM-(y_-520)*SK]);zt=max((KZ-np.where(s.K0[int(y_)-(0 if jn=='sanggul' else 8)])[0][-1])*SK,-.150 if jn!='sanggul' else -1)
-            if jn=='sanggul': zt=(KZ-max(np.where(q_)[0][-1] for q_ in s.K0[470:660]))*SK;t=np.linalg.norm((p-[a[0],a[1]+.010,zt+.040])/[1,1,.86],axis=1)-.045-rl
+            if jn=='sanggul': zt=(KZ-max(np.where(q_)[0][-1] for q_ in s.K0[int(y_)-140:int(y_)+50]))*SK;t=np.linalg.norm((p-[a[0],a[1]+.010,zt+.040])/[1,1,.86],axis=1)-.045-rl
             else: u=np.clip((a[1]-y)/.125,0,1);v_=np.sin(np.pi*np.clip(u*.80+.05,0,1));t=np.minimum(np.linalg.norm((p-[a[0],a[1],zt+.012])/[1,.8,1],axis=1)-.021,np.maximum(np.sqrt((x-a[0])**2+((z-zt-.004+.036*np.sin(np.pi*u*.7))*1.05)**2)-(.013+.026*v_)*np.sqrt(np.clip((1-u)/.12,0,1))-rl,np.maximum(y-a[1],a[1]-.125-y)))
             h_=np.clip(.5+.5*(S-t)/.006,0,1);S=S*(1-h_)+t*h_-.006*h_*(1-h_)
         return S
