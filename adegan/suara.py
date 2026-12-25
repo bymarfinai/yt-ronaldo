@@ -1,5 +1,5 @@
 """Musik dan efek suara buatan sendiri (numpy, tanpa rekaman orang lain, tanpa kredit).
-   python3 adegan/suara.py his|fdor keluar.wav [narator.mp3]
+   python3 adegan/suara.py his|fdor|kecil keluar.wav [narator.mp3]
 Waktu setiap bunyi mengikuti bidikan di adegan/uji-gaya.js; kalau bidikannya digeser, geser juga di sini."""
 import sys, subprocess, numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -149,17 +149,58 @@ def fdor(x, narator):
     x.taruh('sfx', 13.0, langkah(.9), 1, .2); x.taruh('sfx', 14.0, napas(.6, True, .85)); x.taruh('sfx', 14.85, napas(.8, False, .7))
     return dict(musik=(.9, 3.0, .48), hening=(13.45, 16.28))
 
+def jangkrik(d, k=1.):
+    t = tm(d); x = sum(a * np.sin(2 * np.pi * f * t) * (np.sin(2 * np.pi * lj * t) > .1) * (np.sin(2 * np.pi * r * t + p) > .25) for f, a, lj, r, p in ((4300, .5, 27, .9, 0), (4720, .35, 31, .7, 2), (3900, .22, 24, 1.1, 4))); return saring(x, 'low', 6500) * halus(0, .4, t) * (1 - halus(d - .3, d, t)) * .035 * k
+def besi(k=1.):
+    t = tm(.6); x = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * r) for f, a, r in ((612, .5, 9), (1430, .4, 13), (2210, .3, 17), (3380, .22, 24))) + saring(bising(.6), 'band', [400, 3000]) * np.exp(-t * 60) * .6; return x * .2 * k
+def pensil(d=.22, k=1.):
+    t = tm(d); return saring(bising(d), 'band', [1700, 6200]) * (.55 + .45 * np.sin(2 * np.pi * 46 * t)) * np.sin(np.pi * np.clip(t / d, 0, 1)) ** .6 * .24 * k
+def kecil(x, narator):     # "terlalu kecil": tanpa kata; ejekan ringan, sunyi, naik, lalu ejekan yang terhenti
+    ejek = [(0, 60), (.24, 64), (.48, 67), (.72, 64), (.96, 65), (1.2, 69), (1.44, 67), (1.68, 64)]
+    for a, n in ((.1, 14), (6.85, 14)):
+        for i in range(n): d, m = ejek[i % 8]; x.taruh('musik', a + d + (i // 8) * 1.92, petik(m, .5, .55), 1.5, (i % 3 - 1) * .25)
+        for i in range(n // 4 + 1): x.taruh('musik', a + i * .96, bas((36, 41, 43, 36)[i % 4], .5), .55)
+    for i, m in enumerate((72, 71, 69, 67, 64, 60)): x.taruh('musik', 8.75 + i * .24, petik(m, .5, .5), 1.5, .2)                      # tawa yang turun
+    x.taruh('musik', 4.25, piano(45, 4, .3), .8); x.taruh('musik', 4.25, piano(57, 4, .3), .8); x.taruh('musik', 5.55, piano(64, 4, .3), .9)
+    for t, m in ((10.45, 45), (10.45, 52), (12.4, 41), (12.4, 48), (14.25, 38), (14.25, 45), (16.4, 40), (16.4, 47)): x.taruh('musik', t, piano(m, 4.5, .3), .8, -.2)
+    for t, m in ((10.7, 69), (11.45, 72), (12.2, 76), (12.95, 74), (14.6, 69), (15.4, 65), (16.45, 71), (17.2, 76)): x.taruh('musik', t, piano(m, 4, .36), 1.05, .1)
+    x.taruh('musik', 12.6, gesek(57, 3.2, 1.4, .8, .2), .6, -.2); x.taruh('musik', 15.4, gesek(52, 2.4, 1.2, .5, .3), .7, .2)
+    for i in range(27):                                                                                                                # latihan: denyut yang makin rapat
+        t = 18.02 + i * .2875; k = .45 + .55 * i / 27
+        if t < 26.6:
+            if i % 4 == 0 or (i > 11 and i % 2 == 0): x.taruh('musik', t, gedug(k), .8)
+            x.taruh('musik', t, petik((45, 52, 57, 52)[i % 4], .4, .7), 1.2 * k, (i % 2 - .5) * .5)
+            if i > 7: x.taruh('musik', t, kocok(k), .9, .3)
+    for t, d, c in ((18, 2.2, (45, 57, 64)), (20.3, 2.2, (41, 57, 65)), (22.6, 1.9, (43, 59, 67)), (24.65, 1.95, (40, 59, 68))):
+        for m in c: x.taruh('musik', t, gesek(m, d, .4, .5, .5), .95, (m % 5 - 2) * .2)
+    for i, m in enumerate((69, 71, 72, 74)): x.taruh('musik', 24.69 + i * .49, piano(m, 3, .6), 1.1, .1); x.taruh('sfx', 24.69 + i * .49, pensil(.2), 1, .1)
+    x.taruh('musik', 26.75, piano(76, 3.5, .7), 1.2, .1); x.taruh('musik', 26.75, piano(88, 3, .5), .6, .1); x.taruh('sfx', 26.75, pensil(.42, 1.3), 1, .1); x.taruh('musik', 25.6, mengembang(1.15), .5)
+    for i in range(6): d, m = ejek[i]; x.taruh('musik', 27.65 + d * .95, petik(m, .5, .55), 1.5, (i % 3 - 1) * .25)                     # ejekan yang sama, terputus
+    x.taruh('musik', 27.65, bas(36, .5), .55)
+    for t, d, c in ((30.35, 1.5, [41, 60, 65, 69]), (31.85, 1.7, [36, 60, 64, 67, 72])):
+        x.taruh('pulang', t, bas(c[0], d + .2), .8); x.taruh('pulang', t, piano(c[0] + 12, 4, .5), .7, -.2)
+        for m in c[1:]: x.taruh('pulang', t, gesek(m, d, .4, 1., .5), 1.05, (m % 5 - 2) * .22)
+    for t, m in ((30.37, 69), (30.85, 72), (31.33, 76), (31.87, 79)): x.taruh('pulang', t, piano(m, 3.5, .55), 1.1, .1)
+    for a, d in ((0, 14.1), (24.2, 9.4)): x.taruh('latar', a, dengung(d, .8)); [x.taruh('latar', a + t, burung(.7), 1, p) for t, p in ((.8, .5), (3.6, -.4), (5.4, .4))]
+    x.taruh('latar', 14.2, jangkrik(3.8, 1.2)); x.taruh('latar', 18, dengung(6.2, 1.2)); x.taruh('latar', 18, jangkrik(6, .35))
+    x.taruh('sfx', .42, desis(.3), .8, .1); x.taruh('sfx', 1.62, desis(.36), .9, .1); x.taruh('sfx', 6.98, desis(.3), .8, .1)
+    x.taruh('sfx', 4.75, derit(), .45); x.taruh('sfx', 5.4, derit(), .5); x.taruh('sfx', 6.2, langkah(.8), .8); x.taruh('sfx', 11.3, napas(.7, True, .7)); x.taruh('sfx', 12.05, napas(.9, False, .6)); x.taruh('sfx', 15.3, derit(), .6, -.1); x.taruh('sfx', 16.5, napas(.6, True, .8))
+    for i in range(4): t = 18 + i * 1.15; [x.taruh('sfx', q, v, k, .35) for q, v, k in ((t + .05, napas(.4, True, .8), 1), (t + .5, besi(.8), .8), (t + .62, napas(.45, False, 1.1), 1)) if q < 21.4]
+    for i in range(3): x.taruh('sfx', 21.65 + i * .8, napas(.36, True, 1.2), 1, .2); x.taruh('sfx', 22.03 + i * .8, napas(.38, False, 1.2), 1, .2)
+    [x.taruh('sfx', t, langkah(1.2), 1, -.5 + i * .15) for i, t in enumerate((28.38, 28.72, 29.05, 29.3))]
+    return dict(musik=(.9, 2.2, .34), hening=(28.95, 30.3), dalam=np.ones(x.n, bool), kuat=np.interp(np.arange(x.n) / SR, [0, 10.3, 10.6, 17.8, 18.2, 24, 27.5, 30, 33], [.55, .55, .6, .6, .62, .8, .8, .8, .85]))
+
 if __name__ == '__main__':
-    gaya, keluar = sys.argv[1:3]; dur = dict(his=21.2, fdor=20.8)[gaya]; nr = None
+    gaya, keluar = sys.argv[1:3]; dur = dict(his=21.2, fdor=20.8, kecil=33.6)[gaya]; nr = None
     if len(sys.argv) > 3:
         b = subprocess.run(['ffmpeg', '-v', 'error', '-i', sys.argv[3], '-af', 'atempo=1.12', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout; nr = np.frombuffer(b, 'f4').astype(float); nr = nr / np.abs(nr).max() * .8
-    x = Lagu(dur); o = (his if gaya == 'his' else fdor)(x, nr); t = np.arange(x.n) / SR; J = lambda n: x.jalur.get(n, np.zeros((x.n, 2)))
-    h0, h1 = o['hening']; senyap = 1 - halus(h0, h0 + (.09 if gaya == 'his' else .9), t) * (1 - halus(h1 - .02, h1 + .02, t))
-    vol, gema, basah = o['musik']; musik = ruang(J('musik') * senyap[:, None], gema, basah, 4800) + J('kering') * .9 * senyap[:, None]; musik *= (senyap * .97 + .03)[:, None] if gaya == 'his' else 1
-    musik = musik * vol + ruang(J('nahan'), 3, .5, 4200) * .8; dalam = ((t > 6.7) & (t < 13.2)) if gaya == 'his' else ((t > 5.5) & (t < 11)); s = J('sfx'); d = dalam[:, None]
+    x = Lagu(dur); o = dict(his=his, fdor=fdor, kecil=kecil)[gaya](x, nr); t = np.arange(x.n) / SR; J = lambda n: x.jalur.get(n, np.zeros((x.n, 2)))
+    h0, h1 = o['hening']; senyap = 1 - halus(h0, h0 + (.9 if gaya == 'fdor' else .09), t) * (1 - halus(h1 - .02, h1 + .02, t))
+    vol, gema, basah = o['musik']; musik = ruang(J('musik') * senyap[:, None], gema, basah, 4800) + J('kering') * .9 * senyap[:, None]; musik *= (senyap * .97 + .03)[:, None] if gaya != 'fdor' else 1
+    musik = musik * vol + ruang(J('nahan'), 3, .5, 4200) * .8 + ruang(J('pulang'), 2.6, .4, 4800) * .9; dalam = ((t > 6.7) & (t < 13.2)) if gaya == 'his' else ((t > 5.5) & (t < 11)) if gaya == 'fdor' else o['dalam']; s = J('sfx'); d = dalam[:, None]
     sfx = ruang(s * d, .45, .32, 6000, .004) + ruang(s * ~d, .9, .1, 3500, .03); latar = J('latar') * (.35 + .65 * senyap)[:, None]; suara = J('narator')
     e = np.sqrt(sosfilt(butter(1, 5, 'low', fs=SR, output='sos'), (suara ** 2).mean(1)).clip(0)); tekan = 1 - .58 * halus(.008, .05, e)      # musik mengalah saat narator bicara
-    kuat = (.62 - .3 * halus(16.3, 16.7, t) + .3 * halus(19.75, 20.3, t))[:, None] if gaya == 'his' else (.55 + .22 * halus(15.8, 16.4, t))[:, None]
+    kuat = (.62 - .3 * halus(16.3, 16.7, t) + .3 * halus(19.75, 20.3, t))[:, None] if gaya == 'his' else (.55 + .22 * halus(15.8, 16.4, t))[:, None] if gaya == 'fdor' else o['kuat'][:, None]
     m = musik * tekan[:, None] * kuat + sfx * (.55 + .45 * tekan)[:, None] * 1.5 + latar * 1.3 + ruang(suara, .35, .05) * 1.05
     m *= (halus(0, .03, t) * (1 - halus(dur - .75, dur - .02, t)))[:, None]; m = saring(m.T, 'high', 28).T; m = np.tanh(m / np.abs(m).max() * 1.5) / np.tanh(1.5) * .84
     for n, a in (('musik', musik), ('sfx', sfx), ('latar', latar), ('narator', suara)): print(f'{n:8s} rms {20 * np.log10(np.sqrt((a ** 2).mean()) + 1e-9):6.1f} dB  puncak {np.abs(a).max():.2f}')

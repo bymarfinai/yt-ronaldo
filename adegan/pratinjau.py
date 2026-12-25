@@ -1,10 +1,10 @@
 """Pratinjau yang bisa diputar di browser (gambar kecil + suara + teks), tanpa membuat MP4. Hasilnya satu folder: index.html, lembar gambar, suara.
-   python3 adegan/pratinjau.py folder_keluar his=folder,suara.wav fdor=folder,suara.wav [fps=12]
+   python3 adegan/pratinjau.py folder_keluar his=folder,suara.wav kecil=folder,suara.wav [fps=12]
 Dibuka lewat halaman (artifact atau server), bukan dari kartu berkas di aplikasi: di situ pemutarnya tidak jalan."""
 import sys, os, glob, json, subprocess
 from PIL import Image
 from gabung import TEKS
-JUDUL = dict(his='HIS style', fdor='FDOR style'); KET = dict(his='Ada narator, kamera bergerak, teks kecil', fdor='Tanpa kata, kamera tenang, warna yang bercerita')
+JUDUL = dict(his='HIS style', fdor='FDOR style', kecil='FDOR style'); KET = dict(his='Ada narator, kamera bergerak, teks kecil', fdor='Tanpa kata, kamera tenang, warna yang bercerita', kecil='Too Small: tanpa kata, sudut kamera mengikuti ukuran FDOR')
 o = sys.argv[1]; os.makedirs(o, exist_ok=True); fps = 12; D = []; W, H, KL, BR = 640, 360, 3, 4
 for a in sys.argv[2:]:
     if a.startswith('fps='): fps = int(a[4:]); continue
@@ -14,8 +14,8 @@ for a in sys.argv[2:]:
         for i, f in enumerate(F[k:k + n]): im.paste(Image.open(f).convert('RGB').resize((W, H)), (i % KL * W, i // KL * H))
         L.append(f'{g}-{k // n:02d}.webp'); im.save(f'{o}/{L[-1]}', quality=78, method=4)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', 'loudnorm=I=-15:TP=-1.5:LRA=14', '-ar', '44100', '-b:a', '128k', f'{o}/{g}.mp3'], check=True)
-    D.append(dict(id=g, judul=JUDUL[g], ket=KET[g], teks=TEKS[g], n=len(F), lembar=L, suara=g + '.mp3'))
-HTML = """<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Pratinjau gaya HIS dan FDOR</title><meta name="claude:search" content="Pemutar pratinjau animasi 3D pendek tentang anak pemain bola dan keluarganya, dalam dua gaya: HIS dengan narator dan FDOR tanpa kata. Ada tombol ganti gaya, putar, jeda, dan geser. Nama lain: animatic, video preview, storyboard player."><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+    D.append(dict(id=g, judul=JUDUL[g], ket=KET[g], teks=TEKS.get(g, []), n=len(F), lembar=L, suara=g + '.mp3'))
+HTML = """<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Pratinjau gaya HIS dan FDOR</title><meta name="claude:search" content="Pemutar pratinjau animasi 3D pendek tentang Ronaldo kecil, dalam dua gaya: HIS dengan narator dan FDOR tanpa kata. Ada tombol ganti gaya, putar, jeda, dan geser. Nama lain: animatic, video preview, storyboard player."><meta name="viewport" content="width=device-width,initial-scale=1"><style>
 :root{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;background:#17191b;color:#f1f0ec;font:16px/1.45 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:16px}button{font:inherit;cursor:pointer;color:inherit}
 .gaya{display:flex;gap:8px;margin-bottom:12px}.gaya button{flex:1;text-align:start;padding:10px 14px;border:0;border-radius:8px;background:#26292c}.gaya small{display:block;color:#b9b8b2;font-size:13px}.gaya [aria-pressed=true]{background:#1f5fbf}.gaya [aria-pressed=true] small{color:#dfe9f8}
 .layar{position:relative;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;cursor:pointer}canvas{width:100%;height:100%;display:block}

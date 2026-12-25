@@ -8,6 +8,7 @@
   const lurus = (A, s) => Object.keys(A.B).forEach((n, i) => { if (n.startsWith(s + 'Hand') && n !== s + 'Hand') A.B[n].quaternion.copy(A.asli.q[i]); });
   const jempolLipat = (T, U, s) => { const k = s === 'Left' ? 1 : -1, { f } = U.basis(s); [1.15, .6, .5].forEach((a, i) => U.putarW(U.B[s + 'HandThumb' + (i + 1)], new T.Quaternion().setFromAxisAngle(f, k * a))); };
 
+  X.tangan = { V, tapak, lipat, lurus, jempolLipat };
   async function siap(P) { if (P.pemeran) return P.pemeran; const { T } = P, L = await P.tempat(LAP), R = await P.tempat(RMH), y = (x, z) => L.tinggi(x, z), yr = R.tinggi(-12.45, -1.7), YK = [0, 0, 0];
     const gw = []; L.grup.traverse(o => { if (o.userData.dorong) { o.rotation.y += pi; gw.push(o); } });   // mulut gawang di tempat aslinya terbalik; dibalik di sini saja
     const [boy, boyR, dad, ibu, kak, kiper] = await Promise.all([['RONALDO-klub', 3], ['RONALDO-kampung', 4], ['KELUARGA-bapak', 7], ['KELUARGA-ibu', 11], ['KELUARGA-kakak-putri', 15]].map(([f, b]) => P.aktor(O + f + '.glb', { benih: b })).concat(P.aktor('dist/npc/tokoh/NPC-anak-gawang.glb', { benih: 19 })));
