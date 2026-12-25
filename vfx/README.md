@@ -9,6 +9,8 @@ Tulisan di layar berbahasa Inggris (ceritanya berbahasa Inggris). Nama dan bentu
 | `inti.js` | `YTVfx`: partikel, pita, selubung api, petir, bidang, `buat`, `buang`, `lambat` |
 | `layar.js` | Pengolah gambar akhir: pendar, garis fokus, kilat, latar buram, abu-abu, kilas balik, pita bioskop, tulisan besar, 6 transisi |
 | `makhluk.js` | Naga, elang, harimau, tangan raksasa, tembok, bambu, jaring laba-laba, ombak, es, jam, batu pijar |
+| `dampak.js` | Rumput 3D yang rebah, terbakar, atau membeku mengikuti lintasan; bekas membara di tanah; ukuran dampak tiap unsur (`YTVfx.DAMPAK`) |
+| `wajah.js` | Keringat, air mata, dan napas dingin yang menempel di kulit muka |
 | `efek.js` | Daftar efek `YTVfx.efek` (kelompok, nama, contoh) |
 | `jurus.js` | `YTJurus`: 40 jurus lengkap dengan kamera, tulisan, dan reaksi |
 | `panggung-vfx.js`, `contoh.js` | Lapangan uji dan contoh tiap efek |
@@ -28,10 +30,22 @@ scene.remove(e.grup); YTVfx.buang(e);
 - Gerak lambat dan waktu berhenti: detik gerak pemain = `YTVfx.lambat(t, mulai, lama, laju)`.
 - Pendar hanya muncul lewat `YTVfx.layar`; dengan `renderer.render` biasa api dan petir terlihat datar.
 
+## Tipis atau tebal
+Dua lapis (permintaan user, 25 Des 2026): yang alami (debu, asap, napas, keringat, air mata, angin) tipis dan tembus pandang seperti kabut, pakai bentuk partikel `kabut` dengan `tebal` 0,05–0,6; yang ajaib (api, petir, naga, tameng) tetap tebal bergaya kartun.
+```js
+const w = YTVfx.wajah(THREE, glbScene), e = YTVfx.buat(THREE, 'airMata', { wajah: w }); scene.add(e.grup); w.pasang(e);   // selesai: e.lepas()
+```
+
+## Dampak ke lapangan dan lawan
+- Semua jurus: rumput di sekitar bola rebah, bekas lintasan gosong/membeku/membara, gawang dan papan bergetar, cahaya jurus menyinari sekitar, lampu berkedip untuk petir dan bayangan. Diatur `P.dampak({ t, dorong, garis, guncang, warna, nyala, di, lampu })`, dipanggil setelah `P.suasana` dan `P.kamera`.
+- Gocek: dua lawan berlari mengadang. Reaksinya di data jurus, `lawan: [kanan, kiri]`: `terpental` (terlempar ke udara), `terlempar` (jatuh menyamping), `terputar` (berputar di tempat lalu terduduk), `tertipu` (meluncur di tempat kosong).
+- `gaya: 1` menambah bidikan mata penendang dan muka kiper yang kaget. Baru dipakai Fire Dragon sebagai contoh.
+- Bidikan memakai tata bahasa umum anime olahraga dan siaran bola; jangan meniru adegan, jurus, atau nama dari kartun tertentu.
+
 ## Memakai jurus
 ```js
 const P = await YTPanggungVfx(THREE, canvas, { gerak }), A = await P.pelaku(glbPenendang);
-const J = YTJurus(P, A, { kiper, rekan, lawan }).siapkan('nagaApi');   // daftar: YTJurus.DAFTAR
+const J = YTJurus(P, A, { kiper, rekan, lawan, lawan2 }).siapkan('nagaApi');   // daftar: YTJurus.DAFTAR
 P.gambar(J.waktu(t));                                                    // 0 … J.dur
 ```
 Jurus memakai gerak yang sudah ada di `bola/gerak/ronaldo.json`. Tendangan selalu gol, jurus kiper selalu menahan. Di layar 9:16 kameranya menyesuaikan sendiri. Lapangannya lapangan uji; di episode, `P` diganti panggung stadion yang punya fungsi yang sama.
@@ -40,9 +54,9 @@ Jurus memakai gerak yang sudah ada di `bola/gerak/ronaldo.json`. Tendangan selal
 ```
 node vfx/potret-vfx.cjs dist/vfx/cek.jpg efek konfeti,benturan 300 4        # atau: jurus, semua, 2/4; TEGAK=1 untuk 9:16
 node vfx/potret-vfx.cjs dist/vfx/naga.mp4 jurus nagaApi 540 30              # video
-for i in 1 2; do node vfx/cek-jurus.cjs $i/2 & done; wait                   # WAJIB setelah mengubah jurus: bola di dalam badan, badan di bawah tanah, pemain bertabrakan, kamera menembus
+for i in 1 2 3 4; do node vfx/cek-jurus.cjs $i/4 & done; wait                   # WAJIB setelah mengubah jurus: bola di dalam badan, badan di bawah tanah, pemain bertabrakan, kamera menembus
 node vfx/pratinjau-vfx.cjs dist/vfx/hal                                     # halaman untuk user (perintah gambar sampulnya ada di kepala berkas)
 ```
-Kiper, rekan, dan lawan diambil dari `dist/vfx/{kiper,rekan,lawan}.glb` (salinan dari `bola/tokoh/pemain/`: IDN-maarten-paes, POR-bruno-fernandes, NED-virgil-van-dijk). Tanpa berkas itu semua peran memakai Ronaldo.
+Kiper, rekan, dan lawan diambil dari `dist/vfx/{kiper,rekan,lawan,lawan2}.glb` (salinan dari `bola/tokoh/pemain/`: IDN-maarten-paes, POR-bruno-fernandes, NED-virgil-van-dijk, NED-micky-van-de-ven). Tanpa berkas itu semua peran memakai Ronaldo.
 
 Contoh hasil: `pratinjau-jurus.jpg`, `pratinjau-efek.jpg`.
