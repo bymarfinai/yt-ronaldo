@@ -104,7 +104,11 @@ class Acuan:
             g=a[k]*(np.abs(P[:,0])<.2)*~te
         return w0-n*g[:,None]
     def kubah(s,o,z0):                                                    # kepala gundul: puncaknya dibulatkan persis siluet gambar
-        H=(o[:,1]>.85)&(np.abs(o[:,0])<.2);j=np.abs(o[:,1]-.862)<.012;zf,zb=z0[j].max(),z0[j].min();zc=(zf+zb)/2;yt=YM-(np.where(s.K[:,380:420].any(1))[0][0]-520)*SK-.85;W=np.abs(o[j&(np.abs(o[:,0])<.125)][:,0]).max();v=o-[0,.85,zc];n=((np.abs(v)/[W,yt,(zf-zb)/2])**2.1).sum(1)**(1/2.1);w=(sm(.852,.890,o[:,1])*H)[:,None];return o*(1-w)+([0,.85,zc]+v/np.maximum(n,1e-6)[:,None])*w
+        H=(o[:,1]>.85)&(np.abs(o[:,0])<.2);j=np.abs(o[:,1]-.862)<.012;zf,zb=z0[j].max(),z0[j].min();zc=(zf+zb)/2;yt=YM-(np.where(s.K[:,380:420].any(1))[0][0]-520)*SK-.85;W=np.abs(o[j&(np.abs(o[:,0])<.125)][:,0]).max();v=o-[0,.85,zc];n=((np.abs(v)/[W,yt,(zf-zb)/2])**2.1).sum(1)**(1/2.1);w=(sm(.852,.890,o[:,1])*H)[:,None];o=o*(1-w)+([0,.85,zc]+v/np.maximum(n,1e-6)[:,None])*w
+        ax,y=np.abs(o[:,0]),o[:,1];d=o-[0,0,zc];r=np.hypot(d[:,0],d[:,2]);t=np.degrees(np.arctan2(d[:,0],d[:,2]))%360;m=(y>.80)&(y<1.)&(ax<.2)&(r>.02)&~((ax>.110)&(y<.864)&(o[:,2]>-.070)&(o[:,2]<.045))     # sudut di atas telinga dilandaikan: jari-jari keliling batok diratakan
+        i=((y[m]-.80)/.005).astype(int);j=(t[m]/5).astype(int)%72;c=np.zeros((40,72));q=c.copy();np.add.at(c,(i,j),1);np.add.at(q,(i,j),r[m]/np.maximum(1-(np.maximum(y[m]-.85,0)/yt)**2.1,.05)**(1/2.1));k=nd.distance_transform_edt(np.tile(c,3)==0,sampling=(1,1),return_distances=False,return_indices=True);R=np.tile(q/np.maximum(c,1),3)[k[0],k[1]]
+        G=nd.gaussian_filter(R,(6.,2.5),mode='nearest');e=nd.map_coordinates(G/nd.gaussian_filter(R,(.6,.6),mode='nearest'),[(y-.80)/.005-.5,t/5-.5+72],order=1,mode='nearest');w=sm(.820,.858,y)*(1-sm(.915,.955,y))*(1-sm(-.005,.040,o[:,2]))*(ax<.2)*(1-((ax>.110)&(y<.864)&(o[:,2]>-.070)));e=1+(np.clip(e,.88,1.06)-1)*w
+        o[:,0]*=e;o[:,2]=zc+(o[:,2]-zc)*e;return o
     def naik(s,p,w): o=p.copy();o[:,1]+=s.angkat*w;return o
     def px(s,p): x=p[:,0]*(1-.043*sm(.05,.105,np.abs(p[:,0])));return np.stack([520-(p[:,1]-YM)/SK,400+x/SK])
     def ambil(s,m,p,isi=0.,order=1): return nd.map_coordinates(m,s.px(p),order=order,mode='nearest' if isi is None else 'constant',cval=0. if isi is None else isi)
