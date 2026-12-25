@@ -1,0 +1,7 @@
+# cerita-pulpen (dibuat oleh tools/forma/kit-cerita.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+badan_0 = revolve([(0,0.012),(0.0035,0.012),(0.0105,0.045),(0.0115,0.05),(0.0115,0.15),(0,0.15)], segs=20) | mat("paint", color=(0.1412,0.4039,0.7882), roughness=0.55)
+ujung_1 = revolve([(0,0),(0.0014,0.0005),(0.0045,0.0135),(0,0.0135)], segs=12) | mat("brass", color=(0.9608,0.7216,0.1804), roughness=0.3)
+cincin_2 = revolve([(0,0.092),(0.0126,0.092),(0.0126,0.1),(0,0.1)], segs=20) | mat("brass", color=(0.9608,0.7216,0.1804), roughness=0.3)
+tutup_3 = revolve([(0,0.15),(0.0125,0.15),(0.0125,0.198),(0.009,0.205),(0,0.206)], segs=20) | mat("paint", color=(0.1137,0.2275,0.4706), roughness=0.65)
+klip_4 = box(0.005,0.004,0.05) | bevel(sharp,0.001,segs=3) | move(0,-0.0155,0.172) | add(box(0.005,0.01,0.005) | bevel(sharp,0.001,segs=3) | move(0,-0.0125,0.1955)) | mat("brass", color=(0.9608,0.7216,0.1804), roughness=0.3)
