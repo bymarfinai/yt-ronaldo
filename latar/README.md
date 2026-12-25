@@ -1,6 +1,6 @@
 # Latar cerita, cuaca, dan alat penjelas
 
-**Belum disetujui user**, belum dipasang di episode. Gambar: `pratinjau/tempat-karier.jpg`, `kampung.jpg`, `efek.jpg`, `penjelas.jpg`.
+**Sudah disetujui user** (25 Des 2026), belum dipasang di episode. Efek yang juga ada di `vfx/` (rumput, debu, keringat, konfeti, asap suar, kembang api) memakai versi `vfx/`; dari sini hujan, salju, kabut, dan selimut. Gambar: `pratinjau/tempat-karier.jpg`, `kampung.jpg`, `efek.jpg`, `penjelas.jpg`.
 Melengkapi `tempat/` (kisah Ronaldo) dengan tempat yang bisa dipakai pemain mana pun. Cara merakitnya sama: `YTTempat`.
 
 | Kelompok | Berkas | Isi |
