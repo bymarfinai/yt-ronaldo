@@ -16,13 +16,14 @@ def tambal(m,t,sisi,K):                                                    # ops
     return m
 class Acuan:
     garisDagu=None                                                        # lengkung dagu dari ambil-dagu.py, kalau ada
-    tambal=None;hidungTurun=0;sudutMulut=0;alisTitik=None;telingaTitik=None
+    tambal=None;hidungTurun=0;sudutMulut=0;alisTitik=None;telingaTitik=None;gigiRapat=False;rahangMulai=0;brewokPutih=False
     def __init__(s,f,P,rahang_model,cara=1,panjang=None,alisLepas=False,aksen=False,bl=None,cermin=None):
         a=np.asarray(Image.open(f)).astype(float);s.A=a[...,:3];s.K=nd.binary_opening(a[...,3]>127,iterations=2);s.L=nd.gaussian_filter(s.A.mean(2),.8);H,W=s.K.shape;s.H,s.W=H,W;Y,X=np.mgrid[0:H,0:W]
         if bl is not None: s.A=bersihHijau(s.A,s.K)
         if os.path.exists(f[:-4]+'.dagu.npy'): c_=np.load(f[:-4]+'.dagu.npy');s.K&=Y<=c_[None]+9;x_=np.where(c_<9000)[0];s.garisDagu=np.interp(np.arange(W),x_,c_[x_]);s.K=nd.binary_opening(s.K,iterations=2)          # leher di bawah garis dagu bukan muka (ambil-dagu.py)
         if cermin: s.K[cermin:,1:]&=s.K[cermin:,1:][:,::-1]                                               # kuncir yang mengintip di samping rahang
-        if cara>1: s.K&=~((s.A.min(2)>185)&(s.A.max(2)-s.A.min(2)<34)&((Y<420)|(np.abs(X-400)>232)));s.K=nd.binary_opening(s.K,iterations=2)     # sisa latar di sela rambut
+        K0=s.K;s.K=tambal(s.K,s.tambal,'siluet',s.K)                               # opsi: rambut yang terlihat di balik telinga atau rahang bukan lebar muka
+        if cara>1: s.K&=~((s.A.min(2)>185)&(s.A.max(2)-s.A.min(2)<34)&((Y<420)|(np.abs(X-400)>232)));s.K=tambal(nd.binary_opening(s.K,iterations=2),s.tambal,'siluet',K0)     # sisa latar di sela rambut
         pip=s.A[600:640,[*range(255,300),*range(500,545)]].reshape(-1,3);s.kulit=np.median(pip[pip.mean(1)>np.percentile(pip.mean(1),50)],0);lk=s.kulit.mean()
         # rambut = gumpal gelap yang tersambung ke puncak kepala
         s.bl=bl;s.sp=None;s.cara=cara;gel=(s.L<lk*.60)&s.K if cara==1 else s.K&(Y<0) if bl is not None and bl.botak else s.pisah(Y,X) if cara==2 else s.K&((s.L<lk*.60)|(nd.gaussian_filter(s.A[...,2],1.5)/(nd.gaussian_filter(s.A[...,0],1.5)+1)<.84*s.kulit[2]/s.kulit[0]))&(Y<560)&~((np.abs(X-400)>235)&(Y>490));g0=nd.binary_opening(gel,iterations=1);gel=nd.binary_opening(gel,iterations=3);gel[640:]&=(np.abs(X[640:]-400)>150);al=(Y>395)&(Y<475)&(np.abs(X-400)>28)&(np.abs(X-400)<222)
@@ -57,15 +58,16 @@ class Acuan:
         s.warnaAlis=np.median(s.A[o],0)
         if s.alisTitik:                                                   # opsi 'alisTitik': tepi atas dan bawah alis kiri dari gambar [x,atas,bawah]; kanan cerminnya
             T_=np.array(s.alisTitik,float);kol=np.linspace(T_[0,0],T_[-1,0],16).round().astype(int);L_=[(int(k),int(round(np.interp(k,T_[:,0],T_[:,1]))),int(round(np.interp(k,T_[:,0],T_[:,2])))) for k in kol];s.alis=[L_,[(800-k,t,b) for k,t,b in L_[::-1]]]
+            wa_=np.median(np.concatenate([s.A[t+3:max(b-2,t+5),k-3:k+4].reshape(-1,3) for q in s.alis for k,t,b in q]),0);s.warnaAlis=wa_ if np.linalg.norm(wa_-s.warnaAlis)>18 else s.warnaAlis                    # alis putih: warnanya dari letak yang ditandai
         # mulut: gumpal gigi putih di bawah hidung
-        g=(s.L>205)&(s.A.max(2)-s.A.min(2)<40)&(Y>650)&(Y<830)&(np.abs(X-400)<140);l3,m=nd.label(g);o=l3==(np.bincount(l3.ravel())[1:].argmax()+1);yy,xx=np.where(o);s.mulut=(yy.min(),yy.max(),xx.min(),xx.max())
+        g=(s.L>205)&(s.A.max(2)-s.A.min(2)<40)&(Y>650)&(Y<830)&(np.abs(X-400)<140);g=nd.binary_closing(g,iterations=5) if s.gigiRapat else g;l3,m=nd.label(g);o=l3==(np.bincount(l3.ravel())[1:].argmax()+1);yy,xx=np.where(o);s.mulut=(yy.min(),yy.max(),xx.min(),xx.max())
         s.dagu=np.where(s.K[:,370:430].any(1))[0][-1]-9
         # setengah lebar tiap baris; telinga dan leher dibuang
         w=np.array([(np.where(r)[0][[0,-1]] if r.any() else (400,400)) for r in s.K]);KK=s.K&~nd.binary_dilation(s.R,iterations=2)
         if panjang:                                                       # rambut panjang di samping tidak dihitung sebagai muka
             for y in range(440,H):
                 r=KK[y];k=np.where(~r[:400])[0];l=np.where(~r[400:])[0];w[y]=(k[-1]+1 if len(k) else 0,400+l[0]-1 if len(l) else W-1) if r[400] else w[y-1]
-        s.kn=(w[:,1]-w[:,0])/2;kn=nd.gaussian_filter1d(s.kn,3);my=(s.mulut[0]+s.mulut[1])/2;a0=int(my)-10;d=np.gradient(kn);b0=a0+15
+        s.kn=(w[:,1]-w[:,0])/2;kn=nd.gaussian_filter1d(s.kn,3);my=(s.mulut[0]+s.mulut[1])/2;a0=int(my)-10;tb=int(s.rahangMulai);kn[a0:max(tb,a0)]=kn[tb]+.3*(tb-np.arange(a0,max(tb,a0)));d=np.gradient(kn);b0=a0+15
         while b0<s.dagu-25 and not(d[b0]>-.12 and b0>a0+45): b0+=1
         b0-=6;ys=np.arange(a0,b0);t=np.arange(b0,s.dagu+1);sl=min(-.05,d[b0-8:b0].mean());ek=kn[b0]*np.sqrt(np.clip(1-((t-b0)/(s.dagu-b0+1e-6))**2.4,0,1));s.jy=np.r_[ys,t];s.jw=np.r_[kn[ys],ek]
         at=[y for y in range(330,440)];s.atas=np.percentile(kn[330:420],40)
@@ -94,8 +96,8 @@ class Acuan:
     def masukkan(s,w0,P2,lo,h,n,P,k=None,F=None):                                       # batok di bawah rambut dimundurkan sedikit supaya tidak menyembul
         from mulus import _telinga
         n=P2-[0,0,-.018];n[:,1]=np.maximum(P2[:,1]-.86,0);n/=np.linalg.norm(n,axis=1)[:,None]+1e-9                 # arah keluar dari sumbu kepala: mulus, tidak terlipat di pangkal telinga
-        d=nd.map_coordinates(s.Vh,((P2-lo)/h).T,order=1,cval=.03);te=_telinga(P,.004);b=(P[:,1]>.68)*(np.abs(P[:,0])<.2)*sm(.001,.012,cKDTree(P[te]).query(P,distance_upper_bound=.05)[0].clip(0,.05));g=.0055*sm(.0012,.0032,-d)*b;t=w0-s.lengkung(P2)[0]
-        for _ in range(3): e=nd.map_coordinates(s.Vh,((P2+t-n*g[:,None]-lo)/h).T,order=1,cval=.03);g=np.minimum(g+np.clip(e+.0040,0,.012)*sm(.0008,.0022,-d)*b,.022)      # yang masih menyembul didorong lagi sampai benar-benar di bawah rambut
+        d=nd.map_coordinates(s.Vh,((P2-lo)/h).T,order=1,cval=.03);te=_telinga(P,.004);b=(P[:,1]>.68)*(np.abs(P[:,0])<.2)*sm(.001,.012,cKDTree(P[te]).query(P,distance_upper_bound=.05)[0].clip(0,.05));ha=bool(getattr(s.sp,'cepakHalus',False));g=(.0018 if ha else .0055)*sm(.0012,.0032,-d)*b;t=w0-s.lengkung(P2)[0]
+        for _ in range(3): e=nd.map_coordinates(s.Vh,((P2+t-n*g[:,None]-lo)/h).T,order=1,cval=.03);g=np.minimum(g+np.clip(e+(.0010 if ha else .0040),0,.012)*sm(.0008,.0022,-d)*b,.022)      # yang masih menyembul didorong lagi sampai benar-benar di bawah rambut
         if k is not None:                                                  # besar dorongan diratakan ke titik tetangga
             from scipy.sparse import coo_matrix
             m=k.max()+1;c=np.maximum(np.bincount(k,minlength=m),1);a=np.bincount(k,g,m)/c;e=np.concatenate([k[F[:,[0,1]]],k[F[:,[1,2]]],k[F[:,[2,0]]]]);A=coo_matrix((np.ones(len(e)*2),(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),(m,m)).tocsr();q=np.maximum(np.asarray(A.sum(1)).ravel(),1);mx=a.copy()
@@ -103,7 +105,11 @@ class Acuan:
             g=a[k]*(np.abs(P[:,0])<.2)*~te
         return w0-n*g[:,None]
     def kubah(s,o,z0):                                                    # kepala gundul: puncaknya dibulatkan persis siluet gambar
-        H=(o[:,1]>.85)&(np.abs(o[:,0])<.2);j=np.abs(o[:,1]-.862)<.012;zf,zb=z0[j].max(),z0[j].min();zc=(zf+zb)/2;yt=YM-(np.where(s.K[:,380:420].any(1))[0][0]-520)*SK-.85;W=np.abs(o[j&(np.abs(o[:,0])<.125)][:,0]).max();v=o-[0,.85,zc];n=((np.abs(v)/[W,yt,(zf-zb)/2])**2.1).sum(1)**(1/2.1);w=(sm(.852,.890,o[:,1])*H)[:,None];return o*(1-w)+([0,.85,zc]+v/np.maximum(n,1e-6)[:,None])*w
+        H=(o[:,1]>.85)&(np.abs(o[:,0])<.2);j=np.abs(o[:,1]-.862)<.012;zf,zb=z0[j].max(),z0[j].min();zc=(zf+zb)/2;yt=YM-(np.where(s.K[:,380:420].any(1))[0][0]-520)*SK-.85;W=np.abs(o[j&(np.abs(o[:,0])<.125)][:,0]).max();v=o-[0,.85,zc];n=((np.abs(v)/[W,yt,(zf-zb)/2])**2.1).sum(1)**(1/2.1);w=(sm(.852,.890,o[:,1])*H)[:,None];o=o*(1-w)+([0,.85,zc]+v/np.maximum(n,1e-6)[:,None])*w
+        ax,y=np.abs(o[:,0]),o[:,1];d=o-[0,0,zc];r=np.hypot(d[:,0],d[:,2]);t=np.degrees(np.arctan2(d[:,0],d[:,2]))%360;m=(y>.80)&(y<1.)&(ax<.2)&(r>.02)&~((ax>.110)&(y<.864)&(o[:,2]>-.070)&(o[:,2]<.045))     # sudut di atas telinga dilandaikan: jari-jari keliling batok diratakan
+        i=((y[m]-.80)/.005).astype(int);j=(t[m]/5).astype(int)%72;c=np.zeros((40,72));q=c.copy();np.add.at(c,(i,j),1);np.add.at(q,(i,j),r[m]/np.maximum(1-(np.maximum(y[m]-.85,0)/yt)**2.1,.05)**(1/2.1));k=nd.distance_transform_edt(np.tile(c,3)==0,sampling=(1,1),return_distances=False,return_indices=True);R=np.tile(q/np.maximum(c,1),3)[k[0],k[1]]
+        G=nd.gaussian_filter(R,(6.,2.5),mode='nearest');e=nd.map_coordinates(G/nd.gaussian_filter(R,(.6,.6),mode='nearest'),[(y-.80)/.005-.5,t/5-.5+72],order=1,mode='nearest');w=sm(.820,.858,y)*(1-sm(.915,.955,y))*(1-sm(-.005,.040,o[:,2]))*(ax<.2)*(1-((ax>.110)&(y<.864)&(o[:,2]>-.070)));e=1+(np.clip(e,.88,1.06)-1)*w
+        o[:,0]*=e;o[:,2]=zc+(o[:,2]-zc)*e;return o
     def naik(s,p,w): o=p.copy();o[:,1]+=s.angkat*w;return o
     def px(s,p): x=p[:,0]*(1-.043*sm(.05,.105,np.abs(p[:,0])));return np.stack([520-(p[:,1]-YM)/SK,400+x/SK])
     def ambil(s,m,p,isi=0.,order=1): return nd.map_coordinates(m,s.px(p),order=order,mode='nearest' if isi is None else 'constant',cval=0. if isi is None else isi)
@@ -186,9 +192,11 @@ class Acuan:
         B=B*(1-m)+F*m;dl=nd.binary_erosion(s.K,iterations=7)
         if s.panjang: dl&=~(nd.binary_dilation(s.R,iterations=9)&(Y>470))                                  # helai samping tidak tercetak di rahang
         i=nd.distance_transform_edt(~dl,return_distances=False,return_indices=True);B=B[i[0],i[1]]
+        pt=None
+        if s.brewokPutih: m0,m1,m2,m3=s.mulut;pt=nd.gaussian_filter((((Y>m0-10)|(np.abs(X-400)>130)&(Y>590))&~((Y>m0-22)&(Y<m1+26)&(X>m2-24)&(X<m3+24))).astype(float),5)          # opsi 'brewokPutih': gigi dan bibir tidak ikut
         if s.botak and s.sp is not None:
             from mulus import polos
-            B=polos(B,s.kulit,s.rambut if s.rambut.mean()<.6*s.kulit.mean() else s.kulit*.25,s.rata,(1-np.exp(-(((X-400)/66.)**4+((Y-628)/60.)**4)))*sm(470,540,Y))
+            B=polos(B,s.kulit,s.rambut if s.rambut.mean()<.6*s.kulit.mean() else s.kulit*.25,s.rata,(1-np.exp(-(((X-400)/66.)**4+((Y-628)/60.)**4)))*sm(470,540,Y),None,pt)
         if s.botak: s.muka=B;s.rmb=B;return [np.asarray(Image.fromarray(v.clip(0,255).astype('u1')).resize((n,n),Image.LANCZOS)).astype(float) for v in(B,B)]
         r=nd.binary_erosion(s.R&s.K,iterations=9 if s.cara==1 else 6)&(s.cara>1)&s.aksen|nd.binary_erosion(s.R&s.K,iterations=9 if s.cara==1 else 6)&(s.A[...,0]-s.A[...,2]<np.median((s.A[...,0]-s.A[...,2])[s.R])+13)
         if s.sp is not None and s.panjang and s.rambut.mean()<.5*s.kulit.mean(): La=s.A.mean(2);Yb=np.arange(len(La))[:,None];r&=~nd.binary_dilation(((La>.60*s.kulit.mean())|(s.A[...,2]>.82*s.A[...,0])&(La>.32*s.kulit.mean()))&(Yb>455),iterations=5)          # telinga dan anting tidak ikut jadi warna rambut
@@ -202,9 +210,18 @@ class Acuan:
                 un|=nd.binary_dilation(un,iterations=22)&~kl_&(np.abs(X-400)>95)&(Y<660);B=isiHalus(B,un,nd.binary_erosion(kl_,iterations=5))
             bl_=(1-np.exp(-(((X-400)/66.)**4+((Y-628-s.hidungTurun)/60.)**4)))*(1-(1-sm(150,185,np.abs(X-400)))*(1-sm(455,490,Y)))*(1 if s.adaBrewok else 1-sm(s.dagu-4,s.dagu+12,Y));k_=sm(s.dagu-110,s.dagu-70,Y);bl_=bl_*(1-k_+k_*(1 if s.adaBrewok in('penuh','kambing') else bukanBayangan(B,s.kulit,s.rambut if s.adaBrewok else None)));bl_=bl_*(1-sm(108,128,np.abs(X-400))*sm(680,712,Y)) if s.adaBrewok=='janggutKecil' else bl_;bl_=bl_ if s.adaBrewok else bl_*tanpaBrewok(B,s.kulit,600)
             if getattr(s,'keriput',False): from samping import tanpaKeriput;bl_=bl_*tanpaKeriput(B,s.kulit,Y>540)
-            B=polos(B,s.kulit,s.rambut,s.rata,bl_,sm(150,185,np.abs(X-400))*(1-sm(500,560,Y)))
+            B=polos(B,s.kulit,s.rambut,s.rata,bl_,sm(150,185,np.abs(X-400))*(1-sm(500,560,Y)),pt)
         if getattr(s,'bintik',False): from mulus import bintik;B=bintik(B,s.A,s.K)
-        if s.sudutMulut and s.sp is not None: y0,y1,x0,x1=s.mulut;e=(np.abs(X-(x0+x1)/2)/((x1-x0)/2+s.sudutMulut))**4+(np.abs(Y-(y0+y1)/2+6)/((y1-y0)/2+22))**4;t=nd.gaussian_filter((e<1).astype(float),3)[...,None];B=B*(1-t)+s.rata*t          # ujung garis senyum di gambar tidak tertinggal jadi titik
+        if (s.tambal or {}).get('nodaDepan'): t=nd.gaussian_filter(tambal(np.zeros(s.K.shape,bool),s.tambal,'nodaDepan',np.ones(s.K.shape,bool)).astype(float),6)[...,None];B=B*(1-t)+s.rata*t          # opsi: kerutan yang tertinggal jadi goresan disapu warna kulit (satuan gambar depan)
+        if getattr(s,'kerut',0) and s.sp is not None:                     # dahi, sudut mata, dan lipatan pipi; alis, mata, hidung, mulut, dan rambut tidak ikut
+            from mulus import kerut;m0,m1,m2,m3=s.mulut;kr=nd.binary_erosion(s.K,iterations=10)&~nd.binary_dilation(s.R,iterations=16)&(Y<s.dagu-60)&~((np.abs(np.abs(X-400)-112)<92)&(Y>s.alisAtas-6)&(Y<475))&~((np.abs(X-400)<92)&(Y>470)&(Y<m0-8))&~((Y>m0-26)&(Y<m1+26)&(X>m2-26)&(X<m3+26))
+            for cx in(293,507): kr&=np.hypot(X-cx,(Y-520))>80
+            kr&=np.abs(X-400)<205
+            B=kerut(B,s.A,kr.astype(float),s.kerut)
+        ks_=s.adaBrewok not in(None,False,'janggutKecil')
+        if s.adaBrewok=='janggutKecil': ks_=(B.mean(2)[(Y>s.mulut[0]-45)&(Y<s.mulut[0]-30)&(np.abs(X-400)<80)]<.80*np.mean(s.rata)).mean()>.04          # ada kumis di gambar
+        sm_=s.sudutMulut or (0 if ks_ else 72);sb_=0 if s.sudutMulut else 8
+        if sm_ and s.sp is not None: y0,y1,x0,x1=s.mulut;e=(np.abs(X-(x0+x1)/2)/((x1-x0)/2+sm_))**4+(np.abs(Y-(y0+y1)/2+6+sb_)/((y1-y0)/2+22+sb_))**4;t=nd.gaussian_filter((e<1).astype(float),3)[...,None];B=B*(1-t)+s.rata*t          # ujung garis senyum di gambar tidak tertinggal jadi titik (bawaan untuk yang tanpa kumis)
         q=s.A[r][:,1]/(s.A[r][:,0]+1) if r.any() else np.array([9.]);C[...,1]=np.minimum(C[...,1],C[...,0]*max(np.median(q)*1.04,np.percentile(q,90)))                 # pantulan layar hijau
         s.muka=B;s.rmb=C;return [np.asarray(Image.fromarray(v.clip(0,255).astype('u1')).resize((n,n),Image.LANCZOS)).astype(float) for v in(B,C)]
     def tepi(s,p):                                                        # warna di tepi muka tiap tinggi (fade, cambang), untuk samping dan belakang kepala
@@ -235,7 +252,10 @@ class Acuan:
     def data(s,mu):                                                       # ukuran muka hidup: mata, bola mata, mulut
         o=[];pu=[];Y,X=np.mgrid[0:s.H,0:s.W]
         for cx in(293,507):
-            g=(np.hypot(X-cx,Y-520)<50)&(s.L<110);l,n=nd.label(nd.binary_opening(g,iterations=3));g=nd.binary_fill_holes(l==np.bincount(l.ravel())[1:].argmax()+1);yy,xx=np.where(g);pu.append([round(500+((xx.min()+xx.max())/2-400)*2,1),round(332+((yy.min()+yy.max())/2-520)*2,1),round((xx.max()-xx.min()+yy.max()-yy.min())/2+2,1)]);o.append([500+(cx-400)*2,332,118])
+            for bt in(110,90,72,56,40):                                    # kulit gelap ikut terbaca bola mata: ambangnya diturunkan sampai ukurannya masuk akal
+                g=(np.hypot(X-cx,Y-520)<50)&(s.L<bt);l,n=nd.label(nd.binary_opening(g,iterations=3));g=nd.binary_fill_holes(l==np.bincount(l.ravel())[1:].argmax()+1);yy,xx=np.where(g)
+                if xx.max()-xx.min()+yy.max()-yy.min()<144: break
+            pu.append([round(500+((xx.min()+xx.max())/2-400)*2,1),round(332+((yy.min()+yy.max())/2-520)*2,1),round((xx.max()-xx.min()+yy.max()-yy.min())/2+2,1)]);o.append([500+(cx-400)*2,332,118])
         y0,y1,x0,x1=s.mulut;c=lambda v:332+(v-520)*2;a,b=c(y0)-4,c(y1)+5;mu['mata']=o;mu['pupil']=pu;mu['geser']=round((a+b)/2-712,1);mu['tengah']=round(500+((x0+x1)/2-400)*2,1);mu['grin']=dict(w=x1-x0+42,s=a-13,a=a,b=b-5,lid=.05,lb=0,g=1);mu['grin']={k:round(float(v),2) for k,v in mu['grin'].items()}
     def kolAlis(s,grin):                                                  # ke satuan peta muka, dan dikurangi geseran ekspresi grin supaya saat tersenyum persis gambar
         o=[]

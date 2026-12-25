@@ -13,7 +13,7 @@
 | `tokoh/ronaldo.glb` | Ronaldo pahatan Tripo, ber-rig, muka bisa berubah (disetujui disimpan 24 Des 2026); `ronaldo-ekspresi.jpg` = lembar mukanya, `ronaldo-gerak-bola.jpg`, `-2.jpg`, `-3.jpg` = lembar gerak bolanya |
 | `tokoh/messi.glb` | Messi, diracik dari badan Ronaldo **tanpa Tripo** (24 Des 2026); `messi.jpg` = bentuknya, `messi-ekspresi.jpg` = lembar mukanya, `messi-selebrasi.jpg` = selebrasinya. Mukanya dinilai user "jauh lebih mirip" (24 Des 2026) |
 | `alat/pahat/halus-leher.py` | meratakan pantulan cahaya yang belang di tengkuk; sudah dipasang di `ronaldo.glb` dan `messi.glb` (disetujui user 25 Des 2026). Hanya arah permukaannya yang berubah; bentuk, tekstur, dan gerak sama |
-| `tokoh/pemain/<id>.glb` | **264 karakter** dari gambar kiriman user: 255 pemain dan 9 pelatih berjas (id berawalan `PEL-`). Muka depan, samping, dan belakang mengikuti gambarnya (±2 MB per karakter). 90 yang pertama disetujui user 24 Des 2026, 174 sisanya 25 Des 2026. Lembar mukanya: `tokoh/pemain.jpg` (90 pertama) dan `tokoh/pemain-2.jpg` (174 berikutnya) |
+| `tokoh/pemain/<id>.glb` | **564 karakter** dari gambar kiriman user: 541 pemain dan 23 pelatih berjas (id berawalan `PEL-`). Muka depan, samping, dan belakang mengikuti gambarnya (±2 MB per karakter). 90 yang pertama disetujui user 24 Des 2026, 474 sisanya 25 Des 2026. Lembar mukanya: `tokoh/pemain.jpg` (90 pertama), `tokoh/pemain-2.jpg` (174 berikutnya), lalu `tokoh/pemain-3.jpg` dan `tokoh/pemain-4.jpg` (300 terakhir) |
 | `muka-pahat.js` | mesin ekspresi tokoh pahatan: 17 ekspresi, kedip, lirik, mulut bicara |
 | `bola.js` | bola klasik hitam-putih, gawang berjaring, dan pemutar gerak bola |
 | `gerak/ronaldo.json` | 24 gerak siap putar. **Semua disetujui user 24 Des 2026** untuk dipakai sebagai stok gerak: umpan dan oper (`umpan` = tahan lalu oper, oper, terobosan, umpanJauh, umpanLambung, umpanSilang), tembak (tendangan, sundul, salto), kiper (terbang = tepis atas, terbangBawah, terbangTangkap, tepisMistar, tinju, tangkap, selamatkan), olah bola (giring, juggling, tekel), reaksi (selebrasi, kecewa, protes, kalah, tepuk). Jangan ubah tampilannya tanpa izin user |
@@ -71,11 +71,34 @@ Muka 90 pemain (2 lembar timnas Indonesia, Chelsea, Arsenal, Spurs, MU, City, Li
 
 | Gejala di potret | Opsi |
 |---|---|
-| Poni bolong, atau gumpal rambut di dahi dan alis | `tambal`: `{"depan": [["+", [[x, y], …]], ["-", …]], "samping": […]}`, poligon yang menambah atau membuang masker rambut |
-| Bekas gelap di pelipis (ujung alis atau sisa rambut di gambar samping ikut jadi kulit) | `tambal` dengan sisi `noda`: `{"noda": [["+", [[x, y], …]]]}` dalam titik gambar samping |
-| Alis dobel, kepotong, atau nyatu dengan rambut | `alisTitik` untuk bentuk alisnya, dan `tambal` "-" di alis supaya tidak terbaca rambut |
+| Poni bolong, atau gumpal rambut di dahi dan alis | `tambal`: `{"depan": [["+", [x, y], [x, y], …], ["-", …]], "samping": […]}`, poligon yang menambah atau membuang masker rambut |
+| Pipi kelebaran karena ikal di bawah atau belakang kuping ikut terbaca muka | `tambal` dengan sisi `siluet`: `{"siluet": [["-", [x, y], [x, y], …]]}` dalam titik gambar depan |
+| Langit tembus di garis rambut | Cek dengan `node bola/alat/lubang.cjs a.glb …` (daftar sudut kamera yang bolong; celah antar-untai gimbal dan di bawah poni itu wajar) |
+| Bekas gelap di pelipis (ujung alis atau sisa rambut di gambar samping ikut jadi kulit) | `tambal` dengan sisi `noda`: `{"noda": [["+", [x, y], [x, y], …]]}` dalam titik gambar samping |
+| Kerutan bawah mata atau antar-alis jadi goresan gelap | `tambal` dengan sisi `nodaDepan`: poligon dalam titik gambar depan, disapu jadi warna kulit |
+| Rambut terang atau uban di tepi kepala hilang karena terbaca latar | `tambal` sisi `siluet` dengan tanda "+" |
+| Titik gelap di ujung senyum | Disapu sendiri untuk yang tidak berkumis. Kalau masih ada, `sudutMulut: 72` |
+| Alis dobel, kepotong, atau nyatu dengan rambut | `alisLepas: true` (poni dipotong di atas alis); kalau belum cukup, `alisTitik` untuk bentuk alisnya |
+| Rahang terpotong atau dagu kepanjangan | `daguDi: <baris dagu di gambar depan>`, lalu jalankan ulang `ambil-dagu.py` |
+| Garis kuping tercetak di pelipis, atau muka samping bergeser naik | `sampingTitik`: `{"mata": <baris>, "telinga": [x, y]}` dalam titik `<id>.samping0.png`, lalu jalankan ulang `ambil-samping.py` dan `ambil-dagu.py` |
+| Brewok tipis di garis rahang jadi blok tebal di pipi | `brewok.jenis: "garis"`; ujung kumis yang dobel ditandai `tambal` sisi `noda` |
 | Telinga ketinggian, kulit di bawahnya melar | `telingaTitik`: `[baris, setengah lebar]`. Terjadi kalau rambut lebih lebar dari telinga, sehingga rambutnya yang terbaca sebagai telinga |
-| Garis oranye di rambut pelipis | `paletRambut: true` |
+| Garis oranye atau cokelat kemerahan di pinggir rambut gelap | `paletRambut: true` |
+| Bercak sewarna kulit di rambut pirang | `paletRambut: "pirang"` |
+| Uban hilang jadi cokelat | `paletRambut: "uban"` |
+| Rambut dua warna (puncak pirang, bawah gelap) berantakan | `paletRambut: "dua"`, dan `tambal` "+" kalau rambut gelapnya tidak terbaca |
+| Brewok putih atau kelabu hilang | `brewokPutih: true` |
+| Mulut terbaca separuh karena gigi terbelah garis | `gigiRapat: true` |
+| Rahang selebar telinga | `rahangMulai: <baris>` (tepat di bawah telinga) |
+| Ujung gimbal jadi pucat padahal gelap semua | `polos: true` |
+| Cukuran samping bergaris, hilang, atau berjumbai di pelipis | `gradasi: true`: cukurannya melandai mengikuti gambar, habis di setinggi kuping |
+| Rambut cepak seperti memakai topi, atau tepi bawahnya bergerigi | `gradasi: true` bersama `tebal` 0.6 ke bawah: rambutnya menipis halus sampai menyatu dengan cukuran |
+| Rambut lebih tebal dari itu, tapi tepinya masih tegas di atas cukuran | `gradasi: true, tepiHalus: true` |
+| Rambut setinggi afro dan ada garis tegak melingkar di dekat pucuknya | `rambutTinggi: true` |
+| Orang berumur kelihatan kemudaan karena keriputnya ikut terhapus | `kerut: 1` (lipatan dahi, sudut mata, dan pipi dari gambar; jangan untuk yang brewoknya penuh, tepi brewok jadi tergores) |
+| Belakang kepala menonjol karena siluet di gambar samping berlekuk | `tambal: {siluetSamping: [["+", [x,y], …]]}` |
+| Poni menyiku di sudut dahi | `sudutDepan` lebih kecil dari 2.7 (makin kecil makin bulat; Evanilson 1.9) |
+| Gimbal dua warna: untaian terangnya tidak muncul dari depan | `aksen: true` bersama `paletRambut: 'dua'` |
 | Titik cokelat di sudut mulut | `sudutMulut: 72` |
 | Ujung hidung ikut warna kumis | `hidungTurun: 24` (Tsimikas 42) |
 | Alis terpotong (alis tipis atau beruban) | `alisTitik`: `[[x, atas, bawah], …]` untuk alis kiri; kanan cerminnya |
@@ -90,9 +113,9 @@ Koordinatnya piksel gambar acuan yang sudah diluruskan (depan dan belakang seleb
 
 ### Kepala baru dari `desain-kepala/`
 
-`desain-kepala/index.json` memuat 507 karakter dalam 44 lembar (tiap lembar: depan, samping, belakang). **264 sudah jadi dan disetujui user** (23 lembar pertama; 174 yang terakhir disetujui 25 Des 2026, semuanya lulus uji 15 gerak). 243 sisanya (21 lembar: Bayern, Dortmund, PSG, Newcastle, Aston Villa, Brighton, Everton, Crystal Palace, Fulham, serta cadangan + pelatih Inter, Milan, Juventus) sedang diracik; GLB-nya jangan di-commit sebelum disetujui. Cadangan + pelatih PSG belum punya gambar samping, dan tanpa gambar itu rambut sampingnya rusak, jadi ditahan. 90 pemain lama sudah diracik ulang dengan dagu dari `ambil-dagu.py` dan GLB-nya di `tokoh/pemain/` sudah diganti (disetujui user 25 Des 2026); semua lulus uji 15 gerak (1350/1350). Id pelatih berawalan `PEL-`.
+`desain-kepala/index.json` memuat 552 karakter klub (tiap lembar: depan, samping, belakang), ditambah 24 pemain timnas Indonesia. **564 sudah jadi dan disetujui user**, semuanya lulus uji 15 gerak. 20 stok lama yang ada celah atau benjolan kecil di rambutnya diganti versi rapi 25 Des 2026 (disetujui user); `pemain.jpg` dan `pemain-2.jpg` masih memotret versi lamanya. Cadangan + pelatih PSG (12 orang) belum punya gambar samping, dan tanpa gambar itu rambut sampingnya rusak, jadi ditahan. 90 pemain lama sudah diracik ulang dengan dagu dari `ambil-dagu.py` dan GLB-nya di `tokoh/pemain/` sudah diganti (disetujui user 25 Des 2026); semua lulus uji 15 gerak (1350/1350). Id pelatih berawalan `PEL-`.
 
-Jas untuk pelatih: `python3 bola/alat/pahat/jas.py <masuk.glb> <keluar.glb> '{"jas":"#2b3244","dasi":"#8a2f35"}'` memasang jas, kerah, kemeja, dasi, celana panjang, dan sepatu sebagai potongan sendiri yang ikut tulang; badan yang tertutup dibuang. Dijalankan pada hasil racik mentah, sebelum diringankan. Disetujui user 25 Des 2026 dan sudah dipasang di 9 pelatih di `tokoh/pemain/` (135/135 uji gerak lulus).
+Jas untuk pelatih: `python3 bola/alat/pahat/jas.py <masuk.glb> <keluar.glb> '{"jas":"#2b3244","dasi":"#8a2f35"}'` memasang jas, kerah, kemeja, dasi, celana panjang, dan sepatu sebagai potongan sendiri yang ikut tulang; badan yang tertutup dibuang. Dijalankan pada hasil racik mentah, sebelum diringankan. Disetujui user 25 Des 2026 dan sudah dipasang di 23 pelatih di `tokoh/pemain/` (semua lulus uji 15 gerak).
 
 **Baju ikut angin dan gerakan** (25 Des 2026):
 - Pemain: `YTAngin.baju` dari `angin/README.md`. Sudah dicoba di pemain stok dan pemain baru; GLB tidak perlu diracik ulang.

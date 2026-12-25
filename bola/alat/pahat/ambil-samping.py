@@ -22,7 +22,7 @@ def dagu(m):                                                              # titi
 TL=os.path.join(D,'_telinga.npy');X_=json.load(open(os.path.join(SINI,'../acuan.json')))
 for k,j in zip(ID,bs):
     f=np.asarray(Image.open(os.path.join(D,k+'.png')))[...,3]>127;f=nd.binary_opening(f,iterations=2);sl=ob[j-1];y0,x0=sl[0].start,sl[1].start;m=(lb==j)[sl];a=A[sl];h,w=m.shape
-    my,mx,mt=mata(a,m);dy=dagu(m);ty=np.where(m.sum(1)>12)[0][0];F0=np.where(f.sum(1)>25)[0][0];C=f[:,400-40:400+40].all(1);bw=np.where(C)[0][-1]
+    my,mx,mt=mata(a,m);dy=dagu(m);tk=X_.get(k,{}).get('sampingTitik') or {};my=tk.get('mata',my);ty=np.where(m.sum(1)>12)[0][0];F0=np.where(f.sum(1)>25)[0][0];C=f[:,400-40:400+40].all(1);bw=np.where(C)[0][-1]
     # dagu gambar depan: lebar menyempit ke leher; pakai baris dagu dari lebar terkecil tepi bawah
     s1=(520-F0)/(my-ty);g=a@[.3,.59,.11];g=(g-nd.gaussian_filter(g,14))
     tl=np.load(TL) if os.path.exists(TL) else None;px,py=mx+.332*(dy-ty),my+.09*(dy-ty)
@@ -39,6 +39,7 @@ for k,j in zip(ID,bs):
     b=cari(1)
     if b[0]<.6: b=max([b]+[cari(z) for z in(.88,.94,1.06,1.13,1.2)])
     ex,ey=(b[2],b[1]) if b[0]>.45 else (px,py)
+    if 'telinga' in tk: ex,ey=tk['telinga'][0]+22,tk['telinga'][1]                 # opsi 'sampingTitik' di acuan.json: baris mata dan tengah telinga di potongan samping, kalau salah terbaca
     r=int(my-.115*(dy-ty));dh=np.where(m[r])[0][0];bl=[np.where(m[v])[0][-1] for v in range(int(my-.08*(dy-ty)),int(my+.02*(dy-ty)))]
     print('%-26s mata %.0f,%.0f dagu %.0f puncak %d s_atas %.2f | telinga %.2f (%.0f,%.0f) dahi %d belakang %.0f | F0 %d'%(k,my,mx,dy,ty,s1,b[0],ey,ex,dh,np.median(bl),F0))
     np.save(os.path.join(D,k+'.samping.npy'),np.array([y0,x0,my,mx,dy,ty,ex,ey,dh,np.median(bl),b[0]]))
