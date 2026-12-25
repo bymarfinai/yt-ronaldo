@@ -30,6 +30,7 @@ def garisCukur(A,K,kulit):                                                # gari
     return o
 class Samping:
     garis=False                                                           # opsi 'garis' di acuan.json
+    paletRambut=False;tambal=None                                         # opsi 'paletRambut' dan 'tambal'
     def __init__(s,f,dagu,puncak,penuh,panjang=None,tonjol=(),ambang=.45,botak=False,gimbal=False,rapi=False):
         a=np.asarray(Image.open(f+'.samping0.png')).astype(float);v=np.load(f+'.samping.npy');_,_,my,mx,dy,ty,ex,ey,dh,_,_=v;ku=ex-22;kf=.140/np.clip(ku-dh,150,176);s.kf=kf;s.tonjol=tonjol;s.gimbal=gimbal
         H,W=1010,1120;s.H,s.W=H,W;Y,X=np.mgrid[0:H,0:W];ka=(520-puncak)/(my-ty) if puncak>4 else 2.2;kb=(dagu-520)/(dy-my);r=np.where(Y<520,my+(Y-520)/ka,my+(Y-520)/kb);z=(KZ-X)*SK;c=ku-(z+.027)/kf
@@ -56,6 +57,11 @@ class Samping:
         if not gimbal: q=np.pad(s.V,40,mode='edge');rq=30 if panjang else 16;q=(nd.distance_transform_edt(nd.distance_transform_edt(q)<=rq)<rq)[40:-40,40:-40];s.V&=~((Y>ry+20)&(X<rx+75)&~(q&s.V))   # sirip tipis di bawah telinga dibuang
         if rapi: q=np.pad(s.V,50,mode='edge');s.V&=((nd.distance_transform_edt(nd.distance_transform_edt(q)<=26)<26)[50:-50,50:-50])|(Y<ry+6);s.V=_gumpal(s.V,Y<330)          # untai sempit yang menggantung sendirian di tengkuk
                         # rambut di balik telinga diteruskan
+    def tambalkan(s):                                                     # masker rambut samping dibetulkan dengan poligon (opsi 'tambal')
+        if s.tambal and not s.botak: from acuan import tambal;v=s.V;s.V=tambal(v,s.tambal,'samping',s.K0);s.hr=np.where(s.V&~v,1.,np.where(v&~s.V,0.,s.hr))
+    def keRambut(s,c):                                                    # warna yang bukan warna rambutnya (kulit atau latar yang bocor di tepi gambar) digeser ke warna rambut terdekat
+        from scipy.spatial import cKDTree
+        d,i=cKDTree(s._palet).query(c,workers=2);return s._palet[i]+(c-s._palet[i])*np.minimum(1,13/(d+1e-6))[:,None]
     def rapikanTepi(s,b):                                                 # tepi bawah rambut tebal: juntai di tepi gambar belakang dan serpihan di sekitar telinga dibuang
         if s.botak or s.gimbal or b.botak or b.panjang or getattr(b,'bawah',None) is not None: return
         ed=nd.distance_transform_edt;Y,X=np.mgrid[0:s.H,0:s.W];v=b.dV>0;yb=np.arange(b.H)[:,None];xb=np.abs(np.arange(b.W)-400);ko=v.any(0);u=np.where(ko,b.H-1-np.argmax(v[::-1],0),0).astype(float);c=np.median(u[330:471]);tp=np.where(ko,np.argmax(v,0),0)
@@ -71,7 +77,7 @@ class Samping:
     # ---- dipakai acuan.py: bentuk dan warna
     def siap(s,ac,b,P2):
         s.ekor=bool(getattr(ac,'kepang',False));s.sapu=s.gimbal and not ac.depanKuping
-        s.ac,s.b=ac,b;s.rapikanTepi(b);V,K=s.V,s.K0;H,W=s.H,s.W;ed=nd.distance_transform_edt;kj=nd.binary_dilation(s.tel,iterations=16);s.sil=(ed(K)-ed(~K))*SK
+        s.ac,s.b=ac,b;s.rapikanTepi(b);s.tambalkan();V,K=s.V,s.K0;H,W=s.H,s.W;ed=nd.distance_transform_edt;kj=nd.binary_dilation(s.tel,iterations=16);s.sil=(ed(K)-ed(~K))*SK
         k=np.clip(ac.kulit/s.kulit,.84,1.18)
         if not s.botak:
             s.silH=gs(s.sil,(15,4));s.sdH=gs(ac.sil,(15,4));s.dV=np.where(V|~K,ed(V|~K),-ed(~(V|~K)))*SK;R,Kf=ac.R,ac.K;m=R|~Kf;s.dR=np.where(m,ed(m),-ed(~m))*SK
@@ -83,8 +89,12 @@ class Samping:
             m=nd.binary_erosion(V&(s.hr>.5),iterations=5);m=m if m.sum()>.3*V.sum() else nd.binary_erosion(V,iterations=5);gl_=not s.gimbal and not s.ekor and ac.rambut.mean()<.5*ac.kulit.mean();te_=lambda A,q,k:q&~nd.binary_dilation(A.mean(2)>.60*k.mean(),iterations=3) if gl_ and (A.mean(2)>.60*k.mean())[q].mean()<.08 else q;m=te_(s.A,m&~s.tel if ac.cara==3 and (m&~s.tel).sum()>.5*m.sum() else m,s.kulit)          # tepi telinga yang terang tidak ikut jadi warna rambut gelap
             j=ed(~m,return_distances=False,return_indices=True);d=nd.binary_erosion(R&Kf,iterations=9);d[330:]=0;t=m.copy();t[330:]=0
             h=(np.median(ac.A[d],0)/np.median(s.A[t],0) if d.sum()>500 and t.sum()>500 else np.ones(3)).clip(.86,1.16)**.5*1.03;s.C=s.A[j[0],j[1]]*h
-            s.C=luarRata(s.C,m)
+            s.C=luarRata(s.C,m);cp=[s.A[nd.binary_erosion(m,iterations=4)]*h,ac.A[nd.binary_erosion(R&Kf,iterations=12)&(np.arange(H if H<len(R) else len(R))[:,None]<400)]]
             v=nd.binary_erosion(b.v&b.K&(b.hr>.62) if not b.panjang else (b.R|b.v)&(b.hr>.62),iterations=6);l,n=nd.label(v);v=l==np.bincount(l.ravel())[1:].argmax()+1 if n else b.v;v=v if v.sum()>.55*b.v.sum() else nd.binary_erosion(b.v,iterations=12);v=te_(b.A,v,b.kulit);j=ed(~v,return_distances=False,return_indices=True);g=b.C[v];g=g[:,1]/(g[:,0]+1);g=max(np.median(g)*1.08,np.percentile(g,90));b.C[...,1]=np.where(b.hr>.5,np.minimum(b.C[...,1],b.C[...,0]*g),b.C[...,1]);s.Cb=b.C[j[0],j[1]];s.Cb[...,1]=np.minimum(s.Cb[...,1],s.Cb[...,0]*g);s.Cb=luarRata(s.Cb,v);c=np.arange(b.W);o=np.array([(q[0],q[-1]) if len(q:=np.where(v[:,x])[0])>40 else (np.nan,np.nan) for x in c]);j=~np.isnan(o[:,0]);s._pk=[nd.gaussian_filter1d(np.interp(c,c[j],o[j,i]),4) for i in(0,1)]
+            if s.paletRambut:
+                cp.append(b.C[nd.binary_erosion(v,iterations=4)]);np.random.seed(1);x=np.concatenate([q[np.random.choice(len(q),4000)] for q in cp if len(q)>500]);pl,no=kmeans2(x,28,minit='++',seed=1);n=np.bincount(no,minlength=28);ok=n>.008*len(x)
+                if ac.rambut.mean()<.5*ac.kulit.mean() and not ac.aksen: ok&=(pl.mean(1)<.55*ac.kulit.mean())&(pl[:,0]-pl[:,2]<np.percentile((x[:,0]-x[:,2]),90)+6)
+                s._palet=pl[ok]
         if not s.botak and b.penuh and not b.panjang:                      # tepi rambut di tengkuk: takikan sempit di gambar belakang ditutup
             v=b.dV>0;yb=np.arange(b.H)[:,None];ko=v.any(0);u=np.where(ko,b.H-1-np.argmax(v[::-1],0),0);u=np.maximum(u,nd.grey_closing(u,size=141));a0=np.argmax(v,0);v|=ko[None]&(yb<=u[None])&(yb>=a0[None])&b.K;b.dV=np.where(v,ed(v|~b.K),-ed(~v))*SK
         # kulit samping: telinga, rambut tebal, mata dan alis dikeluarkan lalu diisi warna di sekitarnya
@@ -228,7 +238,7 @@ class Samping:
             D=np.where((s.jari>0)&(np.hypot(p[:,0],p[:,2]+.02)>s.jari-.003),0,D)          # sisi luar untai bukan celah gelap di antara untai
             cu=cu*np.array([.90 if (k//2)%2 else 1.05 for k in range(len(s.untai))])[N_][:,None];gl=np.median(s.C[300:380,350:650],(0,1))*.60
             k=((1-sm(.878,.912,p[:,1]))*np.maximum(sm(.066,.082,np.abs(p[:,0])),p[:,2]<-.02))[:,None];dl=sm(.0050,.0085,D)[:,None];c=c*(1-k)+(cu*(1-dl)+gl*dl)*k
-        return c
+        return s.keRambut(c) if hasattr(s,'_palet') else c
     def kulitSamping(s,pq,n,dasar,ye=None):                                       # warna kulit: gambar samping dan belakang menurut arah permukaannya; leher bawah = warna badan
         b=s.b;y=pq[:,1];ye=y if ye is None else ye;nz=n[:,2];e=(pq-[0,0,-.018])/[.127,1,.122];w1=np.abs(e[:,0])**5+1e-6;w2=np.maximum(-e[:,2],0)**5;w2=w2/(w1+w2);ps=pq.copy();z=pq[:,2];dc=YM-(s.ac.dagu-520)*SK;jm=dc+.002+np.clip(.055-z,0,.09)*.70;jd=dc+.005+np.clip(.06-z,0,.09)*.85;t=y<.77;ps[:,1]=np.where(t,np.where(y>jm,.77-(.77-y)*(.77-jd)/(.77-jm),jd+.0035),y);lhr=(1-sm(.066,.082,np.hypot(pq[:,0],pq[:,2]+.02)))*(y<.74)+(1-sm(-.985,-.88,n[:,1]))*(ye<jm+.01)          # rahang model lebih rendah di belakang daripada gambar
         c=np.stack([nd.map_coordinates(s.S[...,i],s.letak(ps),order=1,mode='nearest') for i in range(3)],1);cb=b.warnaKulit(b.sisi(s.ac.px(pq),pq[:,2]))

@@ -66,13 +66,27 @@ Muka 90 pemain (2 lembar timnas Indonesia, Chelsea, Arsenal, Spurs, MU, City, Li
 - `samping.py`: rambut dari gabungan tiga gambar, profil batok, tengkuk, rahang, dan cat samping. Garis cukur yang salah terbaca diberi `"belakang": {"batas": [[x, y], …]}` di `acuan.json`.
 - `mulus.py`: kulit **satu warna dan halus seperti Ronaldo** (permintaan user 24 Des 2026); dari gambar hanya brewok, cukuran, dan tahi lalat yang diambil. `profil()` menyamakan hidung, bibir, dagu, dan dahi dengan siluet samping tanpa mengubah tampak depan.
 - Pilihan tambahan di `acuan.json`: `bintik` (bintik muka), `anting` (warna cincin di kedua kuping), `antingBentuk` (`mutiara` = bola kecil), `ujung` (ujung untai pirang, dipasang sebagai butiran 3D oleh `ujung.py`), `garis` (garis cukur di pelipis dan tengkuk), `tengkukRapi` (untai sempit yang menggantung sendirian di tengkuk dibuang; hanya untuk yang butuh), `keriput` (sisa garis senyum tidak dianggap tahi lalat), `kupingLepas` (rambut panjang diselipkan ke belakang telinga).
+- Pembetul cacat di `acuan.json` (semua bawaan mati, jadi pemain yang sudah disetujui tidak berubah):
+
+| Gejala di potret | Opsi |
+|---|---|
+| Poni bolong, atau gumpal rambut di dahi dan alis | `tambal`: `{"depan": [["+", [[x, y], …]], ["-", …]], "samping": […]}`, poligon yang menambah atau membuang masker rambut |
+| Telinga ketinggian, kulit di bawahnya melar | `telingaTitik`: `[baris, setengah lebar]`. Terjadi kalau rambut lebih lebar dari telinga, sehingga rambutnya yang terbaca sebagai telinga |
+| Garis oranye di rambut pelipis | `paletRambut: true` |
+| Titik cokelat di sudut mulut | `sudutMulut: 72` |
+| Ujung hidung ikut warna kumis | `hidungTurun: 24` (Tsimikas 42) |
+| Alis terpotong (alis tipis atau beruban) | `alisTitik`: `[[x, atas, bawah], …]` untuk alis kiri; kanan cerminnya |
+
+Koordinatnya piksel gambar acuan yang sudah diluruskan (depan dan belakang selebar 800, samping 1120). Sesudah diubah, ulangi langkah 2 dan 3.
 - `kepalaLembar.py`: mencari tiap kepala di lembar layar hijau, juga kalau dua kepala bersentuhan. Rambut yang lebih lebar dari bidang gambar dirapatkan di luar telinga (`rapat`), supaya siluetnya utuh.
 - Rambut panjang: tinggi ujungnya (`panjang`) diukur dari gambar belakang, dipendekkan kalau menyentuh bahu. Di samping leher lekuk ikalnya diratakan, karena lekuk sedalam itu memotong rambut jadi sirip.
 - Batas yang diketahui: mata tampak lebih tipis dari samping daripada di gambar (gambarnya sedikit serong), ikal dan kepang tidak setajam gambar, rambut panjang dipendekkan supaya tidak menembus bahu.
 
 ### Kepala baru dari `desain-kepala/`
 
-`desain-kepala/index.json` memuat 264 karakter dalam 23 lembar (tiap lembar: depan, samping, belakang). 90 sudah jadi (8 lembar lama), 174 sisanya (15 lembar: Real Madrid, Barcelona, Atletico Madrid, Inter, Milan, Juventus, serta cadangan dan pelatih) sedang dibuat dan **belum disetujui user**; jangan dipakai dan jangan di-commit GLB-nya sebelum disetujui. 90 pemain lama sudah diracik ulang dengan dagu dari `ambil-dagu.py` dan GLB-nya di `tokoh/pemain/` sudah diganti (disetujui user 25 Des 2026); semua lulus uji 15 gerak (1350/1350). Id pelatih berawalan `PEL-`.
+`desain-kepala/index.json` memuat 264 karakter dalam 23 lembar (tiap lembar: depan, samping, belakang). 90 sudah jadi (8 lembar lama), 174 sisanya (15 lembar: Real Madrid, Barcelona, Atletico Madrid, Inter, Milan, Juventus, serta cadangan dan pelatih) sudah diracik semua, 32 yang cacat sudah dibetulkan (25 Des 2026), tapi **belum disetujui user**; jangan dipakai dan jangan di-commit GLB-nya sebelum disetujui. 90 pemain lama sudah diracik ulang dengan dagu dari `ambil-dagu.py` dan GLB-nya di `tokoh/pemain/` sudah diganti (disetujui user 25 Des 2026); semua lulus uji 15 gerak (1350/1350). Id pelatih berawalan `PEL-`.
+
+Jas untuk pelatih: `python3 bola/alat/pahat/jas.py <masuk.glb> <keluar.glb> '{"jas":"#2b3244","dasi":"#8a2f35"}'` memasang jas, kerah, kemeja, dasi, celana panjang, dan sepatu sebagai potongan sendiri yang ikut tulang; badan yang tertutup dibuang. Dijalankan pada hasil racik mentah, sebelum diringankan. Sudah diuji di satu pelatih (15/15 gerak lulus) dan **belum disetujui user**.
 
 Yang modular dan yang tidak:
 
