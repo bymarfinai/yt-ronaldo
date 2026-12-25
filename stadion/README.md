@@ -6,6 +6,7 @@ Satu mesin, banyak resep. Tiap stadion (3 fantasi + semua stadion asli yang dipa
 |---|---|
 | `rangka.js` | `YTRangka`: penumpuk bentuk `Tumpuk` (satu mesh per bahan) dan `denah` melengkung |
 | `stadion.js` | `YTStadion.rakit(T, resep, opsi)`: lapangan, tribun, kursi, atap, muka gedung, lingkungan, ciri khas |
+| `huruf.js`, `sponsor.js`, `papan.js` | Papan nama, layar digital, dan ruang iklan (lihat "Papan nama, layar, dan iklan"). Muat berurutan **setelah `rangka.js`, sebelum `selasar.js`** |
 | `selasar.js` | `YTSelasar`: lorong penonton, gerbang putar, tangga ke tribun, lantai di balik kaca, aula masuk (lihat "Muka gedung" di bawah). Muat **setelah `rangka.js`, sebelum `stadion.js`** |
 | `ruang.js` | `YTRuang.rakit(T, resep, letak, opsi)`: semua ruang di dalam gedung utama |
 | `panggung-stadion.js` | `YTPanggungStadion`: langit, matahari, kamera untuk potret dan halaman pratinjau |
@@ -26,6 +27,7 @@ for i in 1 2 3; do node stadion/cek-potong.cjs $i/3 & done; wait         # WAJIB
 for i in 1 2 3; do node stadion/cek-ruang.cjs $i/3 & done; wait          # perabot bertabrakan, pintu terhalang, ruang menembus tribun
 for i in 1 2 3; do node stadion/cek-pandang.cjs $i/3 & done; wait       # kamera ruang nyangkut di dinding atau pintu (±2,5 menit)
 for i in 1 2 3 4; do node stadion/cek-kota.cjs $i/4 & done; wait         # lingkungan 2 km: benda di dalam bangunan atau stadion, melayang, kamera terhalang (±6 menit; FOTO=folder menyimpan foto kecil)
+for i in 1 2 3 4; do node stadion/cek-papan.cjs $i/4 & done; wait        # papan nama ada, papan di plaza tidak menyentuh apa pun, spanduk tidak bertumpuk (±1 menit)
 for i in 1 2 3 4; do node stadion/cek-selasar.cjs $i/4 & done; wait      # orang menembus gedung, aula masuk tertabrak, kamera gerbang tertutup (±1 menit)
 node stadion/potret-kota.cjs dist/stadion/kota.jpg emirates-stadium,maracana kota,kotaJauh,cakrawala,jalan,peta 760   # RUANG=1 ikut merakit ruang dalam
 node stadion/pratinjau-stadion.cjs dist/stadion/hal/index.html      # halaman putar untuk user (data kota digabung menjadi paket hal/kota/00.bin …)
@@ -43,6 +45,13 @@ Kunci tambahan di `khusus.json`: `sudutTinggi` (sudut ikut tribun yang tinggi), 
 - Muka `bantal` (kulit gembung) tetap tidak tembus pandang di atas, seperti aslinya. Stadion pendek tidak punya tangga di selasar karena ruang di bawah tribunnya tidak cukup.
 - Contoh hasil: `pratinjau-selasar.jpg`.
 - Tata letak selasar, gerbang, dan aula adalah **rancangan sendiri**, sama polanya di semua stadion, bukan denah asli.
+
+## Papan nama, layar, dan iklan (`papan.js`)
+- **Nama stadion**: huruf timbul di atas aula masuk dan papan besar di dua sisi gedung. Stadion yang namanya dibeli perusahaan ditulis dengan nama netral (tabel `NAMA` di `papan.js`, mis. Emirates → Arsenal Stadium, Allianz Arena → Arena München), supaya tidak ada merek sungguhan. Sebagian nama netral itu **karangan sendiri** (kota atau klubnya), bukan nama resmi. Tiga stadion kecil (al-shamal-sc, sultan-agung, centennial-stadium) hanya punya nama di atas pintu karena dindingnya terlalu pendek; 16 stadion yang plazanya sempit tidak punya videotron, hanya layar tegak.
+- **Layar hidup** (`layar`): papan skor di dalam stadion (pandangan `skor`, ada di semua stadion), videotron di plaza, TV di lorong dan di ruang dalam. Isinya berganti tiap 6 detik: nama stadion, skor dan waktu, iklan, ajakan mendukung. Atur dari adegan: `S.kini().papan.atur({ tuan: { nama, warna: [a, b] }, tamu: {…}, skor: [2, 1] })`, `papan.layar('nama' | 'skor' | 'iklan' | 'sorak' | 'gol')` untuk mengunci satu isi, `papan.layar(null)` untuk bergiliran lagi. Waktu dan geraknya mengikuti `S.gambar(detik)`.
+- **Ruang iklan**: papan keliling lapangan, pita layar di depan tribun atas, spanduk muka gedung, layar tegak di plaza, poster di lorong, latar wawancara. Isinya satu daftar di **`sponsor.js`**; sekarang ajakan memasang iklan. Kalau sudah ada sponsor, tambahkan satu baris (nama, warna, alamat gambar logo, tempatnya) dan semua stadion ikut berganti.
+- Bidang bergambar dibuat dengan `B.gambar(jenis, [kiri bawah, kanan bawah, kanan atas, kiri atas], uv)`; `papan.pasang(grup)` memberi gambarnya. Huruf: Barlow Condensed (SIL Open Font License 1.1), garis luarnya disimpan di `huruf.js`.
+- Contoh hasil: `pratinjau-papan.jpg`. Potret dengan penonton: `LAYAR=skor,nama node npc/potret-penonton.cjs …`.
 
 ## Sambungan stadion ↔ ruang
 Meter untuk tokoh 1,75 m, y ke atas, lapangan 72 × 48 m di titik asal, tribun utama di z negatif dan menghadap +z.
