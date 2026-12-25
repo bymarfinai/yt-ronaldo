@@ -1,5 +1,7 @@
 # Adegan: mesin adegan cerita dan uji dua gaya
 
+**Baca dulu `CATATAN-USER.md`**: aturan cerita, suasana, gerakan, dan daftar cek dari user.
+
 Status: **uji coba, belum disetujui user, belum dipasang ke episode.** User minta pratinjau dulu, bukan MP4 (25 Des 2026).
 
 Cerita ujinya satu kejadian nyata yang dituturkan dua cara (`uji-gaya.js`), ±21 detik:
@@ -9,7 +11,7 @@ Cerita ujinya satu kejadian nyata yang dituturkan dua cara (`uji-gaya.js`), ±21
 Sumber cerita: [artikel Ronaldo di The Players' Tribune](https://www.theplayerstribune.com/articles/cristiano-ronaldo-madrid-english). Yang ada di sumber: umur 7, bapaknya selalu sendirian di pinggir lapangan, tiap malam bapaknya bercerita jumlah gol, ibu dan kakaknya akhirnya datang dan melambai saat pemanasan. **Tambahan kita**: hitungan jari, warna, dan tribun yang kosong. Tidak ada klaim dia mencetak gol atau menang hari itu.
 
 ## `kecil` ("Too Small"), 33,6 detik, tanpa kata
-Permintaan user: sudut dan bingkai persis FDOR, gaya bertuturnya sama, tetapi orang dan asetnya 3D milik kita. Alur, tokoh, dan tempatnya milik kita sendiri; tidak ada bidikan atau cerita FDOR yang disalin.
+Permintaan user: sudut dan bingkai persis FDOR, gaya bertuturnya sama, tetapi orang dan asetnya 3D milik kita. Tanggapan user (25 Des 2026): sudut dan gayanya sudah pas, tetapi ceritanya diganti ke konflik pemain terkenal. Alur, tokoh, dan tempatnya milik kita sendiri; tidak ada bidikan atau cerita FDOR yang disalin.
 - Sumber: artikel yang sama. **Ada di sumber**: umur 11 di akademi, disebut hebat tetapi terlalu kecil, menyelinap malam-malam untuk berlatih, lalu jadi lebih besar dan cepat dan yang dulu berbisik terdiam. **Tambahan kita**: papan ukur, isyarat tangan, tawa, bentuk ruangan, dan tahun yang dipadatkan.
 - `bingkai.js` berisi cetakan bingkai hasil ukur (posisi kepala, atas rambut, dagu, dalam pecahan layar). Kamera dihitung dari situ: setinggi dada, lurus ke dinding, diam total. `YTBingkai.jatuh` mengukur hasilnya; selisih kepala umumnya di bawah 1% lebar/tinggi layar. Pengecualian: Ronaldo kecil di bidikan pertama sengaja lebih pendek, dan dagu teman pirang naik sampai 6% karena wajahnya lebih pendek.
 - Tokohnya: `python3 npc/alat/racik-npc.py adegan/orang-akademi.json dist/adegan/orang semua`.
