@@ -40,7 +40,16 @@ class Tokoh:
             for q in j['meshes'][n['mesh']]['primitives']:
                 a = q['attributes']; pos = acc(j, b, a['POSITION']); P.append(pos); NR.append(acc(j, b, a['NORMAL'])); JI.append(acc(j, b, a['JOINTS_0']).astype(int)); W.append(acc(j, b, a['WEIGHTS_0'])); B.append(np.full(len(pos), 1 if n.get('name') == 'busana' else 2 if n.get('name') == 'muka' else 0)); f = acc(j, b, q['indices']).astype(int).ravel(); F.append(np.unique(f) + nol); T3.append(f.reshape(-1, 3) + nol); nol += len(pos)
         s.tri = np.concatenate(T3); s.P, s.NR, s.J, s.W, s.B = map(np.concatenate, (P, NR, JI, W, B)); s.W /= s.W.sum(1, keepdims=True); s.NR /= np.linalg.norm(s.NR, axis=1, keepdims=True) + 1e-9; pakai = np.zeros(nol, bool); pakai[np.concatenate(F)] = True; s.pakai = pakai
-        s.utama = np.array([s.jn[i] for i in s.J[np.arange(nol), s.W.argmax(1)]])
+        for _ in range(3):   # kain yang jaringnya renggang dirapatkan (sisi > 3,5 cm dibelah), sama dengan jaga.js
+            T = s.tri; e = np.stack([np.linalg.norm(s.P[T[:, i]] - s.P[T[:, (i + 1) % 3]], axis=1) for i in range(3)], 1); m = e.argmax(1); z = np.flatnonzero((s.B[T[:, 0]] == 1) & (e.max(1) > 3.5 / 176.9))
+            if not len(z): break
+            x, y, w = (T[z, (m[z] + i) % 3] for i in range(3)); u, kb = np.unique(np.sort(np.stack([x, y], 1), 1), axis=0, return_inverse=True); g = kb.ravel() + len(s.P); a_, b_ = u.T; JJ = np.concatenate([s.J[a_], s.J[b_]], 1); WW = np.concatenate([s.W[a_], s.W[b_]], 1) / 2
+            for i in range(1, 8):
+                for q in range(i): d = (JJ[:, i] == JJ[:, q]) & (WW[:, i] > 0) & (WW[:, q] > 0); WW[d, q] += WW[d, i]; WW[d, i] = 0
+            o = np.argsort(-WW, 1)[:, :4]; WW = np.take_along_axis(WW, o, 1); JJ = np.take_along_axis(JJ, o, 1); n = s.NR[a_] + s.NR[b_]
+            s.P = np.r_[s.P, (s.P[a_] + s.P[b_]) / 2]; s.NR = np.r_[s.NR, n / (np.linalg.norm(n, axis=1, keepdims=True) + 1e-9)]; s.J = np.r_[s.J, JJ]; s.W = np.r_[s.W, WW / WW.sum(1, keepdims=True)]; s.B = np.r_[s.B, np.ones(len(u), s.B.dtype)]; s.pakai = np.r_[s.pakai, np.ones(len(u), bool)]
+            s.tri[z] = np.stack([x, g, w], 1); s.tri = np.r_[s.tri, np.stack([g, y, w], 1)]
+        s.utama = np.array([s.jn[i] for i in s.J[np.arange(len(s.P)), s.W.argmax(1)]])
     def rangka(s, gerak, n, ts):
         """matriks tulang (F, J, 3, 4)"""
         D, x = gerak; F = len(ts); L = {}; idx = {m: i for i, m in enumerate([re.sub(r'^mixamorig[:_]?', '', t) for t in D['tulang']])}; Q, H = x['_q'], x['_h']; hip = re.sub(r'^mixamorig[:_]?', '', D['pinggul'])
