@@ -10,7 +10,7 @@
     // dua tangan: gagang tegak di x ±a setinggi g dari dasar benda; benda diletakkan di y, z
     dua = (nama, a, g, y, z, o = {}, by = 0) => [nama, (U, V) => { U.berdiri(); for (const s of ['Left', 'Right']) { const t = s === 'Left' ? 1 : -1; U.pegang(s, V(t * a, y + g, z + by), V(0, 1, 0), { jari: V(-t * .25, 0, 1), siku: V(t, -.5, -.3), r: .013, ...o }); } return V(0, y, z); }],
     // menunjukkan benda tipis ke depan: telapak menghadap depan, jari di belakang benda, jempol di mukanya. x, y, z = titik jempol; benda berdiri di bawahnya sejauh g
-    kartu = (nama, x, y, z, tebal = .009, g = .032, dx = 0) => [nama, (U, V) => { U.berdiri(); const t = V(x, y, z); U.jepit('Right', t, V(0, 0, 1), { tebal, siku: V(-1, -.7, -.2) }); return V(x + dx, y - g, z); }];
+    kartu = (nama, x, y, z, tebal = .009, g = .032, dx = 0, dz = 0) => [nama, (U, V) => { U.berdiri(); const t = V(x, y, z); U.jepit('Right', t, V(0, 0, 1), { tebal, siku: V(-1, -.7, -.2) }); return V(x + dx, y - g, z + dz); }];
 root.YTAsetBola = [
   { kunci: 'stadion-bangku-cadangan', nama: 'Bangku cadangan', kelompok: 'Lapangan', fokus: [.1, 1.05, 0, 5.4],
     pose: [['Duduk', U => U.duduk({ x: -.86, y: .5, z: -.12, lantai: .14 })], ['Berdiri di depan', U => U.berdiri({ x: .43, z: 1.45 })]] },
@@ -77,6 +77,20 @@ root.YTAsetBola = [
   { kunci: 'penonton-drum', nama: 'Drum', kelompok: 'Penonton', fokus: [.1, .85, 0, 2.7], pose: [['Berdiri di belakang', U => U.berdiri({ z: -.62 })], samping(.9)] },
   { kunci: 'penonton-spanduk', nama: 'Spanduk kosong', kelompok: 'Penonton', fokus: [.1, .95, 0, 4], pose: [['Pegang satu ujung', (U, V) => { U.berdiri(); const t = V(-.36, .88, .2); U.pegang('Right', t, V(0, 1, 0), { jari: V(.25, 0, 1), siku: V(-1, -.6, -.4), r: .014 }); const h = U.hasil.titik; return V(h.x - 1.35, 0, h.z); }]] },
   { kunci: 'penonton-pagar-pembatas', nama: 'Pagar pembatas', kelompok: 'Penonton', fokus: [.2, .85, 0, 3.6], pose: [['Berdiri di belakang', U => U.berdiri({ z: -.55 })], samping(1.6)] },
+  /* benda cerita */
+  { kunci: 'cerita-hp', nama: 'HP', kelompok: 'Benda cerita', fokus: [0, .95, .05, 2.1], pose: [kartu('Tunjukkan', -.4, 1.1, .16, .022, .03, .02)] },
+  { kunci: 'cerita-kontrak', nama: 'Kontrak dan pulpen', kelompok: 'Benda cerita', fokus: [.25, .8, 0, 2.3], pose: [samping(.75)] },
+  { kunci: 'cerita-pulpen', nama: 'Pulpen', kelompok: 'Benda cerita', fokus: [0, .95, .05, 2.1], pose: [satu('Pegang', .06, -.34, .92, .22, [0, 1, 0], { r: .012 })] },
+  { kunci: 'cerita-foto-keluarga-ronaldo', nama: 'Foto keluarga Ronaldo', kelompok: 'Benda cerita', fokus: [.25, .8, 0, 2.3], pose: [samping(.65)] },
+  { kunci: 'cerita-foto-keluarga', nama: 'Foto keluarga (Indonesia)', kelompok: 'Benda cerita', fokus: [.25, .8, 0, 2.3], pose: [samping(.65)] },
+  { kunci: 'cerita-surat', nama: 'Surat', kelompok: 'Benda cerita', fokus: [0, .95, .05, 2.1], pose: [kartu('Tunjukkan', -.4, 1.02, .16, .014, .03, .06, -.0025)] },
+  { kunci: 'cerita-uang', nama: 'Uang', kelompok: 'Benda cerita', fokus: [.25, .8, 0, 2.3], pose: [samping(.7)] },
+  { kunci: 'cerita-kalender', nama: 'Kalender dinding', kelompok: 'Benda cerita', fokus: [0, .95, .05, 2.1], pose: [kartu('Tunjukkan', -.34, 1.0, .15, .024, .06, .06, -.0105)] },
+  { kunci: 'cerita-kruk', nama: 'Kruk', kelompok: 'Benda cerita', fokus: [0, .85, .05, 2.3], pose: [['Dipakai', (U, V) => { U.berdiri(); const t = V(-.3, .64, .03); U.pegang('Right', t, V(0, 0, 1), { jari: V(-.08, -1, 0), siku: V(-1, 0, -.35), r: .0145 }); const g = U.hasil.titik, e = U.pos('RightForeArm').lerp(U.pos('RightHand'), .55), d = V(e.x, e.y, e.z).sub(g).setZ(-.012).normalize(), q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d); return { p: g.clone().addScaledVector(d, -.645), q }; }]] },
+  { kunci: 'cerita-perban', nama: 'Gulungan perban', kelompok: 'Benda cerita', fokus: [.25, .8, 0, 2.3], pose: [samping(.55)] },
+  { kunci: 'cerita-dus-sepatu', nama: 'Dus sepatu', kelompok: 'Benda cerita', fokus: [.25, .8, 0, 2.4], pose: [samping(-.6)] },
+  { kunci: 'cerita-ransel', nama: 'Ransel', kelompok: 'Benda cerita', fokus: [.25, .8, 0, 2.3], pose: [samping(.65)] },
+  { kunci: 'cerita-ransel-pakai', nama: 'Ransel dipakai', kelompok: 'Benda cerita', fokus: [0, .95, .05, 2.1], pose: [['Dipakai', U => U.berdiri()]] },
   /* kendaraan */
   { kunci: 'kendaraan-mobil', nama: 'Mobil pemain', kelompok: 'Kendaraan', fokus: [.2, .85, 0, 5.4], pose: [['Menyetir', (U, V) => { U.duduk({ x: -.36, y: .56, z: -.46, lantai: .3, tangan: false }); setir(U, V, -.36, .93, -.1); }], samping(1.45, .5)] },
   { kunci: 'kendaraan-bus', nama: 'Bus tim', kelompok: 'Kendaraan', fokus: [.4, 1.5, 0, 10.5], pose: [['Berdiri di pintu', U => U.berdiri({ x: 2, z: 3.5, putar: .5 })], ['Duduk di dalam', U => U.duduk({ x: .86, y: 1.065, z: .72, lantai: .715 })]] },
