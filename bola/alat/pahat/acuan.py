@@ -16,7 +16,7 @@ def tambal(m,t,sisi,K):                                                    # ops
     return m
 class Acuan:
     garisDagu=None                                                        # lengkung dagu dari ambil-dagu.py, kalau ada
-    tambal=None;hidungTurun=0;sudutMulut=0;alisTitik=None;telingaTitik=None
+    tambal=None;hidungTurun=0;sudutMulut=0;alisTitik=None;telingaTitik=None;gigiRapat=False;rahangMulai=0;brewokPutih=False
     def __init__(s,f,P,rahang_model,cara=1,panjang=None,alisLepas=False,aksen=False,bl=None,cermin=None):
         a=np.asarray(Image.open(f)).astype(float);s.A=a[...,:3];s.K=nd.binary_opening(a[...,3]>127,iterations=2);s.L=nd.gaussian_filter(s.A.mean(2),.8);H,W=s.K.shape;s.H,s.W=H,W;Y,X=np.mgrid[0:H,0:W]
         if bl is not None: s.A=bersihHijau(s.A,s.K)
@@ -58,14 +58,14 @@ class Acuan:
         if s.alisTitik:                                                   # opsi 'alisTitik': tepi atas dan bawah alis kiri dari gambar [x,atas,bawah]; kanan cerminnya
             T_=np.array(s.alisTitik,float);kol=np.linspace(T_[0,0],T_[-1,0],16).round().astype(int);L_=[(int(k),int(round(np.interp(k,T_[:,0],T_[:,1]))),int(round(np.interp(k,T_[:,0],T_[:,2])))) for k in kol];s.alis=[L_,[(800-k,t,b) for k,t,b in L_[::-1]]]
         # mulut: gumpal gigi putih di bawah hidung
-        g=(s.L>205)&(s.A.max(2)-s.A.min(2)<40)&(Y>650)&(Y<830)&(np.abs(X-400)<140);l3,m=nd.label(g);o=l3==(np.bincount(l3.ravel())[1:].argmax()+1);yy,xx=np.where(o);s.mulut=(yy.min(),yy.max(),xx.min(),xx.max())
+        g=(s.L>205)&(s.A.max(2)-s.A.min(2)<40)&(Y>650)&(Y<830)&(np.abs(X-400)<140);g=nd.binary_closing(g,iterations=5) if s.gigiRapat else g;l3,m=nd.label(g);o=l3==(np.bincount(l3.ravel())[1:].argmax()+1);yy,xx=np.where(o);s.mulut=(yy.min(),yy.max(),xx.min(),xx.max())
         s.dagu=np.where(s.K[:,370:430].any(1))[0][-1]-9
         # setengah lebar tiap baris; telinga dan leher dibuang
         w=np.array([(np.where(r)[0][[0,-1]] if r.any() else (400,400)) for r in s.K]);KK=s.K&~nd.binary_dilation(s.R,iterations=2)
         if panjang:                                                       # rambut panjang di samping tidak dihitung sebagai muka
             for y in range(440,H):
                 r=KK[y];k=np.where(~r[:400])[0];l=np.where(~r[400:])[0];w[y]=(k[-1]+1 if len(k) else 0,400+l[0]-1 if len(l) else W-1) if r[400] else w[y-1]
-        s.kn=(w[:,1]-w[:,0])/2;kn=nd.gaussian_filter1d(s.kn,3);my=(s.mulut[0]+s.mulut[1])/2;a0=int(my)-10;d=np.gradient(kn);b0=a0+15
+        s.kn=(w[:,1]-w[:,0])/2;kn=nd.gaussian_filter1d(s.kn,3);my=(s.mulut[0]+s.mulut[1])/2;a0=int(my)-10;tb=int(s.rahangMulai);kn[a0:max(tb,a0)]=kn[tb]+.3*(tb-np.arange(a0,max(tb,a0)));d=np.gradient(kn);b0=a0+15
         while b0<s.dagu-25 and not(d[b0]>-.12 and b0>a0+45): b0+=1
         b0-=6;ys=np.arange(a0,b0);t=np.arange(b0,s.dagu+1);sl=min(-.05,d[b0-8:b0].mean());ek=kn[b0]*np.sqrt(np.clip(1-((t-b0)/(s.dagu-b0+1e-6))**2.4,0,1));s.jy=np.r_[ys,t];s.jw=np.r_[kn[ys],ek]
         at=[y for y in range(330,440)];s.atas=np.percentile(kn[330:420],40)
@@ -186,9 +186,11 @@ class Acuan:
         B=B*(1-m)+F*m;dl=nd.binary_erosion(s.K,iterations=7)
         if s.panjang: dl&=~(nd.binary_dilation(s.R,iterations=9)&(Y>470))                                  # helai samping tidak tercetak di rahang
         i=nd.distance_transform_edt(~dl,return_distances=False,return_indices=True);B=B[i[0],i[1]]
+        pt=None
+        if s.brewokPutih: m0,m1,m2,m3=s.mulut;pt=nd.gaussian_filter((((Y>m0-10)|(np.abs(X-400)>130)&(Y>590))&~((Y>m0-22)&(Y<m1+26)&(X>m2-24)&(X<m3+24))).astype(float),5)          # opsi 'brewokPutih': gigi dan bibir tidak ikut
         if s.botak and s.sp is not None:
             from mulus import polos
-            B=polos(B,s.kulit,s.rambut if s.rambut.mean()<.6*s.kulit.mean() else s.kulit*.25,s.rata,(1-np.exp(-(((X-400)/66.)**4+((Y-628)/60.)**4)))*sm(470,540,Y))
+            B=polos(B,s.kulit,s.rambut if s.rambut.mean()<.6*s.kulit.mean() else s.kulit*.25,s.rata,(1-np.exp(-(((X-400)/66.)**4+((Y-628)/60.)**4)))*sm(470,540,Y),None,pt)
         if s.botak: s.muka=B;s.rmb=B;return [np.asarray(Image.fromarray(v.clip(0,255).astype('u1')).resize((n,n),Image.LANCZOS)).astype(float) for v in(B,B)]
         r=nd.binary_erosion(s.R&s.K,iterations=9 if s.cara==1 else 6)&(s.cara>1)&s.aksen|nd.binary_erosion(s.R&s.K,iterations=9 if s.cara==1 else 6)&(s.A[...,0]-s.A[...,2]<np.median((s.A[...,0]-s.A[...,2])[s.R])+13)
         if s.sp is not None and s.panjang and s.rambut.mean()<.5*s.kulit.mean(): La=s.A.mean(2);Yb=np.arange(len(La))[:,None];r&=~nd.binary_dilation(((La>.60*s.kulit.mean())|(s.A[...,2]>.82*s.A[...,0])&(La>.32*s.kulit.mean()))&(Yb>455),iterations=5)          # telinga dan anting tidak ikut jadi warna rambut
@@ -202,7 +204,7 @@ class Acuan:
                 un|=nd.binary_dilation(un,iterations=22)&~kl_&(np.abs(X-400)>95)&(Y<660);B=isiHalus(B,un,nd.binary_erosion(kl_,iterations=5))
             bl_=(1-np.exp(-(((X-400)/66.)**4+((Y-628-s.hidungTurun)/60.)**4)))*(1-(1-sm(150,185,np.abs(X-400)))*(1-sm(455,490,Y)))*(1 if s.adaBrewok else 1-sm(s.dagu-4,s.dagu+12,Y));k_=sm(s.dagu-110,s.dagu-70,Y);bl_=bl_*(1-k_+k_*(1 if s.adaBrewok in('penuh','kambing') else bukanBayangan(B,s.kulit,s.rambut if s.adaBrewok else None)));bl_=bl_*(1-sm(108,128,np.abs(X-400))*sm(680,712,Y)) if s.adaBrewok=='janggutKecil' else bl_;bl_=bl_ if s.adaBrewok else bl_*tanpaBrewok(B,s.kulit,600)
             if getattr(s,'keriput',False): from samping import tanpaKeriput;bl_=bl_*tanpaKeriput(B,s.kulit,Y>540)
-            B=polos(B,s.kulit,s.rambut,s.rata,bl_,sm(150,185,np.abs(X-400))*(1-sm(500,560,Y)))
+            B=polos(B,s.kulit,s.rambut,s.rata,bl_,sm(150,185,np.abs(X-400))*(1-sm(500,560,Y)),pt)
         if getattr(s,'bintik',False): from mulus import bintik;B=bintik(B,s.A,s.K)
         if s.sudutMulut and s.sp is not None: y0,y1,x0,x1=s.mulut;e=(np.abs(X-(x0+x1)/2)/((x1-x0)/2+s.sudutMulut))**4+(np.abs(Y-(y0+y1)/2+6)/((y1-y0)/2+22))**4;t=nd.gaussian_filter((e<1).astype(float),3)[...,None];B=B*(1-t)+s.rata*t          # ujung garis senyum di gambar tidak tertinggal jadi titik
         q=s.A[r][:,1]/(s.A[r][:,0]+1) if r.any() else np.array([9.]);C[...,1]=np.minimum(C[...,1],C[...,0]*max(np.median(q)*1.04,np.percentile(q,90)))                 # pantulan layar hijau

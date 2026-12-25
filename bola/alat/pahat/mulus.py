@@ -4,9 +4,11 @@ from scipy import ndimage as nd
 from scipy.spatial import cKDTree
 sm=lambda a,b_,x:(lambda t:t*t*(3-2*t))(np.clip((np.asarray(x,float)-a)/(b_-a),0,1))
 gs=nd.gaussian_filter;LENGKUNG=.017
-def polos(C,kulit,rambut,rata,boleh=1.,lembut=None):                       # C = gambar; kulit = warna kulit di gambar itu; rata = warna kulit tokoh; boleh = tempat bulu boleh ada; lembut = tempat cukuran (dibaurkan)
+def polos(C,kulit,rambut,rata,boleh=1.,lembut=None,putih=None):           # putih = tempat brewok putih boleh ada (dikenali dari warnanya yang pucat, bukan dari gelapnya); C = gambar; kulit = warna kulit di gambar itu; rata = warna kulit tokoh; boleh = tempat bulu boleh ada; lembut = tempat cukuran (dibaurkan)
     lk=kulit.mean();dh=1-min(rambut.mean(),lk*.8)/lk;f=lambda A,s_,k=1.:sm(k*max(.09,.225*dh),(k+1)/2*max(.28,.58*dh),1-gs(A.mean(2),s_)/lk)*boleh
-    b=f(C,1.)[...,None];O=rata*(1-b)+C*b
+    b=f(C,1.)[...,None]
+    if putih is not None: q=lambda a:(a[...,0]-a[...,2])/(a[...,0]+1);b=np.maximum(b,(sm(.06,.14,q(kulit)-q(np.stack([gs(C[...,i],1.5) for i in range(3)],-1)))*putih*boleh)[...,None])
+    O=rata*(1-b)+C*b
     if lembut is not None: H=np.stack([gs(C[...,i],7) for i in range(3)],-1);b=gs(f(H,3,.6),9)[...,None];O=O*(1-lembut[...,None])+(rata*(1-b)+H*b)*lembut[...,None]
     return O
 def bintik(B,A,K):                                                        # bintik di pipi dan hidung (hanya pemain ber-`bintik` di acuan.json): dibawa apa adanya di atas kulit yang sudah halus
