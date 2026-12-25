@@ -39,7 +39,7 @@ Permintaan user: sudut dan bingkai persis FDOR, gaya bertuturnya sama, tetapi or
 | `stadion-adegan.js` | stadion berisi penonton sebagai tempat adegan |
 | `uji-his.js` | cerita uji `his` |
 | `uji-kursi.js` | cerita uji `kursi` |
-| `uji-kursi-his.js` | cerita yang sama diambil ulang dengan kamera HIS (`kursihis`); naskah `NARASI-KURSI-HIS.md`, **belum disetujui user** |
+| `uji-kursi-his.js` | cerita yang sama diambil ulang dengan kamera HIS (`kursihis`); naskah `NARASI-KURSI-HIS.md` (disetujui user), waktunya `kursi-his.json`, **adegannya belum dinilai user** |
 | `uji-bangku.js` | cerita uji `bangku` |
 | `pelatih-jas.py` | tokoh berjas dari resep saja |
 | `uji-kecil.js` | cerita uji `kecil` |

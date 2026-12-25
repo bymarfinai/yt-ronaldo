@@ -1,7 +1,7 @@
-# Naskah gaya HIS: "Who Took Ronaldo's Seat?" (bagian pertama, ±80 detik)
+# Naskah gaya HIS: "Who Took Ronaldo's Seat?" (bagian pertama, ±90 detik)
 
-**Status: usulan kedua, menunggu persetujuan user.** Suara narator belum dibuat (perlu izin kredit).
-Usulan pertama diganti atas permintaan user (25 Des 2026): laganya tidak jelas yang mana, dan naskahnya harus mengikuti gaya naskah HIS. Kejadiannya sama dengan `NASKAH-KURSI.md`; fakta dan sumbernya juga di sana. Bidikannya di `uji-kursi-his.js` (panjang tiap bidikan masih disesuaikan dengan suara).
+**Status: naskah disetujui user (25 Des 2026).** Pratinjau bergeraknya memakai teks; suara narator belum dibuat (perlu izin kredit).
+Usulan pertama diganti atas permintaan user (25 Des 2026): laganya tidak jelas yang mana, dan naskahnya harus mengikuti gaya naskah HIS. Kejadiannya sama dengan `NASKAH-KURSI.md`; fakta dan sumbernya juga di sana. Bidikannya di `uji-kursi-his.js` (waktunya di `kursi-his.json`; masih taksiran sampai suaranya ada).
 
 | Gambar | Kamera | Keterangan di layar | Narator |
 |---|---|---|---|
@@ -9,8 +9,10 @@ Usulan pertama diganti atas permintaan user (25 Des 2026): laganya tidak jelas y
 | jari ke bibir | lewat kepala pemain Korea yang buram | | A Korean player told him to hurry up, he says. So he does this. |
 | rekaman di TV | dari balik kepala pelatih, terbuka ke layar | LATER | The coach only sees it later. On a screen. |
 | muka pelatih | dari bawah, mendekat pelan | | He does not like it. At all. |
-| dikepung lensa | mulai dari punggung fotografer, menyelinap ke muka Ronaldo | 6 DEC 2022 · PORTUGAL v SWITZERLAND · ROUND OF 16 | Four days later. Switzerland. Lose, and you go home. And the photographers are all looking the wrong way. At the bench. |
-| barisan pemain | lewat sela dua lensa, sampai ke nomor 26 | | His coach calls it tactics. "Tactics" is twenty-one years old, and has never started a game for Portugal. |
+| laga berikutnya | dari sepatu para pemain naik ke balik bahu mereka: semua fotografer membelakangi lapangan | 6 DEC 2022 · PORTUGAL v SWITZERLAND · ROUND OF 16 | Four days later. Switzerland. Lose, and you go home. |
+| dikepung lensa | mulai dari punggung fotografer, menyelinap ke muka Ronaldo | | And the photographers are all looking the wrong way. At the bench. |
+| barisan pemain | lewat sela dua lensa, sampai ke nomor 26 | | His coach calls it tactics. "Tactics" is twenty-one years old, |
+| nomor 26 dari samping | mendekat, teman di sebelahnya buram | | and has never started a game for Portugal. |
 | gol 1 | setinggi rumput, ikut bola | 17' · 1-0 | Seventeen minutes. One. |
 | Ronaldo bangkit dari bangku | dari bawah | | He could stay in his seat. |
 | melompat ke tumpukan pemain | mengitari dari bawah | | He doesn't. *(diam)* |
