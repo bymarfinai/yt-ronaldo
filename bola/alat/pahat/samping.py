@@ -100,6 +100,7 @@ class Samping:
         # kulit samping: telinga, rambut tebal, mata dan alis dikeluarkan lalu diisi warna di sekitarnya
         Y,X=np.mgrid[0:H,0:W];ok=nd.binary_erosion(K,iterations=7)&~nd.binary_dilation(V,iterations=7)&~kj&(X>KZ-.074/SK)&~((X<KZ-.040/SK)&(Y>350)&(Y<610));s.lebat=ac.adaBrewok in('penuh','kambing');mb=ac.dagu-.41*(ac.dagu-520)
         if s.lebat: ok&=~((X<KZ-.066/SK)&(Y<mb));ok|=nd.binary_erosion(K,iterations=7)&(X<=KZ-.074/SK)&(Y>mb)          # brewok dari samping dipakai sampai ke dagu; ujung kumis dan mulut tidak ikut
+        if (s.tambal or {}).get('noda'): from acuan import tambal;ok&=~tambal(np.zeros((H,W),bool),s.tambal,'noda',np.ones((H,W),bool))          # opsi: noda di gambar samping (ujung alis, sisa rambut) tidak jadi warna kulit
         s.S=isiHalus(s.A,~ok,(Y>s.kuping[0]+10)|(X>s.kuping[1]-88)&(Y>s.kuping[0]-200)|(X<s.kuping[1]-105)|(Y<=s.kuping[0]-200))*k
         if s.lebat:
             Xl=int(KZ-.066/SK)+8;lr=(100,70);gl=gs(s.A.mean(2),1.5)[int(mb-170):int(mb),Xl:Xl+50]<.62*ac.kulit.mean();at_=gs(np.where(gl.any(0),np.argmax(gl,0),170).astype(float),2)          # ujung kumis lebih panjang dari biasa: cermin dipasang di celah antara kumis dan brewok

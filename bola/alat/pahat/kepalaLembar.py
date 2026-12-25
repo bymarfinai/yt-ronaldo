@@ -20,3 +20,9 @@ def rapat(d,lebar):                                                       # ramb
 def renggang(d,lebar):                                                    # kebalikannya
     if lebar<=BATAS: return d
     a=np.abs(d);return np.where(a>MUKA,np.sign(d)*(MUKA+(a-MUKA)*(BATAS-MUKA)/(lebar-MUKA)),d)
+LIPAT=330.
+def rendahkan(Y,lebih):                                                   # rambut lebih tinggi dari bidang gambar (520 px di atas garis mata): bagian di atas dahi dirapatkan supaya puncaknya utuh, tidak rata terpotong; lebih = berapa px yang keluar
+    return np.where(Y<LIPAT,Y-lebih*(1-np.minimum(Y,LIPAT)/LIPAT)**2,Y) if lebih>0 else Y
+def tegakkan(f,lebih):                                                    # kebalikannya untuk siluet depan (H × W)
+    if lebih<=0: return f
+    y=np.arange(f.shape[0],dtype=float);return f[np.clip(np.round(np.interp(y,rendahkan(y,lebih),y)),0,f.shape[0]-1).astype(int)]

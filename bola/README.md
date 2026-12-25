@@ -58,7 +58,7 @@ python3 bola/alat/pahat/racik-messi.py bola/tokoh/ronaldo.glb bola/tokoh/messi.g
 
 Muka 90 pemain (2 lembar timnas Indonesia, Chelsea, Arsenal, Spurs, MU, City, Liverpool) dibentuk dari tiga gambar kiriman user. Gambarnya sendiri tidak disimpan di repo (`bola/alat/acuan/` tidak di-commit). Hasilnya ada di `tokoh/pemain/`: jangan ubah tampilannya tanpa izin user. Badan dan rangkanya sama dengan Ronaldo, jadi gerak dipanggang per pemain dengan `alat/panggang.cjs`.
 
-1. Potong lembar: `ambil-acuan.py` (depan), `ambil-belakang.py`, `ambil-samping.py`, lalu `ambil-dagu.py` untuk lembar `desain-kepala/` (gambarnya menyertakan leher; tanpa langkah ini leher ikut dihitung muka dan mukanya kepanjangan).
+1. Potong lembar: `ambil-acuan.py` (depan), `ambil-belakang.py`, `ambil-samping.py`, lalu `ambil-dagu.py` untuk lembar `desain-kepala/` (gambarnya menyertakan leher; tanpa langkah ini leher ikut dihitung muka dan mukanya kepanjangan). Rambut yang lebih tinggi dari bingkai dirapatkan otomatis di atas dahi (`rendahkan()` di `kepalaLembar.py`); log-nya menulis `PUNCAK DIRENDAHKAN`. Sebelum 25 Des 2026 puncaknya terpotong rata.
 2. `node bola/alat/resep.cjs dist/bola/resep.json`, wajib diulang setiap `acuan.json` berubah.
 3. `python3 bola/alat/pahat/racik.py dist/bola/resep.json <folder keluar> <id …>` (±60 detik per tokoh, 4 berjalan bersamaan).
 4. `GLTF_MODULES=<folder>/node_modules node bola/alat/ringankan-pemain.mjs bola/tokoh/pemain <hasil racik.glb …>`: jala rambut disederhanakan, muka dan badan tidak disentuh. Hasil racik mentah (3–6 MB) jangan di-commit.
@@ -71,6 +71,8 @@ Muka 90 pemain (2 lembar timnas Indonesia, Chelsea, Arsenal, Spurs, MU, City, Li
 | Gejala di potret | Opsi |
 |---|---|
 | Poni bolong, atau gumpal rambut di dahi dan alis | `tambal`: `{"depan": [["+", [[x, y], …]], ["-", …]], "samping": […]}`, poligon yang menambah atau membuang masker rambut |
+| Bekas gelap di pelipis (ujung alis atau sisa rambut di gambar samping ikut jadi kulit) | `tambal` dengan sisi `noda`: `{"noda": [["+", [[x, y], …]]]}` dalam titik gambar samping |
+| Alis dobel, kepotong, atau nyatu dengan rambut | `alisTitik` untuk bentuk alisnya, dan `tambal` "-" di alis supaya tidak terbaca rambut |
 | Telinga ketinggian, kulit di bawahnya melar | `telingaTitik`: `[baris, setengah lebar]`. Terjadi kalau rambut lebih lebar dari telinga, sehingga rambutnya yang terbaca sebagai telinga |
 | Garis oranye di rambut pelipis | `paletRambut: true` |
 | Titik cokelat di sudut mulut | `sudutMulut: 72` |
@@ -84,7 +86,7 @@ Koordinatnya piksel gambar acuan yang sudah diluruskan (depan dan belakang seleb
 
 ### Kepala baru dari `desain-kepala/`
 
-`desain-kepala/index.json` memuat 264 karakter dalam 23 lembar (tiap lembar: depan, samping, belakang). 90 sudah jadi (8 lembar lama), 174 sisanya (15 lembar: Real Madrid, Barcelona, Atletico Madrid, Inter, Milan, Juventus, serta cadangan dan pelatih) sudah diracik semua, 32 yang cacat sudah dibetulkan (25 Des 2026), tapi **belum disetujui user**; jangan dipakai dan jangan di-commit GLB-nya sebelum disetujui. 90 pemain lama sudah diracik ulang dengan dagu dari `ambil-dagu.py` dan GLB-nya di `tokoh/pemain/` sudah diganti (disetujui user 25 Des 2026); semua lulus uji 15 gerak (1350/1350). Id pelatih berawalan `PEL-`.
+`desain-kepala/index.json` memuat 264 karakter dalam 23 lembar (tiap lembar: depan, samping, belakang). 90 sudah jadi (8 lembar lama), 174 sisanya (15 lembar: Real Madrid, Barcelona, Atletico Madrid, Inter, Milan, Juventus, serta cadangan dan pelatih) sudah diracik semua, 41 yang cacat sudah dibetulkan (25 Des 2026), tapi **belum disetujui user**; jangan dipakai dan jangan di-commit GLB-nya sebelum disetujui. 90 pemain lama sudah diracik ulang dengan dagu dari `ambil-dagu.py` dan GLB-nya di `tokoh/pemain/` sudah diganti (disetujui user 25 Des 2026); semua lulus uji 15 gerak (1350/1350). Id pelatih berawalan `PEL-`.
 
 Jas untuk pelatih: `python3 bola/alat/pahat/jas.py <masuk.glb> <keluar.glb> '{"jas":"#2b3244","dasi":"#8a2f35"}'` memasang jas, kerah, kemeja, dasi, celana panjang, dan sepatu sebagai potongan sendiri yang ikut tulang; badan yang tertutup dibuang. Dijalankan pada hasil racik mentah, sebelum diringankan. Sudah diuji di satu pelatih (15/15 gerak lulus) dan **belum disetujui user**.
 
@@ -113,7 +115,7 @@ const B = YTBola3D.bola(THREE, data.jari2), P = YTBola3D.pemutar(THREE, gltf.sce
 const e = P.pose('tendangan', detik, B); F.pose(detik, { expr: e.expr, talk: e.bicara, look: P.lirik(B) });   // mata mengikuti bola
 ```
 
-- Batas lulus (24 Des 2026, 5/5 lulus): bola masuk badan 0,5 cm; celah saat menyentuh 0,5 cm; sol tembus tanah 0,5 cm; telapak meluncur 2 cm. Kolom `melayang` dan `sentak` hanya catatan, jadi tetap lihat gambarnya.
+- Batas lulus (24 Des 2026, 5/5 lulus): bola masuk badan 0,5 cm; celah saat menyentuh 0,5 cm; sol tembus tanah 0,5 cm; telapak meluncur 2 cm (dihitung hanya saat sol kurang dari 1 cm dari tanah, sejak 25 Des 2026; sebelumnya kaki yang masih mau mendarat ikut terhitung). Kolom `melayang` dan `sentak` hanya catatan, jadi tetap lihat gambarnya.
 - Field tambahan per gerak: `ulang` (juggling: berputar mulus tanpa jeda), `gawang` (letak; `balik` = gawang di belakang kiper), `gol` (detik bola masuk), `luas` (seberapa jauh kamera boleh ikut bola umpan). `kecewa`, `protes`, `kalah`, `tepuk` berasal dari preset Tripo; giring sampai terbang dikarang sendiri, tanpa kredit Tripo.
 - Lengan tokoh ini lebih pendek dari kepalanya: dua tangan rapat di atas kepala pasti menutupi muka, jadi kiper terbang menepis dengan satu tangan di samping kepala.
 - Menambah umpan: `tendang({ v, ubah, akhir })` (dengan lari) atau `langkahUmpan({ ayun, kena, lanjut, v })` (dari berdiri). Menambah aksi kiper: `kiperTerbang({ … kanan })` atau `kiperLompat()` + `tepis()`. Sesudah mendarat kiper terseret (`seret`, meter) sambil melambat lalu mengangkat kepala; jangan ada gerak yang berhenti beku. Kaki badan yang rebah ditulis dari pinggul di ruang badan (angka ke-8 pada `LF`/`RF` = 1), supaya lutut dan telapak tidak terpuntir.

@@ -3,7 +3,7 @@
 import sys,os,numpy as np
 from PIL import Image
 from scipy import ndimage as nd
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from kepalaLembar import rapat
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from kepalaLembar import rapat,rendahkan;LEBAR_PUNCAK=50          # px rambut di baris teratas yang dianggap terpotong
 A=np.asarray(Image.open(sys.argv[1]).convert('RGB')).astype(float);D=sys.argv[2];ID=sys.argv[3:];os.makedirs(D,exist_ok=True)
 sat=A.max(2)-A.min(2);lum=A.mean(2);H,W=lum.shape
 putih=(lum>215)&(sat<26);bg=np.median(A[int(H*.02)+30:int(H*.05)+40,W//3:W//2].reshape(-1,3),0)
@@ -26,5 +26,5 @@ for m in sorted(mata,key=lambda m:-m[2]):
     if all(np.hypot(m[0]-n[0],m[1]-n[1])>m[2] for n in bersih): bersih.append(m)
 br=[sorted([m for m in bersih if (m[1]<H*.5)==(b==0)]) for b in(0,1)];M=[(a,b) for r in br for a,b in zip(r[::2],r[1::2])];print([len(r) for r in br],'mata');assert len(M)==len(ID)
 for k,((x1,y1,r1),(x2,y2,r2)) in zip(ID,M):
-    s=(x2-x1)/214;cx,cy=(x1+x2)/2,(y1+y2)/2;Y,X=np.mgrid[0:1010,0:800];mk=lk==np.bincount(lk[int(cy)-9:int(cy)+9,int(cx)-9:int(cx)+9].ravel()).argmax();kl=np.where(mk[max(0,int(cy-520*s)):int(cy+490*s)].sum(0)>3)[0];lb=max(cx-kl[0],kl[-1]-cx)/s;ko=[cy+(Y-520)*s,cx+rapat(X-400.,lb)*s];np.save(os.path.join(D,k+'.lebar.npy'),lb)
-    g=np.stack([nd.map_coordinates(A[...,i],ko,order=3,mode='nearest') for i in range(3)]+[nd.map_coordinates(mk*255.,ko,order=1)],-1);Image.fromarray(g.clip(0,255).astype('u1'),'RGBA').save(os.path.join(D,k+'.png'));print(k,'mata r',round(r1/s),round(r2/s),'skala %.2f'%(1/s),'lebar %d%s'%(lb,' DIRAPATKAN' if lb>384 else ''))
+    s=(x2-x1)/214;cx,cy=(x1+x2)/2,(y1+y2)/2;Y,X=np.mgrid[0:1010,0:800];mk=lk==np.bincount(lk[int(cy)-9:int(cy)+9,int(cx)-9:int(cx)+9].ravel()).argmax();kl=np.where(mk[max(0,int(cy-520*s)):int(cy+490*s)].sum(0)>3)[0];lb=max(cx-kl[0],kl[-1]-cx)/s;pc=int(round(cy-520*s));lebih=(520-(cy-np.where(mk.any(1))[0][0])/s)*-1+8 if pc>=0 and mk[pc].sum()/s>LEBAR_PUNCAK else 0;ko=[cy+(rendahkan(Y*1.,lebih)-520)*s,cx+rapat(X-400.,lb)*s];np.save(os.path.join(D,k+'.lebar.npy'),lb);np.save(os.path.join(D,k+'.puncak.npy'),lebih)
+    g=np.stack([nd.map_coordinates(A[...,i],ko,order=3,mode='nearest') for i in range(3)]+[nd.map_coordinates(mk*255.,ko,order=1)],-1);Image.fromarray(g.clip(0,255).astype('u1'),'RGBA').save(os.path.join(D,k+'.png'));print(k,'mata r',round(r1/s),round(r2/s),'skala %.2f'%(1/s),'lebar %d%s'%(lb,' DIRAPATKAN' if lb>384 else ''),'PUNCAK DIRENDAHKAN %d'%lebih if lebih else '')
