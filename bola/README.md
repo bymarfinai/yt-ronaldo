@@ -12,6 +12,7 @@
 | `tim.js` | jersey kandang 61 timnas, dan pembaca semua berkas di atas |
 | `tokoh/ronaldo.glb` | Ronaldo pahatan Tripo, ber-rig, muka bisa berubah (disetujui disimpan 24 Des 2026); `ronaldo-ekspresi.jpg` = lembar mukanya, `ronaldo-gerak-bola.jpg`, `-2.jpg`, `-3.jpg` = lembar gerak bolanya |
 | `tokoh/messi.glb` | Messi, diracik dari badan Ronaldo **tanpa Tripo** (24 Des 2026); `messi.jpg` = bentuknya, `messi-ekspresi.jpg` = lembar mukanya, `messi-selebrasi.jpg` = selebrasinya. Mukanya dinilai user "jauh lebih mirip" (24 Des 2026) |
+| `alat/pahat/halus-leher.py` | meratakan pantulan cahaya yang belang di tengkuk; sudah dipasang di `ronaldo.glb` dan `messi.glb` (disetujui user 25 Des 2026). Hanya arah permukaannya yang berubah; bentuk, tekstur, dan gerak sama |
 | `tokoh/pemain/<id>.glb` | **264 karakter** dari gambar kiriman user: 255 pemain dan 9 pelatih berjas (id berawalan `PEL-`). Muka depan, samping, dan belakang mengikuti gambarnya (±2 MB per karakter). 90 yang pertama disetujui user 24 Des 2026, 174 sisanya 25 Des 2026. Lembar mukanya: `tokoh/pemain.jpg` (90 pertama) dan `tokoh/pemain-2.jpg` (174 berikutnya) |
 | `muka-pahat.js` | mesin ekspresi tokoh pahatan: 17 ekspresi, kedip, lirik, mulut bicara |
 | `bola.js` | bola klasik hitam-putih, gawang berjaring, dan pemutar gerak bola |
@@ -78,6 +79,9 @@ Muka 90 pemain (2 lembar timnas Indonesia, Chelsea, Arsenal, Spurs, MU, City, Li
 | Titik cokelat di sudut mulut | `sudutMulut: 72` |
 | Ujung hidung ikut warna kumis | `hidungTurun: 24` (Tsimikas 42) |
 | Alis terpotong (alis tipis atau beruban) | `alisTitik`: `[[x, atas, bawah], …]` untuk alis kiri; kanan cerminnya |
+| Rambut belakang berhenti di kuping padahal di gambar turun sampai tengkuk | `belakang: {tengkuk: 0.55}` (makin kecil makin turun) bersama `tengkukRapi: true` |
+| Serpihan di belakang kuping; samping dicukur tipis tapi belakangnya turun | `belakang: {cukur: true}` |
+| Rambut panjang menutup seluruh leher, maskernya berantakan | `belakang: {leherTutup: true}`: warna kulit diambil dari muka |
 
 Koordinatnya piksel gambar acuan yang sudah diluruskan (depan dan belakang selebar 800, samping 1120). Sesudah diubah, ulangi langkah 2 dan 3.
 - `kepalaLembar.py`: mencari tiap kepala di lembar layar hijau, juga kalau dua kepala bersentuhan. Rambut yang lebih lebar dari bidang gambar dirapatkan di luar telinga (`rapat`), supaya siluetnya utuh.
