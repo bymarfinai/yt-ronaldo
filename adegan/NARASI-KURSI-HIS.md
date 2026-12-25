@@ -1,29 +1,44 @@
-# Narasi gaya HIS untuk "Who Took Ronaldo's Seat?" (45 detik pertama)
+# Naskah gaya HIS: "Who Took Ronaldo's Seat?" (bagian pertama, ±80 detik)
 
-**Status: usulan, menunggu persetujuan user.** Permintaan user (25 Des 2026): "coba skrip yang ini sekarang dibawakan dengan style HIS, narasikan aja". Ceritanya dan urutannya sama dengan `NASKAH-KURSI.md`; fakta dan sumbernya juga di sana. Suara belum dibuat.
+**Status: usulan kedua, menunggu persetujuan user.** Suara narator belum dibuat (perlu izin kredit).
+Usulan pertama diganti atas permintaan user (25 Des 2026): laganya tidak jelas yang mana, dan naskahnya harus mengikuti gaya naskah HIS. Kejadiannya sama dengan `NASKAH-KURSI.md`; fakta dan sumbernya juga di sana. Bidikannya di `uji-kursi-his.js` (panjang tiap bidikan masih disesuaikan dengan suara).
 
-| Detik | Gambar | Narator |
-|---|---|---|
-| 0 | papan 7 merah | Minute sixty-five. His number turns red. |
-| 3 | rekaman di TV, pelatih | Later, his coach sees this. He doesn't like it. |
-| 5,5 | dikepung lensa | Next game. Every camera is here. He isn't playing. |
-| 8,3 | di sela lensa | Number twenty-six is. He's twenty-one years old. |
-| 11,5 | gol 1 | One. |
-| 12,4 | melompat ke tumpukan | Ronaldo jumps right in with them. |
-| 15,1 | gol 2 | Two! |
-| 15,8 | lensa pergi | Now the cameras have a new story. |
-| 18,5 | gol 3 | Three! |
-| 19,3 | fotografer terakhir | One night. One hat-trick. A new name. |
-| 21,6 | tribun memanggil | Then the crowd starts calling his name. |
-| 23,8 | pelatih bertahan | The coach waits. *(diam)* And waits. |
-| 26,6 | papan 7 hijau | Seven again. This time, it's green. |
-| 28,8 | masuk lapangan | *(sorakan dulu, tanpa narasi)* The loudest cheer of the night isn't for a goal. |
-| 31,6 | memeluk nomor 26 | He hugs the man who took his seat. |
-| 33,6 | lorong | Then he walks out. Alone. *(diam)* |
-| 36,4 | kalah 0-1 | Four days later. Morocco. One-nil down. |
-| 39 | pelatih menoleh | And now, the coach needs a goal. |
-| 42,4 | ia menatap balik | Guess who's on the bench. |
+| Gambar | Kamera | Keterangan di layar | Narator |
+|---|---|---|---|
+| papan 7 merah | dari angka papan, meluncur ke muka Ronaldo | 2 DEC 2022 · SOUTH KOREA 1-1 PORTUGAL · 65' | In eight days, this team is out of the World Cup. Right now, it's only him. |
+| jari ke bibir | lewat kepala pemain Korea yang buram | | A Korean player told him to hurry up, he says. So he does this. |
+| rekaman di TV | dari balik kepala pelatih, terbuka ke layar | LATER | The coach only sees it later. On a screen. |
+| muka pelatih | dari bawah, mendekat pelan | | He does not like it. At all. |
+| dikepung lensa | mulai dari punggung fotografer, menyelinap ke muka Ronaldo | 6 DEC 2022 · PORTUGAL v SWITZERLAND · ROUND OF 16 | Four days later. Switzerland. Lose, and you go home. And the photographers are all looking the wrong way. At the bench. |
+| barisan pemain | lewat sela dua lensa, sampai ke nomor 26 | | His coach calls it tactics. "Tactics" is twenty-one years old, and has never started a game for Portugal. |
+| gol 1 | setinggi rumput, ikut bola | 17' · 1-0 | Seventeen minutes. One. |
+| Ronaldo bangkit dari bangku | dari bawah | | He could stay in his seat. |
+| melompat ke tumpukan pemain | mengitari dari bawah | | He doesn't. *(diam)* |
+| gol 2 | di samping kiper, setinggi rumput | 51' · 3-0 | Fifty-one. Two. |
+| lensa pergi | mulai dari fotografer yang berbalik, sampai ke Ronaldo | | And one by one, the cameras find somebody new. |
+| gol 3 | dari belakang kaki, naik mengikuti bola | 67' · 5-1 | Sixty-seven. Three. |
+| Ronaldo ditinggal | mundur dan naik, ia makin kecil | | First start. First hat-trick. Nobody is looking at the bench now. |
+| tribun | dari bawah karton, naik ke layar besar | | Except them. They've been singing his name for almost fifteen minutes. |
+| pelatih, tangan terlipat | dari bawah, mendekat | 5-1 | It's five-one. The coach doesn't need him. *(diam, ia melirik)* |
+| papan 7 hijau | gerakan yang sama dengan pembuka | | Same number as four days ago. This time, it's green. |
+| melewati garis | setinggi sepatu, mundur di depannya | | *(sorakan dulu, tanpa narasi)* Loudest cheer of the night. Not for a goal. |
+| memeluk nomor 26 | mengitari, mendekat pelan | FULL TIME · 6-1 | He hugs the man who took his place. |
+| lorong | pesta tajam dulu, lalu muka Ronaldo | | The team stays out to celebrate. He doesn't. *(diam)* |
+| papan skor 0-1 | dari papan skor turun ke muka nomor 26 | 10 DEC 2022 · MOROCCO 1-0 PORTUGAL · QUARTER-FINAL · 42' | Four more days. Morocco. One-nil down. |
+| pelatih menoleh | **dari atas** (kuasanya pindah), bergeser ke arah bangku | 51' | Thirty-nine minutes left. Against Switzerland, the coach didn't need him. |
+| Ronaldo menatap balik | **dari bawah**, mendekat, dipotong ke hitam | | *(diam)* Tonight... he needs a goal. |
 
-- Sudut pandang "dia". Isi hati Ronaldo tidak diceritakan karena tidak ada sumbernya.
-- Laga Swiss 6 Desember 2022, laga Maroko 10 Desember 2022: empat hari.
-- Bedanya dengan versi FDOR: ada narator, kamera melayang pelan dengan benda buram di depan, teks Inggris 1 sampai 3 kata, dan musiknya mengalah saat narator bicara. Versi FDOR tetap ada.
+## Pola HIS yang dipakai
+- Kalimat pertama hitungan waktu dan taruhannya, tanpa perkenalan.
+- Tenggatnya mengecil: delapan hari, empat hari, 39 menit.
+- Rahasia yang cuma diketahui penonton: sejak detik pertama kita tahu tim ini akan pulang.
+- Beberapa kalimat, lalu satu pukulan pendek. Pasangannya kembali: "He doesn't" (dua kali), papan 7 merah lalu hijau, "doesn't need him" lalu "needs a goal".
+- Empat titik tanpa narasi. Yang diucapkan selalu terlihat di gambar.
+- Dramanya dari kamera, bukan dari fakta yang dilebihkan (koreksi user 25 Des 2026).
+
+## Catatan fakta
+- 2 ke 10 Desember = delapan hari; 90 - 51 = 39 menit. Menit masuknya Ronaldo lawan Swiss 72 sampai 74 (sumber berbeda), jadi tidak disebut.
+- "he says": cerita pemain Korea menyuruhnya cepat adalah versi Ronaldo.
+- "tactics": penjelasan Santos sendiri. "First hat-trick" maksudnya pertama untuk Portugal.
+- "didn't need him" dan "needs a goal" bacaan kita dari skor 5-1 dan 0-1, bukan ucapan pelatih.
+- Tambahan kita: lensa berbalik satu per satu, lirikan pelatih, saling tatap.

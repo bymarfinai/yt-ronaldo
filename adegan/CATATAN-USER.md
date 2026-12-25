@@ -25,6 +25,10 @@ Panduan lengkap bidikan, kamera, narasi, dan temponya: **`GAYA-FDOR.md`** dan **
 - Uji `kecil` ("Too Small"): sudut dan gayanya **sudah pas** menurut user, tetapi ceritanya kurang mengikat karena penonton tidak tahu anak itu siapa. Sudutnya dipakai terus, ceritanya diganti.
 - Uji `fdor` yang pertama ditolak: ceritanya tidak cocok untuk gaya tanpa kata.
 
+- **[user]** (25 Des 2026, uji `kursi`) **Penonton harus tahu ini laga yang mana.** Tiap ganti laga ada keterangan: tanggal, lawan, babak; tiap gol ada menit dan skor. Ganti kaus, jadi cadangan, dan selebrasi bersama tidak boleh muncul tiba-tiba: selalu ada satu gambar atau kalimat yang menyambungkannya. Berlaku untuk FDOR dan HIS.
+- **[user]** (25 Des 2026) **Drama HIS datang dari sudut pengambilan gambar, bukan dari fakta yang dibuat lebih dramatis.** Pakai `GAYA-HIS.md` bagian 3 dan 4 di tiap bidikan. Memindahkan cerita FDOR ke HIS berarti mengambil ulang gambarnya, bukan menempelkan narator.
+- **[user]** (25 Des 2026) **Naskahnya juga ditulis ulang mengikuti gaya naskah HIS** (`GAYA-HIS.md` bagian 1 dan 2), bukan narasi pendek yang menerangkan gambar FDOR.
+
 ## 2. Cerita gaya FDOR
 - **[user]** Pemain terkenal, versi dewasa yang mudah dikenali, muncul sejak gambar pertama.
 - **[user]** Detik pertama sudah konflik.
