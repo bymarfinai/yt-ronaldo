@@ -139,6 +139,7 @@ class Samping:
         s.S=polos(s.S,ac.kulit,hb,ac.rata,bl_,lb_,gs(((Y>ry+25)&~((X<360)&(Y>ac.mulut[0]-120)&(Y<ac.mulut[1]+26))&(X<rx+10)).astype(float),5) if ac.brewokPutih else None,ry+75*sm(rx+25,rx+95,X[:1]) if getattr(ac,'gradasi',False) else None)
         if getattr(ac,'kerut',0):                                         # opsi `kerut`: lipatan yang sama di gambar samping (dahi, sudut mata, pipi)
             from mulus import kerut;kr=s.K0&~nd.binary_dilation(V,iterations=16)&~nd.binary_dilation(~s.K0,iterations=9)&(X<rx-55)&(Y<ac.dagu-60)&(np.hypot(X-300,Y-520)>78)&~((X<372)&(Y>ac.alisAtas-6)&(Y<475))&~((X<345)&(Y>470)&(Y<ac.mulut[0]-8)&(X<300))&~((X<350)&(Y>ac.mulut[0]-26))&~((X<400)&(Y>572))          # lipatan pipi depan sudah dibawa gambar depan, jangan dobel
+            if (s.tambal or {}).get('noda'): from acuan import tambal;kr&=~tambal(np.zeros((H,W),bool),s.tambal,'noda',np.ones((H,W),bool))          # daerah 'noda' juga bebas garis kerut
             s.S=kerut(s.S,s.A,kr.astype(float),ac.kerut)
         if s.lebat:                                                       # bayangan rahang di belakang brewok bukan brewok
             u=nd.binary_opening((gs(s.S.mean(2),4)<.90*ac.rata.mean())&(Y>ry+130)&(Y<ry+230)&(X<rx),iterations=6);xb=X[u]
