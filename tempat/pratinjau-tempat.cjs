@@ -22,7 +22,7 @@ ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(
 <div id="panggung"><canvas id="c" aria-label="Tempat 3D, geser untuk melihat sekeliling"></canvas></div>
 <nav id="lihat" aria-label="Pandangan"></nav>
 <main><dl id="catatan"></dl><h2>Pilih adegan</h2><ol id="bab"></ol><h2>Lanjutannya di stadion</h2><ul>${stadion.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul></main>
-${['engine/three.iife.min.js', 'engine/three-gltf.iife.min.js', 'bola/bola.js', 'bola/muka-pahat.js', 'stadion/rangka.js', 'tempat/alat.js', 'tempat/timbul.js', 'tempat/topeng.js', 'tempat/pohon.js', ...sumber.map(f => 'tempat/' + f), 'tempat/panggung.js', 'tools/forma/pose-uji.js', 'tempat/orang.js'].map(f => `<script>${js(f)}</script>`).join('\n')}
+${['engine/three.iife.min.js', 'engine/three-gltf.iife.min.js', 'bola/bola.js', 'bola/muka-pahat.js', 'stadion/rangka.js', 'stadion/selasar.js', 'tempat/alat.js', 'tempat/timbul.js', 'tempat/topeng.js', 'tempat/pohon.js', ...sumber.map(f => 'tempat/' + f), 'tempat/panggung.js', 'tools/forma/pose-uji.js', 'tempat/orang.js'].map(f => `<script>${js(f)}</script>`).join('\n')}
 <script>const GLB={${[...pakai].map(k => `"${k}":"${fs.readFileSync(A + 'assets/forma/' + k + '.glb').toString('base64')}"`).join(',')}}; const POSE=${fs.readFileSync(__dirname + '/pose.json', 'utf8')},CERITA=${JSON.stringify(C).replace(/</g, '\\u003c')};</script>
 <script>{
 const $ = q => document.querySelector(q), T = THREE, c = $('#c'), kotak = $('#panggung'), diam = matchMedia('(prefers-reduced-motion:reduce)').matches, tunggu = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 20)));
