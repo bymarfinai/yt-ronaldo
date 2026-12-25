@@ -1,6 +1,6 @@
 # Usulan naskah gaya FDOR: "Who Took Ronaldo's Seat?"
 
-**Status: usulan ketiga.** User minta pratinjau 45 detik pertama (25 Des 2026); bagian R dan E sudah dibuat di `uji-kursi.js`, **belum dinilai user**. Sisanya belum dianimasikan. 3,5 menit, tanpa kata, tanpa masa kecil. Usulan kedua ditulis ulang dengan resep `RESEP.md` karena pembukanya langsung membocorkan jawabannya, tiga golnya terasa sama, dan pertanyaan judul tidak pernah dijawab.
+**Status: usulan keempat, 45 detik pertama menunggu persetujuan user.** Pratinjau usulan ketiga (`uji-kursi.js`) ditolak user (25 Des 2026): gambarnya berganti secepat FDOR, tetapi ceritanya satu keadaan saja selama 45 detik dan Ronaldo tidak berbuat apa-apa. Urutan di bawah ini dari user. Belum dianimasikan.
 
 - **Pertanyaan judul**: siapa yang mengambil kursi Ronaldo?
 - **Jawaban yang meleset dari dugaan**: tidak ada. Yang kehilangan tempat justru dua pelatihnya.
@@ -8,29 +8,38 @@
 - **Benda**: satu kursi cadangan, papan pergantian, dan **kamera para fotografer**. Ke mana kamera menghadap, di situ yang sedang berkuasa.
 - **Pasangan terbalik**: awal, semua kamera menghadap Ronaldo di kursi itu. Akhir, kursinya kosong dan kamera masih menunggu.
 
-## R: Rebutan (0:00-0:15)
-| Detik | Gambar | Pertanyaan penonton |
-|---|---|---|
-| 0-3 | Dinding punggung fotografer. Di belakang mereka pertandingan sebentar lagi mulai, tetapi **semua lensa membelakangi lapangan** | Memotret apa? |
-| 3-6 | Kamera menyelinap di sela lensa: Ronaldo, duduk di kursi cadangan, memakai rompi | Kenapa dia duduk? |
-| 6-9 | Dari matanya, di sela bahu fotografer: nomor 26 kecil berlari di lapangan | Siapa itu? |
-| 9-11 | Pelatih berdiri membelakangi kursi. Papan pergantian tersandar di kakinya | Dia yang memutuskan? |
-| 11-15 | Stadion meledak. GOL. **Semua lensa berputar serentak** ke lapangan. Ronaldo ikut senang, tetapi tidak ada lagi yang memotretnya | Terus dia gimana? |
+## 45 detik pertama (usulan keempat)
+Enam adegan, 15 bidikan, rata-rata 3 detik. Tiap adegan harus mengubah siapa yang di atas. Warna kaus membedakan laganya: **putih** lawan Korea Selatan, **merah** lawan Swiss, **putih** lagi lawan Maroko.
 
-## E: Eskalasi (0:15-0:45)
-| Waktu | Gambar | Sambungan |
-|---|---|---|
-| 0:15 | Bangku melompat, **Ronaldo ikut melompat**, lalu duduk lagi lebih dulu daripada temannya; nomor 26 dikerubungi | karena itu |
-| 0:23 | Layar stadion: papan 7 merah dan muka kesalnya di laga sebelumnya. Pelatih melirik, Ronaldo membalas | itu sebabnya |
-| 0:34 | Gol kedua. Satu fotografer masih tertinggal di depan Ronaldo, lalu ia pun berbalik dan pergi. Ronaldo pemanasan, tersenyum tipis | tetapi |
-
-## B: Berbalik (0:45-3:05)
-| Waktu | Gambar | Naik / turun | Sambungan |
+| No | Detik | Gambar | Yang berubah |
 |---|---|---|---|
-| 0:45 | Gol ketiga. Pelatih akhirnya tersenyum: ia benar | **Balik 1**: pelatih naik | tetapi |
-| 0:55 | Penonton memanggil Ronaldo. Pelatih menahan, skor sudah 5-1 | penonton melawan pelatih | karena itu |
-| 1:10 | Papan 7 menyala hijau. Lensa berputar balik ke Ronaldo, sorakannya lebih keras daripada saat gol. Laga selesai, tim berpesta, ia berjalan sendirian ke lorong | menang, tetapi terpisah | tetapi |
-| 1:28 | Kursi yang sama, lawan Maroko, 0-1. Sekarang pelatih menoleh ke kursi itu: **ia yang butuh** | **Balik 2**: pelatih turun | karena itu |
+| **A** | **0-5** | **Lawan Korea Selatan. Ronaldo turun, pelatih naik** | |
+| 1 | 0-3 | Papan **7 merah** besar di depan kamera. Di belakangnya Ronaldo (putih) berjalan keluar, melepas ban kapten, mengomel, lalu menempelkan jari ke bibir ke arah pemain Korea. Pelatih di tepi gambar masih melihat lapangan | ia ditarik keluar |
+| 2 | 3-5 | Potongan pas di mukanya: muka kesal yang sama, sekarang di layar TV. Pelatih menonton sendirian di ruang gelap. Rahangnya mengeras | pelatih baru tahu |
+| **B** | **5-11** | **Lawan Swiss. Laga berikutnya ia dicadangkan** | |
+| 3 | 5-8 | Ronaldo (merah, rompi) duduk di bangku. Dinding lensa di depannya, semua ke dia, lapangan di belakang mereka diabaikan | kapten jadi cadangan |
+| 4 | 8-11 | Dari balik bahu Ronaldo, di sela dua lensa: barisan pemain. Satu punggung bernomor **26** menoleh sedikit ke lapangan. Celahnya menutup | orang kedua muncul |
+| **C** | **11-20** | **Nomor 26 naik tiga kali.** Bingkai sama persis tiga kali: Ronaldo kiri, fotografer tengah, gawang kanan | |
+| 5 | 11-14 | Gol 1, dari sudut sempit. Ronaldo lari dari bangku dan **melompat ke tumpukan pemain** yang memeluk nomor 26. Separuh lensa berbalik | ia ikut senang, lensa mulai pergi |
+| 6 | 14-17 | Gol 2, disontek dari dekat. Ronaldo sedang pemanasan, tersenyum tipis dan bertepuk tangan. Tinggal dua lensa ke arahnya | |
+| 7 | 17-20 | Gol 3, dicungkil. Ronaldo masih bertepuk tangan. Fotografer terakhir menurunkan kamera dan berbalik. Tepuknya melambat | tidak ada lagi yang memotretnya |
+| **D** | **20-28** | **Penonton melawan pelatih** | |
+| 8 | 20-22,5 | Muka Ronaldo muncul di layar stadion. Satu tribun berdiri, menunjuk ke bangku, karton bertulisan RONALDO! terangkat | penonton memilih dia |
+| 9 | 22,5-25,5 | Pelatih di pinggir lapangan, tangan terlipat, suara mengepung dari belakang. Ia menatap lurus ke lapangan. Akhirnya melirik ke bangku | pelatih bertahan, lalu kalah |
+| 10 | 25,5-28 | Bingkai yang sama dengan bidikan 1: papan **7 hijau**. Ronaldo sekarang menghadap ke lapangan. Rompi sudah lepas | kebalikan detik 0 |
+| **E** | **28-35** | **Menang, tetapi sendirian** | |
+| 11 | 28-31 | Sepatunya melewati garis. Tribun meledak, lebih keras daripada tiga gol tadi. Semua lensa berputar balik ke dia | Ronaldo di atas lagi |
+| 12 | 31-35 | Peluit akhir, papan skor 6-1. Ia **memeluk nomor 26**, bertepuk sebentar ke penonton. Tim berlari ke tribun dan berpesta; ia berjalan ke arah kamera, masuk lorong sendirian. Suara pesta makin teredam | tim naik, ia sendirian |
+| **F** | **35-45** | **Lawan Maroko. Sekarang pelatih yang butuh** | |
+| 13 | 35-38 | Kaus putih lagi. Papan skor **0-1**. Pemain Maroko berpelukan; nomor 26 dan kawannya tertunduk | kemenangan itu habis |
+| 14 | 38-41,5 | Bingkai yang sama dengan bidikan 9, terbalik: lengan pelatih tidak lagi terlipat. Ia melihat jam, melihat lapangan, lalu **menoleh ke bangku** | pelatih turun |
+| 15 | 41,5-45 | Ronaldo di kursi yang sama, tanpa satu lensa pun. Ia sudah menatap balik. Tangannya mulai menarik rompi. Potong ke hitam | "Bisa menyelamatkan mereka?" |
+
+**Musik**: satu lagu. Tegang di A-B, naik satu tingkat tiap gol di C, tepukan dan nyanyian tanpa kata dari tribun di D, puncak di bidikan 11, teredam di lorong, lalu tinggal denyut di F.
+
+## Sisa cerita (waktunya ditata ulang sesudah 45 detik pertama disetujui)
+| Waktu lama | Gambar | Naik / turun | Sambungan |
+|---|---|---|---|
 | 1:42 | Ronaldo masuk, tidak cukup. Tempat pelatih kosong | semua turun | tetapi |
 | 1:56 | Loncat ke Piala Dunia berikutnya dalam satu gerakan: kursi yang sama, stadion lain, pelatih lain. **Kursinya kosong, Ronaldo di lapangan.** Portugal tertinggal, penalti, gol | **Balik 3, terbesar** (sekitar 60%): Ronaldo merebutnya kembali | tetapi |
 | 2:14 | Papan 7 menyala merah lagi. Ia duduk di kursi yang sama. Lensa berputar ke arahnya lagi | cermin pembuka | tetapi |
@@ -44,7 +53,32 @@ Tempat pelatih kedua juga kosong. Kamera mundur: kursi cadangan dan tempat pelat
 Dinding punggung fotografer lagi, susunan persis seperti detik pertama. Kamera menyelinap di sela lensa: **kursinya kosong**. Lampu stadion padam satu per satu, dan lensa terakhir masih menunggu.
 
 ## Fakta dan sumber
-Dari ringkasan hasil pencarian, 25 Des 2026. Hanya halaman Goal soal Santos yang dibaca penuh. **Semua dicek ulang ke halaman aslinya sebelum dianimasikan.**
+### Dibaca dari halaman aslinya (25 Des 2026), untuk 45 detik pertama
+| Bidikan | Fakta | Sumber |
+|---|---|---|
+| 1 | Keluar menit 65 saat 1-1 (akhirnya kalah 1-2), mengomel, memberi ban kapten ke Pepe, jari ke bibir. Menurut Ronaldo itu untuk Cho Gue-sung yang menyuruhnya cepat, bukan untuk pelatih | [ESPN](https://global.espn.com/football/story/_/id/37634515/cristiano-ronaldo-insulted-south-korea-player-substitution-portugal-coach), [Irish Times](https://www.irishtimes.com/sport/soccer/2022/12/06/goncalo-ramoss-stunning-hat-trick-powers-portugal-pass-switzerland/) |
+| 2 | Santos **baru tahu sesudah laga**, dari rekaman, dan berkata tidak suka | [ESPN](https://global.espn.com/football/story/_/id/37634588/portugal-coach-blasts-cristiano-ronaldo-reaction-substitution-didnt-all) |
+| 3-4 | Saat lagu kebangsaan fotografer berkerumun di depan bangku dan mengarahkan kamera ke Ronaldo. Ia memakai rompi cadangan | [Irish Times](https://www.irishtimes.com/sport/soccer/2022/12/06/goncalo-ramoss-stunning-hat-trick-powers-portugal-pass-switzerland/), [Al Jazeera](https://www.aljazeera.com/sports/2022/12/7/ronaldos-world-cup-side-lined-then-eclipsed-by-stand-in-ramos) |
+| 5 | Gol menit 17. Ronaldo melompat ke atas tumpukan pemain yang mengerubungi Ramos di sudut lapangan; muka datar yang disorot TV itu sesudahnya. Irish Times menulis ia diam saja di gol ini; NBC membantahnya dengan foto | [NBC](https://www.nbcsportsphiladelphia.com/world-cup/cristiano-ronaldo-cheers-teammates-from-bench-checks-in-late-during-portugals-win/263233/) |
+| 6 | Gol menit 51. Ronaldo sedang pemanasan tepat sebelum gol ini | [Irish Times](https://www.irishtimes.com/sport/soccer/2022/12/06/goncalo-ramoss-stunning-hat-trick-powers-portugal-pass-switzerland/) |
+| 7 | Gol menit 67, dicungkil, jadi 5-1 | [Sky Sports](https://www.skysports.com/football/news/12761464/world-cup-2022-portugal-6-1-switzerland-goncalo-ramos-nets-hat-trick-as-dropped-cristiano-ronaldo-watches-on) |
+| 8-9 | Namanya dinyanyikan sekitar seperempat jam. Nyanyiannya terutama dari penonton netral. Penonton bersorak saat mukanya muncul di layar besar (kejadiannya sebelum laga) | [Al Jazeera](https://www.aljazeera.com/sports/2022/12/6/recap-portugal-vs-switzerland-world-cup), [Irish Times](https://www.irishtimes.com/sport/soccer/2022/12/06/goncalo-ramoss-stunning-hat-trick-powers-portugal-pass-switzerland/) |
+| 10-11 | Masuk menit 72-74 (sumber berbeda) menggantikan **João Félix**. Ramos keluar di pergantian yang sama untuk Ricardo Horta. Sorakan terkeras malam itu | [Sky Sports](https://www.skysports.com/football/news/12761464/world-cup-2022-portugal-6-1-switzerland-goncalo-ramos-nets-hat-trick-as-dropped-cristiano-ronaldo-watches-on), [ESPN](https://global.espn.com/football/story/_/id/37634630/portugal-ramos-replaces-ronaldo-scores-world-cup-hat-trick), [Wikipedia](https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_knockout_stage#Portugal_vs_Switzerland) |
+| 12 | Memeluk Ramos, bertepuk sebentar ke penonton, lalu ke lorong sendirian selagi tim merayakan | [NBC](https://www.nbcsportsphiladelphia.com/world-cup/cristiano-ronaldo-cheers-teammates-from-bench-checks-in-late-during-portugals-win/263233/), [Al Jazeera](https://www.aljazeera.com/sports/2022/12/7/ronaldos-world-cup-side-lined-then-eclipsed-by-stand-in-ramos) |
+| 13-15 | Cadangan lagi. Maroko 1-0 menit 42. Masuk menit 51 menggantikan Rúben Neves; Ramos tetap di lapangan sampai menit 69 | [ESPN](https://www.espn.com/soccer/report/_/gameId/633845), [Sky Sports](https://www.skysports.com/football/news/12763314/world-cup-2022-morocco-1-0-portugal-youssef-en-nesyri-scores-winner-as-cristiano-ronaldo-exits-qatar-tournament), [Wikipedia](https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_knockout_stage#Morocco_vs_Portugal) |
+
+**Tambahan kita di 45 detik ini**: ruang gelap tempat pelatih menonton, nomor 26 menoleh, lensa berkurang di tiap gol dan berputar balik, tepuk tangan yang melambat, karton RONALDO!, lirikan pelatih, pelatih melihat jam dan menoleh, saling tatap di akhir. Santos sendiri berkata [tidak menyesal](https://www.skysports.com/football/news/12763314/world-cup-2022-morocco-1-0-portugal-youssef-en-nesyri-scores-winner-as-cristiano-ronaldo-exits-qatar-tournament) mencadangkan Ronaldo lawan Maroko, jadi "pelatih butuh" adalah bacaan kita dari pergantian menit 51.
+
+**Sebab-akibat A ke B**: Santos berkata mencadangkan Ronaldo itu [taktik, bukan hukuman](https://www.aljazeera.com/sports/2022/12/7/ronaldos-world-cup-side-lined-then-eclipsed-by-stand-in-ramos). Media menghubungkannya dengan reaksi di laga Korea. Gambar boleh berurutan, tetapi jangan ada adegan pelatih menghukum.
+
+**Jangan salah gambar**:
+- Tiga gol Ramos tidak beruntun di laga aslinya. Di antaranya ada gol Pepe, Guerreiro, dan Akanji. Kalau papan skor terlihat: 1-0, 3-0, 5-1.
+- Papan pergantian tidak boleh menulis 26 keluar dan 7 masuk. Ronaldo menggantikan nomor 11.
+- Kaus Portugal **putih gading** lawan Korea Selatan dan Maroko, merah lawan Swiss (Wikipedia). Swiss putih, Korea dan Maroko merah.
+- Teman di bangku lawan Swiss: Cancelo (20), Vitinha (16), Matheus Nunes (23), António Silva (24). Bukan Dalot (main sejak awal) dan bukan João Neves (belum masuk tim 2022).
+
+### Untuk sisa cerita, masih dari ringkasan pencarian
+**Dicek ulang ke halaman aslinya sebelum dianimasikan.**
 
 | Kejadian | Sumber |
 |---|---|
@@ -62,14 +96,12 @@ Dari ringkasan hasil pencarian, 25 Des 2026. Hanya halaman Goal soal Santos yang
 | Roberto Martínez mundur sesudah kalah dari Spanyol | [beIN Sports](https://www.beinsports.com/en-us/soccer/fifa-world-cup-2026/articles/martinez-confirms-he-will-leave-portugal-following-world-cup-exit-2026-07-06), [Tempo English](https://en.tempo.co/read/2112259/roberto-martnez-resigns-as-portugal-coach-after-world-cup-exit) |
 | Ramos bernomor 26 dan berumur 21 tahun di Qatar | [FBref](https://aws.fbref.com/en/squads/4a1b4ea8/2022/Portugal-Men-Stats) |
 
-**Masih harus dicek**: Ronaldo main penuh lawan Spanyol; reaksi Ronaldo di tiap gol tahun 2022; siapa saja yang duduk di mana.
+**Masih harus dicek**: Ronaldo main penuh lawan Spanyol; reaksi Ronaldo di gol ketiga lawan Swiss (sumber hanya menulis ia menyoraki gol timnya).
 **Jangan salah gambar**: menit 81 Ronaldo digantikan Ruben Neves menurut satu laporan, bukan Ramos. Jadi keduanya tidak bertukar langsung di laga itu.
-**Adegan 0:15 (diperbaiki 25 Des 2026)**: menurut [NBC Sports Philadelphia](https://www.nbcsportsphiladelphia.com/world-cup/cristiano-ronaldo-cheers-teammates-from-bench-checks-in-late-during-portugals-win/263233/) Ronaldo ikut merayakan gol pertama Ramos dan memang bersorak untuk timnya dari bangku; kabar sebaliknya di media sosial disebut keliru. Jadi ia **tidak boleh** digambar duduk murung saat gol. Dibaca dari ringkasan pencarian: halaman aslinya belum bisa dibuka dari sini. Laporan NBC lain menyebut ia sempat tampak datar saat disorot.
 **Tambahan kita, bukan fakta**: lensa berputar serentak di tiap gol, fotografer terakhir yang pergi, kursi kosong yang ditunggu kamera, pelatih kedua melirik papan pergantian; kursinya selalu kursi yang sama, tayangan ulang di layar stadion, saling tatap dengan pelatih, Ronaldo duduk lagi lebih dulu, posisi duduknya, kata-kata PREVIOUS MATCH di layar, papan 7 yang tersandar, lampu padam.
 **Tidak boleh**: menggambarkan Ronaldo dan Ramos bermusuhan. Tidak ada sumbernya; yang direbut tempatnya, bukan orangnya.
 
 ## Yang perlu dibuat
 - Sudah ada: Ronaldo, Gonçalo Ramos (`POR-goncalo-ramos.glb`), rekan setim, stadion, bangku cadangan, papan pergantian, penonton.
-- Belum ada: dua pelatih (Santos dan Martínez). Kantor pelatih dan papan taktik tidak diperlukan lagi.
-- Belum ada juga: gerombolan fotografer berkamera (orangnya bisa dari NPC, kameranya sudah ada: `pers-kamera-wartawan.glb`).
-- Uji pertama kalau disetujui: R dan E, 45 detik, memakai bangku cadangan dari `uji-bangku.js`. Hanya perlu satu pelatih.
+- Belum ada: pelatih kedua (Martínez). Kantor pelatih dan papan taktik tidak diperlukan lagi.
+- Untuk 45 detik pertama: pelatih, fotografer, bangku, dan papan sudah ada. Yang baru: kaus putih, ruang gelap ber-TV (`ruang-tv.glb`), papan 7 hijau, lorong, tribun berdiri dengan karton, beberapa pemain lawan.

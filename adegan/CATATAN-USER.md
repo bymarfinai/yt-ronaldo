@@ -131,6 +131,8 @@ Aturan sesudah ini **[usulan, menunggu dinilai user]**:
 - [ ] Gayanya cocok dengan ceritanya (bagian 1); untuk FDOR, tokoh dan konfliknya jelas di 3 detik pertama
 - [ ] FDOR dan HIS: gambar pertama sudah puncak konflik, tidak ada adegan perkenalan, dan ceritanya tidak keluar dari konflik itu
 - [ ] Naskah lolos saringan ide dan uji naskah di `RESEP.md` (bagian 1 dan 6)
+- [ ] FDOR: **ceritanya maju, bukan hanya gambarnya yang berganti** (user, 25 Des 2026, menolak pratinjau `kursi`). Dalam 45 detik pertama kedudukan sudah bergeser minimal tiga kali, tempat atau laganya berganti, dan tokoh utamanya **berbuat sesuatu** di tiap adegan
+- [ ] Kaus, nomor, dan siapa yang jadi cadangan sesuai laga aslinya (pratinjau `kursi` salah: kaus merah di laga lawan Korea, Dalot dan João Neves di bangku)
 - [ ] FDOR: tanpa masa kecil, saingannya muncul di layar, tiap adegan menggeser kedudukan (`CERITA-FDOR.md`)
 - [ ] Orang yang bersorak atau berdekatan tidak saling menembus (ukur jarak tangan ke kepala tetangganya)
 - [ ] Kejadiannya punya sumber; rumor disebut rumor. Cek juga **raut dan reaksi** tokohnya saat kejadian itu (Ronaldo hampir digambar murung saat gol Ramos, padahal ia ikut merayakan)

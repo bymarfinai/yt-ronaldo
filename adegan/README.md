@@ -5,7 +5,7 @@
 Status: **uji coba, belum disetujui user, belum dipasang ke episode.** User minta pratinjau dulu, bukan MP4 (25 Des 2026).
 
 Uji yang berlaku sekarang:
-- `kursi` (`uji-kursi.js`), 45 detik, gaya FDOR tanpa kata: bagian R dan E dari `NASKAH-KURSI.md` ("Who Took Ronaldo's Seat?"). 14 bidikan, kamera diam. **Belum dinilai user.**
+- `kursi` (`uji-kursi.js`), 45 detik, gaya FDOR tanpa kata: bagian R dan E dari `NASKAH-KURSI.md` ("Who Took Ronaldo's Seat?"). 14 bidikan, kamera diam. **Ceritanya ditolak user** (25 Des 2026: 45 detik hanya satu keadaan). Fotografer, pelatih, bangku, dan musiknya tetap bisa dipakai; urutan barunya di `NASKAH-KURSI.md`.
 - `his` (`uji-his.js`), 21,2 detik: narator, kamera bergerak, teks Inggris 1 sampai 3 kata, lapangan yang hidup (kawan, lawan, wasit, warga, angin).
 - `bangku` (`uji-bangku.js`), 54,1 detik, gaya FDOR tanpa kata: dibuka dengan Ronaldo yang dicadangkan, lalu masuk ke masa kecil (`kecil`), lalu kembali ke stadion. **Ceritanya ditolak user** (25 Des 2026: FDOR jangan diubah ke masa kecil). Bangku, stadion, dan kameranya tetap dipakai; cerita penggantinya `NASKAH-KURSI.md`.
 
