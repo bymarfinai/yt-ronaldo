@@ -83,7 +83,7 @@ Muka 90 pemain (2 lembar timnas Indonesia, Chelsea, Arsenal, Spurs, MU, City, Li
 | Garis kuping tercetak di pelipis, atau muka samping bergeser naik | `sampingTitik`: `{"mata": <baris>, "telinga": [x, y]}` dalam titik `<id>.samping0.png`, lalu jalankan ulang `ambil-samping.py` dan `ambil-dagu.py` |
 | Brewok tipis di garis rahang jadi blok tebal di pipi | `brewok.jenis: "garis"`; ujung kumis yang dobel ditandai `tambal` sisi `noda` |
 | Telinga ketinggian, kulit di bawahnya melar | `telingaTitik`: `[baris, setengah lebar]`. Terjadi kalau rambut lebih lebar dari telinga, sehingga rambutnya yang terbaca sebagai telinga |
-| Garis oranye di rambut pelipis | `paletRambut: true` |
+| Garis oranye atau cokelat kemerahan di pinggir rambut gelap | `paletRambut: true` |
 | Bercak sewarna kulit di rambut pirang | `paletRambut: "pirang"` |
 | Uban hilang jadi cokelat | `paletRambut: "uban"` |
 | Rambut dua warna (puncak pirang, bawah gelap) berantakan | `paletRambut: "dua"`, dan `tambal` "+" kalau rambut gelapnya tidak terbaca |
@@ -95,7 +95,6 @@ Muka 90 pemain (2 lembar timnas Indonesia, Chelsea, Arsenal, Spurs, MU, City, Li
 | Rambut cepak seperti memakai topi, atau tepi bawahnya bergerigi | `gradasi: true` bersama `tebal` 0.6 ke bawah: rambutnya menipis halus sampai menyatu dengan cukuran |
 | Rambut lebih tebal dari itu, tapi tepinya masih tegas di atas cukuran | `gradasi: true, tepiHalus: true` |
 | Rambut setinggi afro dan ada garis tegak melingkar di dekat pucuknya | `rambutTinggi: true` |
-| Rambut gelap yang pinggirnya kebagian warna kulit (cokelat kemerahan) | `paletRambut: true` |
 | Orang berumur kelihatan kemudaan karena keriputnya ikut terhapus | `kerut: 1` (lipatan dahi, sudut mata, dan pipi dari gambar; jangan untuk yang brewoknya penuh, tepi brewok jadi tergores) |
 | Belakang kepala menonjol karena siluet di gambar samping berlekuk | `tambal: {siluetSamping: [["+", [x,y], …]]}` |
 | Poni menyiku di sudut dahi | `sudutDepan` lebih kecil dari 2.7 (makin kecil makin bulat; Evanilson 1.9) |
