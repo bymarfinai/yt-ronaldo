@@ -4,7 +4,7 @@ Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pema
 
 ## Katalog
 
-104 lembar PNG, 1920 × 1080, total 402 karakter (387 pemain + 15 pelatih) pada 35 batch. Nama di bawah kepala dan urutan pemain sama untuk tampak yang tersedia. 34 batch memiliki tiga tampak lengkap; batch cadangan + pelatih PSG memiliki tampak depan dan belakang, profil samping belum tersedia.
+113 lembar PNG, 1920 × 1080, total 438 karakter (420 pemain + 18 pelatih) pada 38 batch. Nama di bawah kepala dan urutan pemain sama untuk tampak yang tersedia. 37 batch memiliki tiga tampak lengkap; batch cadangan + pelatih PSG memiliki tampak depan dan belakang, profil samping belum tersedia.
 
 | Batch | Karakter | Depan | Samping (profil kiri) | Belakang |
 |---|---:|---|---|---|
@@ -43,6 +43,11 @@ Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pema
 | Newcastle United — Starting XI | 11 | [Depan](liga-inggris/2026-27/newcastle-united/depan.png) | [Samping](liga-inggris/2026-27/newcastle-united/samping.png) | [Belakang](liga-inggris/2026-27/newcastle-united/belakang.png) |
 | Aston Villa — Starting XI | 11 | [Depan](liga-inggris/2026-27/aston-villa/depan.png) | [Samping](liga-inggris/2026-27/aston-villa/samping.png) | [Belakang](liga-inggris/2026-27/aston-villa/belakang.png) |
 | Brighton & Hove Albion — Starting XI | 11 | [Depan](liga-inggris/2026-27/brighton/depan.png) | [Samping](liga-inggris/2026-27/brighton/samping.png) | [Belakang](liga-inggris/2026-27/brighton/belakang.png) |
+| Newcastle United — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/newcastle-united/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/newcastle-united/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/newcastle-united/cadangan-pelatih/belakang.png) |
+| Aston Villa — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/aston-villa/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/aston-villa/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/aston-villa/cadangan-pelatih/belakang.png) |
+| Brighton & Hove Albion — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/brighton/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/brighton/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/brighton/cadangan-pelatih/belakang.png) |
+
+Cadangan + pelatih tambahan Premier League: [Matthias Jaissle](https://www.newcastleunited.com/en/news/matthias-jaissles-team-news-update-big-question-mark-over-burn-ahead-of-boxing-day-city-visit), [Unai Emery](https://www.avfc.co.uk/news/2026/december/10/news-unai-emery-signs-new-long-term-contract/), [Fabian Hurzeler](https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-fulham-press-conference-december-2026). Skuad resmi klub sebagaimana sumber XI tambahan; diperiksa 25 Desember 2026 WIB.
 
 Starting XI tambahan Premier League: [Newcastle United](https://www.newcastleunited.com/en/teams/mens-team), [Aston Villa](https://www.premierleague.com/en/clubs/7/squad/squad), [Brighton & Hove Albion](https://www.premierleague.com/en/clubs/36/brighton/squad). Pilihan referensi berdasarkan skuad resmi musim 2026/27 dan performa terbaru; diperiksa 25 Desember 2026 WIB.
 

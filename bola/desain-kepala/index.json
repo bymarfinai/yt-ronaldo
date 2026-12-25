@@ -5,8 +5,8 @@
     "width": 1920,
     "height": 1080
   },
-  "total_players": 387,
-  "total_sheets": 104,
+  "total_players": 420,
+  "total_sheets": 113,
   "batches": [
     {
       "id": "timnas-indonesia/batch-01",
@@ -1025,10 +1025,115 @@
         "side": "green",
         "rear": "green"
       }
+    },
+    {
+      "id": "liga-inggris/2026-27/newcastle-united/cadangan-pelatih",
+      "title": "Newcastle United — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Matthias Jaissle",
+      "roster": [
+        "Matthias Jaissle",
+        "Nick Pope",
+        "Fabian Schar",
+        "Dan Burn",
+        "Amar Dedic",
+        "Aladji Bamba",
+        "Joe Willock",
+        "Jacob Ramsey",
+        "Jacob Murphy",
+        "Bazoumana Toure",
+        "Matias Fernandez-Pardo",
+        "William Osula"
+      ],
+      "roster_source": "https://www.newcastleunited.com/en/teams/mens-team",
+      "coach_source": "https://www.newcastleunited.com/en/news/matthias-jaissles-team-news-update-big-question-mark-over-burn-ahead-of-boxing-day-city-visit",
+      "views": {
+        "front": "liga-inggris/2026-27/newcastle-united/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/newcastle-united/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/newcastle-united/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/aston-villa/cadangan-pelatih",
+      "title": "Aston Villa — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Unai Emery",
+      "roster": [
+        "Unai Emery",
+        "Marco Bizot",
+        "Victor Lindelof",
+        "Tyrone Mings",
+        "Matteo Ruggeri",
+        "Aaron Wan-Bissaka",
+        "Ross Barkley",
+        "Emiliano Buendia",
+        "Amadou Onana",
+        "Leon Goretzka",
+        "Alejandro Garnacho",
+        "Tammy Abraham"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/7/squad/squad",
+      "coach_source": "https://www.avfc.co.uk/news/2026/december/10/news-unai-emery-signs-new-long-term-contract/",
+      "views": {
+        "front": "liga-inggris/2026-27/aston-villa/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/aston-villa/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/aston-villa/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/brighton/cadangan-pelatih",
+      "title": "Brighton & Hove Albion — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Fabian Hurzeler",
+      "roster": [
+        "Fabian Hurzeler",
+        "Jason Steele",
+        "Lewis Dunk",
+        "Jaouen Hadjam",
+        "Costinha",
+        "Yasin Ayari",
+        "Mats Wieffer",
+        "Matt O'Riley",
+        "Kaoru Mitoma",
+        "Georginio Rutter",
+        "Yankuba Minteh",
+        "Evan Ferguson"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/36/brighton/squad",
+      "coach_source": "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-fulham-press-conference-december-2026",
+      "views": {
+        "front": "liga-inggris/2026-27/brighton/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/brighton/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/brighton/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
     }
   ],
-  "total_coaches": 15,
-  "total_characters": 402,
+  "total_coaches": 18,
+  "total_characters": 438,
   "roster_sources": [
     "https://www.premierleague.com/en/news/4725682",
     "https://www.premierleague.com/en/managers",
@@ -1044,6 +1149,9 @@
     "https://www.psg.fr/en/mens-football/squad/season/2026-2027",
     "https://www.newcastleunited.com/en/teams/mens-team",
     "https://www.premierleague.com/en/clubs/7/squad/squad",
-    "https://www.premierleague.com/en/clubs/36/brighton/squad"
+    "https://www.premierleague.com/en/clubs/36/brighton/squad",
+    "https://www.newcastleunited.com/en/news/matthias-jaissles-team-news-update-big-question-mark-over-burn-ahead-of-boxing-day-city-visit",
+    "https://www.avfc.co.uk/news/2026/december/10/news-unai-emery-signs-new-long-term-contract/",
+    "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-fulham-press-conference-december-2026"
   ]
 }
