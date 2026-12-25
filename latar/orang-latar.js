@@ -2,8 +2,10 @@
      const H = await YTLatar.orang(THREE, gltf.scene, S, [id, x, z, putar, raut, pose], data, glb) → { grup, muka, tangan: { Left, Right } = titik genggam di dunia }
    pose = pose lama tempat/orang.js (duduk, gerak, lambai duduk) atau gabungan:
      tangan: 'santai' | 'lambai' | 'rangkulKiri' | 'rangkulKanan' | 'rangkulDua' | 'angkat' | 'kepal' | 'pinggang' | 'tulis' | 'meja'   (boleh bersama duduk)
+     baju: 'jaket' | 'latihan' | 'hoodie' | 'tebal' | 'rompi' | 'santai' | 'cedera' atau { jenis, warna, … } (kostum/balut.js, khusus tokoh pemain)
      benda: kunci aset yang dipegang menurut pose pertamanya di aset-bola.js (`ke` = nomor pose lain) · toleh: rad (+ = ke kirinya) · tunduk: rad · y: tinggi pijakan · meja: tinggi meja dari lantai (untuk tulis dan meja) */
 (root => { const X = root.YTLatar; X.orang = async (T, m, S, O, data, glb) => { const [id, x, z, putar = 0, raut = 'senyum', p = {}] = O; if (root.YTSerat && !m.userData.serat && /NPC|KELUARGA|GURU|DOKTER/.test(id)) { root.YTSerat.pasang(T, m); m.userData.serat = 1; }
+  if (p.baju && !m.userData.baju) { const B = root.YTBola, nm = { ronaldo: 'POR-cristiano-ronaldo', messi: 'ARG-lionel-messi' }[id] || id; let r = {}; try { r = B.resep(nm) || {}; } catch (x) { /* bukan pemain */ } root.YTBalut.pakai(T, m, r, p.baju); m.userData.baju = 1; }
   if (p.gerak || p.duduk !== undefined && p.lambai) { const H = root.YTTempat.orang(T, m, S, O, data); if (p.y !== undefined) H.grup.position.y = p.y; return H; }
   let sk = 1; m.traverse(n => { if (n.userData.tokoh && n.userData.tokoh.skala) sk = n.userData.tokoh.skala; }); m.updateMatrixWorld(true); const muka = root.YTMukaPahat.pasang(T, m), U = root.YTPoseUji(T, m), V = (a = 0, b = 0, c = 0) => new T.Vector3(a, b, c), W = new T.Group(); W.add(U.G);
   const turun = (s, luar = .36, y = .7, dp = .03) => { const t = s === 'Left' ? 1 : -1; U.pegang(s, V(t * luar, y, dp), V(0, .25, 1), { jari: V(t * .05, -1, .12), siku: V(t, 0, -.6), kuat: .28, jauh: .03, maju: .06 }); };
