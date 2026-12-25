@@ -5,8 +5,8 @@
     "width": 1920,
     "height": 1080
   },
-  "total_players": 453,
-  "total_sheets": 122,
+  "total_players": 486,
+  "total_sheets": 131,
   "batches": [
     {
       "id": "timnas-indonesia/batch-01",
@@ -1226,10 +1226,115 @@
         "side": "green",
         "rear": "green"
       }
+    },
+    {
+      "id": "liga-inggris/2026-27/everton/cadangan-pelatih",
+      "title": "Everton — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "David Moyes",
+      "roster": [
+        "David Moyes",
+        "Mark Travers",
+        "Tom King",
+        "Michael Keane",
+        "Ainsley Maitland-Niles",
+        "Christian Norgaard",
+        "Charly Alcaraz",
+        "Merlin Rohl",
+        "Harrison Armstrong",
+        "Tyrique George",
+        "Tyler Dibling",
+        "Braiden Graham"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/11/everton/squad",
+      "coach_source": "https://www.evertonfc.com/news/2026/december/24/garner-misses-out-as-everton-team-news-revealed-for-sunderland-clash/",
+      "views": {
+        "front": "liga-inggris/2026-27/everton/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/everton/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/everton/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/crystal-palace/cadangan-pelatih",
+      "title": "Crystal Palace — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Thomas Frank",
+      "roster": [
+        "Thomas Frank",
+        "Walter Benitez",
+        "Chadi Riad",
+        "Takehiro Tomiyasu",
+        "Oscar Mingueza",
+        "Ben Chilwell",
+        "Jefferson Lerma",
+        "Daichi Kamada",
+        "Cheick Doucoure",
+        "Dario Osorio",
+        "Eddie Nketiah",
+        "Jorgen Strand Larsen"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/31/crystal-palace/squad?googsrc=ai-uk",
+      "coach_source": "https://www.cpfc.co.uk/news/announcement/thomas-frank-appointed-crystal-palace-manager/",
+      "views": {
+        "front": "liga-inggris/2026-27/crystal-palace/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/crystal-palace/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/crystal-palace/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/fulham/cadangan-pelatih",
+      "title": "Fulham — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Alvaro Arbeloa",
+      "roster": [
+        "Alvaro Arbeloa",
+        "Benjamin Lecomte",
+        "Jorge Cuenca",
+        "Timothy Castagne",
+        "David Affengruber",
+        "Harrison Reed",
+        "Hugo Larsson",
+        "Tom Cairney",
+        "Josh King",
+        "Ryan Sessegnon",
+        "Rodrigo Muniz",
+        "Kevin"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/54/fulham/squad",
+      "coach_source": "https://www.fulhamfc.com/news/2026/december/24/pre-brighton-press-conference/",
+      "views": {
+        "front": "liga-inggris/2026-27/fulham/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/fulham/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/fulham/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
     }
   ],
-  "total_coaches": 18,
-  "total_characters": 471,
+  "total_coaches": 21,
+  "total_characters": 507,
   "roster_sources": [
     "https://www.premierleague.com/en/news/4725682",
     "https://www.premierleague.com/en/managers",
@@ -1251,6 +1356,10 @@
     "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-fulham-press-conference-december-2026",
     "https://www.premierleague.com/en/clubs/11/everton/squad",
     "https://www.premierleague.com/en/clubs/31/crystal-palace/squad",
-    "https://www.premierleague.com/en/clubs/54/fulham/squad"
+    "https://www.premierleague.com/en/clubs/54/fulham/squad",
+    "https://www.evertonfc.com/news/2026/december/24/garner-misses-out-as-everton-team-news-revealed-for-sunderland-clash/",
+    "https://www.premierleague.com/en/clubs/31/crystal-palace/squad?googsrc=ai-uk",
+    "https://www.cpfc.co.uk/news/announcement/thomas-frank-appointed-crystal-palace-manager/",
+    "https://www.fulhamfc.com/news/2026/december/24/pre-brighton-press-conference/"
   ]
 }
