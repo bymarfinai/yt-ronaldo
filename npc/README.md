@@ -47,6 +47,28 @@ for i in 1 2 3; do node npc/lembar-penonton.cjs dist/npc/semua $i/3 & done; wait
 - Hasil periksa 24 Des 2026: 235 stadion, 1,64 juta orang, tidak ada yang duduk di kursi terhalang, jarak kursi terkecil 0,58 m. Belum dicoba di HP sungguhan.
 - Contoh: `npc/pratinjau/stadion-penuh.jpg`. Halaman: `node stadion/pratinjau-stadion.cjs dist/stadion/hal/index.html`.
 
+## Anti tembus (`npc/jaga.js`)
+Lapisan yang dipasang sesudah gerak apa pun, untuk semua tokoh. GLB dan data geraknya tidak berubah. Pakai di setiap adegan baru.
+```js
+const J = YTJaga.pasang(THREE, gltf.scene);                                    // sekali per tokoh, sebelum ada pose
+J.siapkan('giring', durasi, t => P.pose('giring', t, bola), { bola, jari2 });  // sekali per gerak (±1-10 detik); bola boleh kosong
+// tiap frame:
+P.pose('giring', t, bola); J.terap('giring', t, bola);
+```
+Yang dijaga: badan dan rambut tidak masuk tanah, tangan tidak masuk badan/baju/gaun/rambut, muka tidak masuk pangkuan, bola tidak masuk kepala atau baju, kulit tidak menyembul dari baju. Koreksinya dibuat sekecil mungkin, jadi gerakannya tetap sama.
+
+Yang **tidak** dijaga: dua tokoh yang bersentuhan, benda selain bola, dan kain yang digerakkan angin (`angin/`, `bola/jas-angin.js`).
+
+## Ekspresi (`npc/ekspresi.js`)
+Muka yang ikut kejadian di geraknya, di atas `bola/muka-pahat.js` (tidak diubah). Garis waktunya sudah ada untuk 101 gerak umum; gerak bola memakai garis waktu di data geraknya.
+```js
+const E = YTEkspresi.pasang(THREE, gltf.scene, { benih: 'NPC-ibu' });   // pengganti YTMukaPahat.pasang
+E.pose('laugh_01', t, { dur });                                         // gerak umum, tiap frame sesudah pose badan
+E.pose('bola:sundul', t, { muka: gerak.muka, dunia: posisiBola });      // gerak bola, mata ikut bola
+E.pose(null, t, { raut: 'haru', kuat: 2 });                             // satu raut, kuat 1-3
+```
+Gambar periksa: `npc/alat/lembar-ekspresi.cjs` (ekspresi) dan `npc/alat/potret-jaga.cjs` (sebelum dan sesudah anti tembus). Contoh: `npc/pratinjau-ekspresi.jpg`, `npc/pratinjau-jaga.jpg`. **Belum disetujui user.**
+
 ## Hasil uji semua gerak (25 Des 2026)
 418 tokoh × 126 gerak (101 gerak umum dari YT-Perang tanpa senapan, 25 gerak bola), dibandingkan dengan Ronaldo. Pose diperiksa tiap ±0,25 detik, tanpa angin (`angin/`, `bola/jas-angin.js`), dan tanpa menilai apakah geraknya enak dilihat.
 

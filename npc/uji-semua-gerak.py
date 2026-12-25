@@ -11,7 +11,7 @@
    Tiap ukuran dikurangi keadaan berdiri diam, dan ditulis juga jumlah titiknya. Tetap lihat gambarnya: angka tidak tahu gerak yang janggal. """
 import json, struct, sys, os, base64, re, numpy as np
 from scipy.spatial import cKDTree
-from scipy.sparse import csr_matrix
+from scipy.sparse import csr_matrix; from scipy.sparse.csgraph import connected_components
 CT = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}; NK = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
 
 def baca(p):
@@ -60,6 +60,7 @@ def arah(A, NR): v = np.einsum('vab,vb->va', A[:, :3, :3], NR); return v / (np.l
 def luas(t, i, m):
     """permukaan bagian m (topeng titik) diringkas ke titik contoh i: vektor luas per titik contoh, di pose istirahat"""
     T = t.tri[m[t.tri].all(1)]; a = t.P[T]; n = np.cross(a[:, 1] - a[:, 0], a[:, 2] - a[:, 0]) / 2; q = cKDTree(t.P[i]).query(a.mean(1))[1]; return np.stack([np.bincount(q, n[:, c], len(i)) for c in range(3)], 1)
+LILIT = float(os.environ.get('LILIT', .5))   # .5 = garis batas; baju yang terbuka di bawah memberi angka tengah-tengah di lipatannya, .6 untuk memastikan
 def di_dalam(V, S, L):
     """bilangan lilit: > .5 berarti titik V sungguh berada di dalam permukaan (S, L)"""
     V, S, L = V.astype(np.float32), S.astype(np.float32), L.astype(np.float32); d2 = (V * V).sum(1)[:, None] + (S * S).sum(1) - 2 * V @ S.T; atas = (S * L).sum(1) - V @ L.T; d2 = np.maximum(d2, 1e-6)
@@ -83,6 +84,15 @@ def uji(p, G, jarak=.25, jaga=False):
     # kulit yang terbungkus baju tidak dihitung: tangan di dalam gaun harus diukur ke kain, bukan ke kaki di dalamnya
     bungkus = np.zeros(len(ut), bool)
     if (t.B == 1).any(): iq = pilih(t.B == 1, 3000); Lq = luas(t, iq, t.B == 1); calon = np.flatnonzero((t.B == 0) & pk & ~lengan & ~np.array([bool(re.search('Head|Foot|Toe', u)) for u in ut])); bungkus[calon[np.concatenate([di_dalam(t.P[c], t.P[iq], Lq) for c in np.array_split(calon, 1 + len(calon) // 2000)]) > .5]] = True
+    if bungkus.any():   # celana di dalam jubah juga tidak dihitung (jaga.js merampingkannya)
+        q = np.unique(np.round(t.P, 4), axis=0, return_inverse=True)[1].ravel(); T = q[t.tri[(t.B == 1)[t.tri].all(1)]]; kp = connected_components(csr_matrix((np.ones(len(T) * 2), (np.r_[T[:, 0], T[:, 1]], np.r_[T[:, 1], T[:, 2]])), (q.max() + 1,) * 2), directed=False)[1][q]; kn = np.flatnonzero((t.B == 1) & pk); kc, nk = np.unique(kp[kn], return_counts=True)
+        for c in kc[nk > 700]:
+            y = t.P[kn[kp[kn] == c], 1]
+            if y.min() > .26 or y.max() < .36: continue
+            iq = pilih((t.B == 1) & (kp == c), 1500); Lq = luas(t, iq, (t.B == 1) & (kp == c))
+            for e in kc:
+                z = kn[(kp[kn] == e) & (t.P[kn, 1] > y.min() + .12)]
+                if e != c and len(z) > 60 and (di_dalam(t.P[z], t.P[iq], Lq) > .4).mean() > .7: bungkus[z] = True
     iT = pilih(tangan & (t.B == 0), 420); iS = pilih(~lengan & ~bungkus, 7000); iK = pilih((ut == 'Head') & (t.B != 2) & (t.P[:, 1] < .80), 420); iBdn = pilih(~kep & ~lengan & ~bungkus, 5000); LS = luas(t, iS, ~lengan & ~bungkus); LB = luas(t, iBdn, ~kep & ~lengan & ~bungkus); kain = (t.B == 1).any()
     if kain:
         iC = pilih(t.B == 1, 9000); iU = pilih((t.B == 0) & ~np.array([bool(re.search('Hand|Foot|Toe|Head|Neck', u)) for u in ut]), 9000)   # tangan, kaki, dan kepala memang keluar dari bukaan baju
@@ -95,11 +105,20 @@ def uji(p, G, jarak=.25, jaga=False):
         d, q = cKDTree(S, leafsize=16, compact_nodes=False, balanced_tree=False).query(V, distance_upper_bound=bts / k); ok = np.isfinite(d); q = np.where(ok, q, 0); s = np.einsum('ij,ij->i', V - S[q], NS[q]) * k * (1 if luar else -1); h = np.linalg.norm(V - S[q], axis=1) * k; return np.where(ok & (s > .7 * h), s, 0)
     def masuk(V, S, NS, AS, L):   # kedalaman (cm) titik V yang sungguh di dalam badan; calon dipilih dulu lewat arah permukaan terdekat
         d, q = cKDTree(S, leafsize=16, compact_nodes=False, balanced_tree=False).query(V); c = np.flatnonzero((np.einsum('ij,ij->i', V - S[q], NS[q]) < 0) & (d * k > 1)); z = np.zeros(len(V))
-        if len(c): w = di_dalam(V[c], S, np.einsum('sab,sb->sa', AS[:, :3, :3], L)); z[c] = np.where(w > .5, d[c] * k, 0)
+        if len(c): w = di_dalam(V[c], S, np.einsum('sab,sb->sa', AS[:, :3, :3], L)); z[c] = np.where(w > LILIT, d[c] * k, 0)
         return z
+    # PANDANG=1: pemastian untuk lipatan baju longgar. Titik tangan yang dari ±1/4 arah bisa melihat ke luar tanpa terhalang kain atau badan tidak dihitung masuk.
+    if os.environ.get('PANDANG'): TP = t.tri[(~lengan & ~bungkus & (t.B != 2))[t.tri].all(1)]; vp, TP = np.unique(TP, return_inverse=True); TP = TP.reshape(-1, 3); KP_ = Kulit(t, vp); gm = np.arange(28) + .5; ph, th = np.arccos(1 - 2 * gm / 28), np.pi * (1 + 5 ** .5) * gm; RY = np.stack([np.cos(th) * np.sin(ph), np.cos(ph), np.sin(th) * np.sin(ph)], 1)
+    def terlihat(V, M):
+        V = V.astype(np.float32); X = lipat(KP_(M)[0], t.B[vp])[TP].astype(np.float32); a, e1, e2 = X[:, 0], X[:, 1] - X[:, 0], X[:, 2] - X[:, 0]; lihat = np.zeros(len(V))
+        for d in RY:   # semua titik dan segitiga diproyeksikan sejajar d
+            h = np.cross(d, e2); D_ = np.einsum('ij,ij->i', e1, h); ok = np.abs(D_) > 1e-12; f = 1 / D_[ok]; s_ = V[:, None] - a[ok][None]; u = np.einsum('vtj,tj->vt', s_, h[ok]) * f; q = np.cross(s_, e1[ok][None]); v = q @ d * f; r = np.einsum('vtj,tj->vt', q, e2[ok]) * f; lihat += ~((u >= 0) & (v >= 0) & (u + v <= 1) & (r > .002)).any(1)
+        return lihat / len(RY)
     def ukur(M, b, jr):
         o = {}; VS, AS = KS(M); VS = lipat(VS, t.B[iS]); NS = arah(AS, t.NR[iS]); VT, _ = KT(M); o['tanah'] = max(0, (lantai - min(VS[:, 1].min(), VT[:, 1].min())) * k), int((lantai - VS[:, 1] > .01 / 1.77).sum())
-        z = masuk(VT, VS, NS, AS, LS); o['tangan'] = z.max(), int((z > 1.5).sum()); im = z.argmax(); o['di'] = ut[iS[cKDTree(VS).query(VT[im])[1]]] if z.max() > 1.5 else ''
+        z = masuk(VT, VS, NS, AS, LS)
+        if os.environ.get('PANDANG') and (z > 1.5).sum() > 24: c = np.flatnonzero(z > 1.5); z[c[terlihat(VT[c], M) > .25]] = 0
+        o['tangan'] = z.max(), int((z > 1.5).sum()); im = z.argmax(); o['di'] = ut[iS[cKDTree(VS).query(VT[im])[1]]] if z.max() > 1.5 else ''
         if len(iK): VK, _ = KK(M); VB, AB = KB(M); z = masuk(VK, VB, arah(AB, t.NR[iBdn]), AB, LB); o['kepala'] = z.max(), int((z > 1.5).sum())
         if kain: VU, _ = KU(M); VC, AC = KC(M); z = dalam(VU, VC, arah(AC, t.NR[iC]), 8, True); z[lengan[iU] & ~lengan[iC[cKDTree(VC).query(VU)[1]]]] = 0; o['kain'] = z.max(), int((z > .8).sum())
         if b is not None: d = min(np.linalg.norm(VS - b, axis=1).min(), np.linalg.norm(VT - b, axis=1).min()); o['bola'] = max(0, (jr - d) * k), 1
