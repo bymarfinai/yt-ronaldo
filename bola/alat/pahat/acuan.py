@@ -22,8 +22,8 @@ class Acuan:
         if bl is not None: s.A=bersihHijau(s.A,s.K)
         if os.path.exists(f[:-4]+'.dagu.npy'): c_=np.load(f[:-4]+'.dagu.npy');s.K&=Y<=c_[None]+9;x_=np.where(c_<9000)[0];s.garisDagu=np.interp(np.arange(W),x_,c_[x_]);s.K=nd.binary_opening(s.K,iterations=2)          # leher di bawah garis dagu bukan muka (ambil-dagu.py)
         if cermin: s.K[cermin:,1:]&=s.K[cermin:,1:][:,::-1]                                               # kuncir yang mengintip di samping rahang
-        s.K=tambal(s.K,s.tambal,'siluet',s.K)                               # opsi: rambut yang terlihat di balik telinga atau rahang bukan lebar muka
-        if cara>1: s.K&=~((s.A.min(2)>185)&(s.A.max(2)-s.A.min(2)<34)&((Y<420)|(np.abs(X-400)>232)));s.K=nd.binary_opening(s.K,iterations=2)     # sisa latar di sela rambut
+        K0=s.K;s.K=tambal(s.K,s.tambal,'siluet',s.K)                               # opsi: rambut yang terlihat di balik telinga atau rahang bukan lebar muka
+        if cara>1: s.K&=~((s.A.min(2)>185)&(s.A.max(2)-s.A.min(2)<34)&((Y<420)|(np.abs(X-400)>232)));s.K=tambal(nd.binary_opening(s.K,iterations=2),s.tambal,'siluet',K0)     # sisa latar di sela rambut
         pip=s.A[600:640,[*range(255,300),*range(500,545)]].reshape(-1,3);s.kulit=np.median(pip[pip.mean(1)>np.percentile(pip.mean(1),50)],0);lk=s.kulit.mean()
         # rambut = gumpal gelap yang tersambung ke puncak kepala
         s.bl=bl;s.sp=None;s.cara=cara;gel=(s.L<lk*.60)&s.K if cara==1 else s.K&(Y<0) if bl is not None and bl.botak else s.pisah(Y,X) if cara==2 else s.K&((s.L<lk*.60)|(nd.gaussian_filter(s.A[...,2],1.5)/(nd.gaussian_filter(s.A[...,0],1.5)+1)<.84*s.kulit[2]/s.kulit[0]))&(Y<560)&~((np.abs(X-400)>235)&(Y>490));g0=nd.binary_opening(gel,iterations=1);gel=nd.binary_opening(gel,iterations=3);gel[640:]&=(np.abs(X[640:]-400)>150);al=(Y>395)&(Y<475)&(np.abs(X-400)>28)&(np.abs(X-400)<222)
@@ -212,6 +212,7 @@ class Acuan:
             if getattr(s,'keriput',False): from samping import tanpaKeriput;bl_=bl_*tanpaKeriput(B,s.kulit,Y>540)
             B=polos(B,s.kulit,s.rambut,s.rata,bl_,sm(150,185,np.abs(X-400))*(1-sm(500,560,Y)),pt)
         if getattr(s,'bintik',False): from mulus import bintik;B=bintik(B,s.A,s.K)
+        if (s.tambal or {}).get('nodaDepan'): t=nd.gaussian_filter(tambal(np.zeros(s.K.shape,bool),s.tambal,'nodaDepan',np.ones(s.K.shape,bool)).astype(float),6)[...,None];B=B*(1-t)+s.rata*t          # opsi: kerutan yang tertinggal jadi goresan disapu warna kulit (satuan gambar depan)
         if s.sudutMulut and s.sp is not None: y0,y1,x0,x1=s.mulut;e=(np.abs(X-(x0+x1)/2)/((x1-x0)/2+s.sudutMulut))**4+(np.abs(Y-(y0+y1)/2+6)/((y1-y0)/2+22))**4;t=nd.gaussian_filter((e<1).astype(float),3)[...,None];B=B*(1-t)+s.rata*t          # ujung garis senyum di gambar tidak tertinggal jadi titik
         q=s.A[r][:,1]/(s.A[r][:,0]+1) if r.any() else np.array([9.]);C[...,1]=np.minimum(C[...,1],C[...,0]*max(np.median(q)*1.04,np.percentile(q,90)))                 # pantulan layar hijau
         s.muka=B;s.rmb=C;return [np.asarray(Image.fromarray(v.clip(0,255).astype('u1')).resize((n,n),Image.LANCZOS)).astype(float) for v in(B,C)]
