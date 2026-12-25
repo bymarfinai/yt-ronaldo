@@ -1,5 +1,5 @@
 {
- "_": "Orang untuk naskah kursi (adegan/NASKAH-KURSI.md). Fotografer = orang karangan: python3 npc/alat/racik-npc.py adegan/orang-kursi.json dist/adegan/kursi KURSI-foto-a KURSI-foto-b KURSI-foto-c KURSI-foto-d. Pelatih = karikatur Fernando Santos dari ciri umum (rambut perak disisir ke belakang, jas gelap), kemiripannya belum dinilai user: python3 adegan/pelatih-jas.py adegan/orang-kursi.json dist/adegan/kursi KURSI-pelatih",
+ "_": "Orang untuk naskah kursi (adegan/NASKAH-KURSI.md). Fotografer = orang karangan: python3 npc/alat/racik-npc.py adegan/orang-kursi.json dist/adegan/kursi KURSI-foto-a KURSI-foto-b KURSI-foto-c KURSI-foto-d KURSI-dukung-a KURSI-dukung-b KURSI-dukung-c. Pendukung = orang karangan. Pelatih = karikatur Fernando Santos dari ciri umum (rambut perak disisir ke belakang, jas gelap), kemiripannya belum dinilai user: python3 adegan/pelatih-jas.py adegan/orang-kursi.json dist/adegan/kursi KURSI-pelatih",
  "KURSI-pelatih": {
   "nama": "Pelatih (karikatur Fernando Santos)",
   "kulit": "#dfa27c",
@@ -209,5 +209,129 @@
    }
   },
   "wanita": true
+ },
+ "KURSI-dukung-a": {
+  "nama": "Pendukung bertopi",
+  "kulit": "#c98d62",
+  "rambut": "#1b1616",
+  "gaya": "cepak",
+  "baju": "#b3202c",
+  "warnaKerah": "#1f6b45",
+  "warnaSisi": "#1f6b45",
+  "sepatu": "#f1eee6",
+  "telinga": 1.2,
+  "gemuk": 0.45,
+  "perut": 0.8,
+  "skala": 1.0,
+  "wajah": {
+   "hidung": [
+    1.7,
+    1.05,
+    1.35
+   ],
+   "alis": 1.2,
+   "bibir": "#8f4f40",
+   "bibirTebal": 1.2,
+   "mata": 0.9
+  },
+  "kepala": {
+   "lebar": 1.07,
+   "rahang": 0.4
+  },
+  "kumis": "#1b1616",
+  "bentukKumis": "tebal",
+  "busana": {
+   "celana": {
+    "warna": "#3a4a68"
+   },
+   "topi": {
+    "jenis": "bucket",
+    "warna": "#1f6b45",
+    "lis": "#b3202c"
+   },
+   "alas": "sepatu",
+   "sol": "#d8d3c8",
+   "kerahBulat": "#1f6b45"
+  }
+ },
+ "KURSI-dukung-b": {
+  "nama": "Pendukung putri",
+  "kulit": "#d79b6c",
+  "rambut": "#1f1715",
+  "wanita": true,
+  "gaya": "botak",
+  "baju": "#b3202c",
+  "warnaKerah": "#1f6b45",
+  "warnaSisi": "#1f6b45",
+  "sepatu": "#f1eee6",
+  "telinga": 1.0,
+  "skala": 0.95,
+  "wajah": {
+   "hidung": [
+    1.05,
+    0.9,
+    0.95
+   ],
+   "alis": 0.78,
+   "alisLengkung": 0.45,
+   "bibir": "#b85a50",
+   "bibirTebal": 1.1,
+   "mata": 1.07
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "rahang": -0.38,
+   "pipi": 0.1
+  },
+  "busana": {
+   "celana": {
+    "warna": "#3a4a68",
+    "lebar": 0.97
+   },
+   "kerahBulat": "#1f6b45",
+   "rambut": {
+    "jenis": "kuncir",
+    "ikat": "#1f6b45"
+   },
+   "alas": "sepatu",
+   "sol": "#d8d3c8"
+  }
+ },
+ "KURSI-dukung-c": {
+  "nama": "Pendukung berkumis",
+  "kulit": "#cf9870",
+  "rambut": "#1b1614",
+  "gaya": "cepak",
+  "baju": "#1f6b45",
+  "warnaKerah": "#b3202c",
+  "telinga": 1.3,
+  "gemuk": 0.3,
+  "perut": 0.7,
+  "skala": 0.98,
+  "wajah": {
+   "hidung": [
+    1.6,
+    1.0,
+    1.25
+   ],
+   "alis": 1.2,
+   "bibir": "#935843",
+   "mata": 0.98
+  },
+  "kepala": {
+   "lebar": 1.03,
+   "rahang": 0.3
+  },
+  "kumis": "#1b1614",
+  "bentukKumis": "tebal",
+  "busana": {
+   "celana": {
+    "warna": "#4a4440"
+   },
+   "alas": "sepatu",
+   "sol": "#d8d3c8",
+   "kerahBulat": "#b3202c"
+  },
+  "sepatu": "#f1eee6"
  }
 }

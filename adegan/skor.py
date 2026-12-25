@@ -123,45 +123,70 @@ def his(nr, dur=21.2):
     G = dict(piano=1.6, cello=.85, viola=.75, biola=.6, biola2=.8, bas=.8)
     return O, H, G, L, LT, [(14.7, 16.62)], suara, [(0, .8), (3.4, .8), (6.7, .85), (13, .8), (16.6, .6), (18.9, .62), (20.1, 1.15), (21.2, 1.15)]
 
+def peluit(L, t, d, db, p=0.):        # peluit wasit, dihitung sendiri: nada tinggi yang bergetar oleh bola di dalamnya
+    n = int(d * SR); x = np.arange(n) / SR; g = .5 + .5 * np.sin(2 * np.pi * 34 * x); f = 2850 + 130 * g; y = np.sin(2 * np.pi * np.cumsum(f) / SR) * (.55 + .45 * g) + .25 * rng.normal(0, 1, n) * g
+    y *= np.minimum(1, x / .015) * np.minimum(1, (d - x) / .05); i = int(t * SR); L.x[i:i + n] += pan(y, p)[:len(L.x[i:i + n])] * 10 ** (db / 20)
+
+def pan(y, p): return np.stack([y * np.sqrt(.5 * (1 - p)), y * np.sqrt(.5 * (1 + p))], 1) * 1.41
+
 def kursi(dur=45.):
-    # 0 dinding punggung, 3.2 Ronaldo, 6 dari matanya, 9 pelatih, 11.55 gol, 13.8 ia ikut senang, 15.5 bangku melompat (17.3 ia duduk lagi), 19.2 nomor 26, 23 layar, 27.2 pelatih melirik, 30.2 Ronaldo membalas, 34.8 gol kedua, 38.8 pemanasan, 41.7 senyum
-    O = Orkes(dur + 3); P = 'piano'
-    for a, b in ((0, 3.1), (3.2, 5.9), (6, 8.9), (9, 11.4), (13.8, 15.6), (15.7, 17.4), (17.45, 19.1), (19.2, 21.1), (21.15, 22.9), (23, 25), (25.05, 27.1), (27.2, 30.1), (30.2, 33.6), (35.3, 37), (37.05, 38.7), (38.8, 40.7), (40.75, 42.5), (42.55, 47)): O.pedal(P, a, b)
-    # denyut rendah yang tidak berubah: menunggu
-    denyut = lambda t0, t1, b, k, d=.4: [(O.main('cello', t0 + i * d, b, d * .55, k + (i % 4 == 0) * 10), O.main(P, t0 + i * d, b - 12, d * .8, k - 32 + (i % 4 == 0) * 6)) for i in range(int((t1 - t0 - .05) / d) + 1)]
-    denyut(0, 6, 50, 62); O.main('bas', 0, 38, 5.9, 58); O.main(P, 1.6, 69, 1.4, 38); O.main(P, 2.4, 72, .8, 38)
-    frase(O, P, 3.35, .8, TEMA[:3], 52); O.main('viola', 3.3, 57, 2.6, 54)                       # temanya dikenalkan bersama mukanya
-    denyut(6, 9, 46, 62); O.main('bas', 6, 34, 2.95, 58); akord(O, 'viola', 6, 2.95, (53, 58), 56); frase(O, P, 6.5, .72, [(72, 1), (69, 1), (67, 1)], 44)
-    denyut(9, 11.4, 43, 66); O.main('bas', 9, 31, 2.4, 62); akord(O, 'viola', 9, 2.4, (55, 58), 58); O.main('getar', 10, 62, 1.5, 54); O.main('timpani', 9.05, 43, 2, 50)
-    # gol pertama: satu akord besar, bukan sorak; lalu tinggal piano
-    O.main('timpani', 11.55, 38, 2, 74); O.main('bas', 11.55, 34, 2.2, 78); O.main('cello', 11.55, 46, 2.2, 76); akord(O, 'viola', 11.55, 2.2, (53, 58), 74); akord(O, 'biola', 11.55, 2.2, (62, 65), 72); O.main('tiup', 11.55, 46, 2.1, 66)
-    akord(O, P, 13.9, 1.6, (38, 45), 36); frase(O, P, 14.0, .5, TEMA[:3], 52)
-    akord(O, P, 15.8, 1.5, (34, 41), 38); O.main('cello', 15.8, 46, 1.6, 60); frase(O, P, 16.1, .66, [(65, 1), (67, 1)], 44); akord(O, P, 17.5, 1.5, (36, 43), 38); O.main('cello', 17.45, 48, 1.7, 60); frase(O, P, 17.7, .66, [(64, 1), (62, 1)], 42); akord(O, 'viola', 15.8, 3.3, (57, 62), 54)
-    # nomor 26: temanya yang sama, sekarang terang dan milik orang lain
-    for t, d, b, c in ((19.2, 1.95, 41, (57, 60, 65, 69)), (21.15, 1.8, 46, (58, 62, 65, 70))): O.main('bas', t, b - 12, d, 70); O.main('cello', t, b, d, 68); akord(O, 'viola', t, d + .05, c[:2], 66); akord(O, 'biola', t, d + .05, c[2:], 64); akord(O, P, t, d, (b - 12, b, c[1]), 50)
-    frase(O, 'biola2', 19.3, .48, TEMA[:7], 74, 0, 1.12); frase(O, P, 19.3, .48, TEMA[:7], 52, 12)
-    # tayangan ulang: denyutnya kembali, lebih rendah
-    denyut(23, 27.1, 43, 66); O.main('bas', 23, 31, 2, 64); O.main('bas', 25.05, 33, 2.05, 66); akord(O, 'viola', 23, 2.05, (55, 58), 60); akord(O, 'viola', 25.05, 2.05, (55, 61), 62); O.main(P, 23.4, 70, 1.4, 44); O.main(P, 25.4, 69, 1.4, 46)
-    # saling lirik: nyaris diam, satu nada panjang
-    O.main('bas', 27.2, 38, 5.6, 58); O.main('cello', 27.2, 50, 3, 54); O.main('viola', 28.2, 57, 4.4, 54); O.main('viola', 30.7, 58, 1.6, 52); O.main(P, 28.25, 74, 1.6, 42); O.main(P, 30.85, 73, 1.6, 44); O.main(P, 32.5, 69, 1.2, 38); denyut(30.6, 32.4, 50, 52, .6)
-    # gol kedua, lalu fotografer terakhir: temanya turun dan tidak selesai
-    O.main('getar', 33.9, 62, .9, 54); O.main('timpani', 34.8, 38, 2, 66); O.main('bas', 34.8, 34, 2.2, 72); O.main('cello', 34.8, 46, 2.2, 70); akord(O, 'viola', 34.8, 2.3, (53, 58), 66); akord(O, 'biola', 34.8, 1.6, (62, 65), 60)
-    akord(O, P, 35.7, 1.3, (34, 41), 36); frase(O, P, 35.9, .7, [(74, 1), (72, 1)], 46); akord(O, P, 37.1, 1.5, (38, 45), 36); O.main('cello', 37.05, 50, 1.6, 56); frase(O, P, 37.3, .7, [(69, 1), (67, 1)], 42)
-    # pemanasan: temanya kembali ke dia, akord akhirnya belum pulang
-    denyut(38.8, 43.8, 50, 68)
-    for t, d, b, c in ((38.8, 1.9, 38, (50, 57, 62, 65)), (40.75, 1.75, 46, (53, 58, 62, 65)), (42.55, 2.4, 45, (52, 57, 61, 64))): O.main('bas', t, b - (12 if b > 42 else 0), d, 68); akord(O, 'viola', t, d + .05, c[:2], 64); akord(O, 'biola', t, d + .05, c[2:], 60); akord(O, P, t, d, (b - 12 if b > 42 else b, c[0]), 48)
-    frase(O, P, 38.95, .56, [(69, 1), (72, 1), (74, 2), (72, 1), (69, 1.4), (69, 3)], 58); frase(O, 'biola2', 40.75, .56, [(72, 1), (69, 1.6), (69, 3)], 62, 0, 1.12)
-    K = [(0, .1), (3, .3), (5.9, .36), (9, .4), (11.2, .62), (11.6, .85), (12.6, .6), (13.7, .1), (15.6, .1), (16.5, .34), (18.8, .3), (19.4, .6), (21.4, .7), (22.8, .4), (23.2, .3), (26.8, .5), (27.4, .22), (30, .3), (32.4, .26), (33.4, .06), (34.7, .4), (35, .72), (36, .4), (38.4, .12), (39.2, .42), (41, .56), (43, .6), (44.6, .2)]
+    # 0 papan merah, 3 rekaman, 4.15 pelatih, 5.5 dikepung lensa, 8.3 nomor 26, 10.9 gol 1 (11.48), 12.2 ikut senang, 14.5 gol 2 (15.1), 15.65 dua lensa, 17.6 gol 3 (18.46), 18.8 fotografer terakhir,
+    # 21.4 penonton memilih, 23.65 pelatih bertahan, 26.45 papan hijau, 28.8 melewati garis, 31.5 memeluk nomor 26, 33.4 lorong, 36.3 kalah 0-1, 38.95 pelatih menoleh, 42.25 ia menatap balik
+    O = Orkes(dur + 3); P = 'piano'; G1, G2, G3 = 11.48, 15.1, 18.46
+    for a, b in ((0, 2.9), (3, 5.4), (5.5, 8.2), (8.3, 10.8), (12.2, 14.4), (15.7, 17.5), (18.9, 21.3), (21.4, 23.6), (23.65, 26.4), (26.45, 28.7), (28.8, 30.1), (30.15, 31.45), (31.5, 33.3), (33.4, 36.2), (36.3, 38.9), (38.95, 42.2), (42.25, 47)): O.pedal(P, a, b)
+    def denyut(t0, t1, b, k, d=.4, naik=0):
+        N = int((t1 - t0 - .05) / d) + 1
+        for i in range(N): q = k + (i % 4 == 0) * 10 + naik * i / N; O.main('cello', t0 + i * d, b, d * .55, int(q)); O.main(P, t0 + i * d, b - 12, d * .8, int(q - 30))
+    # A: denyut tegang; di kamar hotel denyutnya tinggal satu nada
+    denyut(0, 3, 50, 66); O.main('bas', 0, 38, 2.95, 64); O.main('timpani', 0, 38, 2, 62); frase(O, P, .4, .4, [(74, 1), (72, 1), (69, 2), (70, 1), (69, 1)], 50); akord(O, 'viola', 1.55, 1.4, (57, 62), 58)
+    O.main('bas', 3, 34, 2.45, 56); O.main('getar', 3.1, 58, 2.35, 50); O.main(P, 3.2, 70, 1.2, 40); O.main(P, 4.3, 69, 1.1, 42); denyut(4.7, 5.5, 46, 60)
+    # B: temanya milik Ronaldo di bangku, lalu diserahkan ke nomor 26
+    denyut(5.5, 8.3, 50, 66); O.main('bas', 5.5, 38, 2.75, 62); akord(O, 'viola', 5.5, 2.8, (57, 62), 58); frase(O, P, 5.75, .44, TEMA[:5], 56)
+    denyut(8.3, 10.9, 46, 68, naik=12); O.main('bas', 8.3, 34, 2.55, 66); akord(O, 'viola', 8.3, 1.3, (58, 62), 62); akord(O, 'viola', 9.6, 1.3, (57, 61), 66); frase(O, 'biola2', 8.5, .4, [(65, 1), (67, 1), (69, 1.4)], 64); O.main('getar', 9.7, 64, 1.75, 62)
+    # C: tiap gol naik satu anak tangga (Bes, C, D); sesudahnya bagian Ronaldo makin tipis
+    for t, d, b, c, k in ((G1, 1.9, 46, (58, 62, 65, 70), 80), (G2, 1.3, 48, (60, 64, 67, 72), 84), (G3, 1.4, 50, (62, 66, 69, 74), 90)):
+        O.main('timpani', t, b - 12 if b < 50 else 38, 1.6, k - 4); O.main('bas', t, b - 12, d, k); O.main('cello', t, b, d, k - 4); akord(O, 'viola', t, d, c[:2], k - 8); akord(O, 'biola', t, d, c[2:], k - 8); O.main('tiup', t, b, d, k - 14)
+    frase(O, 'biola2', 12.3, .3, [(70, 1), (74, 1), (77, 2), (74, 1), (70, 1.6)], 72); akord(O, P, 12.75, 1.5, (46, 53, 62), 54); denyut(13.4, 14.5, 46, 64); O.main('getar', 14.5, 66, .6, 64)
+    akord(O, P, 15.9, 1.5, (36, 48), 44); frase(O, P, 16.05, .42, [(67, 1), (64, 1), (62, 1.4)], 50); denyut(16.7, 17.6, 48, 62); O.main('getar', 17.6, 68, .86, 68)
+    O.main('bas', 19.9, 38, 1.5, 48); O.main(P, 19.95, 69, 1.4, 42); O.main(P, 20.75, 65, .9, 36)
+    # D: tribun memanggil; genderang dan nada bawah menanjak sampai papannya hijau
+    k = .42; hentak = [21.45 + i * k for i in range(17)]
+    for i, t in enumerate(hentak): O.main('timpani', t, 38, .8, (44, 0, 50, 0)[i % 4] + 16 + int(i * .9)) if i % 4 != 3 else None
+    for t, d, b, c in ((21.45, 2.15, 38, (57, 62)), (23.65, 1.35, 34, (58, 62)), (25.0, 1.4, 33, (57, 61))): O.main('bas', t, b, d, 70); O.main('cello', t, b + 12, d, 66); akord(O, 'viola', t, d + .05, c, 64)
+    O.main('getar', 24.4, 69, 2.0, 60)
+    akord(O, 'biola', 26.45, 2.3, (69, 73), 62); O.main('bas', 26.45, 33, 2.3, 70); O.main('cello', 26.45, 45, 2.3, 66); O.main('getar', 26.9, 76, 1.85, 66); denyut(26.45, 28.75, 45, 66, .3, 22); [O.main('timpani', 27.75 + i * .125, 45, .3, 44 + i * 5) for i in range(8)]
+    # E: puncak, tema penuh dalam D mayor
+    for t, d, b, c in ((28.8, 1.32, 38, (62, 66, 69, 74)), (30.15, 1.32, 43, (59, 62, 67, 71)), (31.5, .95, 45, (57, 61, 64, 69)), (32.45, .95, 38, (57, 62, 66, 69))): O.main('timpani', t, 38 if b != 45 else 45, 1.4, 88 if t < 31 else 70); O.main('bas', t, b - (12 if b > 40 else 0), d, 84 if t < 31 else 68); O.main('cello', t, b + (12 if b < 40 else 0), d, 78 if t < 31 else 64); akord(O, 'viola', t, d + .05, c[:2], 76 if t < 31 else 62); akord(O, 'biola', t, d + .05, c[2:], 76 if t < 31 else 60); O.main('tiup', t, b + (12 if b < 40 else 0), d, 76 if t < 31 else 54); akord(O, P, t, d, (b, c[0], c[2]), 62 if t < 31 else 48)
+    frase(O, 'biola2', 28.85, .333, [(69, 1), (74, 1), (78, 2), (76, 1), (74, 1), (71, 2)], 88); frase(O, P, 28.85, .333, [(81, 1), (86, 1), (90, 2), (88, 1), (86, 1), (83, 2)], 60); frase(O, 'biola2', 31.5, .47, [(73, 1), (76, 1), (74, 2)], 68)
+    # lorong: temanya sendirian di piano, kembali minor
+    frase(O, P, 33.55, .46, [(69, 1), (72, 1), (74, 1.6), (72, 1), (69, 1.4)], 50); O.main('bas', 33.5, 34, 2.7, 46)
+    # F: hanya denyut; akord akhirnya tidak pulang
+    O.main('timpani', 36.35, 38, 2, 70); O.main('bas', 36.35, 38, 2.5, 72); O.main('cello', 36.35, 50, 2.5, 66); akord(O, 'viola', 36.35, 2.5, (57, 60), 58); O.main('tiup', 36.35, 50, 1.8, 54)
+    denyut(38.95, 42.2, 50, 58, naik=10); O.main('bas', 38.95, 38, 3.2, 54); O.main(P, 40.95, 74, 1.2, 44)
+    denyut(42.25, 44.9, 46, 66, naik=16); O.main('bas', 42.25, 34, 2.7, 66); akord(O, 'viola', 42.25, 2.75, (57, 61), 60); O.main('getar', 43.0, 69, 2.0, 60); frase(O, P, 42.4, .42, TEMA[:3], 58)
+    K = [(0, .4), (2.7, .55), (3.1, .22), (5.2, .3), (5.7, .42), (8.2, .46), (9.6, .55), (11.3, .75), (11.6, .92), (13.6, .55), (14.9, .7), (15.2, .95), (16.4, .3), (17.7, .4), (18.3, .75), (18.6, 1), (19.8, .28), (21.2, .24), (21.6, .5), (24, .6), (26.2, .78), (26.6, .5), (28.6, .95), (28.9, 1.08), (31.3, 1), (31.7, .7), (33.2, .5), (33.6, .2), (36, .16), (36.4, .7), (38.7, .4), (39.1, .3), (41.9, .45), (42.4, .5), (44.3, .8), (45, .7)]
     for a in ('cello', 'viola', 'biola', 'biola2', 'bas', 'tiup', 'getar'): O.napas(a, K)
-    H = O.bunyi(); L = Lapis(dur); LT = Lapis(dur)
-    G = dict(piano=1.7, cello=.95, viola=.85, biola=.6, biola2=.8, bas=.85, tiup=.55, timpani=.8, getar=.5)
-    # stadion menyambung terus; waktu tinggal mukanya, riuhnya teredam seperti dari balik dinding
-    riuh(LT, [(0, -13), (3, -14), (5.9, -16), (6.1, -12), (11.5, -13), (11.75, -4), (12.4, -1), (13.7, -4), (15.5, -5), (17.2, -7), (17.9, -26), (19.1, -28), (19.3, -5), (22.8, -9), (23.2, -15), (29.9, -18), (33.7, -18), (34.75, -17), (35.0, -6), (35.8, -4), (38.4, -11), (41.5, -12), (43.6, -14), (45, -20)])
-    riuh(LT, [(0, -90), (17.2, -90), (17.8, -7), (19.1, -9), (19.4, -90), (45, -90)], 420)
+    H = O.bunyi(); L = Lapis(dur); LT = Lapis(dur); G = dict(piano=1.7, cello=.95, viola=.85, biola=.6, biola2=.8, bas=.85, tiup=.55, timpani=.85, getar=.5)
+    # stadion; sorak tiap gol, gumam di kamar hotel tidak ada sama sekali
+    riuh(LT, [(0, -9), (1.2, -11), (2.95, -12), (3.0, -90), (5.45, -90), (5.5, -12), (8.3, -11), (11.4, -9), (11.6, -1), (12.6, 0), (14.4, -5), (15.0, -6), (15.25, 0), (15.9, -2), (17.5, -7), (18.35, -8), (18.6, 2), (19.3, 0), (21.2, -10), (21.4, -9), (23.6, -9), (26.4, -7), (26.55, -3), (28.2, -5), (28.8, 1), (29.3, 4), (31.4, 2), (33.35, -1), (33.45, -90), (36.25, -90), (36.3, 0), (37.6, -3), (38.9, -7), (38.97, -14), (42.2, -16), (44.6, -19), (45, -24)])
+    riuh(LT, [(0, -90), (33.35, -90), (33.5, -4), (35, -8), (36.25, -10), (36.3, -90), (45, -90)], 420)                                      # dari dalam lorong
+    riuh(LT, [(0, -90), (2.95, -90), (3.0, -16), (4.15, -17), (5.45, -20), (5.5, -90), (45, -90)], 1500)                                      # suara TV
+    # "Ro-nal-do": kerumunan berayun tiga suku kata lalu diam, dengan hentakan dan tepuk
+    pola = [(-.02, -90)]
+    for m in range(4):
+        t = 21.45 + m * 4 * k; v = -4 + m * 1.6 - (3 if 23.65 <= t < 26.4 else 0)
+        for i in (0, 1, 2): pola += [(t + i * k, v - 16), (t + i * k + .06, v), (t + i * k + (.30 if i < 2 else .5), v - 3), (t + i * k + (.38 if i < 2 else .62), v - 16)]
+        pola += [(t + 3.75 * k, -30)]
+    pola = [(0, -90), (21.4, -90)] + pola[1:] + [(28.75, -90), (45, -90)]; pola = sorted(pola); LT.alas('crowd-1', [(a, b - 1) for a, b in pola], -.2, .93, 1500, 220, 9.3); LT.alas('crowd-1', [(a + .02, b - 3) for a, b in pola], .4, 1.16, 2600, 400, 17.1)
     s = L.sekali
-    for i, (t, d, p) in enumerate(((.5, -9, -.3), (1.15, -10, .5), (1.85, -10, -.6), (2.55, -8, 0), (3.55, -9, -.4), (4.95, -9, .4), (7.1, -13, -.4), (8.6, -14, .3), (9.7, -17, -.6), (11.3, -10, 0), (12.75, -11, -.4), (13.2, -12, .4), (19.7, -10, .4), (20.8, -10, -.4), (21.9, -14, .2), (34.25, -8, 0), (36.1, -19, -.5))): s(f'camera-{2 + i % 2}', t, d, p, 1 + .06 * ((i * 7) % 5 - 2))
-    [s(f'footstep_grass_00{i % 4}', 11.85 + i * .11, -16, -.6 + .2 * i) for i in range(6)]; [s(f'footstep_grass_00{i % 4}', 36.85 + i * .48, -13 - i, .05) for i in range(4)]; [s(f'footstep_grass_00{i % 4}', 19.25 + i * .29, -15, -.1) for i in range(3)]; s('impactPlank_medium_002', 15.65, -17, .3, rendah=2500); s('footstep_wood_001', 15.9, -16, .5)
-    return O, H, G, L, LT, [(33.2, 33.85)], None, [(0, .85), (11, .95), (12, 1.05), (13.8, .8), (19.2, 1), (23, .95), (27.2, .8), (33, .75), (34.8, .95), (37, .8), (39, .95), (45, 1)]
+    for i, t in enumerate(hentak):
+        if i % 4 != 3 and t < 28.5: s('impactPlank_medium_000', t, -8 - (3 if 23.65 <= t < 26.4 else 0), -.3 + .3 * (i % 3), .55, rendah=900); s(f'clap-{1 + i % 3}', t + .01, -13, .5 - .4 * (i % 3)); s(f'clap-{1 + (i + 1) % 3}', t + .035, -16, -.6 + .4 * (i % 3), .94)
+    for i, (t, d, p) in enumerate(((.7, -13, .4), (5.6, -7, -.5), (5.85, -8, .4), (6.2, -8, 0), (6.45, -9, -.7), (6.9, -8, .6), (7.35, -9, -.2), (7.8, -8, .3), (8.5, -12, -.6), (9.6, -13, -.5), (12.5, -9, -.6), (13.0, -8, .6), (13.6, -10, -.5), (16.2, -11, .3), (17.1, -14, .7), (19.4, -11, .2), (29.5, -9, -.5), (29.8, -9, .5), (30.1, -8, -.2), (30.45, -9, .7), (30.8, -9, -.7))): s(f'camera-{2 + i % 2}', t, d, p, 1 + .06 * ((i * 7) % 5 - 2))
+    peluit(L, .12, .32, -21, -.3); peluit(L, 26.5, .3, -23, -.3); peluit(L, 36.35, .18, -25, .4); peluit(L, 36.62, .5, -25, .4)
+    for a, b in ((11.24, G1), (14.84, G2), (17.92, G3)): s('impactPunch_medium_000', a, -7, .1, 1.1); s('impactSoft_medium_001', b, -9, 0, .9); s('leaves-1', b, -12, 0, 1.5, .5)
+    for t0, t1, d, db, p in ((.1, 1.6, .42, -13, .3), (12.3, 12.75, .2, -13, -.3), (28.85, 29.6, .34, -10, 0), (29.65, 31.3, .22, -7, .1), (31.55, 32.0, .24, -13, -.3)): [s(f'footstep_grass_00{i % 4}', t0 + i * d, db, p) for i in range(int((t1 - t0) / d) + 1)]
+    [s(f'footstep_concrete_00{i % 4}', 33.7 + i * .5, -11 + i * .6, .05) for i in range(6)]; s('impactSoft_heavy_000', 32.0, -14, 0, 1.2); s('impactMetal_light_000', 26.5, -20, -.3, .8); s('breath-1', 40.9, -13, -.2); s('impactSoft_medium_001', 13.0, -14, 0, 1.1)
+    return O, H, G, L, LT, [(20.95, 21.38), (36.1, 36.32)], None, [(0, .95), (3, .7), (5.5, .85), (11.3, 1.05), (14.4, .95), (18.5, 1.15), (19.8, .7), (21.5, .95), (26.4, 1.05), (28.8, 1.25), (31.5, 1), (33.4, .7), (36.35, 1), (39, .75), (42.3, .9), (45, 1.05)]
 
 if __name__ == '__main__':
     nama, keluar = sys.argv[1:3]; nr = None

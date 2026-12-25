@@ -1,6 +1,12 @@
 # Usulan naskah gaya FDOR: "Who Took Ronaldo's Seat?"
 
-**Status: usulan keempat, 45 detik pertama menunggu persetujuan user.** Pratinjau usulan ketiga (`uji-kursi.js`) ditolak user (25 Des 2026): gambarnya berganti secepat FDOR, tetapi ceritanya satu keadaan saja selama 45 detik dan Ronaldo tidak berbuat apa-apa. Urutan di bawah ini dari user. Belum dianimasikan.
+**Status: naskah 45 detik pertama disetujui user (25 Des 2026).** Adegannya ada di `uji-kursi.js` dan **belum dinilai user**. Urutannya dari user, setelah usulan ketiga ditolak: gambarnya dulu berganti secepat FDOR, tetapi ceritanya satu keadaan saja selama 45 detik dan Ronaldo tidak berbuat apa-apa.
+
+Bedanya adegan jadi dengan tabel di bawah (tabelnya dibiarkan seperti yang disetujui):
+- Bidikan 5, 6, 7: golnya dipotong pendek (0,8 sampai 1,3 detik) dari belakang jaring, lalu kembali ke Ronaldo. Tabel meminta gol dan Ronaldo dalam satu bingkai; golnya jadi terlalu kecil untuk dibaca.
+- Bidikan 4: nomor 26 terlihat dari depan, karena barisan pemain menghadap tribun utama tempat bangku berada.
+- Bidikan 12: pelukan dan lorong jadi dua bidikan.
+- Detiknya bergeser sedikit; daftar tepatnya di komentar pertama fungsi `kursi()` dalam `skor.py`.
 
 - **Pertanyaan judul**: siapa yang mengambil kursi Ronaldo?
 - **Jawaban yang meleset dari dugaan**: tidak ada. Yang kehilangan tempat justru dua pelatihnya.

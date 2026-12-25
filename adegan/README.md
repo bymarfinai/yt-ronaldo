@@ -5,7 +5,7 @@
 Status: **uji coba, belum disetujui user, belum dipasang ke episode.** User minta pratinjau dulu, bukan MP4 (25 Des 2026).
 
 Uji yang berlaku sekarang:
-- `kursi` (`uji-kursi.js`), 45 detik, gaya FDOR tanpa kata: bagian R dan E dari `NASKAH-KURSI.md` ("Who Took Ronaldo's Seat?"). 14 bidikan, kamera diam. **Ceritanya ditolak user** (25 Des 2026: 45 detik hanya satu keadaan). Fotografer, pelatih, bangku, dan musiknya tetap bisa dipakai; urutan barunya di `NASKAH-KURSI.md`.
+- `kursi` (`uji-kursi.js`), 45 detik, gaya FDOR tanpa kata: pembuka "Who Took Ronaldo's Seat?" dari `NASKAH-KURSI.md` (naskahnya disetujui user, **adegannya belum dinilai**). 20 bidikan, kamera diam, dua stadion: papan 7 merah lawan Korea, dikepung lensa di bangku, tiga gol nomor 26 sementara lensa pergi, penonton memanggil, papan 7 hijau, pelukan dan lorong, lalu kalah 0-1 dan pelatih menoleh ke bangku.
 - `his` (`uji-his.js`), 21,2 detik: narator, kamera bergerak, teks Inggris 1 sampai 3 kata, lapangan yang hidup (kawan, lawan, wasit, warga, angin).
 - `bangku` (`uji-bangku.js`), 54,1 detik, gaya FDOR tanpa kata: dibuka dengan Ronaldo yang dicadangkan, lalu masuk ke masa kecil (`kecil`), lalu kembali ke stadion. **Ceritanya ditolak user** (25 Des 2026: FDOR jangan diubah ke masa kecil). Bangku, stadion, dan kameranya tetap dipakai; cerita penggantinya `NASKAH-KURSI.md`.
 
@@ -16,7 +16,7 @@ Sumber cerita: [artikel Ronaldo di The Players' Tribune](https://www.theplayerst
 - **Tambahan kita**: raut dan sikap semua orang, siapa duduk di sebelahnya, layar SUBSTITUTES, papan pergantian yang jadi kembaran papan ukur, dan bahwa ia teringat masa kecilnya. Stadionnya umum, bukan Lusail. Nomor 15 (Leão) dan 16 (Vitinha) belum dicek ke sumber.
 
 ## Orang dan alat `kursi`
-- Fotografer (4 orang karangan) dan pelatih (karikatur Fernando Santos dari ciri umum, **kemiripannya belum dinilai**): resep dan perintahnya di `orang-kursi.json`. Pelatihnya lewat `pelatih-jas.py` supaya jasnya jas terpisah yang sudah disetujui, bukan jas NPC (kemejanya menembus di depan).
+- Fotografer (4 orang karangan), tiga pendukung berkarton (karangan) dan pelatih (karikatur Fernando Santos dari ciri umum, **kemiripannya belum dinilai**): resep dan perintahnya di `orang-kursi.json`. Pelatihnya lewat `pelatih-jas.py` supaya jasnya jas terpisah yang sudah disetujui, bukan jas NPC (kemejanya menembus di depan). Kamar hotelnya dari `latar/tempat-dalam.js`. `window.KURSI_BIDIK` = daftar potongan nama bidikan kalau hanya sebagian yang mau dirender.
 - Kamera fotografer menempel di badannya; ada dua pose, memotret dan diturunkan ke dada (`foto(...)`, pilihan `w`).
 - Tayangan ulang di layar stadion digambar langsung dari adegan 3D kecil (`ulang`).
 - Kilatan kamera paling banyak dua kali per detik, supaya aman untuk mata.
