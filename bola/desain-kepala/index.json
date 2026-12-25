@@ -5,8 +5,8 @@
     "width": 1920,
     "height": 1080
   },
-  "total_players": 519,
-  "total_sheets": 140,
+  "total_players": 552,
+  "total_sheets": 149,
   "batches": [
     {
       "id": "timnas-indonesia/batch-01",
@@ -1427,10 +1427,115 @@
         "side": "green",
         "rear": "green"
       }
+    },
+    {
+      "id": "liga-inggris/2026-27/brentford/cadangan-pelatih",
+      "title": "Brentford — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Keith Andrews",
+      "roster": [
+        "Keith Andrews",
+        "Hakon Valdimarsson",
+        "Aaron Hickey",
+        "Rico Henry",
+        "Nathan Collins",
+        "El Hadji Malick Diouf",
+        "Yehor Yarmoliuk",
+        "Mathias Jensen",
+        "Fabio Carvalho",
+        "Antoni Milambo",
+        "Kevin Schade",
+        "Callum Wilson"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/94/brentford/squad?se=578",
+      "coach_source": "https://www.brentfordfc.com/en/news/match-previews-ipswich-town-v-brentford-premier-league-26-12-2026",
+      "views": {
+        "front": "liga-inggris/2026-27/brentford/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/brentford/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/brentford/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/bournemouth/cadangan-pelatih",
+      "title": "Bournemouth — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Marco Rose",
+      "roster": [
+        "Marco Rose",
+        "Michele Di Gregorio",
+        "Julian Araujo",
+        "Bafode Diakite",
+        "Julio Soler",
+        "Juanlu Sanchez",
+        "Lewis Cook",
+        "Ryan Christie",
+        "David Brooks",
+        "Amine Adli",
+        "Ben Gannon-Doak",
+        "Junior Kroupi"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/91/bournemouth/squad",
+      "coach_source": "https://www.afcb.co.uk/news/2026/december/17/marco-rose-provides-injury-update-and-coventry-preview",
+      "views": {
+        "front": "liga-inggris/2026-27/bournemouth/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/bournemouth/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/bournemouth/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/nottingham-forest/cadangan-pelatih",
+      "title": "Nottingham Forest — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Oliver Glasner",
+      "roster": [
+        "Oliver Glasner",
+        "John Victor",
+        "Nikola Milenkovic",
+        "Ola Aina",
+        "Luca Netz",
+        "Nicolas Dominguez",
+        "Ryan Yates",
+        "James McAtee",
+        "Callum Hudson-Odoi",
+        "Chris Wood",
+        "Igor Jesus",
+        "Arnaud Kalimuendo"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/17/nottingham-forest/squad",
+      "coach_source": "https://www.nottinghamforest.co.uk/news/2026/december/24/forest-preview---man-utd-await-after-christmas/",
+      "views": {
+        "front": "liga-inggris/2026-27/nottingham-forest/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/nottingham-forest/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/nottingham-forest/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
     }
   ],
-  "total_coaches": 21,
-  "total_characters": 540,
+  "total_coaches": 24,
+  "total_characters": 576,
   "roster_sources": [
     "https://www.premierleague.com/en/news/4725682",
     "https://www.premierleague.com/en/managers",
@@ -1459,6 +1564,9 @@
     "https://www.fulhamfc.com/news/2026/december/24/pre-brighton-press-conference/",
     "https://www.premierleague.com/en/clubs/94/brentford/squad?se=578",
     "https://www.premierleague.com/en/clubs/91/bournemouth/squad",
-    "https://www.premierleague.com/en/clubs/17/nottingham-forest/squad"
+    "https://www.premierleague.com/en/clubs/17/nottingham-forest/squad",
+    "https://www.brentfordfc.com/en/news/match-previews-ipswich-town-v-brentford-premier-league-26-12-2026",
+    "https://www.afcb.co.uk/news/2026/december/17/marco-rose-provides-injury-update-and-coventry-preview",
+    "https://www.nottinghamforest.co.uk/news/2026/december/24/forest-preview---man-utd-await-after-christmas/"
   ]
 }
