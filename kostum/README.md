@@ -23,3 +23,6 @@ Potret: `node kostum/potret-kostum.cjs` (cara pakai di atas berkasnya; bisa juga
 - Warna sepatu dan kaus kaki Ronaldo dan Messi ikut data pemain, jadi berbeda dari warna di GLB utamanya.
 - Berat (mesin tanpa kartu grafis, 720 × 720): badan penuh 37 → 65 ms, baju memenuhi layar 36 → 97 ms. Pemasangan ±0,2 detik per pemain.
 - Diuji: 314 kostum (61 timnas, 192 klub, 61 kiper) terpasang tanpa galat; 12 potongan gerak dilihat satu per satu.
+
+## Baju yang berkibar
+Pakai `YTAngin.baju` (`angin/README.md`) sebagai pengganti `YTKostum.pasang`; pilihannya sama. Tanpa itu kostum tetap seperti di atas.
