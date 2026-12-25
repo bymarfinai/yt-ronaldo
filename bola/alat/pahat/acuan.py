@@ -152,7 +152,7 @@ class Acuan:
         return c
     def bakar(s,v0,p,F,n):                                                # peta rambut: 5 bidang (belakang, depan, dua sisi, atas) dalam satu petak n × n. Mengembalikan petak, letak titik, dan segitiga baru
         e=(v0[F].mean(1)-[0,.845,-.015])/[.127,.122,.127];a=np.abs(e)*[1.,1.,1.12];a[:,1]*=(e[:,1]>0);k=a.argmax(1);lab=np.where(k==2,np.where(e[:,2]<0,0,1),np.where(k==0,np.where(e[:,0]>0,2,3),4))
-        if s.sp is not None and s.panjang:                                 # rambut panjang: permukaan yang menghadap depan tidak dipanggang dari samping (helainya melar jadi garis)
+        if s.sp is not None and s.panjang and not s.gimbal:                # rambut panjang: permukaan yang menghadap depan tidak dipanggang dari samping (helainya melar jadi garis)
             nf=np.cross(v0[F[:,1]]-v0[F[:,0]],v0[F[:,2]]-v0[F[:,0]]);nf/=np.linalg.norm(nf,axis=1)[:,None]+1e-12;nf*=np.sign((nf*e).sum()) or 1;sk_=np.stack([-nf[:,2],nf[:,2],nf[:,0],-nf[:,0],nf[:,1]],1);lab=np.where(sk_[np.arange(len(F)),lab]<.45,sk_.argmax(1),lab)
         s_=n/1024*1024/.76;pj={0:(0,1,(.200,1.055),(.008,.012)),2:(2,1,(.175,1.055),(.413,.012)),3:(2,1,(.175,1.055),(.583,.012)),1:(0,1,(.200,1.055),(.008,.425)),4:(0,2,(.200,.140),(.413,.425))}
         T=np.zeros((n,n,3));ada=np.zeros((n,n));V=[];FF=[];UV=[];asal=[];m=7;bs=np.array([[i/m,j/m,(m-i-j)/m] for i in range(m+1) for j in range(m+1-i)]);dasar=0
@@ -161,6 +161,7 @@ class Acuan:
             if not len(f): continue
             w_,iv=np.unique(f,return_inverse=True);u=lambda q:np.stack([(q[:,ax]+ox)/.76*.72+lx,(oy-q[:,ay])/.76*.72+ly],1)
             V.append(w_);FF.append(iv.reshape(-1,3)+dasar);dasar+=len(w_);UV.append(u(v0[w_]));P0=(bs@v0[f]).reshape(-1,3);P1=(bs@p[f]).reshape(-1,3);c=np.round(u(P0)*n-.5).astype(int);c=c.clip(0,n-1);i=c[:,1]*n+c[:,0];K=s.warnaRambut(P1,P0[:,2])
+            if s.gimbal: dl=(P0@np.array({0:[0,0,-1.],1:[0,0,1.],2:[1.,0,0],3:[-1.,0,0],4:[0,1.,0]}[l]));mx=np.full(n*n,-9.);np.maximum.at(mx,i,dl);mx=nd.maximum_filter(mx.reshape(n,n),3).ravel();lu=dl>mx[i]-.010;i=i[lu];K=K[lu]          # untai yang saling menutupi: hanya lapisan terluar yang memberi warna
             t_=np.stack([np.bincount(i,K[:,j],n*n) for j in range(3)],1).reshape(n,n,3);b_=np.bincount(i,minlength=n*n).reshape(n,n);T+=t_;ada+=b_
         T=T/np.maximum(ada,1)[...,None];i=nd.distance_transform_edt(ada==0,return_distances=False,return_indices=True);return T[i[0],i[1]],np.concatenate(UV),np.concatenate(FF),np.concatenate(V)
     def pelat(s,n):                                                       # dua gambar tempelan n × n: muka (mata, alis, mulut dihapus) dan rambut

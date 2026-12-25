@@ -156,13 +156,13 @@ class Samping:
         for r0,r1,c in cin:
             for sd in(1,-1): k=min((u for u in s.untai if u[0]*sd>0),key=lambda u:abs(KZ-u[1]/SK-c)+(abs(u[0])<.05)*200);k[3][r0:r1]=w1*1.05
     def dekatUntai(s,p):                                                  # jarak ke untai terdekat dan nomornya
-        x,y,z=p.T;D=np.full(len(p),9.);s.D2=np.full(len(p),9.);U_=np.zeros(len(p));N_=np.zeros(len(p),int);yr=np.arange(s.H);r_=520-(y-YM)/SK;h=sm(.79,.835,y);w=np.interp(r_,yr,(s.wx[0]+s.wx[1])/2);f=1+(np.clip((w-.007)/s.wx80,.5,1.15)-1)*h;zb=s.zb[int(520-(.80-YM)/SK)]+.030;fz=1+(np.clip((np.interp(r_,yr,s.zb)+.028)/zb,.4,1.15)-1)*h*(z<-.02)
+        x,y,z=p.T;D=np.full(len(p),9.);s.D2=np.full(len(p),9.);s.jari=np.zeros(len(p));U_=np.zeros(len(p));N_=np.zeros(len(p),int);yr=np.arange(s.H);r_=520-(y-YM)/SK;h=sm(.79,.835,y);w=np.interp(r_,yr,(s.wx[0]+s.wx[1])/2);f=1+(np.clip((w-.007)/s.wx80,.5,1.15)-1)*h;zb=s.zb[int(520-(.80-YM)/SK)]+.030;fz=1+(np.clip((np.interp(r_,yr,s.zb)+.028)/zb,.4,1.15)-1)*h*(z<-.02)
         at=.800 if s.ekor else .930
         if s.sapu:                                                        # gimbal disapu ke belakang: tiap untai mengikuti tepi depan rambut di gambar samping, jadi lewat di belakang telinga
             e=np.where(s.V.any(1),np.argmax(s.V,1),0);e[:330]=e[330];e=gs(np.maximum.accumulate(e).astype(float),26);zf,zb_=s.zt;ez=np.interp(r_,yr,(KZ-e)*SK+.002);zc=-.02;ring=lambda z:np.maximum(1-np.clip((zc-z)/(zc-zb_),0,.995)**(2/.85),.02)**.425
         for j,(a,c,u,_,ph) in enumerate(s.untai):
             if s.sapu: c0=c;g_=(1-s.geser[j])*np.minimum(ez-zf,.05);c=c0+g_;a=a*ring(c)/ring(c0)
-            ax_,cz_=np.broadcast_to(a*f,x.shape),np.broadcast_to((c+.02)*fz,x.shape);i=np.flatnonzero((np.abs(x-ax_)<.03)&(np.abs(z+.02-cz_)<.03)&(y>u-.01)&(y<at+.005));yy=y[i];dx,dz=x[i]-ax_[i],z[i]+.02-cz_[i];ul=np.sin(yy*2*np.pi/.021+ph+np.arctan2(dz,dx)*np.sign(ax_[i]+1e-9));r=(.0094 if s.ekor else .0120)*(1+s.ulir*ul)*np.sqrt(np.clip((yy-u)/.013,0,1));t=np.maximum(np.hypot(dx,dz)-r,np.maximum(u-yy,yy-at));t=np.minimum(t,np.sqrt(dx*dx+dz*dz+(yy-u-.013)**2)-.0125) if s.ekor else t;k=t<D[i];s.D2[i]=np.where(k,D[i],np.minimum(s.D2[i],t));D[i[k]]=t[k];N_[i[k]]=j;U_[i[k]]=ul[k]
+            ax_,cz_=np.broadcast_to(a*f,x.shape),np.broadcast_to((c+.02)*fz,x.shape);i=np.flatnonzero((np.abs(x-ax_)<.03)&(np.abs(z+.02-cz_)<.03)&(y>u-.01)&(y<at+.005));yy=y[i];dx,dz=x[i]-ax_[i],z[i]+.02-cz_[i];ul=np.sin(yy*2*np.pi/.021+ph+np.arctan2(dz,dx)*np.sign(ax_[i]+1e-9));r=(.0094 if s.ekor else .0120)*(1+s.ulir*ul)*np.sqrt(np.clip((yy-u)/.013,0,1));t=np.maximum(np.hypot(dx,dz)-r,np.maximum(u-yy,yy-at));t=np.minimum(t,np.sqrt(dx*dx+dz*dz+(yy-u-.013)**2)-.0125) if s.ekor else t;k=t<D[i];s.D2[i]=np.where(k,D[i],np.minimum(s.D2[i],t));D[i[k]]=t[k];N_[i[k]]=j;U_[i[k]]=ul[k];s.jari[i[k]]=np.hypot(ax_[i],cz_[i])[k]
         return D,N_,U_
     def rapikanBatok(s,X):                                                # belakang batok dan tengkuk mengikuti siluet gambar samping
         y=X[:,1];K=s.K0;b=np.array([(KZ-(np.where(r)[0][-1] if r.any() else 0))*SK for r in K]);b=nd.gaussian_filter1d(nd.minimum_filter1d(b,9),14);yr=YM-(np.arange(s.H)-520)*SK
@@ -222,7 +222,11 @@ class Samping:
         if s.ekor:
             D,N_,U_=s.dekatUntai(p);cu=np.stack([u[3][0] for u in s.untai])[N_]*(1.10+1.7*s.ulir*U_)[:,None]*(.40+.60*sm(-.001,.006,s.D2))[:,None];k=((1-sm(.767,.782,p[:,1]))*(1-sm(.003,.008,D)))[:,None];c=c*(1-k)+cu*k
         if s.gimbal:
-            D,N_,U_=s.dekatUntai(p);r=520-(p[:,1]-YM)/SK;W=np.stack([u[3] for u in s.untai]);i=np.clip(r,0,s.H-1).astype(int);cu=W[N_,i];cu=cu*(1.0+1.7*s.ulir*U_)[:,None]*(.30+.70*sm(-.001,.0075,s.D2))[:,None]*np.array([.90 if (k//2)%2 else 1.05 for k in range(len(s.untai))])[N_][:,None];gl=np.median(s.C[300:380,350:650],(0,1))*.60
+            D,N_,U_=s.dekatUntai(p);r=520-(p[:,1]-YM)/SK;W=np.stack([u[3] for u in s.untai]);i=np.clip(r,0,s.H-1).astype(int);cu=W[N_,i];m_=getattr(s,'_rapat',np.full(len(s.untai),.0022))
+            for j in np.unique(N_[D<.003]): q=s.D2[(N_==j)&(D<.003)&(p[:,1]<.80)];m_[j]=max(m_[j],min(np.percentile(q,88),.0075)) if len(q)>40 else m_[j]
+            s._rapat=m_;cu=cu*(1.0+1.7*s.ulir*U_)[:,None]*(.30+.70*np.clip((s.D2+.001)/(m_[N_]+.001),0,1)**1.4)[:,None]          # untai yang rapat tidak jadi gelap seluruhnya: bayangan diukur dari jarak antar-untainya sendiri
+            D=np.where((s.jari>0)&(np.hypot(p[:,0],p[:,2]+.02)>s.jari-.003),0,D)          # sisi luar untai bukan celah gelap di antara untai
+            cu=cu*np.array([.90 if (k//2)%2 else 1.05 for k in range(len(s.untai))])[N_][:,None];gl=np.median(s.C[300:380,350:650],(0,1))*.60
             k=((1-sm(.878,.912,p[:,1]))*np.maximum(sm(.066,.082,np.abs(p[:,0])),p[:,2]<-.02))[:,None];dl=sm(.0050,.0085,D)[:,None];c=c*(1-k)+(cu*(1-dl)+gl*dl)*k
         return c
     def kulitSamping(s,pq,n,dasar,ye=None):                                       # warna kulit: gambar samping dan belakang menurut arah permukaannya; leher bawah = warna badan
