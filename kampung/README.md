@@ -1,6 +1,6 @@
 # Kampung halaman pemain (rumah yang bisa dimasuki)
 
-Sebelas tempat asal untuk cerita pemain. Tiap rumah tokoh dibangun utuh: tembok, kaca tembus pandang, pintu yang terbuka, dan ruangan berperabot di baliknya. Kamera bisa berjalan dari jalan sampai ruang keluarga tanpa pindah adegan. **Belum disetujui user, belum dipasang ke episode.**
+Sebelas tempat asal untuk cerita pemain. Tiap rumah tokoh dibangun utuh: tembok, kaca tembus pandang, pintu yang terbuka, dan ruangan berperabot di baliknya. Kamera bisa berjalan dari jalan sampai ruang keluarga tanpa pindah adegan. **Sudah disetujui user (25 Des 2026), belum dipasang ke episode.**
 
 | Kunci | Tempat | Contoh keluarga | Berkas |
 |---|---|---|---|
