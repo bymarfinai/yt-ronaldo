@@ -55,7 +55,7 @@ J.siapkan('giring', durasi, t => P.pose('giring', t, bola), { bola, jari2 });  /
 // tiap frame:
 P.pose('giring', t, bola); J.terap('giring', t, bola);
 ```
-Yang dijaga: badan dan rambut tidak masuk tanah, tangan tidak masuk badan/baju/gaun/rambut, muka tidak masuk pangkuan, bola tidak masuk kepala atau baju, kulit tidak menyembul dari baju. Koreksinya dibuat sekecil mungkin, jadi gerakannya tetap sama.
+Yang dijaga: badan dan rambut tidak masuk tanah, tangan tidak masuk badan/baju/gaun/rambut, muka tidak masuk pangkuan, bola tidak masuk kepala atau baju, kulit tidak menyembul dari baju, celana tidak menyembul dari jubah. Koreksinya dibuat sekecil mungkin, jadi gerakannya tetap sama.
 
 Yang **tidak** dijaga: dua tokoh yang bersentuhan, benda selain bola, dan kain yang digerakkan angin (`angin/`, `bola/jas-angin.js`).
 
@@ -72,7 +72,9 @@ Gambar periksa: `npc/alat/lembar-ekspresi.cjs` (ekspresi) dan `npc/alat/potret-j
 ## Hasil uji semua gerak (25 Des 2026)
 418 tokoh × 126 gerak (101 gerak umum dari YT-Perang tanpa senapan, 25 gerak bola), dibandingkan dengan Ronaldo. Pose diperiksa tiap ±0,25 detik, tanpa angin (`angin/`, `bola/jas-angin.js`), dan tanpa menilai apakah geraknya enak dilihat.
 
-| Kelompok | Lulus | Yang tersisa |
+Tabel ini **sebelum** `npc/jaga.js` dipasang:
+
+| Kelompok | Lulus | Yang bermasalah |
 |---|---|---|
 | 255 pemain | 98,7% | hampir semuanya `dive` dan `flip`: rambut tebal masuk tanah (213 pemain) |
 | 9 pelatih | 86,8% | tangan menekan jas |
@@ -80,4 +82,10 @@ Gambar periksa: `npc/alat/lembar-ekspresi.cjs` (ekspresi) dan `npc/alat/potret-j
 | 46 anak | 88,8% | kepala lebih besar: gerak kiper dan sundul (bola masuk kepala), berguling |
 | 34 ibu dan nenek | 71,8% | tangan dan bola masuk gaun, duduk, meringkuk |
 
-Belum dibetulkan. Data gerak umumnya tidak ada di repo ini; ambil dari YT-Perang lewat `tools/tripo/galeri-tripo.mjs`, lalu `npc/alat/panggang-gerak-umum.cjs`.
+**Sesudah `npc/jaga.js`**: dari 3.942 gerak yang tidak lulus, tinggal 34 yang masih ditandai alat ukur.
+- 30 di antaranya kain dengan kain, terutama jubah dua nenek waktu kaki bergerak cepat; 4 sisanya kepala mendongak atau tangan di pangkuan. Contoh yang paling parah sudah dilihat di gambar dan tidak kelihatan tembus.
+- 794 gerak yang tadinya sudah lulus (8 tokoh contoh) dijalankan lewat `jaga.js` juga: semuanya tetap lulus. Gerak lain yang sudah lulus tidak diulang.
+- Alat ukurnya dibuat lebih teliti setelah tabel di atas: kain yang jaringnya renggang dirapatkan, lapisan baju yang tertutup tidak dihitung. Pilihan lain: `LILIT` (ambang, bawaan 0,5) dan `PANDANG=1` (titik yang kelihatan dari luar tidak dihitung).
+- Batasnya: pose berubah sedikit (lengan rata-rata sekitar 10 derajat); pelatih berjas yang melipat tangan jadi tangan di depan perut; betis bisa muncul dari ujung jubah waktu berlari. Yang belum dijaga: dua tokoh yang bersentuhan, benda selain bola, dan kain yang tertiup angin.
+
+Data gerak umumnya tidak ada di repo ini; ambil dari YT-Perang lewat `tools/tripo/galeri-tripo.mjs`, lalu `npc/alat/panggang-gerak-umum.cjs`.
