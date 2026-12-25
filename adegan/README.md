@@ -1,6 +1,6 @@
 # Adegan: mesin adegan cerita dan uji dua gaya
 
-**Baca dulu `CATATAN-USER.md`**: aturan cerita, suasana, gerakan, dan daftar cek dari user.
+**Baca dulu `CATATAN-USER.md`**, lalu `GAYA-FDOR.md` atau `GAYA-HIS.md`: aturan cerita, suasana, gerakan, dan daftar cek dari user.
 
 Status: **uji coba, belum disetujui user, belum dipasang ke episode.** User minta pratinjau dulu, bukan MP4 (25 Des 2026).
 

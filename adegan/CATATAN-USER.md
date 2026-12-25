@@ -4,12 +4,14 @@ Dikumpulkan 25 Des 2026 dari seluruh koreksi user, supaya tidak perlu diulang. B
 Tanda: **[user]** = permintaan user. **[temuan]** = hasil cek kita. **[usulan]** = saran asisten, belum disetujui.
 
 ## 1. Pilih gaya dari ceritanya
+Panduan lengkap bidikan, kamera, narasi, dan temponya: **`GAYA-FDOR.md`** dan **`GAYA-HIS.md`**. Baca panduan gaya yang dipakai sebelum mulai.
+
 | | FDOR (tanpa kata) | HIS (pakai narator) |
 |---|---|---|
 | Cocok untuk | konflik, rumor, persaingan, kepindahan, kekalahan yang memang terjadi **[user]** | adegan indah, haru, dramatis, kenangan, keluarga **[user]** |
 | Tokoh | pemain yang **sudah terkenal** dan langsung dikenali **[user]** | boleh masa kecil atau orang biasa, karena narator yang menjelaskan siapa dia |
-| Pembuka | **langsung ke konfliknya**, tanpa perkenalan **[user]** | satu detail yang kuat, lalu narator |
-| Kamera | diam, sudut persis cetakan `bingkai.js` **[user]** | bergerak pelan, lebih sinematik |
+| Pembuka | **langsung ke konfliknya**, tanpa perkenalan **[user]** | tenggat atau taruhan di kalimat pertama, tanpa sapaan |
+| Kamera | diam, sudut persis cetakan `bingkai.js` **[user]** | melayang halus, lewat bahu, ada benda buram di depan, satu bidikan berisi dua hal |
 
 - Uji `kecil` ("Too Small"): sudut dan gayanya **sudah pas** menurut user, tetapi ceritanya kurang mengikat karena penonton tidak tahu anak itu siapa. Sudutnya dipakai terus, ceritanya diganti.
 - Uji `fdor` yang pertama ditolak: ceritanya tidak cocok untuk gaya tanpa kata.
@@ -67,6 +69,15 @@ Di dalam ruangan: minimal dua hal kecil yang bergerak (tirai, uap makanan, lampu
 - **[user]** Naskah kedua gaya berbeda; jangan memaksakan satu naskah untuk dua gaya.
 - **[user]** Tunjukkan pratinjau yang bisa diputar, jangan render MP4 dulu.
 - Tunjukkan gambar dan tunggu persetujuan sebelum dipasang ke episode.
+
+- **[temuan]** Uji 126 gerak di 418 tokoh (sesi aset, 25 Des 2026, `npc/README.md` di branch `claude/bola-aset`): pemain lulus 98,7%, warga dewasa 90%, anak 88,8%, **ibu dan nenek hanya 71,8%** (tangan masuk gaun, termasuk saat duduk). Orang bergaun wajib dicek dekat.
+
+### Dari seri YT-Perang (user yang sama; berlaku selama tidak bertentangan dengan catatan di atas)
+- **[user]** Yang diomongin harus sama dengan yang disorot: "narasinya bahas tank, tapi kameranya nyorot benda lain".
+- Urutan kerja: papan cerita → disetujui user → baru animasi.
+- **[user]** Kamera yang disukai terasa hadir di dunianya: mengikuti dari bawah belakang dengan getar halus, atau diam di jalur benda yang lewat. Zoom cepat ke wajah, memutari benda, dan sejenisnya dinilai "B aja". Untuk FDOR tetap pakai kamera diam.
+- Jangan ada adegan yang isinya satu benda di lantai kosong; dunianya dulu, benda belakangan.
+- Patokan ±2 detik per gambar milik video pendek YT-Perang, **tidak dipakai** di sini. Tempo kita mengikuti panduan gaya.
 
 ## 8. Cacat uji HIS yang harus dibetulkan
 Dilihat ulang 25 Des 2026 dari `cerita.his` (`uji-gaya.js`):
