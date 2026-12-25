@@ -6,6 +6,7 @@ Satu mesin, banyak resep. Tiap stadion (3 fantasi + semua stadion asli yang dipa
 |---|---|
 | `rangka.js` | `YTRangka`: penumpuk bentuk `Tumpuk` (satu mesh per bahan) dan `denah` melengkung |
 | `stadion.js` | `YTStadion.rakit(T, resep, opsi)`: lapangan, tribun, kursi, atap, muka gedung, lingkungan, ciri khas |
+| `selasar.js` | `YTSelasar`: lorong penonton, gerbang putar, tangga ke tribun, lantai di balik kaca, aula masuk (lihat "Muka gedung" di bawah). Muat **setelah `rangka.js`, sebelum `stadion.js`** |
 | `ruang.js` | `YTRuang.rakit(T, resep, letak, opsi)`: semua ruang di dalam gedung utama |
 | `panggung-stadion.js` | `YTPanggungStadion`: langit, matahari, kamera untuk potret dan halaman pratinjau |
 | `lingkungan.js` | `YTLingkungan`: kota di sekeliling stadion sampai 2 km (lihat bagian di bawah) |
@@ -25,12 +26,23 @@ for i in 1 2 3; do node stadion/cek-potong.cjs $i/3 & done; wait         # WAJIB
 for i in 1 2 3; do node stadion/cek-ruang.cjs $i/3 & done; wait          # perabot bertabrakan, pintu terhalang, ruang menembus tribun
 for i in 1 2 3; do node stadion/cek-pandang.cjs $i/3 & done; wait       # kamera ruang nyangkut di dinding atau pintu (±2,5 menit)
 for i in 1 2 3 4; do node stadion/cek-kota.cjs $i/4 & done; wait         # lingkungan 2 km: benda di dalam bangunan atau stadion, melayang, kamera terhalang (±6 menit; FOTO=folder menyimpan foto kecil)
+for i in 1 2 3 4; do node stadion/cek-selasar.cjs $i/4 & done; wait      # orang menembus gedung, aula masuk tertabrak, kamera gerbang tertutup (±1 menit)
 node stadion/potret-kota.cjs dist/stadion/kota.jpg emirates-stadium,maracana kota,kotaJauh,cakrawala,jalan,peta 760   # RUANG=1 ikut merakit ruang dalam
 node stadion/pratinjau-stadion.cjs dist/stadion/hal/index.html      # halaman putar untuk user (data kota digabung menjadi paket hal/kota/00.bin …)
 ```
 Semua stadion (dibagi 24 per lembar, 3 proses bersamaan) selesai ±1,5 menit. Contoh hasil: `pratinjau.jpg` (luar) dan `pratinjau-ruang.jpg` (dalam). Pandangan ruang memakai kunci dari `ruang.js`: terowongan, lorong, ganti, tamu, medis, pers, lobi, lounge, serambi, dan seterusnya.
 
 Kunci tambahan di `khusus.json`: `sudutTinggi` (sudut ikut tribun yang tinggi), `galaTanah` (lereng rumput setinggi berapa bagian gedung), `atap.gelombang/punggung/bening/tutupPenuh`, `fasad.gembung/pola/renggang`, `kabelLintas`, `tambah` (ciri tambahan, mis. `derek`).
+
+## Muka gedung (bisa dimasuki)
+- Muka gedung hanya kulit luar; di baliknya ada isi sungguhan. Jalurnya: plaza → aula masuk (`aula`) → lobi asli dari `ruang.js` → lorong → lapangan. Penonton masuk lewat gerbang berpintu dan pagar putar (`dasar`), lalu naik tangga ke tribun (`tangga`) kalau di bawah tribun cukup dalam.
+- Posisi pintu lobi dipakai bersama lewat `YTRangka.lobi(id, tx)`; jangan dihitung sendiri di satu berkas saja.
+- Bahan khusus di `rangka.js` (ditulis di belakang warna): `|bening` kaca yang tembus dari depan dan memantulkan langit dari samping, `|dalam` permukaan di dalam gedung yang terang sendiri, `|cat` cat halus tanpa tekstur.
+- `rakit()` mengembalikan `orang` (`diam`, `rute`): orang yang berdiri di dalam dan yang keluar masuk gerbang. `lingkungan.js` yang memasangnya. Orang yang akan menembus bagian gedung dibuang oleh `saring`.
+- Pandangan baru: `masuk` (aula), `gerbang`, `selasar`. Kamera bebas untuk memeriksa: `BIDIK=x/y/z/xl/yl/zl/fov` dengan pandangan `bidik0`, `bidik1`, ….
+- Muka `bantal` (kulit gembung) tetap tidak tembus pandang di atas, seperti aslinya. Stadion pendek tidak punya tangga di selasar karena ruang di bawah tribunnya tidak cukup.
+- Contoh hasil: `pratinjau-selasar.jpg`.
+- Tata letak selasar, gerbang, dan aula adalah **rancangan sendiri**, sama polanya di semua stadion, bukan denah asli.
 
 ## Sambungan stadion ↔ ruang
 Meter untuk tokoh 1,75 m, y ke atas, lapangan 72 × 48 m di titik asal, tribun utama di z negatif dan menghadap +z.

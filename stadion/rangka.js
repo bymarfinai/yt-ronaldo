@@ -4,9 +4,14 @@
   const V = { add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], kali: (a, s) => [a[0] * s, a[1] * s, a[2] * s], silang: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], norm: a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }, antara: (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t] };
   const urut = (n, f) => Array.from({ length: n }, (_, i) => f(i));
   // bahan ditulis '#hex' atau '#hex|jenis': kaca (tembus), licin, logam, sinar (menyala), kain
-  const JENIS = { kaca: { transparent: true, opacity: .34, roughness: .1, depthWrite: false }, susu: { transparent: true, opacity: .62, roughness: .5, depthWrite: false }, licin: { roughness: .22 }, logam: { roughness: .42, metalness: .25 }, sinar: { sinar: 1 }, kain: { roughness: 1 } };
+  const JENIS = { kaca: { transparent: true, opacity: .34, roughness: .1, depthWrite: false }, susu: { transparent: true, opacity: .62, roughness: .5, depthWrite: false }, licin: { roughness: .22 }, cat: { roughness: .42 }, logam: { roughness: .42, metalness: .25 }, sinar: { sinar: 1 }, kain: { roughness: 1 }, bening: { transparent: true, opacity: .2, roughness: .06, depthWrite: false, kaca: 1 }, dalam: { roughness: .85, dalam: 1 } };
   const simpan = new Map();
-  function bahan(T, k) { if (simpan.has(k)) return simpan.get(k); const [w, j] = k.split('|'), { sinar, ...o } = JENIS[j] || {}; const m = new T.MeshStandardMaterial({ color: new T.Color(w), roughness: .78, side: T.DoubleSide, ...o }); if (sinar) { m.emissive = new T.Color(w); m.emissiveIntensity = .75; } m.name = k; simpan.set(k, m); return m; }
+  // kaca: tembus pandang dari depan, memantulkan langit dan awan kalau dilihat miring
+  function bening(m) { m.customProgramCacheKey = () => 'bening'; m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vKc;').replace('#include <project_vertex>', '#include <project_vertex>\nvKc = (modelMatrix * vec4(transformed, 1.)).xyz;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vKc;').replace('#include <opaque_fragment>', `vec3 kv = normalize(vViewPosition), kn = normalize(cross(dFdx(vKc), dFdy(vKc))), kp = normalize(vKc - cameraPosition); float kc = abs(dot(kn, kp)), kf = pow(1. - kc, 2.6); vec3 kr = reflect(kp, kn);
+ float ka = sin(kr.x * 5. + kr.y * 9. + vKc.x * .05) * sin(kr.z * 6. - kr.y * 7. + vKc.z * .05) + .5 * sin(kr.x * 13. + kr.z * 11.); vec3 kl = kr.y > 0. ? mix(vec3(.42, .68, .86), vec3(.08, .28, .58), smoothstep(0., .6, kr.y)) : vec3(.36, .37, .33); kl = mix(kl, vec3(.95), smoothstep(.25, .9, ka) * smoothstep(.02, .2, kr.y) * .75);
+ outgoingLight = mix(diffuse * vec3(.12, .3, .46), kl * vec3(.8, .96, 1.06), clamp(.55 + kf, 0., 1.)); diffuseColor.a = clamp(opacity * 1.3 + .85 * kf + .4 * smoothstep(35., 130., length(vViewPosition)), 0., .93);
+#include <opaque_fragment>`); }; }
+  function bahan(T, k) { if (simpan.has(k)) return simpan.get(k); const [w, j] = k.split('|'), { sinar, kaca, dalam, ...o } = JENIS[j] || {}; const m = new T.MeshStandardMaterial({ color: new T.Color(w), roughness: .78, side: T.DoubleSide, ...o }); if (sinar) { m.emissive = new T.Color(w); m.emissiveIntensity = .75; } if (dalam) { m.emissive = new T.Color(w); m.emissiveIntensity = .24; } if (kaca) bening(m); m.name = k; simpan.set(k, m); return m; }
 
   class Tumpuk {
     constructor(T, nama) { this.T = T; this.nama = nama; this.m = new Map(); this.at = null; }
@@ -29,7 +34,7 @@
     pita(k, S, P, u0 = -1, u1 = 1, n = 0) { n = n || Math.max(1, Math.ceil((u1 - u0) / 2 * S.pecah)); for (let i = 0; i < n; i++) { const a = u0 + (u1 - u0) * i / n, b = u0 + (u1 - u0) * (i + 1) / n; for (let j = 0; j < P.length - 1; j++) this.poli(k, [S.t(a, ...P[j]), S.t(b, ...P[j]), S.t(b, ...P[j + 1]), S.t(a, ...P[j + 1])]); } }
     balok(k, S, d0, d1, y0, y1, u0 = -1, u1 = 1, ujung = true) { this.pita(k, S, [[d0, y0], [d0, y1], [d1, y1], [d1, y0], [d0, y0]], u0, u1); if (ujung) for (const u of [u0, u1]) this.poli(k, [S.t(u, d0, y0), S.t(u, d1, y0), S.t(u, d1, y1), S.t(u, d0, y1)]); }
     pasang(S, u, d, y, isi) { const [x, , z] = S.t(u, d, 0); return this.di(x, y, z, S.ry(u), isi); }   // isi digambar di titik asal, depan (+z) menghadap lapangan
-    jadi() { const T = this.T, g = new T.Group(); g.name = this.nama; for (const [k, b] of this.m) { if (!b.i.length) continue; const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(b.p, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(b.n, 3)); G.setIndex(b.i); const h = new T.Mesh(G, bahan(T, k)); h.name = this.nama + ':' + k; h.castShadow = !/kaca|susu|sinar/.test(k); h.receiveShadow = true; g.add(h); } return g; }
+    jadi() { const T = this.T, g = new T.Group(); g.name = this.nama; for (const [k, b] of this.m) { if (!b.i.length) continue; const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(b.p, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(b.n, 3)); G.setIndex(b.i); const h = new T.Mesh(G, bahan(T, k)); h.name = this.nama + ':' + k; h.castShadow = !/kaca|susu|sinar|bening/.test(k); h.receiveShadow = true; g.add(h); } return g; }
   }
 
   // denah: persegi bersudut bulat (jari r) yang sisinya boleh menggembung (sudut bx, bz dalam radian)
@@ -42,7 +47,9 @@
       P[s.sisi] = urut(n, i => { const f0 = s.a - s.h + al * (2 * i + 1), S = { sisi: s.sisi, sudut, i, n, f0, al, R: s.R, C: s.C, pecah: Math.max(1, Math.ceil(al * 2 / .11)), t: (u, d, y) => { const f = f0 + u * al; return [s.C[0] + (s.R + d) * Math.sin(f), y, s.C[1] - (s.R + d) * Math.cos(f)]; }, ry: u => -(f0 + u * al), L: d => (s.R + d) * al }; return S; }); }   // L(d) = setengah lebar petak di jarak d
     return { P, urutan: ['U', 'UT', 'T', 'TS', 'S', 'SB', 'B', 'BU'], hx, hz, Lu, Lt, turun: x => Ru - Math.sqrt(Math.max(0, Ru * Ru - x * x)) };
   }
+  // pintu lobi di dinding belakang gedung utama: dipakai bersama oleh ruang.js (dari dalam) dan stadion.js (dari luar)
+  const lobi = (id, tx) => { const b = [...(id || 'x')].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7), cermin = tx < -4 ? -1 : tx > 4 ? 1 : b & 1 ? 1 : -1; return { cermin, x: cermin * -2.55 }; };
   const acak = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const campur = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
-  root.YTRangka = { V, urut, bahan, Tumpuk, denah, acak, campur, gelap: (w, t = .25) => campur(w, '#14181c', t), terang: (w, t = .3) => campur(w, '#ffffff', t) };
+  root.YTRangka = { V, urut, bahan, Tumpuk, denah, acak, lobi, campur, gelap: (w, t = .25) => campur(w, '#14181c', t), terang: (w, t = .3) => campur(w, '#ffffff', t) };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -87,7 +87,7 @@ vTk = transformed;
   /* ---------- pilih bahan menurut bagian dan warnanya ---------- */
   function pilih(T, m, n) { const k = {}; m.color.getHSL(k, T.SRGBColorSpace); const { h, s, l } = k, hijau = h > .2 && h < .42 && s > .22, coklat = h > .03 && h < .13 && s > .28 && l < .68, bata = (h < .07 || h > .97) && s > .2 && s < .62 && l > .25 && l < .64, abuA = s < .2, bg = n.split(/[:*]/)[0];
     if (/^#58b7dd/.test(m.name)) return ['air'];
-    if (/\|(kaca|sinar|licin|susu)/.test(n + '|' + m.name) || /glass|skyglass|light/i.test(m.name) || m.transparent || m.emissiveIntensity > 0 && m.emissive && m.emissive.getHex() !== 0) return null;
+    if (/\|(kaca|sinar|licin|susu|cat)/.test(n + '|' + m.name) || /glass|skyglass|light/i.test(m.name) || m.transparent || m.emissiveIntensity > 0 && m.emissive && m.emissive.getHex() !== 0) return null;
     if (/\|logam/.test(m.name)) return ['logam', 'logam'];
     if (bg === 'lapangan') return hijau ? ['rumput'] : l > .93 ? ['garis'] : abuA || l > .8 ? ['beton'] : ['karet'];
     if (/^ruang/.test(bg)) return coklat ? ['kayu'] : hijau ? ['karpet', 'karpet'] : l > .84 && s < .22 ? ['catDalam', 'ubin'] : l > .52 ? ['catDalam'] : ['catDalam', 'karpet'];
