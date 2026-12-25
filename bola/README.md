@@ -120,7 +120,7 @@ Jas untuk pelatih: `python3 bola/alat/pahat/jas.py <masuk.glb> <keluar.glb> '{"j
 **Baju ikut angin dan gerakan** (25 Des 2026):
 - Pemain: `YTAngin.baju` dari `angin/README.md`. Sudah dicoba di pemain stok dan pemain baru; GLB tidak perlu diracik ulang.
 - Pelatih berjas: `bola/jas-angin.js` (muat sesudah `angin/angin.js`), `const J = YTJasAngin.pasang(THREE, gltf.scene)` lalu `J.waktu(t)` tiap frame. Memakai `YTAngin.angin` yang sama, jadi satu setelan angin berlaku untuk semua. Ujung jas dan tutup sakunya bergerak; dasi (terjepit jas) dan celana panjang tidak. Lengan direnggangkan sedikit kalau tangannya turun di samping jas; tanpa ini tangan masuk ke jas sampai 4,9 cm di gerak `kalah`, jadi **selalu pakai modul ini untuk tokoh berjas**, juga tanpa angin (`kuat: 0`). Diuji 14 gerak × 4 arah angin: 0 cm masuk tangan. Disetujui user 25 Des 2026.
-- `YTBola.TAMBAHAN` (di `tim.js`): 239 karakter dari gambar user yang belum ada di `pemain.js` (156 di antaranya dari 21 lembar yang mukanya masih diracik). `YTBola.resep(id)` mengenali mereka, jadi kostum dan angin langsung jalan. Nomor punggungnya kosong karena belum dicek; isi lewat `YTBola.resep(id, tim, nomor)`.
+- `YTBola.TAMBAHAN` (di `tim.js`): 294 karakter dari gambar user yang belum ada di `pemain.js` (156 di antaranya dari 21 lembar yang mukanya masih diracik). `YTBola.resep(id)` mengenali mereka, jadi kostum dan angin langsung jalan. Nomor punggungnya kosong karena belum dicek; isi lewat `YTBola.resep(id, tim, nomor)`.
 - Belum bergerak: rambut.
 
 Yang modular dan yang tidak:
