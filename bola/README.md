@@ -92,6 +92,9 @@ Muka 90 pemain (2 lembar timnas Indonesia, Chelsea, Arsenal, Spurs, MU, City, Li
 | Rahang selebar telinga | `rahangMulai: <baris>` (tepat di bawah telinga) |
 | Ujung gimbal jadi pucat padahal gelap semua | `polos: true` |
 | Cukuran samping bergaris, hilang, atau berjumbai di pelipis | `gradasi: true`: cukurannya melandai mengikuti gambar, habis di setinggi kuping |
+| Rambut cepak seperti memakai topi, atau tepi bawahnya bergerigi | `gradasi: true` bersama `tebal` 0.6 ke bawah: rambutnya menipis halus sampai menyatu dengan cukuran |
+| Rambut lebih tebal dari itu, tapi tepinya masih tegas di atas cukuran | `gradasi: true, tepiHalus: true` |
+| Belakang kepala menonjol karena siluet di gambar samping berlekuk | `tambal: {siluetSamping: [["+", [x,y], …]]}` |
 | Poni menyiku di sudut dahi | `sudutDepan` lebih kecil dari 2.7 (makin kecil makin bulat; Evanilson 1.9) |
 | Gimbal dua warna: untaian terangnya tidak muncul dari depan | `aksen: true` bersama `paletRambut: 'dua'` |
 | Titik cokelat di sudut mulut | `sudutMulut: 72` |
