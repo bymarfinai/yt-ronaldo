@@ -72,6 +72,8 @@ Muka 90 pemain (2 lembar timnas Indonesia, Chelsea, Arsenal, Spurs, MU, City, Li
 | Gejala di potret | Opsi |
 |---|---|
 | Poni bolong, atau gumpal rambut di dahi dan alis | `tambal`: `{"depan": [["+", [x, y], [x, y], …], ["-", …]], "samping": […]}`, poligon yang menambah atau membuang masker rambut |
+| Pipi kelebaran karena ikal di bawah atau belakang kuping ikut terbaca muka | `tambal` dengan sisi `siluet`: `{"siluet": [["-", [x, y], [x, y], …]]}` dalam titik gambar depan |
+| Langit tembus di garis rambut | Cek dengan `node bola/alat/lubang.cjs a.glb …` (daftar sudut kamera yang bolong; celah antar-untai gimbal dan di bawah poni itu wajar) |
 | Bekas gelap di pelipis (ujung alis atau sisa rambut di gambar samping ikut jadi kulit) | `tambal` dengan sisi `noda`: `{"noda": [["+", [x, y], [x, y], …]]}` dalam titik gambar samping |
 | Alis dobel, kepotong, atau nyatu dengan rambut | `alisLepas: true` (poni dipotong di atas alis); kalau belum cukup, `alisTitik` untuk bentuk alisnya |
 | Telinga ketinggian, kulit di bawahnya melar | `telingaTitik`: `[baris, setengah lebar]`. Terjadi kalau rambut lebih lebar dari telinga, sehingga rambutnya yang terbaca sebagai telinga |
