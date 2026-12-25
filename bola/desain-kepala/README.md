@@ -4,7 +4,7 @@ Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pema
 
 ## Katalog
 
-131 lembar PNG, 1920 × 1080, total 507 karakter (486 pemain + 21 pelatih) pada 44 batch. Nama di bawah kepala dan urutan pemain sama untuk tampak yang tersedia. 43 batch memiliki tiga tampak lengkap; batch cadangan + pelatih PSG memiliki tampak depan dan belakang, profil samping belum tersedia.
+140 lembar PNG, 1920 × 1080, total 540 karakter (519 pemain + 21 pelatih) pada 47 batch. Nama di bawah kepala dan urutan pemain sama untuk tampak yang tersedia. 46 batch memiliki tiga tampak lengkap; batch cadangan + pelatih PSG memiliki tampak depan dan belakang, profil samping belum tersedia.
 
 | Batch | Karakter | Depan | Samping (profil kiri) | Belakang |
 |---|---:|---|---|---|
@@ -52,6 +52,11 @@ Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pema
 | Everton — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/everton/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/everton/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/everton/cadangan-pelatih/belakang.png) |
 | Crystal Palace — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/crystal-palace/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/crystal-palace/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/crystal-palace/cadangan-pelatih/belakang.png) |
 | Fulham — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/fulham/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/fulham/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/fulham/cadangan-pelatih/belakang.png) |
+| Brentford — Starting XI | 11 | [Depan](liga-inggris/2026-27/brentford/depan.png) | [Samping](liga-inggris/2026-27/brentford/samping.png) | [Belakang](liga-inggris/2026-27/brentford/belakang.png) |
+| Bournemouth — Starting XI | 11 | [Depan](liga-inggris/2026-27/bournemouth/depan.png) | [Samping](liga-inggris/2026-27/bournemouth/samping.png) | [Belakang](liga-inggris/2026-27/bournemouth/belakang.png) |
+| Nottingham Forest — Starting XI | 11 | [Depan](liga-inggris/2026-27/nottingham-forest/depan.png) | [Samping](liga-inggris/2026-27/nottingham-forest/samping.png) | [Belakang](liga-inggris/2026-27/nottingham-forest/belakang.png) |
+
+Starting XI Brentford, Bournemouth, Nottingham Forest: [Brentford](https://www.premierleague.com/en/clubs/94/brentford/squad?se=578), [Bournemouth](https://www.premierleague.com/en/clubs/91/bournemouth/squad), [Nottingham Forest](https://www.premierleague.com/en/clubs/17/nottingham-forest/squad). Pilihan referensi berdasarkan skuad resmi musim 2026/27; diperiksa 25 Desember 2026 WIB.
 
 Cadangan + pelatih Everton, Crystal Palace, Fulham: [David Moyes](https://www.evertonfc.com/news/2026/december/24/garner-misses-out-as-everton-team-news-revealed-for-sunderland-clash/), [Thomas Frank](https://www.cpfc.co.uk/news/announcement/thomas-frank-appointed-crystal-palace-manager/), [Alvaro Arbeloa](https://www.fulhamfc.com/news/2026/december/24/pre-brighton-press-conference/). Skuad resmi klub sebagaimana sumber XI tambahan; diperiksa 25 Desember 2026 WIB.
 

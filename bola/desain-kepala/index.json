@@ -5,8 +5,8 @@
     "width": 1920,
     "height": 1080
   },
-  "total_players": 486,
-  "total_sheets": 131,
+  "total_players": 519,
+  "total_sheets": 140,
   "batches": [
     {
       "id": "timnas-indonesia/batch-01",
@@ -1331,10 +1331,106 @@
         "side": "green",
         "rear": "green"
       }
+    },
+    {
+      "id": "liga-inggris/2026-27/brentford",
+      "title": "Brentford — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Caoimhin Kelleher",
+        "Michael Kayode",
+        "Kristoffer Ajer",
+        "Sepp van den Berg",
+        "Keane Lewis-Potter",
+        "Vitaly Janelt",
+        "Mamadou Sangare",
+        "Mikkel Damsgaard",
+        "Dango Ouattara",
+        "Jaidon Anthony",
+        "Igor Thiago"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/94/brentford/squad?se=578",
+      "views": {
+        "front": "liga-inggris/2026-27/brentford/depan.png",
+        "side": "liga-inggris/2026-27/brentford/samping.png",
+        "rear": "liga-inggris/2026-27/brentford/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/bournemouth",
+      "title": "Bournemouth — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Djordje Petrovic",
+        "Adam Smith",
+        "James Hill",
+        "Antonio Silva",
+        "Adrien Truffert",
+        "Tyler Adams",
+        "Alex Scott",
+        "Rayan",
+        "Justin Kluivert",
+        "Marcus Tavernier",
+        "Evanilson"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/91/bournemouth/squad",
+      "views": {
+        "front": "liga-inggris/2026-27/bournemouth/depan.png",
+        "side": "liga-inggris/2026-27/bournemouth/samping.png",
+        "rear": "liga-inggris/2026-27/bournemouth/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/nottingham-forest",
+      "title": "Nottingham Forest — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Matz Sels",
+        "Jair Cunha",
+        "Ousmane Diomande",
+        "Murillo",
+        "Daniel Munoz",
+        "Neco Williams",
+        "Xaver Schlager",
+        "Ibrahim Sangare",
+        "Morgan Gibbs-White",
+        "Dan Ndoye",
+        "Liam Delap"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/17/nottingham-forest/squad",
+      "views": {
+        "front": "liga-inggris/2026-27/nottingham-forest/depan.png",
+        "side": "liga-inggris/2026-27/nottingham-forest/samping.png",
+        "rear": "liga-inggris/2026-27/nottingham-forest/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
     }
   ],
   "total_coaches": 21,
-  "total_characters": 507,
+  "total_characters": 540,
   "roster_sources": [
     "https://www.premierleague.com/en/news/4725682",
     "https://www.premierleague.com/en/managers",
@@ -1360,6 +1456,9 @@
     "https://www.evertonfc.com/news/2026/december/24/garner-misses-out-as-everton-team-news-revealed-for-sunderland-clash/",
     "https://www.premierleague.com/en/clubs/31/crystal-palace/squad?googsrc=ai-uk",
     "https://www.cpfc.co.uk/news/announcement/thomas-frank-appointed-crystal-palace-manager/",
-    "https://www.fulhamfc.com/news/2026/december/24/pre-brighton-press-conference/"
+    "https://www.fulhamfc.com/news/2026/december/24/pre-brighton-press-conference/",
+    "https://www.premierleague.com/en/clubs/94/brentford/squad?se=578",
+    "https://www.premierleague.com/en/clubs/91/bournemouth/squad",
+    "https://www.premierleague.com/en/clubs/17/nottingham-forest/squad"
   ]
 }
