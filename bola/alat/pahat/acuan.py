@@ -216,6 +216,7 @@ class Acuan:
         if getattr(s,'kerut',0) and s.sp is not None:                     # dahi, sudut mata, dan lipatan pipi; alis, mata, hidung, mulut, dan rambut tidak ikut
             from mulus import kerut;m0,m1,m2,m3=s.mulut;kr=nd.binary_erosion(s.K,iterations=10)&~nd.binary_dilation(s.R,iterations=16)&(Y<s.dagu-60)&~((np.abs(np.abs(X-400)-112)<92)&(Y>s.alisAtas-6)&(Y<475))&~((np.abs(X-400)<92)&(Y>470)&(Y<m0-8))&~((Y>m0-26)&(Y<m1+26)&(X>m2-26)&(X<m3+26))
             for cx in(293,507): kr&=np.hypot(X-cx,(Y-520))>80
+            kr&=np.abs(X-400)<205
             B=kerut(B,s.A,kr.astype(float),s.kerut)
         ks_=s.adaBrewok not in(None,False,'janggutKecil')
         if s.adaBrewok=='janggutKecil': ks_=(B.mean(2)[(Y>s.mulut[0]-45)&(Y<s.mulut[0]-30)&(np.abs(X-400)<80)]<.80*np.mean(s.rata)).mean()>.04          # ada kumis di gambar
