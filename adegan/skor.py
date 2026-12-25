@@ -188,10 +188,10 @@ def kursi(dur=45.):
     [s(f'footstep_concrete_00{i % 4}', 33.7 + i * .5, -11 + i * .6, .05) for i in range(6)]; s('impactSoft_heavy_000', 32.0, -14, 0, 1.2); s('impactMetal_light_000', 26.5, -20, -.3, .8); s('breath-1', 40.9, -13, -.2); s('impactSoft_medium_001', 13.0, -14, 0, 1.1)
     return O, H, G, L, LT, [(20.95, 21.38), (36.1, 36.32)], None, [(0, .95), (3, .7), (5.5, .85), (11.3, 1.05), (14.4, .95), (18.5, 1.15), (19.8, .7), (21.5, .95), (26.4, 1.05), (28.8, 1.25), (31.5, 1), (33.4, .7), (36.35, 1), (39, .75), (42.3, .9), (45, 1.05)]
 
-def kursihis():
+def kursihis(nr=None):
     # cerita kursi gaya HIS: temanya sama, dimainkan lebih panjang dan jarang supaya ada tempat untuk narator. Waktunya dari kursi-his.json
-    import json; W = {}; dur = 0.
-    for b in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kursi-his.json')))['bidikan']: W[b['nama']] = dur; dur += b['lama']
+    import json; W = {}; U = []; dur = 0.
+    for b in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kursi-his.json')))['bidikan']: W[b['nama']] = dur; U += [(dur + u[0], *u[4]) for u in b['ucap']]; dur += b['lama']
     w = lambda n, d=0.: W[n] + d; O = Orkes(dur + 3); P = 'piano'; A_, S_, R_, C_, B_, D_, N_, U_ = (w(n) for n in ('papan merah', 'ssst', 'rekaman', 'pelatih menonton', 'laga berikutnya', 'dikepung lensa', 'nomor 26', 'dua puluh satu tahun'))
     G1, G2, G3 = w('gol 1', 1.37), w('gol 2', 1.3), w('gol 3', 1.43); BK, SN, LP, FT, PN, PB, PH, MG, PK, LR, KL, PM, TB = (w(n) for n in ('ia bangkit', 'ia ikut senang', 'lensa pergi', 'fotografer terakhir', 'penonton memilih', 'pelatih bertahan', 'papan hijau', 'melewati garis', 'memeluk nomor 26', 'lorong sendirian', 'kalah 0-1', 'pelatih menoleh', 'ia menatap balik')); X = MG + .75
     batas = sorted([*W.values(), dur + 2]); [O.pedal(P, a, b - .06) for a, b in zip(batas, batas[1:])]
@@ -251,18 +251,27 @@ def kursihis():
     s('impactPlank_medium_002', BK + 1.1, -16, .1, rendah=2500); s('breath-1', PM + 1.0, -14, -.1); s('impactSoft_medium_001', SN + .5, -14, 0, 1.1); s('impactSoft_heavy_000', PK + .75, -15, 0, 1.2); s('impactMetal_light_000', PH + .1, -21, -.3, .8)
     for t0, t1, d, db, p in ((1.6, 4.6, .72, -15, .3), (MG + .15, X + .6, .55, -10, 0), (X + .7, PK - .2, .36, -8, .1)): [s(f'footstep_grass_00{i % 4}', t0 + i * d, db, p) for i in range(int((t1 - t0) / d) + 1)]
     [s(f'footstep_concrete_00{i % 4}', LR + .3 + i * .8, -11 + i * .5, .05) for i in range(6)]
-    return O, H, G, L, LT, [(FT + .15, FT + .95), (KL - .25, KL + .06)], None, [(0, .95), (R_, 1.3), (C_ + 2.4, 1.3), (B_, .9), (G1, 1.05), (BK, .8), (BK + 1.2, 1.1), (LP, .85), (G3, 1.15), (FT, .7), (PN, .85), (PH, .95), (X, 1.25), (PK, .95), (LR, 1.0), (KL, .95), (PM, .95), (TB + 2.6, 1), (dur, 1.1)]
+    suara = None
+    if nr is not None:      # tiap kalimat ditaruh di waktunya; keras-pelannya diratakan separuh saja supaya pukulannya tetap terasa
+        suara = np.zeros((L.n, 2)); Z = [list(U[0])]
+        for t, a, b in U[1:]:
+            if a - Z[-1][2] < .05: Z[-1][2] = b
+            else: Z.append([t, a, b])
+        for t, a, b in Z:
+            a0 = max(0, a - .07); y = nr[int(a0 * SR):int((b + .16) * SR)].copy(); y *= np.clip(.115 / np.sqrt(np.sort(y ** 2)[len(y) // 2:].mean()), .4, 4) ** .6; m = int(.03 * SR); y[:m] *= np.linspace(0, 1, m); y[-m:] *= np.linspace(1, 0, m); i = int((t - (a - a0)) * SR); y = y[:L.n - i]; suara[i:i + len(y)] += y[:, None]
+    return O, H, G, L, LT, [(FT + .15, FT + .95), (KL - .25, KL + .06)], suara, [(0, .95), (R_, 1.3), (C_ + 2.4, 1.3), (B_, .9), (G1, 1.05), (BK, .8), (BK + 1.2, 1.1), (LP, .85), (G3, 1.15), (FT, .7), (PN, .85), (PH, .95), (X, 1.25), (PK, .95), (LR, 1.0), (KL, .95), (PM, .95), (TB + 2.6, 1), (dur, 1.1)]
 
 if __name__ == '__main__':
     nama, keluar = sys.argv[1:3]; nr = None
-    if len(sys.argv) > 3: b = subprocess.run(['ffmpeg', '-v', 'error', '-i', sys.argv[3], '-af', 'atempo=1.12', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout; nr = np.frombuffer(b, 'f4').astype(float); nr = nr / np.abs(nr).max() * .8
-    O, H, G, L, LT, hening, suara, ayun = his(nr) if nama == 'his' else dict(bangku=bangku, kursi=kursi, kursihis=kursihis)[nama](); n = L.n; t = L.t
+    if len(sys.argv) > 3: b = subprocess.run(['ffmpeg', '-v', 'error', '-i', sys.argv[3], '-af', 'atempo=1.12' if nama == 'his' else 'highpass=f=70', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout; nr = np.frombuffer(b, 'f4').astype(float); nr = nr / np.abs(nr).max() * .8
+    O, H, G, L, LT, hening, suara, ayun = his(nr) if nama == 'his' else kursihis(nr) if nama == 'kursihis' else dict(bangku=bangku, kursi=kursi)[nama](); n = L.n; t = L.t
     kering = sum(H[a][:n] * G.get(a, .8) for a in H if a in ('piano', 'harpa', 'timpani')); gesek = sum(H[a][:n] * G.get(a, .8) for a in H if a not in ('piano', 'harpa', 'timpani'))
     print('rms per alat', ' '.join(f"{a} {20 * np.log10(np.sqrt((H[a] ** 2).mean()) + 1e-9):.0f}" for a in H))
     M = gema(saring(kering, 'low', 7500, 1), 2.6, .42, 4000) + gema(saring(gesek, 'low', 6500, 1), 3.0, .5, 4200); M = saring(M, 'high', 32)
     for a, b in hening: M *= (1 - halus(a, a + .45, t) * (1 - halus(b - .02, b + .05, t)))[:, None]
     M *= np.interp(t, [a for a, _ in ayun], [b for _, b in ayun])[:, None]; M /= np.sqrt((M ** 2).mean()) * 13; sfx = gema(L.x, .7, .22, 5000, .006) * 1.8; latar = gema(LT.x, 1.6, .25, 5000); V = np.zeros((n, 2))
-    if suara is not None: V = gema(suara, .35, .05); e = np.sqrt(sosfilt(butter(1, 4, 'low', fs=SR, output='sos'), (V ** 2).mean(1)).clip(0)); tekan = (1 - .5 * halus(.008, .05, e))[:, None]; M = M * tekan; latar = latar * (.4 + .6 * tekan)
+    if suara is not None: V = gema(suara, .35, .05); e = np.sqrt(sosfilt(butter(1, 4, 'low', fs=SR, output='sos'), (V ** 2).mean(1)).clip(0)); kuat = .72 if nama == 'kursihis' else .5; V *= 1.45 if nama == 'kursihis' else 1; tekan = (1 - kuat * halus(.008, .05, e))[:, None]; M = M * tekan; latar = latar * (.4 + .6 * tekan)
+    if nama == 'kursihis': latar = latar * tekan; sfx = sfx * tekan; B = M + sfx + latar; ada = e > .03; q = [10 * np.log10((V[i:i + SR // 2] ** 2).mean() / (B[i:i + SR // 2] ** 2).mean()) for i in range(0, n - SR // 2, SR // 4) if ada[i:i + SR // 2].mean() > .7]; print('narator di atas yang lain (dB): terendah', np.round(sorted(q)[:6], 1), 'tengah', round(float(np.median(q)), 1))
     m = M + sfx + latar + V; m *= (halus(0, .25, t) * (1 - halus(L.dur - 1.1, L.dur - .03, t)))[:, None]; m = m / np.abs(m).max() * 1.25; m = np.tanh(m) / np.tanh(1.25) * .86; wavfile.write(keluar, SR, (m * 32767).astype('i2'))
     db = lambda x, i: 10 * np.log10((x[int(i * SR):int((i + 1) * SR)] ** 2).mean() + 1e-9)
     for a, x in (('jumlah', m), ('musik', M), ('bunyi', sfx), ('latar', latar), ('suara', V)): print(f'{a:7s}', ' '.join(f'{db(x, i):4.0f}' for i in range(int(L.dur))))

@@ -1,7 +1,7 @@
 # Naskah gaya HIS: "Who Took Ronaldo's Seat?" (bagian pertama, ±90 detik)
 
-**Status: naskah disetujui user (25 Des 2026).** Pratinjau bergeraknya memakai teks; suara narator belum dibuat (perlu izin kredit).
-Usulan pertama diganti atas permintaan user (25 Des 2026): laganya tidak jelas yang mana, dan naskahnya harus mengikuti gaya naskah HIS. Kejadiannya sama dengan `NASKAH-KURSI.md`; fakta dan sumbernya juga di sana. Bidikannya di `uji-kursi-his.js` (waktunya di `kursi-his.json`; masih taksiran sampai suaranya ada).
+**Status: naskah disetujui user (25 Des 2026).** Suara narator dibuat 25 Des 2026 atas izin user (1.461 kredit ElevenLabs, suara yang sama dengan uji `his`), **belum dinilai user**. Rekamannya tidak di-commit; ada di riwayat akun ElevenLabs user.
+Usulan pertama diganti atas permintaan user (25 Des 2026): laganya tidak jelas yang mana, dan naskahnya harus mengikuti gaya naskah HIS. Kejadiannya sama dengan `NASKAH-KURSI.md`; fakta dan sumbernya juga di sana. Bidikannya di `uji-kursi-his.js` (waktunya di `kursi-his.json`; diukur dari rekaman narator).
 
 | Gambar | Kamera | Keterangan di layar | Narator |
 |---|---|---|---|

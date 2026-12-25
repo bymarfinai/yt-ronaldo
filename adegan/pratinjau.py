@@ -4,15 +4,13 @@ Dibuka lewat halaman (artifact atau server), bukan dari kartu berkas di aplikasi
 import sys, os, glob, json, subprocess
 from PIL import Image
 from gabung import TEKS
-JUDUL = dict(kursihis='HIS style', his='HIS style', fdor='FDOR style', kecil='FDOR style', bangku='FDOR style', kursi='FDOR style'); KET = dict(kursihis='Who Took Ronaldo\'s Seat? Kamera bergerak, naskah narator jadi teks (belum bersuara)', kursi='Who Took Ronaldo\'s Seat? 45 detik pertama, tanpa kata', bangku='Tanpa kata: dari bangku cadangan ke masa kecil, lalu masuk lapangan', his='Ada narator, kamera bergerak, teks kecil', fdor='Tanpa kata, kamera tenang, warna yang bercerita', kecil='Too Small: tanpa kata, sudut kamera mengikuti ukuran FDOR')
+JUDUL = dict(kursihis='HIS style', his='HIS style', fdor='FDOR style', kecil='FDOR style', bangku='FDOR style', kursi='FDOR style'); KET = dict(kursihis='Who Took Ronaldo\'s Seat? 90 detik pertama, dengan narator', kursi='Who Took Ronaldo\'s Seat? 45 detik pertama, tanpa kata', bangku='Tanpa kata: dari bangku cadangan ke masa kecil, lalu masuk lapangan', his='Ada narator, kamera bergerak, teks kecil', fdor='Tanpa kata, kamera tenang, warna yang bercerita', kecil='Too Small: tanpa kata, sudut kamera mengikuti ukuran FDOR')
 # kursihis: teks (ucapan narator dipotong per 1-4 kata) dan kartu keterangan laga dibaca dari kursi-his.json
 KARTU = dict(kursi=[(.3, 2.9, "2 DEC 2022 · SOUTH KOREA 1-1 PORTUGAL · 65'"), (3, 4.1, 'LATER'), (5.6, 8.9, '6 DEC 2022 · PORTUGAL v SWITZERLAND · ROUND OF 16'), (11.5, 13, "17' · 1-0"), (15.1, 16.6, "51' · 3-0"), (18.46, 20, "67' · 5-1"), (23.7, 26.3, 'PORTUGAL 5-1 SWITZERLAND'), (31.5, 33.3, 'FULL TIME · 6-1'), (36.4, 38.9, '10 DEC 2022 · MOROCCO 1-0 PORTUGAL · QUARTER-FINAL'), (39, 41.5, "51' · MOROCCO 1-0 PORTUGAL")])
 def waktu_kursihis():
     T, K, t = [], [], 0
     for b in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kursi-his.json')))['bidikan']:
-        for x, y, s in b['ucap']:
-            p = s.split('|'); n = sum(map(len, p)); c = 0
-            for q in p: T.append((round(t + x + (y - x) * c / n, 2), round(t + x + (y - x) * (c + len(q)) / n, 2), q)); c += len(q)
+        for x, y, s, potong, _ in b['ucap']: T += [(round(t + p, 2), round(t + q + .12 * (q == y), 2), k) for (p, q), k in zip(potong, s.split('|'))]
         K += [(round(t + x, 2), round(t + y, 2), s) for x, y, s in b.get('kartu', [])]; t += b['lama']
     return T, K
 TEKS['kursihis'], KARTU['kursihis'] = waktu_kursihis()
@@ -26,7 +24,7 @@ for a in sys.argv[2:]:
         L.append(f'{g}-{k // n:02d}.webp'); im.save(f'{o}/{L[-1]}', quality=78, method=4)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', 'loudnorm=I=-15:TP=-3:LRA=14', '-ar', '44100', '-b:a', '128k', f'{o}/{g}.mp3'], check=True)
     D.append(dict(id=g, judul=JUDUL[g], ket=KET[g], teks=TEKS.get(g, []), kartu=KARTU.get(g, []), n=len(F), lembar=L, suara=g + '.mp3'))
-HTML = """<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Pratinjau gaya HIS dan FDOR</title><meta name="claude:search" content="Pemutar pratinjau animasi 3D pendek tentang Ronaldo, dalam dua gaya: FDOR tanpa kata (Who Took Ronaldo's Seat) dan HIS dengan kamera bergerak dan naskah narator. Ada tombol ganti gaya, putar, jeda, dan geser. Nama lain: animatic, video preview, storyboard player."><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+HTML = """<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Pratinjau gaya HIS dan FDOR</title><meta name="claude:search" content="Pemutar pratinjau animasi 3D pendek tentang Ronaldo, dalam dua gaya: FDOR tanpa kata (Who Took Ronaldo's Seat) dan HIS dengan narator dan kamera bergerak. Ada tombol ganti gaya, putar, jeda, dan geser. Nama lain: animatic, video preview, storyboard player."><meta name="viewport" content="width=device-width,initial-scale=1"><style>
 :root{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;background:#17191b;color:#f1f0ec;font:16px/1.45 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:16px}button{font:inherit;cursor:pointer;color:inherit}
 .gaya{display:flex;gap:8px;margin-bottom:12px}.gaya button{flex:1;text-align:start;padding:10px 14px;border:0;border-radius:8px;background:#26292c}.gaya small{display:block;color:#b9b8b2;font-size:13px}.gaya [aria-pressed=true]{background:#1f5fbf}.gaya [aria-pressed=true] small{color:#dfe9f8}
 .layar{position:relative;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;cursor:pointer}canvas{width:100%;height:100%;display:block}

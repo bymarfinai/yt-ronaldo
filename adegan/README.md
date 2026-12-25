@@ -64,5 +64,5 @@ python3 adegan/pratinjau.py dist/adegan/halaman kursi=dist/adegan/b-kursi,dist/a
 - Bunyi: `npm pack game-sound-effects` (CC0 1.0; asalnya Kenney, OpenGameArt, dan sebagian Freesound), salin yang disebut di `skor.py` dari `public/sounds/` ke `dist/adegan/bunyi/`. Jangan jalankan skrip paketnya.
 - Alat musik: `apt-get install fluidsynth musescore-general-soundfont-lossless` (MuseScore General, lisensi MIT). Lagunya buatan sendiri.
 - Waktu bunyi di `skor.py` ditulis mengikuti bidikan di `uji-his.js`, `uji-bangku.js`, dan `uji-kecil.js`. Kalau bidikan digeser, geser keduanya.
-- Narator uji dari ElevenLabs paket gratis (izin user, 391 kredit). Cek izin pakainya sebelum ada yang tayang.
+- Narator dari ElevenLabs paket gratis (izin user: `his` 391 kredit, `kursihis` 1.461 kredit). Menyusun suaranya: `python3 adegan/skor.py kursihis keluar.wav narator.mp3`; waktu tiap kata dari `pocketsphinx` (`set_align_text`). Cek izin pakainya sebelum ada yang tayang.
 - Gawang di `madeira-lapangan` menghadap ke luar; di sini diputar saat adegan dimuat. Sudah dibetulkan di branch `claude/bola-aset`; kalau branch itu masuk ke `main`, hapus pembaliknya di `uji-his.js`. Kursi makan `madeira-rumah` juga digeser rapat ke meja di adegan ini saja.
