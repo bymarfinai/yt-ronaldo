@@ -247,7 +247,10 @@ class Acuan:
     def data(s,mu):                                                       # ukuran muka hidup: mata, bola mata, mulut
         o=[];pu=[];Y,X=np.mgrid[0:s.H,0:s.W]
         for cx in(293,507):
-            g=(np.hypot(X-cx,Y-520)<50)&(s.L<110);l,n=nd.label(nd.binary_opening(g,iterations=3));g=nd.binary_fill_holes(l==np.bincount(l.ravel())[1:].argmax()+1);yy,xx=np.where(g);pu.append([round(500+((xx.min()+xx.max())/2-400)*2,1),round(332+((yy.min()+yy.max())/2-520)*2,1),round((xx.max()-xx.min()+yy.max()-yy.min())/2+2,1)]);o.append([500+(cx-400)*2,332,118])
+            for bt in(110,90,72,56,40):                                    # kulit gelap ikut terbaca bola mata: ambangnya diturunkan sampai ukurannya masuk akal
+                g=(np.hypot(X-cx,Y-520)<50)&(s.L<bt);l,n=nd.label(nd.binary_opening(g,iterations=3));g=nd.binary_fill_holes(l==np.bincount(l.ravel())[1:].argmax()+1);yy,xx=np.where(g)
+                if xx.max()-xx.min()+yy.max()-yy.min()<144: break
+            pu.append([round(500+((xx.min()+xx.max())/2-400)*2,1),round(332+((yy.min()+yy.max())/2-520)*2,1),round((xx.max()-xx.min()+yy.max()-yy.min())/2+2,1)]);o.append([500+(cx-400)*2,332,118])
         y0,y1,x0,x1=s.mulut;c=lambda v:332+(v-520)*2;a,b=c(y0)-4,c(y1)+5;mu['mata']=o;mu['pupil']=pu;mu['geser']=round((a+b)/2-712,1);mu['tengah']=round(500+((x0+x1)/2-400)*2,1);mu['grin']=dict(w=x1-x0+42,s=a-13,a=a,b=b-5,lid=.05,lb=0,g=1);mu['grin']={k:round(float(v),2) for k,v in mu['grin'].items()}
     def kolAlis(s,grin):                                                  # ke satuan peta muka, dan dikurangi geseran ekspresi grin supaya saat tersenyum persis gambar
         o=[]

@@ -4,12 +4,14 @@ from scipy import ndimage as nd
 from scipy.spatial import cKDTree
 sm=lambda a,b_,x:(lambda t:t*t*(3-2*t))(np.clip((np.asarray(x,float)-a)/(b_-a),0,1))
 gs=nd.gaussian_filter;LENGKUNG=.017
-def polos(C,kulit,rambut,rata,boleh=1.,lembut=None,putih=None):           # putih = tempat brewok putih boleh ada (dikenali dari warnanya yang pucat, bukan dari gelapnya); C = gambar; kulit = warna kulit di gambar itu; rata = warna kulit tokoh; boleh = tempat bulu boleh ada; lembut = tempat cukuran (dibaurkan)
+def polos(C,kulit,rambut,rata,boleh=1.,lembut=None,putih=None,gradasi=None):           # putih = tempat brewok putih boleh ada (dikenali dari warnanya yang pucat, bukan dari gelapnya); C = gambar; kulit = warna kulit di gambar itu; rata = warna kulit tokoh; boleh = tempat bulu boleh ada; lembut = tempat cukuran (dibaurkan)
     lk=kulit.mean();dh=1-min(rambut.mean(),lk*.8)/lk;f=lambda A,s_,k=1.:sm(k*max(.09,.225*dh),(k+1)/2*max(.28,.58*dh),1-gs(A.mean(2),s_)/lk)*boleh
     b=f(C,1.)[...,None]
     if putih is not None: q=lambda a:(a[...,0]-a[...,2])/(a[...,0]+1);b=np.maximum(b,(sm(.06,.14,q(kulit)-q(np.stack([gs(C[...,i],1.5) for i in range(3)],-1)))*putih*boleh)[...,None])
     O=rata*(1-b)+C*b
-    if lembut is not None: H=np.stack([gs(C[...,i],7) for i in range(3)],-1);b=gs(f(H,3,.6),9)[...,None];O=O*(1-lembut[...,None])+(rata*(1-b)+H*b)*lembut[...,None]
+    if lembut is not None and gradasi is not None:                                    # opsi `gradasi` (baris batas bawahnya, tiap kolom): cukuran tipis mengikuti gambar apa adanya dan habis di setinggi kuping, supaya leher tetap satu warna
+        H=np.stack([gs(C[...,i],8) for i in range(3)],-1);b=gs(sm(.03,.15,1-gs(H.mean(2),3)/lk)*boleh*(1-sm(-40,45,np.arange(C.shape[0])[:,None]-gradasi)),9)[...,None];O=O*(1-lembut[...,None])+(rata*(1-b)+H*(rata/kulit)*b)*lembut[...,None]
+    elif lembut is not None: H=np.stack([gs(C[...,i],7) for i in range(3)],-1);b=gs(f(H,3,.6),9)[...,None];O=O*(1-lembut[...,None])+(rata*(1-b)+H*b)*lembut[...,None]
     return O
 def bintik(B,A,K):                                                        # bintik di pipi dan hidung (hanya pemain ber-`bintik` di acuan.json): dibawa apa adanya di atas kulit yang sudah halus
     H,W=K.shape;Y,X=np.mgrid[0:H,0:W];a=np.stack([gs(A[...,i],1.2) for i in range(3)],-1);r=a/(np.stack([gs(A[...,i],13) for i in range(3)],-1)+1);d=1-r.mean(2);ok=nd.binary_erosion(K,iterations=20)&(Y>545)&(Y<692)&(np.abs(X-400)<215)&~((np.abs(X-400)<88)&(Y>628))
@@ -54,6 +56,13 @@ def haluskan(X,P,k,F,normal,h=.021,ulang=2,dekat=None):                         
             _baru[g]=V[g]+m*(c[:,0]*w[g])[:,None]
         V=_baru;_baru=None
     return V[k]
+def kulitKuping(N2,P3,P,k,F,ulang=24):                                    # kulit kepala di atas telinga: arah cahayanya dihitung tanpa daun telinga. Mengembalikan arah baru, segitiga yang berubah, titik telinga yang digandakan, dan arahnya
+    from scipy.sparse import coo_matrix
+    t=_telinga(P);v=np.cross(P3[F[:,1]]-P3[F[:,0]],P3[F[:,2]]-P3[F[:,0]]);c=P[F].mean(1);ax=np.abs(c[:,0]);kb=~t[F].all(1)&(ax>.06)&(ax<.2)&(c[:,1]>.79)&(c[:,1]<.95)&(c[:,2]>-.075)&(c[:,2]<.035)&(np.abs(v[:,0])>.45*np.linalg.norm(v,axis=1));f=F[(~t[F].any(1)|kb)&(c[:,1]>.655)&(ax<.2)];v=np.cross(P3[f[:,1]]-P3[f[:,0]],P3[f[:,2]]-P3[f[:,0]]);n=k.max()+1
+    N=np.stack([sum(np.bincount(k[f[:,i]],v[:,a],n) for i in range(3)) for a in range(3)],1);N/=np.linalg.norm(N,axis=1)[:,None]+1e-12;e=np.sort(np.concatenate([k[f[:,[0,1]]],k[f[:,[1,2]]],k[f[:,[2,0]]]]),1);e=np.unique(e[e[:,0]!=e[:,1]],axis=0);S=coo_matrix((np.ones(len(e)*2),(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),(n,n)).tocsr();dg=np.maximum(np.asarray(S.sum(1)).ravel(),1)[:,None]
+    for _ in range(ulang): N=N+(S@N/dg-N)*.7
+    N=(N/(np.linalg.norm(N,axis=1)[:,None]+1e-12))[k];x=np.abs(P[:,0]);y,z=P[:,1],P[:,2];w=(sm(.06,.075,x)*sm(.78,.80,y)*(1-sm(.93,.95,y))*sm(-.085,-.07,z)*(1-sm(.035,.05,z))*(x<.2)*~t*(np.abs(N).sum(1)>.5))[:,None];o=N2*(1-w)+N*w;o/=np.linalg.norm(o,axis=1)[:,None]+1e-12
+    q=np.unique(F[kb][t[F[kb]]]);return o,kb,q,N[q]
 def arahHalus(n1,P,k,F,ulang=24):                                         # arah permukaan diratakan supaya cahaya jatuh mulus; telinga, hidung, mulut sedikit saja
     from scipy.sparse import coo_matrix
     n=k.max()+1;N=np.zeros((n,3));N[k]=n1;A=np.zeros((n,3));A[k]=P;e=np.sort(np.concatenate([k[F[:,[0,1]]],k[F[:,[1,2]]],k[F[:,[2,0]]]]),1);e=np.unique(e[e[:,0]!=e[:,1]],axis=0);S=coo_matrix((np.ones(len(e)*2),(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),(n,n)).tocsr();dg=np.maximum(np.asarray(S.sum(1)).ravel(),1)[:,None]

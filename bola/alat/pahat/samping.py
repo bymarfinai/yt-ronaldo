@@ -57,7 +57,9 @@ class Samping:
         if not gimbal: q=np.pad(s.V,40,mode='edge');rq=30 if panjang else 16;q=(nd.distance_transform_edt(nd.distance_transform_edt(q)<=rq)<rq)[40:-40,40:-40];s.V&=~((Y>ry+20)&(X<rx+75)&~(q&s.V))   # sirip tipis di bawah telinga dibuang
         if rapi: q=np.pad(s.V,50,mode='edge');s.V&=((nd.distance_transform_edt(nd.distance_transform_edt(q)<=26)<26)[50:-50,50:-50])|(Y<ry+6);s.V=_gumpal(s.V,Y<330)          # untai sempit yang menggantung sendirian di tengkuk
                         # rambut di balik telinga diteruskan
-    def tambalkan(s):                                                     # masker rambut samping dibetulkan dengan poligon (opsi 'tambal')
+    gradasi=False;sudutDepan=2.7                                          # sudutDepan: makin kecil, makin bulat rambut di sudut antara dahi dan pelipis
+    def tambalkan(s):                                                     # masker rambut samping dibetulkan dengan poligon (opsi 'tambal'); opsi 'gradasi': jumbai sempit yang menetes di pelipis dibuang
+        if s.gradasi and not s.botak: v=s.V;Y,X=np.mgrid[0:s.H,0:s.W];s.V=v&(nd.binary_opening(v,np.ones((1,46)))|~((X>395)&(X<s.kuping[1]-20)&(Y>300)));s.hr=np.where(v&~s.V,0.,s.hr)
         if s.tambal and not s.botak: from acuan import tambal;v=s.V;s.V=tambal(v,s.tambal,'samping',s.K0);s.hr=np.where(s.V&~v,1.,np.where(v&~s.V,0.,s.hr))
     def keRambut(s,c):                                                    # warna yang bukan warna rambutnya (kulit atau latar yang bocor di tepi gambar) digeser ke warna rambut terdekat
         from scipy.spatial import cKDTree
@@ -119,11 +121,11 @@ class Samping:
         bl_=(1-sm(rx-45,rx-10,X)*sm(ry+70,ry+150,Y))*(1-sm(ac.dagu-6,ac.dagu+14,Y-30*bool(ac.adaBrewok)))*(sm(ry-70,ry-20,Y) if s.botak else 1);k_=sm(rx-75,rx-50,X)*sm(ry+15,ry+45,Y);bl_=bl_*(1-k_+k_*bukanBayangan(s.S,ac.kulit,hb if ac.adaBrewok else None));bl_=bl_ if ac.adaBrewok else bl_*np.where(X<rx+60,tanpaBrewok(s.S,ac.kulit,ry+20),1);bl_=bl_*np.where((X>345)&(X<rx+60),tanpaBrewok(s.S,ac.kulit,ry+20),1) *(1-(1-sm(365,385,X))*sm(ac.dagu-230,ac.dagu-200,Y)) if ac.adaBrewok=='janggutKecil' else bl_;pp=(X<rx-75)&(Y>ry-70);tl2,_=nd.label((gs(s.S.mean(2),1)<.90*ac.kulit.mean())&pp);lu=np.bincount(tl2.ravel());lu[0]=9999;kc=lu[tl2]<520;bl_=bl_*(np.where(pp&(X>300),0,1) if ac.adaBrewok in(False,'janggutKecil') else 1-nd.binary_dilation(kc&(Y<ry+75),iterations=4));lb_=np.maximum(1-sm(ry-20,ry+30,Y),sm(rx-30,rx,X))
         if s.gimbal: e_=np.where(V.any(1),np.argmax(V,1),W);e_=gs(np.minimum(e_,rx-20).astype(float),8)[:,None];bl_=bl_*np.maximum(sm(e_+20,e_+55,X),sm(ry+10,ry+40,Y))          # pelipis di depan untai tetap bersih
         if getattr(ac,'keriput',False): bl_=bl_*tanpaKeriput(s.S,ac.kulit,(X<rx-60)&(Y>ry-40))
-        s.S=polos(s.S,ac.kulit,hb,ac.rata,bl_,lb_,gs(((Y>ry+25)&~((X<360)&(Y>ac.mulut[0]-120)&(Y<ac.mulut[1]+26))&(X<rx+10)).astype(float),5) if ac.brewokPutih else None)
+        s.S=polos(s.S,ac.kulit,hb,ac.rata,bl_,lb_,gs(((Y>ry+25)&~((X<360)&(Y>ac.mulut[0]-120)&(Y<ac.mulut[1]+26))&(X<rx+10)).astype(float),5) if ac.brewokPutih else None,ry+75*sm(rx+25,rx+95,X[:1]) if getattr(ac,'gradasi',False) else None)
         if s.lebat:                                                       # bayangan rahang di belakang brewok bukan brewok
             u=nd.binary_opening((gs(s.S.mean(2),4)<.90*ac.rata.mean())&(Y>ry+130)&(Y<ry+230)&(X<rx),iterations=6);xb=X[u]
             if len(xb)>900: xb=np.percentile(xb,99);t=(sm(xb+3,xb+13,X)*np.maximum(sm(ry+15,ry+30,Y),sm(rx-10,rx+30,X)*s.botak)*(1-sm(rx-15,rx+10,X)*(not s.botak)))[...,None];s.S=s.S*(1-t)+ac.rata*t
-        b.Cm=polos(b.C if getattr(b,'Ck',None) is None else b.Ck,ac.kulit*.95,hb,ac.rata,0. if b.botak else 1-sm(690,770,np.arange(b.H)[:,None]*np.ones((1,b.W))),np.ones((b.H,b.W)))
+        b.Cm=polos(b.C if getattr(b,'Ck',None) is None else b.Ck,ac.kulit*.95,hb,ac.rata,0. if b.botak else 1-sm(690,770,np.arange(b.H)[:,None]*np.ones((1,b.W))),np.ones((b.H,b.W)),gradasi=ry+75 if getattr(ac,'gradasi',False) else None)
         if s.gimbal: w=gs(nd.binary_erosion(V,iterations=3).astype(float),3)[...,None];w=w*sm(5,45,X-55*s.sapu*(Y>s.kuping[0]-60)-(KZ-(((KZ-np.where(V[int(520-(.845-YM)/SK)])[0][:1])*SK-.026).max(initial=-.02))/SK))[...,None];w=w*(1-sm(*((-70,-20) if s.sapu else (-130,-70)),Y-(520-(b.panjang-YM)/SK)))[...,None];s.S=s.S*(1-w)+np.median(s.C[300:380,350:650],(0,1))*.62*w                # kulit di sela untai gelap
         d1=(Y>640)&(Y<ac.dagu-25)&ok&(X<s.kuping[1]-70);Yf,Xf=np.mgrid[0:ac.H,0:ac.W];d2=(Yf>640)&(Yf<ac.dagu-25)&nd.binary_erosion(ac.K,iterations=9)&(np.abs(Xf-400)>130);q1=np.percentile(s.S[d1],10,axis=0);q2=np.percentile(ac.A[d2],10,axis=0)
         if max(q1.mean(),q2.mean())<ac.kulit.mean()*.62: g_=1-sm(.35,.80,s.S.mean(2)/ac.kulit.mean());s.S=(s.S+(q2-q1).clip(-30,30)*g_[...,None]).clip(4,255)           # brewok samping sewarna brewok depan
@@ -194,7 +196,7 @@ class Samping:
         k=max(0,(.676 if s.gimbal else .662)-max(f(s.V),f(s.b.R)));p=np.array(p,float);p[:,1]-=k*(1-sm(.655,.655+max(.06,3*k),p[:,1]));return p
     def bentuk(s,G,p,jd):                                                 # bidang jarak rambut dari tiga gambar
         ac,b=s.ac,s.b;am=lambda m,q,isi=None:nd.map_coordinates(m,q,order=1,mode='nearest') if isi is None else nd.map_coordinates(m,q,order=1,cval=isi);p=s.turunkan(p);x,y,z=p.T;q=s.letak(p);qd=ac.px(p);r=q[0];I=np.arange(s.H);iv=lambda a:np.interp(r,I,a)
-        wx=np.where(x<0,iv(s.wx[0]),iv(s.wx[1]));zc=iv(s.zc);wz=np.where(z>zc,iv(s.zf)-zc,zc-iv(s.zb));wx=np.maximum(wx,.004);wz=np.maximum(wz,.004);n=2.7;u=((np.abs(x)/wx)**n+(np.abs(z-zc)/wz)**n)**(1/n);S=(u-1)*np.minimum(wx,wz)
+        wx=np.where(x<0,iv(s.wx[0]),iv(s.wx[1]));zc=iv(s.zc);wz=np.where(z>zc,iv(s.zf)-zc,zc-iv(s.zb));wx=np.maximum(wx,.004);wz=np.maximum(wz,.004);n=np.where(z>zc,s.sudutDepan,2.7);u=((np.abs(x)/wx)**n+(np.abs(z-zc)/wz)**n)**(1/n);S=(u-1)*np.minimum(wx,wz)
         w=s.bobot(p,6);w[:,0]*=sm(.79,.84,y)*sm(-.01,.02,z);bw=1-sm(.78,.82,y);w[:,1]+=bw*(1-w[:,2])+1e-9;w/=w.sum(1)[:,None]
         m=w[:,0]*am(s.dR,qd)+w[:,1]*am(s.dV,q)+w[:,2]*b.ambil(b.dV,qd)+w[:,3]*.03;m=m if b.panjang else m+(np.minimum(m,np.minimum(am(s.dV,q),b.ambil(b.dV,qd)))-m)*(1-sm(.765,.785,y))*(z<-.02);tl=np.clip(jd-S,0,.045);vr=np.sqrt(np.clip(m/(.007 if s.gimbal else .016),0,1));W_=s.bobot(p,10)
         rl=W_[:,0]*am(s.rfd,qd)+W_[:,1]*am(s.rf,q)+W_[:,2]*b.ambil(b.rf,qd)+W_[:,3]*b.ambil(b.rf,s.puncak(p));rl=(np.clip(rl*.052,-.0062,.0055) if s.tonjol else np.clip(rl*.066,-.0080,.0068))*np.clip(b.Et/.05,.35,1)*np.clip(ac.tebal*1.4-.4,0,1)

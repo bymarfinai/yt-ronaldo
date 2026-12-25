@@ -91,6 +91,9 @@ Muka 90 pemain (2 lembar timnas Indonesia, Chelsea, Arsenal, Spurs, MU, City, Li
 | Mulut terbaca separuh karena gigi terbelah garis | `gigiRapat: true` |
 | Rahang selebar telinga | `rahangMulai: <baris>` (tepat di bawah telinga) |
 | Ujung gimbal jadi pucat padahal gelap semua | `polos: true` |
+| Cukuran samping bergaris, hilang, atau berjumbai di pelipis | `gradasi: true`: cukurannya melandai mengikuti gambar, habis di setinggi kuping |
+| Poni menyiku di sudut dahi | `sudutDepan` lebih kecil dari 2.7 (makin kecil makin bulat; Evanilson 1.9) |
+| Gimbal dua warna: untaian terangnya tidak muncul dari depan | `aksen: true` bersama `paletRambut: 'dua'` |
 | Titik cokelat di sudut mulut | `sudutMulut: 72` |
 | Ujung hidung ikut warna kumis | `hidungTurun: 24` (Tsimikas 42) |
 | Alis terpotong (alis tipis atau beruban) | `alisTitik`: `[[x, atas, bawah], …]` untuk alis kiri; kanan cerminnya |

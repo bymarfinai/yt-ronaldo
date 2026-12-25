@@ -10,7 +10,7 @@ from scipy import ndimage as nd
 from scipy.spatial import cKDTree
 from skimage.measure import marching_cubes
 from acuan import Acuan
-from mulus import lipatan,ratakanLipatan,haluskan,arahHalus,profil,tambalTelinga,_telinga
+from mulus import lipatan,ratakanLipatan,haluskan,arahHalus,kulitKuping,profil,tambalTelinga,_telinga
 from samping import Samping,rataSambungan,SK,YM
 from belakang import Belakang
 import shutil,ujung
@@ -360,7 +360,10 @@ def selesaiAcuan(ac,P2,T,M_,R_,penuh,bagian):
         i_=np.flatnonzero(kepala);d_,k_=cKDTree(P).query(q[i_],k=4,workers=2);a_=1/(d_+1e-5);q2=q.copy();q2[i_]+=((P2-P)[k_]*a_[...,None]).sum(1)/a_.sum(1)[:,None]
         if bl is not None: mq=peta(P2,U,I[P[I][:,:,1].max(1)>.65],N)[0][ada];ok=~np.isnan(mq[:,0])&(np.linalg.norm(mq-q,axis=1)<.05);q2[ok]=mq[ok]                    # letak tiap titik cat yang sebenarnya, supaya tepi rambut di tengkuk tidak menetes
         y2=q2[:,1]
-    pq,bb_=ac.lengkung(q2);ye=pq[:,1]+ac.angkat*(bb_-1);ct=np.stack([ac.ambil(ac.muka[...,i],pq,None) for i in range(3)],1);w=(sm(-.02,.035,z-.05*(1-sm(.70,.76,y))+(.11*sm(.862,.885,y)*(1-sm(.075,.10,x))*sm(-.012,.012,z) if ac.cara>1 else 0))*sm(.655,.668,y)*(x<.2)*(1-sm(.121,.127,x)*sm(.735,.75,y)*(1-tk_(y))))[:,None];t=T[ada];T=T.copy();tl=(sm(.121,.127,x)*sm(.735,.75,y)*(1-tk_(y)))[:,None];e=ac.tepi(pq);g_=(np.maximum(sm(.735,.752,y)*(1-sm(-.015,.01,z)),sm(.86,.90,y)) if penuh else (sm(.82,.90,y)*.75 if ac.cara==1 else sm(.800,.874,y2)*.96)*(1-sm(.0,.05,z)))[:,None];e=e*(1-g_)+(ac.rambut if penuh else ac.fade)*g_;a_=(sm(.735,.752,y) if penuh else sm(.765,.80,y))[:,None];sk=ac.kulit*.93;e=e*a_+sk*(1-a_)
+    pq,bb_=ac.lengkung(q2)
+    if ac.sp:                                                                                 # di atas telinga jala ditarik panjang waktu telinga digeser: letak catnya diambil dari jala yang sudah digeser, supaya gradasi tidak bergerigi
+        mv=peta(ac.lengkung(P2)[0],U,I[P[I][:,:,1].max(1)>.65],N)[0][ada];o_=np.isnan(mv[:,0])|(np.linalg.norm(np.nan_to_num(mv)-pq,axis=1)>.04);jw=(sm(.066,.082,np.abs(q2[:,0]))*sm(.785,.805,q2[:,1])*(np.abs(q2[:,0])<.2)*~o_)[:,None];pq=pq*(1-jw)+np.nan_to_num(mv)*jw
+    ye=pq[:,1]+ac.angkat*(bb_-1);ct=np.stack([ac.ambil(ac.muka[...,i],pq,None) for i in range(3)],1);w=(sm(-.02,.035,z-.05*(1-sm(.70,.76,y))+(.11*sm(.862,.885,y)*(1-sm(.075,.10,x))*sm(-.012,.012,z) if ac.cara>1 else 0))*sm(.655,.668,y)*(x<.2)*(1-sm(.121,.127,x)*sm(.735,.75,y)*(1-tk_(y))))[:,None];t=T[ada];T=T.copy();tl=(sm(.121,.127,x)*sm(.735,.75,y)*(1-tk_(y)))[:,None];e=ac.tepi(pq);g_=(np.maximum(sm(.735,.752,y)*(1-sm(-.015,.01,z)),sm(.86,.90,y)) if penuh else (sm(.82,.90,y)*.75 if ac.cara==1 else sm(.800,.874,y2)*.96)*(1-sm(.0,.05,z)))[:,None];e=e*(1-g_)+(ac.rambut if penuh else ac.fade)*g_;a_=(sm(.735,.752,y) if penuh else sm(.765,.80,y))[:,None];sk=ac.kulit*.93;e=e*a_+sk*(1-a_)
     if bl is not None: zq=q2[:,2];wb=((1-sm(-.062,.020,zq))*sm(.668,.700,y))[:,None];tg_=(sm(.1095,.1130,x)*sm(.740,.752,y)*(1-sm(.806,.822,y))*sm(-.052,-.040,z))[:,None];e=e*(1-wb)+bl.warnaKulit(bl.sisi(ac.px(pq),zq))*wb;e=e*(1-tg_)+ac.kulit*.93*tg_
     if ac.sp:                                                                                 # samping dan belakang langsung dari gambarnya, menurut arah kulit
         nh=normal(P2,I,ke);nq=np.nan_to_num(peta(nh,U,I[P[I][:,:,1].max(1)>.65],N)[0][ada]);nz=nq[:,2];e=ac.sp.kulitSamping(pq,nq,ac.rata,ye);t=np.where((kulit&(y>.60))[:,None],ac.rata*np.clip(t.mean(1)/ac.rata.mean(),.95,1.02)[:,None],t);e=e*(1-tg_)+ac.rata*tg_
@@ -392,10 +395,10 @@ def racik(id_,resep,keluar):
     if um!='kini': r['topi']=r.get('topi') if um=='muda' else None
     fa=os.path.join(AKAR,'bola/alat/acuan',nama+'.png');uj_=None
     if r.get('ujung') and os.path.exists(fa): fa,uj_=ujung.bersihkan(fa)          # ujung pirang dilepas dulu, dipasang lagi sebagai butiran 3D
-    Acuan.tambal=Samping.tambal=r.get('tambal');Acuan.hidungTurun=r.get('hidungTurun',0);Acuan.sudutMulut=r.get('sudutMulut',0);Acuan.alisTitik=r.get('alisTitik');Acuan.telingaTitik=r.get('telingaTitik');Acuan.brewokPutih=bool(r.get('brewokPutih'));Acuan.gigiRapat=bool(r.get('gigiRapat'));Acuan.rahangMulai=r.get('rahangMulai',0);Samping.paletRambut=r.get('paletRambut') or False;Samping.polos=bool(r.get('polos'))
+    Acuan.tambal=Samping.tambal=r.get('tambal');Acuan.hidungTurun=r.get('hidungTurun',0);Acuan.sudutMulut=r.get('sudutMulut',0);Acuan.alisTitik=r.get('alisTitik');Acuan.telingaTitik=r.get('telingaTitik');Acuan.brewokPutih=bool(r.get('brewokPutih'));Acuan.gigiRapat=bool(r.get('gigiRapat'));Acuan.rahangMulai=r.get('rahangMulai',0);Samping.paletRambut=r.get('paletRambut') or False;Samping.polos=bool(r.get('polos'));Samping.gradasi=bool(r.get('gradasi'));Samping.sudutDepan=r.get('sudutDepan',2.7)
     ac=Acuan(fa,P,0,r.get('cara',1),r.get('panjang'),bool(r.get('alisLepas')),bool(r.get('aksen')),Belakang(fa[:-4]+'.belakang.png',r.get('panjang'),**(r.get('belakang') or {})) if os.path.exists(fa[:-4]+'.belakang.png') else None,r.get('cermin')) if um=='kini' and os.path.exists(fa) else None        # muka disamakan dengan gambar kiriman user
     if ac and ac.bl is not None: ac.bl.samakan(ac,r['gaya'] not in('gimbalPanjang','cornrow'));ac.gimbal=r['gaya']=='gimbalPanjang';ac.kepang=r['gaya']=='cornrow' and bool(r.get('panjang'));ac.rata=ac.kulit*1.;ac.adaBrewok=(r.get('brewok') or {}).get('jenis',False);r['sama']=1;ac.sp=Samping(fa[:-4],ac.dagu,np.where(ac.K.sum(1)>25)[0][0],ac.bl.penuh,r.get('panjang'),ac.bl.tonjol,botak=ac.bl.botak,gimbal=ac.gimbal,rapi=bool(r.get('tengkukRapi'))) if os.path.exists(fa[:-4]+'.samping0.png') else None
-    if ac: ac.lajur=r.get('lajur',13);ac.keriput=bool(r.get('keriput'));ac.tebal=r.get('tebal',1.);ac.depanKuping=r['gaya']=='gimbalPanjang' and not r.get('belakangKuping')
+    if ac: ac.lajur=r.get('lajur',13);ac.keriput=bool(r.get('keriput'));ac.gradasi=bool(r.get('gradasi'));ac.tebal=r.get('tebal',1.);ac.depanKuping=r['gaya']=='gimbalPanjang' and not r.get('belakangKuping')
     if ac: ac.bintik=bool(r.get('bintik'))
     if ac and ac.sp: ac.sp.garis=bool(r.get('garis'));ac.sp.kupingLepas=bool(r.get('kupingLepas'))
     if ac: r['kulit']='#%02x%02x%02x'%tuple(int(v) for v in np.clip(ac.kulit/[1.02,.97,.90],0,255));r['rambut']='#%02x%02x%02x'%tuple(int(v) for v in ac.rambut);r['kepala']=dict(lebar=1,tinggi=1);r['telinga']=1.12;r['tahi']=None;r['kumis']=None;r['wajah']={**r['wajah'],'hidung':[1.05,1.2,1.2],'cekung':0,'ujung':0}
@@ -438,7 +441,9 @@ def racik(id_,resep,keluar):
     nx=mz.shape[1];lx,ly,oy=mu['langkah'];X_,Y_=np.meshgrid(np.arange(nx)*lx,np.arange(mz.shape[0])*ly+oy);k4=mu['kotak'];gx=k4[0]+X_/1000*(k4[1]-k4[0]);gy_=k4[3]-Y_/1000*(k4[3]-k4[2]);dp=P3[:,2]>.03;d_,i_=cKDTree(P3[dp][:,:2]).query(np.stack([gx.ravel(),gy_.ravel()],1),k=4);w_=1/(d_+1e-4);zb=(P3[dp][i_][...,2]*w_).sum(1)/w_.sum(1);zl=P[P[:,2]>.03];gx0=-.1+X_/1000*.2;gy0=.88-Y_/1000*.2;d_,i_=cKDTree(zl[:,:2]).query(np.stack([gx0.ravel(),gy0.ravel()],1),k=4);w_=1/(d_+1e-4);za=(zl[i_][...,2]*w_).sum(1)/w_.sum(1);mu['z']=(mz*s+nd.gaussian_filter((zb-za*s).reshape(mz.shape),1.5)).round(5).tolist()
     PA,NA,UA,JA,WA,IA=[P3],[N2],[U],[J],[W],[I];UM=LAMA['TEXCOORD_0'];NM=N2[II];FM=MI;JM=LAMA['JOINTS_0'];WM=LAMA['WEIGHTS_0'].astype(float)/(255. if LAMA['WEIGHTS_0'].dtype=='u1' else 1)
     if ac:
-        depan,ud=depan;v_,iv=np.unique(I[depan&~balik],return_inverse=True);IA=[I[~depan&~balik],iv.reshape(-1,3)+len(P3)];UA=[U*[1/3,1],ud[v_]];PA.append(P3[v_]);NA.append(N2[v_]);JA.append(J[v_]);WA.append(W[v_]);k4=mu['kotak'];mP2,NM,UM,FM=lapisMuka(P3,n1,k4);JM=np.tile([iK,0,0,0],(len(mP2),1));WM=np.tile([1.,0,0,0],(len(mP2),1))
+        depan,ud=depan;v_,iv=np.unique(I[depan&~balik],return_inverse=True);IA=[I[~depan&~balik],iv.reshape(-1,3)+len(P3)];UA=[U*[1/3,1],ud[v_]];PA.append(P3[v_]);NA.append(N2[v_]);JA.append(J[v_]);WA.append(W[v_])
+        if ac.sp: N_,kb,qk,nk=kulitKuping(N2,P3,P,ke,I);NA[0]=N_;ix=np.arange(len(P3));ix[qk]=len(P3)+len(v_)+np.arange(len(qk));IA[0]=np.where(kb[:,None],ix[I],I)[~depan&~balik];PA.append(P3[qk]);NA.append(nk);UA.append(U[qk]*[1/3,1]);JA.append(J[qk]);WA.append(W[qk])
+        k4=mu['kotak'];mP2,NM,UM,FM=lapisMuka(P3,n1,k4);JM=np.tile([iK,0,0,0],(len(mP2),1));WM=np.tile([1.,0,0,0],(len(mP2),1))
     for hv,hf,hn,hu in bagian: IA.append(hf+sum(map(len,PA)));PA.append(besar(hv,u) if s==1 else PV+(hv-PV)*s);NA.append(hn);UA.append(hu);JA.append(np.tile([iK,0,0,0],(len(hv),1)));WA.append(np.tile([1,0,0,0],(len(hv),1)))
     baru=bytearray();bv=[];ac=[]
     def taruh(d):
