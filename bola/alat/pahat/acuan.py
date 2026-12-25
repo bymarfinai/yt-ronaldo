@@ -58,7 +58,7 @@ class Acuan:
         s.warnaAlis=np.median(s.A[o],0)
         if s.alisTitik:                                                   # opsi 'alisTitik': tepi atas dan bawah alis kiri dari gambar [x,atas,bawah]; kanan cerminnya
             T_=np.array(s.alisTitik,float);kol=np.linspace(T_[0,0],T_[-1,0],16).round().astype(int);L_=[(int(k),int(round(np.interp(k,T_[:,0],T_[:,1]))),int(round(np.interp(k,T_[:,0],T_[:,2])))) for k in kol];s.alis=[L_,[(800-k,t,b) for k,t,b in L_[::-1]]]
-            wa_=np.median(np.concatenate([s.A[t+3:max(b-2,t+5),k-3:k+4].reshape(-1,3) for q in s.alis for k,t,b in q]),0);s.warnaAlis=wa_ if np.linalg.norm(wa_-s.warnaAlis)>45 else s.warnaAlis                    # alis putih: warnanya dari letak yang ditandai
+            wa_=np.median(np.concatenate([s.A[t+3:max(b-2,t+5),k-3:k+4].reshape(-1,3) for q in s.alis for k,t,b in q]),0);s.warnaAlis=wa_ if np.linalg.norm(wa_-s.warnaAlis)>18 else s.warnaAlis                    # alis putih: warnanya dari letak yang ditandai
         # mulut: gumpal gigi putih di bawah hidung
         g=(s.L>205)&(s.A.max(2)-s.A.min(2)<40)&(Y>650)&(Y<830)&(np.abs(X-400)<140);g=nd.binary_closing(g,iterations=5) if s.gigiRapat else g;l3,m=nd.label(g);o=l3==(np.bincount(l3.ravel())[1:].argmax()+1);yy,xx=np.where(o);s.mulut=(yy.min(),yy.max(),xx.min(),xx.max())
         s.dagu=np.where(s.K[:,370:430].any(1))[0][-1]-9
