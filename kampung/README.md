@@ -24,7 +24,10 @@ node latar/potret-latar.cjs dist/kampung/cek.jpg desa-nordik                    
 node latar/potret-latar.cjs dist/kampung/cek.jpg desa-nordik keluarga,anak 900     # dipilih
 JALUR='1/2/9/0/1.7/0/52,0/2/1/0/1.7/-4/56,…' VIDEO=x DUR=9 node latar/potret-latar.cjs dist/kampung/masuk.mp4 desa-nordik jalan 960   # kamera berjalan masuk
 ```
-- Cek tanaman yang menembus rumah: `node kampung/cek-tembus.cjs <kunci …>` (harus kosong). Jalankan setiap kali pohon atau rumah dipindah.
+- **Cek tembus**: `node kampung/cek-tembus.cjs [kunci …]` (tanpa kunci = ke-11 tempat, ±25 detik per tempat). Yang diperiksa: pohon × rumah, perabot × perabot/dinding/jendela (rumah utama dan tetangga), orang × semua benda, dan kamera yang terlalu dekat ke benda. Semua tempat harus tertulis `bersih`; jalankan setiap kali ada yang dipindah. Orang yang menembus diberi saran geseran.
+  - Pengecek tidak melihat semuanya: kamera yang tertutup pintu, bagian dalam satu perabot (bantal × ranjang), dan orang yang "bersih" karena berdiri di depan kursi. Jadi tetap potret dari dekat dengan `BIDIK`.
+- Pose duduk untuk badan tokoh kita yang kakinya pendek: `{ duduk: .45, maju: .34, lantai: .24 }` (sofa .45, bangku .46, majlis .43). Tanpa `maju` dan `lantai` tokohnya tampak berdiri bersandar. Tokoh berjubah panjang jangan didudukkan: celananya menembus jubah.
+- Hujan dan salju tidak turun di dalam rumah kampung (`latar/efek.js`, pilihan `rumah`, terisi otomatis).
 - Urutan muat: `latar/potret-latar.cjs` (`skrip`): `kampung/rumah.js`, `perabot.js`, `kamar.js`, `jalan.js`, lalu berkas tempatnya.
 - Tiap tempat punya pandangan `jalan`, `pintu`, `keluarga`, `dapur`, `anak`, `boneka` (rumah dibuka depannya), `udara`, dan beberapa pandangan khusus.
 - Rumah tetangga di deret yang sama adalah cetakan rumah berperabot juga, jadi jendelanya tidak kosong. Hanya bangunan di kejauhan yang berupa kotak.
