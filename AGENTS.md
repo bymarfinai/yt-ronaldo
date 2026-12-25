@@ -40,6 +40,11 @@ node bola/galeri-tokoh.cjs dist/bola/resep.json dist/bola/tokoh dist/bola/galeri
 - Istilah: "umpan" untuk umpan jauh, silang, lambung, terobosan; bola pendek disebut "oper" (koreksi user).
 
 ## Aturan tetap
+- **Tidak boleh datar** (permintaan user, berlaku untuk SEMUA aset baru sejak gambar pertama, jangan menunggu diminta):
+  1. **Tekstur**: tiap permukaan punya bahan yang terbaca dari dekat (serat kayu, kain, plester, bata, rumput, aspal, kulit). Benda: `tools/forma/serat-benda.js`. Tempat: warna ditulis `'#warna|jenis'`, dipasang `latar/panggung-latar.js`. Orang: `npc/serat.js`, kostum: `kostum/`. Tidak ada bidang besar berwarna polos.
+  2. **Kedalaman**: bentuknya sungguhan, bukan gambar tempel. Kusen menjorok, bantal empuk, kain berlipat, tanah bergelombang, daun berlapis; ditambah bayangan, sudut yang menggelap, dan langit berawan (`stadion/suasana.js`).
+  3. **Karakter**: orang di dalam foto, poster, layar HP, TV, kalender, dan lukisan memakai karakter kita yang lengkap dengan muka, dan orangnya sesuai ceritanya (keluarga Ronaldo bukan keluarga kampung Indonesia) (`tools/forma/foto-karakter.cjs`), bukan bulatan tanpa wajah. Tempat cerita ditunjukkan bersama orangnya, bukan kosong.
+  4. **Cek sebelum ditunjukkan**: potret dekat minimal dua arah. Kalau ada bagian yang masih polos, tipis, atau tanpa wajah, betulkan dulu.
 - Tanpa Tripo untuk karakter baru (keputusan user). Tanya dulu sebelum memakai kredit ElevenLabs.
 - Selalu tunjukkan gambar dan tunggu persetujuan sebelum dipasang ke episode.
 - Tidak ada bagian tokoh yang menembus benda, badan, atau tanah.
@@ -61,3 +66,6 @@ node bola/galeri-tokoh.cjs dist/bola/resep.json dist/bola/tokoh dist/bola/galeri
 - **Tempat cerita** (`tempat/README.md`): kota kelahiran, rumah, lapangan klub pertama, asrama, kelas, dan seterusnya untuk naskah satu tokoh. Pertama: Ronaldo, 8 adegan (`tempat/cerita-ronaldo.json`), **belum disetujui user**.
 - **Pohon fraktal** (`tempat/pohon.js`, 8 jenis) dan **permukaan timbul** (tanah, laut, tembok batu, tembok gang, gunung, selimut): sudah terpasang di tempat cerita, sekitar stadion, dan `kampung-tembok-gang`. **Sudah disetujui user** (24 Des 2026).
 - **Alpha masking** (`tempat/topeng.js`): daun kedelapan pohon fraktal, rumput, pot bunga, dan pagar kawat (`tools/forma/topeng-kawat.mjs`). Pohon di kota sekitar stadion punya cara sendiri di `stadion/hidup.js`. **Belum disetujui user**.
+- **Benda cerita** (`tools/forma/kit-cerita.mjs`, 13 benda `cerita-*`): HP, kontrak, foto keluarga, kruk, ransel, dan lain-lain. Urutan membangun: `kit-cerita.mjs` → `forma-build.mjs` → `ringkas-glb.mjs` → `tempel-foto.mjs`. Foto keluarga mengikuti ceritanya: `cerita-foto-keluarga-ronaldo` (Madeira) dan `cerita-foto-keluarga` (kampung Indonesia, jangan dipakai untuk Ronaldo). **Sudah disetujui user** (25 Des 2026).
+- **Latar cerita umum** (`latar/README.md`): 9 tempat karier, 6 kampung halaman (Indonesia, Rosario ×2, Brasil, Senegal, Inggris utara), 10 cuaca dan efek, 4 alat penjelas (garis umpan, papan taktik, peta karier, perbandingan angka). Gambar di `latar/pratinjau/`. **Sudah disetujui user** (25 Des 2026). Efek rumput, debu, keringat, konfeti, asap suar, dan kembang api memakai `vfx/` (branch `claude/bola-aset`), bukan `latar/efek.js` (keputusan user).
+- **Baju di luar pertandingan** (`kostum/balut.js`, 7 jenis): jaket tim, atasan latihan, hoodie, jaket tebal, rompi, kaus santai, perban lutut. **Sudah disetujui user** (25 Des 2026).

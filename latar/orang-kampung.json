@@ -1,0 +1,738 @@
+{
+ "_": "Orang untuk kampung halaman di latar/tempat-kampung.js, dibuat dengan npc/alat/racik-npc.py. Semua orang karangan (bukan tiruan wajah siapa pun), kecuali MESSI-* = karikatur dari resep bola/ dengan baju polos. Warna baju klub pertama perkiraan.",
+ "MESSI-kampung": {
+  "kulit": "#ecc09c",
+  "rambut": "#64432a",
+  "wajah": {
+   "hidung": [
+    1.085,
+    1.265,
+    1.8399999999999999
+   ],
+   "batang": 0.5,
+   "alis": 1.1,
+   "kerut": 0.4,
+   "cuping": 0.7,
+   "ujung": 0.6,
+   "lipatMata": 0.6,
+   "soket": 0.4,
+   "lipatan": 0.5,
+   "alisPanjang": 1.1,
+   "mata": 0.86,
+   "mataY": 0.86,
+   "cekung": 0.3,
+   "bibirTebal": 1.05,
+   "alisWarna": "#64432a",
+   "mulutRinci": true,
+   "hidungRinci": true,
+   "bibir": "#db9673",
+   "jarak": -0.014,
+   "mulut": 0.995,
+   "alisTinggi": -0.095
+  },
+  "kepala": {
+   "lebar": 1.022,
+   "tinggi": 0.998,
+   "rahang": 0.1,
+   "pipi": 0.028000000000000004,
+   "tirus": 0.015
+  },
+  "gaya": "belahTengah",
+  "garisRambut": "poni",
+  "nama": "Messi kecil",
+  "umur": "anak",
+  "baju": "#f4f1e8",
+  "celana": "#2f4a7a",
+  "warnaKerah": "#74acdf",
+  "kausKaki": "#f4f1e8",
+  "sepatu": "#2b2f3a",
+  "busana": {
+   "alas": "sepatu",
+   "sol": "#e9e4da",
+   "kerahBulat": "#74acdf"
+  }
+ },
+ "MESSI-klub": {
+  "kulit": "#ecc09c",
+  "rambut": "#64432a",
+  "wajah": {
+   "hidung": [
+    1.085,
+    1.265,
+    1.8399999999999999
+   ],
+   "batang": 0.5,
+   "alis": 1.1,
+   "kerut": 0.4,
+   "cuping": 0.7,
+   "ujung": 0.6,
+   "lipatMata": 0.6,
+   "soket": 0.4,
+   "lipatan": 0.5,
+   "alisPanjang": 1.1,
+   "mata": 0.86,
+   "mataY": 0.86,
+   "cekung": 0.3,
+   "bibirTebal": 1.05,
+   "alisWarna": "#64432a",
+   "mulutRinci": true,
+   "hidungRinci": true,
+   "bibir": "#db9673",
+   "jarak": -0.014,
+   "mulut": 0.995,
+   "alisTinggi": -0.095
+  },
+  "kepala": {
+   "lebar": 1.022,
+   "tinggi": 0.998,
+   "rahang": 0.1,
+   "pipi": 0.028000000000000004,
+   "tirus": 0.015
+  },
+  "gaya": "belahTengah",
+  "garisRambut": "poni",
+  "nama": "Messi kecil di klub pertama",
+  "umur": "anak",
+  "baju": "#e8792f",
+  "celana": "#23262e",
+  "warnaKerah": "#f4f1e8",
+  "kausKaki": "#e8792f",
+  "sepatu": "#2b2f3a",
+  "busana": {
+   "alas": "sepatu",
+   "sol": "#e9e4da",
+   "kerahBulat": "#f4f1e8"
+  }
+ },
+ "ROSARIO-nenek": {
+  "nama": "Nenek",
+  "wanita": true,
+  "kulit": "#e8b893",
+  "rambut": "#cfcac4",
+  "gaya": "botak",
+  "baju": "#5f7fa6",
+  "warnaKerah": "#5f7fa6",
+  "telinga": 1.05,
+  "gemuk": 0.2,
+  "perut": 0.15,
+  "skala": 0.9,
+  "wajah": {
+   "hidung": [
+    1.05,
+    0.95,
+    1.0
+   ],
+   "alis": 0.8,
+   "alisLengkung": 0.46,
+   "bibir": "#b85a50",
+   "bibirTebal": 1.12,
+   "mata": 1.04,
+   "kerut": 0.7
+  },
+  "kepala": {
+   "lebar": 1.01,
+   "rahang": -0.33,
+   "pipi": 0.1
+  },
+  "busana": {
+   "atasan": {
+    "warna": {
+     "dasar": "#5f7fa6",
+     "corak": "bunga",
+     "warna": "#f4f1e8",
+     "warna2": "#c9d8ea",
+     "tengah": "#e0b04a"
+    },
+    "rok": true,
+    "hem": 0.14,
+    "lengan": 0.1,
+    "tebal": 0.011
+   },
+   "rambut": {
+    "jenis": "sanggul"
+   },
+   "alas": "sepatu",
+   "kakiPolos": true,
+   "warnaAlas": "#6b3a2a",
+   "warnaTali": "#a8623c",
+   "kacamata": "#6b4a34"
+  }
+ },
+ "ROSARIO-teman": {
+  "nama": "Teman di Rosario",
+  "umur": "anak",
+  "kulit": "#dca57c",
+  "rambut": "#2a1b14",
+  "gaya": "keriting",
+  "baju": "#3f9a6e",
+  "celana": "#5a4a3a",
+  "warnaKerah": "#f4f1e8",
+  "telinga": 1.25,
+  "wajah": {
+   "hidung": [
+    1.15,
+    0.9,
+    1.0
+   ],
+   "alis": 1.0,
+   "bibir": "#a8634c",
+   "mata": 1.03
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "pipi": 0.02
+  },
+  "busana": {
+   "alas": "sepatu",
+   "kerahBulat": "#f4f1e8",
+   "sol": "#c9c4b8"
+  },
+  "sepatu": "#c9483b",
+  "kausKaki": "#f4f1e8"
+ },
+ "ROSARIO-teman2": {
+  "nama": "Teman di Rosario 2",
+  "umur": "anak",
+  "kulit": "#efc29c",
+  "rambut": "#7a5230",
+  "gaya": "acak",
+  "baju": "#d8483a",
+  "celana": "#3a4660",
+  "warnaKerah": "#f4f1e8",
+  "telinga": 1.25,
+  "wajah": {
+   "hidung": [
+    1.15,
+    0.9,
+    1.0
+   ],
+   "alis": 1.0,
+   "bibir": "#a8634c",
+   "mata": 1.03
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "pipi": 0.02
+  },
+  "busana": {
+   "alas": "sepatu",
+   "kerahBulat": "#f4f1e8",
+   "sol": "#c9c4b8"
+  },
+  "sepatu": "#e9e4da",
+  "kausKaki": "#f4f1e8",
+  "garisRambut": "poni"
+ },
+ "BRASIL-anak": {
+  "nama": "Anak di bukit",
+  "umur": "anak",
+  "kulit": "#7a4a2e",
+  "rambut": "#17110e",
+  "gaya": "keriting",
+  "baju": "#f2c12e",
+  "celana": "#2f6fa8",
+  "warnaKerah": "#f4f1e8",
+  "telinga": 1.25,
+  "wajah": {
+   "hidung": [
+    1.45,
+    0.85,
+    1.0
+   ],
+   "alis": 1.0,
+   "bibir": "#74402f",
+   "mata": 1.03
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "pipi": 0.02
+  },
+  "busana": {
+   "alas": "sandal",
+   "kerahBulat": "#f4f1e8",
+   "kakiPolos": true,
+   "warnaAlas": "#2f7a55",
+   "warnaTali": "#f4f1e8"
+  }
+ },
+ "BRASIL-anak2": {
+  "nama": "Anak di bukit 2",
+  "umur": "anak",
+  "kulit": "#a96f45",
+  "rambut": "#1b1512",
+  "gaya": "cepak",
+  "baju": "#2f8f6a",
+  "celana": "#f0e9d8",
+  "warnaKerah": "#f4f1e8",
+  "telinga": 1.25,
+  "wajah": {
+   "hidung": [
+    1.3,
+    0.9,
+    1.0
+   ],
+   "alis": 1.0,
+   "bibir": "#8f5340",
+   "mata": 1.03
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "pipi": 0.02
+  },
+  "busana": {
+   "alas": "sandal",
+   "kerahBulat": "#f4f1e8",
+   "kakiPolos": true,
+   "warnaAlas": "#2f6fa8",
+   "warnaTali": "#f4f1e8"
+  }
+ },
+ "BRASIL-putri": {
+  "nama": "Anak putri di bukit",
+  "umur": "anak",
+  "wanita": true,
+  "kulit": "#8a5535",
+  "rambut": "#1b1310",
+  "gaya": "botak",
+  "baju": "#e8655a",
+  "warnaKerah": "#e8655a",
+  "celana": "#2f4a73",
+  "telinga": 1.1,
+  "wajah": {
+   "hidung": [
+    1.0,
+    0.88,
+    0.92
+   ],
+   "alis": 0.78,
+   "alisLengkung": 0.45,
+   "bibir": "#94483f",
+   "bibirTebal": 1.1,
+   "mata": 1.07
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "rahang": -0.35,
+   "pipi": 0
+  },
+  "busana": {
+   "kerahBulat": "#ffffff",
+   "rambut": {
+    "jenis": "kuncir",
+    "ikat": "#f2c12e"
+   },
+   "alas": "sandal",
+   "sol": "#c9c4b8",
+   "kakiPolos": true,
+   "warnaAlas": "#e85a7a",
+   "warnaTali": "#ffffff"
+  },
+  "sepatu": "#e9e4da"
+ },
+ "BRASIL-ibu": {
+  "nama": "Ibu di bukit",
+  "wanita": true,
+  "kulit": "#8f5a3a",
+  "rambut": "#1d1512",
+  "gaya": "botak",
+  "baju": "#2f9a8a",
+  "warnaKerah": "#2f9a8a",
+  "telinga": 1.05,
+  "gemuk": 0.2,
+  "perut": 0.15,
+  "skala": 0.93,
+  "wajah": {
+   "hidung": [
+    1.05,
+    0.95,
+    1.0
+   ],
+   "alis": 0.8,
+   "alisLengkung": 0.46,
+   "bibir": "#93453d",
+   "bibirTebal": 1.12,
+   "mata": 1.04
+  },
+  "kepala": {
+   "lebar": 1.01,
+   "rahang": -0.33,
+   "pipi": 0.1
+  },
+  "busana": {
+   "atasan": {
+    "warna": {
+     "dasar": "#2f9a8a",
+     "corak": "bunga",
+     "warna": "#f7efd8",
+     "warna2": "#f2c12e",
+     "tengah": "#d8483a"
+    },
+    "rok": true,
+    "hem": 0.17,
+    "lengan": 0.075,
+    "tebal": 0.011
+   },
+   "rambut": {
+    "jenis": "kuncir",
+    "ikat": "#e8655a"
+   },
+   "alas": "sandal",
+   "kakiPolos": true,
+   "warnaAlas": "#6b3a2a",
+   "warnaTali": "#a8623c"
+  }
+ },
+ "SENEGAL-anak": {
+  "nama": "Anak di pantai",
+  "umur": "anak",
+  "kulit": "#4a2d20",
+  "rambut": "#1b1514",
+  "gaya": "cepak",
+  "baju": "#e5533a",
+  "celana": "#e9dfc8",
+  "warnaKerah": "#f4f1e8",
+  "telinga": 1.25,
+  "wajah": {
+   "hidung": [
+    1.45,
+    0.88,
+    1.02
+   ],
+   "alis": 1.0,
+   "bibir": "#5e352c",
+   "mata": 1.03
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "pipi": 0.02
+  },
+  "busana": {
+   "alas": "sandal",
+   "kerahBulat": "#f4f1e8",
+   "kakiPolos": true,
+   "warnaAlas": "#2f6fa8",
+   "warnaTali": "#f4f1e8"
+  }
+ },
+ "SENEGAL-anak2": {
+  "nama": "Anak di pantai 2",
+  "umur": "anak",
+  "kulit": "#5a3726",
+  "rambut": "#1b1514",
+  "gaya": "fade",
+  "baju": "#3f86c9",
+  "celana": "#3a3f4a",
+  "warnaKerah": "#f4f1e8",
+  "telinga": 1.25,
+  "wajah": {
+   "hidung": [
+    1.4,
+    0.9,
+    1.05
+   ],
+   "alis": 1.0,
+   "bibir": "#673b30",
+   "mata": 1.03
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "pipi": 0.02
+  },
+  "busana": {
+   "alas": "sandal",
+   "kerahBulat": "#f4f1e8",
+   "kakiPolos": true,
+   "warnaAlas": "#d8483a",
+   "warnaTali": "#f4f1e8"
+  },
+  "pola": "belang",
+  "warnaPola": "#f4f1e8"
+ },
+ "SENEGAL-anak3": {
+  "nama": "Anak di pantai 3",
+  "umur": "anak",
+  "kulit": "#3f261c",
+  "rambut": "#1b1514",
+  "gaya": "cepak",
+  "baju": "#4fae5a",
+  "celana": "#c9793a",
+  "warnaKerah": "#f4f1e8",
+  "telinga": 1.25,
+  "wajah": {
+   "hidung": [
+    1.5,
+    0.86,
+    1.0
+   ],
+   "alis": 1.0,
+   "bibir": "#56302a",
+   "mata": 1.03
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "pipi": 0.02
+  },
+  "busana": {
+   "alas": "sandal",
+   "kerahBulat": "#f4f1e8",
+   "kakiPolos": true,
+   "warnaAlas": "#f0b429",
+   "warnaTali": "#f4f1e8"
+  }
+ },
+ "SENEGAL-ibu": {
+  "nama": "Ibu di pantai",
+  "wanita": true,
+  "kulit": "#4f3022",
+  "rambut": "#1b1514",
+  "gaya": "botak",
+  "baju": "#d8702a",
+  "warnaKerah": "#d8702a",
+  "telinga": 1.05,
+  "gemuk": 0.3,
+  "perut": 0.25,
+  "skala": 0.93,
+  "wajah": {
+   "hidung": [
+    1.25,
+    0.95,
+    1.0
+   ],
+   "alis": 0.8,
+   "alisLengkung": 0.46,
+   "bibir": "#7a3d35",
+   "bibirTebal": 1.12,
+   "mata": 1.04
+  },
+  "kepala": {
+   "lebar": 1.01,
+   "rahang": -0.33,
+   "pipi": 0.1
+  },
+  "busana": {
+   "atasan": {
+    "warna": {
+     "dasar": "#d8702a",
+     "corak": "bunga",
+     "warna": "#f7dc7a",
+     "warna2": "#2f6fa8",
+     "tengah": "#7a2f5a"
+    },
+    "rok": true,
+    "hem": 0.06,
+    "lengan": 0.13,
+    "tebal": 0.011
+   },
+   "rambut": {
+    "jenis": "sanggul"
+   },
+   "alas": "sandal",
+   "kakiPolos": true,
+   "warnaAlas": "#6b3a2a",
+   "warnaTali": "#a8623c"
+  }
+ },
+ "SENEGAL-kakek": {
+  "nama": "Kakek di pantai",
+  "kulit": "#4a2e21",
+  "rambut": "#c9c5bf",
+  "gaya": "cepak",
+  "baju": "#9fc4dc",
+  "warnaKerah": "#9fc4dc",
+  "sepatu": "#4a2f22",
+  "telinga": 1.3,
+  "gemuk": 0.1,
+  "perut": 0.25,
+  "wajah": {
+   "hidung": [
+    1.4,
+    1.1,
+    1.2
+   ],
+   "alis": 1.2,
+   "bibir": "#5e372d",
+   "kerut": 0.8,
+   "alisWarna": "#bdb8b1"
+  },
+  "kepala": {
+   "lebar": 1.02,
+   "rahang": 0.2
+  },
+  "busana": {
+   "celana": {
+    "warna": "#dfe7ee"
+   },
+   "alas": "sandal",
+   "sol": "#2b2523",
+   "atasan": {
+    "warna": "#9fc4dc",
+    "rok": true,
+    "hem": 0.1,
+    "lengan": 0.15,
+    "tebal": 0.012,
+    "leher": 0.65
+   },
+   "topi": {
+    "jenis": "peci",
+    "warna": "#f4f1e8"
+   },
+   "warnaAlas": "#6b4a34",
+   "warnaTali": "#3a2a20"
+  }
+ },
+ "INGGRIS-anak": {
+  "nama": "Anak di gang bata",
+  "umur": "anak",
+  "kulit": "#f4cdb0",
+  "rambut": "#b5602c",
+  "gaya": "acak",
+  "baju": "#4a6fa8",
+  "celana": "#4a4f5a",
+  "warnaKerah": "#f4f1e8",
+  "telinga": 1.25,
+  "wajah": {
+   "hidung": [
+    1.0,
+    0.92,
+    1.0
+   ],
+   "alis": 1.0,
+   "bibir": "#c9745f",
+   "mata": 1.03
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "pipi": 0.02
+  },
+  "busana": {
+   "alas": "sepatu",
+   "kerahBulat": "#f4f1e8",
+   "sol": "#c9c4b8"
+  },
+  "sepatu": "#2b2f3a",
+  "kausKaki": "#8a8f98",
+  "garisRambut": "poni"
+ },
+ "INGGRIS-anak2": {
+  "nama": "Anak di gang bata 2",
+  "umur": "anak",
+  "kulit": "#6a4029",
+  "rambut": "#1b1514",
+  "gaya": "cepak",
+  "baju": "#d8b23a",
+  "celana": "#3a3f4a",
+  "warnaKerah": "#f4f1e8",
+  "telinga": 1.25,
+  "wajah": {
+   "hidung": [
+    1.4,
+    0.9,
+    1.0
+   ],
+   "alis": 1.0,
+   "bibir": "#6f3f32",
+   "mata": 1.03
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "pipi": 0.02
+  },
+  "busana": {
+   "alas": "sepatu",
+   "kerahBulat": "#f4f1e8",
+   "sol": "#c9c4b8"
+  },
+  "sepatu": "#f1eee6",
+  "kausKaki": "#f4f1e8"
+ },
+ "INGGRIS-putri": {
+  "nama": "Anak putri di gang bata",
+  "umur": "anak",
+  "wanita": true,
+  "kulit": "#f6d3b8",
+  "rambut": "#d9b06a",
+  "gaya": "botak",
+  "baju": "#c8473f",
+  "warnaKerah": "#c8473f",
+  "celana": "#3f4a66",
+  "telinga": 1.1,
+  "wajah": {
+   "hidung": [
+    1.0,
+    0.88,
+    0.92
+   ],
+   "alis": 0.78,
+   "alisLengkung": 0.45,
+   "bibir": "#c86f66",
+   "bibirTebal": 1.1,
+   "mata": 1.07
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "rahang": -0.35,
+   "pipi": 0
+  },
+  "busana": {
+   "kerahBulat": "#ffffff",
+   "rambut": {
+    "jenis": "kuncir",
+    "ikat": "#c8473f"
+   },
+   "alas": "sepatu",
+   "sol": "#c9c4b8"
+  },
+  "sepatu": "#e9e4da"
+ },
+ "INGGRIS-bapak": {
+  "nama": "Bapak di gang bata",
+  "kulit": "#efc3a2",
+  "rambut": "#6b5a4a",
+  "gaya": "rapi",
+  "baju": "#dfe3e4",
+  "warnaKerah": "#dfe3e4",
+  "sepatu": "#4a2f22",
+  "telinga": 1.3,
+  "gemuk": 0.1,
+  "perut": 0.25,
+  "wajah": {
+   "hidung": [
+    1.25,
+    1.05,
+    1.15
+   ],
+   "alis": 1.2,
+   "bibir": "#b9705a"
+  },
+  "kepala": {
+   "lebar": 1.02,
+   "rahang": 0.2
+  },
+  "busana": {
+   "celana": {
+    "warna": "#4a4a52"
+   },
+   "alas": "sepatu",
+   "sol": "#2b2523",
+   "atasan": {
+    "warna": "#6b5b49",
+    "kerah": "#5a4c3d",
+    "buka": [
+     0.468,
+     0.6,
+     0.04
+    ],
+    "kancing": [
+     0.452,
+     0.412
+    ],
+    "hem": 0.352
+   }
+  },
+  "brewok": {
+   "jenis": "penuh",
+   "kuat": 0.35,
+   "warna": "#6b5a4a"
+  }
+ }
+}

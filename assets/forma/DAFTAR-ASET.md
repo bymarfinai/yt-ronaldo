@@ -1,6 +1,6 @@
 # Daftar aset cerita bola
 
-Tanda: **contoh** = sudah dibuat, menunggu persetujuan user · **siap** = disetujui atau sudah ada dan cocok. Terakhir diperbarui 24 Des 2026.
+Tanda: **contoh** = sudah dibuat, menunggu persetujuan user · **siap** = disetujui atau sudah ada dan cocok. Terakhir diperbarui 25 Des 2026.
 
 | Kelompok | Aset |
 |---|---|
@@ -14,9 +14,14 @@ Tanda: **contoh** = sudah dibuat, menunggu persetujuan user · **siap** = disetu
 | Perlengkapan orang | Sepatu bola (**siap**); sarung tangan kiper (**siap**); ban kapten (**siap**); peluit (**siap**); kartu kuning (**siap**); kartu merah (**siap**); bendera hakim garis (**siap**); papan pergantian (**siap**); papan jepit pelatih (**siap**); tas medis (**siap**); botol minum (**siap**) |
 | Jumpa pers dan kamera | Meja dan papan latar (**siap**); kamera TV (**siap**); kamera wartawan (**siap**); mikrofon genggam (**siap**); meja komentator (**siap**) |
 | Penonton | Bendera polos (**siap**); syal (**siap**); terompet (**siap**); drum (**siap**); spanduk kosong (**siap**); pagar pembatas (**siap**) |
+| Benda cerita | 13 benda `cerita-*` (`kit-cerita.mjs`, gambar `benda-cerita.jpg`): HP, kontrak, pulpen, foto keluarga Ronaldo, foto keluarga Indonesia, surat, uang, kalender, kruk, gulungan perban, dus sepatu, ransel, ransel dipakai (**siap**). Isi foto dan layar: `tools/forma/foto-karakter.cjs` + `tempel-foto.mjs` |
 | Kendaraan | Mobil pemain (**siap**); bus tim (**siap**); ambulans tanpa palang (**siap**); mobil golf cedera (**siap**); pesawat (**siap**); tangga pesawat (**siap**) |
 | Orang | 26 NPC dan penonton bergerak untuk ke-235 stadion di `npc/`. Semuanya **siap** (disetujui 24 Des 2026) |
 | Tempat cerita | 8 tempat untuk kisah Ronaldo di `tempat/` (**contoh**): kampung di lereng Funchal, isi rumah, lapangan klub pertama, bandara, asrama, kelas, ruang latihan malam, kamar rumah sakit; keluarga, guru, dokter, dan Ronaldo kecil sampai remaja |
+| Tempat umum | 9 tempat karier dan 6 kampung halaman di `latar/` (**siap**) |
+| Cuaca dan efek | 10 jenis di `latar/efek.js` (**siap**) |
+| Alat penjelas | Garis arah umpan, papan taktik 3D, peta karier, perbandingan angka di `latar/penjelas.js` (**siap**) |
+| Baju lain | 7 jenis di `kostum/balut.js` (**siap**) |
 
 ## Batasan
 - `piala-medali-leher` dan `orang-ban-kapten` dibentuk mengikuti badan standar saat berdiri. Kalau tokohnya bergerak, tempelkan ke tulang dada dan lengan atas, lalu cek lagi tembusnya.

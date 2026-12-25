@@ -30,6 +30,7 @@ Aset baru: tambah satu fungsi di kit yang cocok dan satu baris di `aset-bola.js`
 - Kunci diawali kelompoknya: `stadion-`, `ruangganti-`, `latihan-`, `kampung-`, `piala-`, `pers-`, dan seterusnya.
 
 ## Gaya
+- **Tidak boleh datar**: ikuti empat butir di `AGENTS.md` bagian Aturan tetap (tekstur, kedalaman, karakter berwajah, cek dekat). "Warna polos" di bawah hanya soal warna dasar; tekstur tetap wajib.
 - Mainan kartun: bentuk tebal, sudut membulat, warna cerah dan polos, sedikit bagian besar yang jelas. Bukan abu-abu realistis.
 - Ukuran mengikuti badan kartun: lutut .44, pinggul .74, bahu 1.04, lengan .33. Dudukan .36 dari lantai dan dalamnya ±.4 (paha pendek, kalau lebih dalam betis menembus kursi); muka meja .6.
 - Gagang untuk tangannya: tebal r ±.013, bagian lurus minimal .2, jarak bebas ke badan benda ±.1.
