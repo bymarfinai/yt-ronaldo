@@ -39,7 +39,21 @@ const w = YTVfx.wajah(THREE, glbScene), e = YTVfx.buat(THREE, 'airMata', { wajah
 ## Dampak ke lapangan dan lawan
 - Semua jurus: rumput di sekitar bola rebah, bekas lintasan gosong/membeku/membara, gawang dan papan bergetar, cahaya jurus menyinari sekitar, lampu berkedip untuk petir dan bayangan. Diatur `P.dampak({ t, dorong, garis, guncang, warna, nyala, di, lampu })`, dipanggil setelah `P.suasana` dan `P.kamera`.
 - Gocek: dua lawan berlari mengadang. Reaksinya di data jurus, `lawan: [kanan, kiri]`: `terpental` (terlempar ke udara), `terlempar` (jatuh menyamping), `terputar` (berputar di tempat lalu terduduk), `tertipu` (meluncur di tempat kosong).
-- `gaya: 1` menambah bidikan mata penendang dan muka kiper yang kaget. Baru dipakai Fire Dragon sebagai contoh.
+- Tekel: satu lawan menggiring bola ke arah penekel lalu terlempar (`lawan: ['terpental']`).
+
+## Bidikan ala anime
+Semua jurus punya potongan muka dan gerak lambat (disetujui user, 25 Des 2026):
+
+| Jenis | Urutan |
+|---|---|
+| Tendangan | mata penendang → jurus → kiper kaget → gol → perayaan |
+| Kiper | penendang dari belakang → tatapan kiper → jurus → bola ditahan (lambat) → penendang melongo |
+| Adu jurus | mata penendang → tatapan kiper → bentrok → penendang melongo |
+| Umpan | mata pengumpan → bola terbang → tatapan penerima → gol |
+| Tekel | mata penekel → lawan kaget → kena (lambat) → lawan jatuh |
+| Gocek | dari belakang dua lawan → mata → tenaga terkumpul → berpapasan → lawan duduk pusing |
+
+Caranya: `c.segmen` di `jurus.js`, tiap isi `{ a, lama, laju, siapa, ek }` memperlambat waktu cerita mulai detik `a`, jadi gerak dan efek tidak perlu diubah. `X.waktu(s)` menerima detik layar; `c.dunia(s)` mengubahnya ke detik cerita dan `c.layar(w)` sebaliknya.
 - Bidikan memakai tata bahasa umum anime olahraga dan siaran bola; jangan meniru adegan, jurus, atau nama dari kartun tertentu.
 
 ## Memakai jurus
