@@ -24,7 +24,7 @@ node latar/lembar.cjs karier|efek|kampung|penjelas|baju keluar.jpg              
 ## Yang harus diketahui
 - `ry` gawang = arah mulutnya; jaringnya di belakang. Gerak `giring`, `oper`, dan `timang` membawa bola sendiri, jadi jangan menaruh bola kedua.
 - Angka dan kota di alat penjelas adalah isian naskah: cek dulu sumbernya, jangan dikarang.
-- Orang harus cocok dengan ceritanya. Di Rosario anak yang menggiring bola adalah anak umum, bukan muka Messi kecil hasil pahatan.
+- Orang harus cocok dengan ceritanya. `MESSI-kampung` dan `MESSI-klub` adalah Messi kecil racikan; mukanya perkiraan, bukan dari foto masa kecil.
 - Bayangan panggung diam, jadi butiran cuaca tidak menjatuhkan bayangan. Berat satu tempat 0,2 sampai 0,92 juta segitiga; belum diukur di HP.
 
 ## Fakta dan perkiraan (dibaca 25 Des 2026)
