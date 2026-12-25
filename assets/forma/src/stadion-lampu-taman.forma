@@ -1,0 +1,7 @@
+# stadion-lampu-taman (dibuat oleh tools/forma/kit-stadion.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+tiang_0 = cyl(0.07,4.2,segs=28,axis=z) | move(0,0,2.1) | mat("rubber", color=(0.2,0.2157,0.2471), roughness=0.8)
+alas_1 = cyl(0.2,0.3,segs=28,axis=z) | bevel(sharp,0.05,segs=3) | move(0,0,0.15) | mat("rubber", color=(0.2,0.2157,0.2471), roughness=0.8)
+lengan_2 = tube([(0,0,4.1),(0,-0.0376,4.154),(0,-0.0888,4.234),(0,-0.1512,4.322),(0,-0.2224,4.4),(0,-0.3,4.45),(0,-0.3952,4.4648),(0,-0.5096,4.4564),(0,-0.6264,4.4356),(0,-0.7288,4.4132),(0,-0.8,4.4)],r=0.05) | mat("rubber", color=(0.2,0.2157,0.2471), roughness=0.8)
+topi_3 = cone(0.34,0.1,0.26,segs=24) | move(0,-0.85,4.35) | mat("rubber", color=(0.2,0.2157,0.2471), roughness=0.8)
+bohlam_4 = sphere(1,segs=18) | scale(0.2,0.2,0.13) | move(0,-0.85,4.2) | mat("skyglass", color=(1,0.9647,0.8471), roughness=0.4)

@@ -1,0 +1,5 @@
+# stadion-pohon (dibuat oleh tools/forma/kit-stadion.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+batang_0 = tube([(0,0,0),(0.0089,0.005,0.1208),(0.0226,0.0127,0.2904),(0.037,0.0209,0.4896),(0.0475,0.0274,0.6992),(0.05,0.03,0.9),(0.041,0.0274,1.1096),(0.0235,0.0209,1.3408),(0.0025,0.0127,1.5672),(-0.017,0.005,1.7624),(-0.03,0,1.9)],r=0.15) | mat("oak", color=(0.6039,0.3843,0.2118), roughness=0.75)
+daun_1 = icosphere(1.15,subdiv=2) | move(0,0,2.9) | add(icosphere(0.8,subdiv=2) | move(0.7,0.2,2.4)) | add(icosphere(0.85,subdiv=2) | move(-0.7,-0.1,2.5)) | add(icosphere(0.75,subdiv=2) | move(0.1,-0.65,2.35)) | add(icosphere(0.75,subdiv=2) | move(-0.1,0.7,2.4)) | add(icosphere(0.75,subdiv=2) | move(0.1,0,3.7)) | mat("paint", color=(0.3098,0.6275,0.2471), roughness=0.9)
+bak_2 = cyl(0.75,0.35,segs=24,axis=z) | bevel(sharp,0.06,segs=3) | move(0,0,0.175) | mat("concrete", color=(0.7882,0.8,0.7922), roughness=0.9)

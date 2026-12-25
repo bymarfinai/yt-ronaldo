@@ -1,0 +1,7 @@
+# ruang-sofa (dibuat oleh tools/forma/kit-ruang.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+kaki_0 = cyl(0.022,0.1,segs=10,axis=z) | move(-0.8,-0.26,0.05) | add(cyl(0.022,0.1,segs=10,axis=z) | move(-0.8,0.26,0.05)) | add(cyl(0.022,0.1,segs=10,axis=z) | move(0.8,-0.26,0.05)) | add(cyl(0.022,0.1,segs=10,axis=z) | move(0.8,0.26,0.05)) | mat("oak", color=(0.6039,0.3843,0.2118), roughness=0.75)
+badan_1 = box(1.8,0.68,0.16) | bevel(sharp,0.04,segs=2) | move(0,0,0.17) | add(box(1.8,0.2,0.66) | bevel(sharp,0.06,segs=2) | move(0,0.27,0.45)) | mat("paint", color=(0.1412,0.4039,0.7882), roughness=0.55)
+lengan_2 = box(0.18,0.7,0.42) | bevel(sharp,0.06,segs=2) | move(-0.84,0,0.31) | add(box(0.18,0.7,0.42) | bevel(sharp,0.06,segs=2) | move(0.84,0,0.31)) | mat("paint", color=(0.1137,0.2275,0.4706), roughness=0.65)
+bantal_3 = box(0.73,0.46,0.12) | bevel(sharp,0.04,segs=2) | move(-0.37,-0.1,0.3) | add(box(0.73,0.46,0.12) | bevel(sharp,0.04,segs=2) | move(0.37,-0.1,0.3)) | mat("paint", color=(0.1412,0.4039,0.7882), roughness=0.55)
+bantal_kecil_4 = box(0.32,0.12,0.32) | bevel(sharp,0.05,segs=2) | rot(-12,12,0) | move(-0.56,0.1,0.53) | add(box(0.32,0.12,0.32) | bevel(sharp,0.05,segs=2) | rot(-12,-12,0) | move(0.56,0.1,0.53)) | mat("paint", color=(0.9686,0.749,0.1686), roughness=0.55)

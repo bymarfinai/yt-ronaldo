@@ -1,0 +1,9 @@
+# ruang-meja-pijat (dibuat oleh tools/forma/kit-ruang.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+alas_0 = box(1.85,0.66,0.1) | bevel(sharp,0.04,segs=2) | move(0,0,0.57) | mat("paint", color=(0.1412,0.4039,0.7882), roughness=0.55)
+kepala_1 = box(0.3,0.34,0.09) | bevel(sharp,0.04,segs=2) | move(1.06,0,0.57) | cut(cyl(0.07,0.3), at=(1.08,0,0.56)) | mat("paint", color=(0.1412,0.4039,0.7882), roughness=0.55)
+rangka_2 = box(1.7,0.56,0.05) | bevel(sharp,0.01,segs=2) | move(0,0,0.495) | mat("oak", color=(0.8275,0.6039,0.3451), roughness=0.75)
+kaki_3 = tube([(-0.7,-0.22,0.48),(-0.84,-0.25,0.012)],r=0.024) | add(tube([(-0.7,0.22,0.48),(-0.84,0.25,0.012)],r=0.024)) | add(tube([(0.7,-0.22,0.48),(0.84,-0.25,0.012)],r=0.024)) | add(tube([(0.7,0.22,0.48),(0.84,0.25,0.012)],r=0.024)) | add(cyl(0.016,0.46,segs=8,axis=y) | move(-0.77,0,0.24)) | add(cyl(0.016,0.46,segs=8,axis=y) | move(0.77,0,0.24)) | add(tube([(-0.77,0,0.24),(0.77,0,0.24)],r=0.013)) | mat("oak", color=(0.6039,0.3843,0.2118), roughness=0.75)
+guling_4 = cyl(0.075,0.46,segs=18,axis=y) | bevel(sharp,0.02,segs=3) | move(-0.5,0,0.69) | mat("paint", color=(0.9569,0.9451,0.9098), roughness=0.55)
+handuk_5 = box(0.32,0.24,0.05) | bevel(sharp,0.02,segs=2) | move(0.6,0.12,0.643) | add(box(0.32,0.24,0.05) | bevel(sharp,0.02,segs=2) | move(0.6,0.12,0.689)) | add(box(0.32,0.24,0.05) | bevel(sharp,0.02,segs=2) | move(0.6,0.12,0.735)) | mat("paint", color=(0.9569,0.9451,0.9098), roughness=0.55)
+handuk_lis_6 = box(0.05,0.246,0.044) | bevel(sharp,0.01,segs=2) | move(0.68,0.12,0.643) | add(box(0.05,0.246,0.044) | bevel(sharp,0.01,segs=2) | move(0.68,0.12,0.689)) | add(box(0.05,0.246,0.044) | bevel(sharp,0.01,segs=2) | move(0.68,0.12,0.735)) | mat("paint", color=(0.1412,0.4039,0.7882), roughness=0.55)

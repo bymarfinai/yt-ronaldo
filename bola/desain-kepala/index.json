@@ -5,8 +5,8 @@
     "width": 1920,
     "height": 1080
   },
-  "total_players": 255,
-  "total_sheets": 69,
+  "total_players": 486,
+  "total_sheets": 131,
   "batches": [
     {
       "id": "timnas-indonesia/batch-01",
@@ -627,10 +627,714 @@
         "side": "green",
         "rear": "green"
       }
+    },
+    {
+      "id": "liga-italia/2026-27/inter-milan/cadangan-pelatih",
+      "title": "Inter Milan — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Cristian Chivu",
+      "roster": [
+        "Cristian Chivu",
+        "Josep Martinez",
+        "John Stones",
+        "Carlos Augusto",
+        "Yann Bisseck",
+        "Aleksandar Stankovic",
+        "Piotr Zielinski",
+        "Luis Henrique",
+        "Curtis Jones",
+        "Henrikh Mkhitaryan",
+        "Ange-Yoan Bonny",
+        "Pio Esposito"
+      ],
+      "roster_source": "https://www.inter.it/en/teams/first-team",
+      "views": {
+        "front": "liga-italia/2026-27/inter-milan/cadangan-pelatih/depan.png",
+        "side": "liga-italia/2026-27/inter-milan/cadangan-pelatih/samping.png",
+        "rear": "liga-italia/2026-27/inter-milan/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-italia/2026-27/ac-milan/cadangan-pelatih",
+      "title": "AC Milan — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Ruben Amorim",
+      "roster": [
+        "Ruben Amorim",
+        "Pietro Terracciano",
+        "Fikayo Tomori",
+        "Matteo Gabbia",
+        "Pervis Estupinan",
+        "Filippo Terracciano",
+        "Alphadjo Cisse",
+        "Omari Hutchinson",
+        "Ardon Jashari",
+        "Ruben Loftus-Cheek",
+        "Alexis Saelemaekers",
+        "Francesco Camarda"
+      ],
+      "roster_source": "https://www.acmilan.com/en/teams/men-first-team",
+      "views": {
+        "front": "liga-italia/2026-27/ac-milan/cadangan-pelatih/depan.png",
+        "side": "liga-italia/2026-27/ac-milan/cadangan-pelatih/samping.png",
+        "rear": "liga-italia/2026-27/ac-milan/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-italia/2026-27/juventus/cadangan-pelatih",
+      "title": "Juventus — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Luciano Spalletti",
+      "roster": [
+        "Luciano Spalletti",
+        "Kamil Grabara",
+        "Federico Gatti",
+        "Lloyd Kelly",
+        "Juan David Cabal",
+        "Teun Koopmeiners",
+        "Douglas Luiz",
+        "Khephren Thuram",
+        "Pape Matar Sarr",
+        "Nicolas Gonzalez",
+        "Edon Zhegrova",
+        "Nick Woltemade"
+      ],
+      "roster_source": "https://www.juventus.com/en/teams/first-team-men/squad/",
+      "views": {
+        "front": "liga-italia/2026-27/juventus/cadangan-pelatih/depan.png",
+        "side": "liga-italia/2026-27/juventus/cadangan-pelatih/samping.png",
+        "rear": "liga-italia/2026-27/juventus/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-jerman/2026-27/bayern-munich",
+      "title": "Bayern München — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Manuel Neuer",
+        "Konrad Laimer",
+        "Dayot Upamecano",
+        "Jonathan Tah",
+        "Alphonso Davies",
+        "Joshua Kimmich",
+        "Aleksandar Pavlovic",
+        "Michael Olise",
+        "Jamal Musiala",
+        "Luis Diaz",
+        "Harry Kane"
+      ],
+      "roster_source": "https://fcbayern.com/en/teams/first-team",
+      "views": {
+        "front": "liga-jerman/2026-27/bayern-munich/depan.png",
+        "side": "liga-jerman/2026-27/bayern-munich/samping.png",
+        "rear": "liga-jerman/2026-27/bayern-munich/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-jerman/2026-27/borussia-dortmund",
+      "title": "Borussia Dortmund — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Gregor Kobel",
+        "Joane Gadou",
+        "Waldemar Anton",
+        "Nico Schlotterbeck",
+        "Julian Ryerson",
+        "Joey Veerman",
+        "Maximilian Beier",
+        "Jobe Bellingham",
+        "Felix Nmecha",
+        "Serhou Guirassy",
+        "Fabio Silva"
+      ],
+      "roster_source": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/8/20/These-are-the-jersey-numbers-for-the-2026/27-season.html",
+      "views": {
+        "front": "liga-jerman/2026-27/borussia-dortmund/depan.png",
+        "side": "liga-jerman/2026-27/borussia-dortmund/samping.png",
+        "rear": "liga-jerman/2026-27/borussia-dortmund/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-prancis/2026-27/paris-saint-germain",
+      "title": "Paris Saint-Germain — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Lucas Chevalier",
+        "Achraf Hakimi",
+        "Marquinhos",
+        "Willian Pacho",
+        "Nuno Mendes",
+        "Joao Neves",
+        "Vitinha",
+        "Fabian Ruiz",
+        "Desire Doue",
+        "Ousmane Dembele",
+        "Khvicha Kvaratskhelia"
+      ],
+      "roster_source": "https://www.psg.fr/en/mens-football/squad/season/2026-2027",
+      "views": {
+        "front": "liga-prancis/2026-27/paris-saint-germain/depan.png",
+        "side": "liga-prancis/2026-27/paris-saint-germain/samping.png",
+        "rear": "liga-prancis/2026-27/paris-saint-germain/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-jerman/2026-27/bayern-munich/cadangan-pelatih",
+      "title": "Bayern München — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Vincent Kompany",
+      "roster": [
+        "Vincent Kompany",
+        "Jonas Urbig",
+        "Josip Stanisic",
+        "Minjae Kim",
+        "Hiroki Ito",
+        "Nathaniel Brown",
+        "Sacha Boey",
+        "Tom Bischof",
+        "Ismael Saibari",
+        "Serge Gnabry",
+        "Lennart Karl",
+        "Bara Sapoko Ndiaye"
+      ],
+      "roster_source": "https://fcbayern.com/en/teams/first-team",
+      "views": {
+        "front": "liga-jerman/2026-27/bayern-munich/cadangan-pelatih/depan.png",
+        "side": "liga-jerman/2026-27/bayern-munich/cadangan-pelatih/samping.png",
+        "rear": "liga-jerman/2026-27/bayern-munich/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-jerman/2026-27/borussia-dortmund/cadangan-pelatih",
+      "title": "Borussia Dortmund — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Niko Kovac",
+      "roster": [
+        "Niko Kovac",
+        "Alexander Meyer",
+        "Ramy Bensebaini",
+        "Daniel Svensson",
+        "Filippo Mane",
+        "Luca Reggiani",
+        "Emre Can",
+        "Marcel Sabitzer",
+        "Carney Chukwuemeka",
+        "Konstantinos Karetsas",
+        "Giannis Konstantelias",
+        "Mathis Albert"
+      ],
+      "roster_source": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/8/20/These-are-the-jersey-numbers-for-the-2026/27-season.html",
+      "views": {
+        "front": "liga-jerman/2026-27/borussia-dortmund/cadangan-pelatih/depan.png",
+        "side": "liga-jerman/2026-27/borussia-dortmund/cadangan-pelatih/samping.png",
+        "rear": "liga-jerman/2026-27/borussia-dortmund/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-prancis/2026-27/paris-saint-germain/cadangan-pelatih",
+      "title": "Paris Saint-Germain — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Luis Enrique",
+      "roster": [
+        "Luis Enrique",
+        "Matvey Safonov",
+        "Illia Zabarnyi",
+        "Lucas Beraldo",
+        "Lucas Hernandez",
+        "Lucas Digne",
+        "Warren Zaire-Emery",
+        "Senny Mayulu",
+        "Dro Fernandez",
+        "Maghnes Akliouche",
+        "Ferran Torres",
+        "Mika Godts"
+      ],
+      "roster_source": "https://www.psg.fr/en/mens-football/squad/season/2026-2027",
+      "views": {
+        "front": "liga-prancis/2026-27/paris-saint-germain/cadangan-pelatih/depan.png",
+        "rear": "liga-prancis/2026-27/paris-saint-germain/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "rear": "green"
+      },
+      "missing_views": [
+        "side"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "liga-inggris/2026-27/newcastle-united",
+      "title": "Newcastle United — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Lukas Hornicek",
+        "Tino Livramento",
+        "Malick Thiaw",
+        "Sven Botman",
+        "Lewis Hall",
+        "Nico Gonzalez",
+        "Joelinton",
+        "Lewis Miley",
+        "Anthony Elanga",
+        "Harvey Barnes",
+        "Yoane Wissa"
+      ],
+      "roster_source": "https://www.newcastleunited.com/en/teams/mens-team",
+      "views": {
+        "front": "liga-inggris/2026-27/newcastle-united/depan.png",
+        "side": "liga-inggris/2026-27/newcastle-united/samping.png",
+        "rear": "liga-inggris/2026-27/newcastle-united/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/aston-villa",
+      "title": "Aston Villa — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Zion Suzuki",
+        "Matty Cash",
+        "Taylor Harwood-Bellis",
+        "Pau Torres",
+        "Ian Maatsen",
+        "Boubacar Kamara",
+        "Joao Gomes",
+        "John McGinn",
+        "Ibrahim Mbaye",
+        "Johan Manzambi",
+        "Nicolas Jackson"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/7/squad/squad",
+      "views": {
+        "front": "liga-inggris/2026-27/aston-villa/depan.png",
+        "side": "liga-inggris/2026-27/aston-villa/samping.png",
+        "rear": "liga-inggris/2026-27/aston-villa/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/brighton",
+      "title": "Brighton & Hove Albion — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Bart Verbruggen",
+        "Ferdi Kadioglu",
+        "Luka Vuskovic",
+        "Pascal Struijk",
+        "Olivier Boscagli",
+        "Chema Andres",
+        "Pascal Gross",
+        "Diego Gomez",
+        "Jack Hinshelwood",
+        "Maxim De Cuyper",
+        "Charalampos Kostoulas"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/36/brighton/squad",
+      "views": {
+        "front": "liga-inggris/2026-27/brighton/depan.png",
+        "side": "liga-inggris/2026-27/brighton/samping.png",
+        "rear": "liga-inggris/2026-27/brighton/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/newcastle-united/cadangan-pelatih",
+      "title": "Newcastle United — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Matthias Jaissle",
+      "roster": [
+        "Matthias Jaissle",
+        "Nick Pope",
+        "Fabian Schar",
+        "Dan Burn",
+        "Amar Dedic",
+        "Aladji Bamba",
+        "Joe Willock",
+        "Jacob Ramsey",
+        "Jacob Murphy",
+        "Bazoumana Toure",
+        "Matias Fernandez-Pardo",
+        "William Osula"
+      ],
+      "roster_source": "https://www.newcastleunited.com/en/teams/mens-team",
+      "coach_source": "https://www.newcastleunited.com/en/news/matthias-jaissles-team-news-update-big-question-mark-over-burn-ahead-of-boxing-day-city-visit",
+      "views": {
+        "front": "liga-inggris/2026-27/newcastle-united/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/newcastle-united/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/newcastle-united/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/aston-villa/cadangan-pelatih",
+      "title": "Aston Villa — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Unai Emery",
+      "roster": [
+        "Unai Emery",
+        "Marco Bizot",
+        "Victor Lindelof",
+        "Tyrone Mings",
+        "Matteo Ruggeri",
+        "Aaron Wan-Bissaka",
+        "Ross Barkley",
+        "Emiliano Buendia",
+        "Amadou Onana",
+        "Leon Goretzka",
+        "Alejandro Garnacho",
+        "Tammy Abraham"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/7/squad/squad",
+      "coach_source": "https://www.avfc.co.uk/news/2026/december/10/news-unai-emery-signs-new-long-term-contract/",
+      "views": {
+        "front": "liga-inggris/2026-27/aston-villa/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/aston-villa/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/aston-villa/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/brighton/cadangan-pelatih",
+      "title": "Brighton & Hove Albion — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Fabian Hurzeler",
+      "roster": [
+        "Fabian Hurzeler",
+        "Jason Steele",
+        "Lewis Dunk",
+        "Jaouen Hadjam",
+        "Costinha",
+        "Yasin Ayari",
+        "Mats Wieffer",
+        "Matt O'Riley",
+        "Kaoru Mitoma",
+        "Georginio Rutter",
+        "Yankuba Minteh",
+        "Evan Ferguson"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/36/brighton/squad",
+      "coach_source": "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-fulham-press-conference-december-2026",
+      "views": {
+        "front": "liga-inggris/2026-27/brighton/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/brighton/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/brighton/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/everton",
+      "title": "Everton — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Jordan Pickford",
+        "Jake O'Brien",
+        "James Tarkowski",
+        "Jarrad Branthwaite",
+        "Vitalii Mykolenko",
+        "James Garner",
+        "Hayden Hackney",
+        "Kiernan Dewsbury-Hall",
+        "Brennan Johnson",
+        "Jack Grealish",
+        "Thierno Barry"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/11/everton/squad",
+      "views": {
+        "front": "liga-inggris/2026-27/everton/depan.png",
+        "side": "liga-inggris/2026-27/everton/samping.png",
+        "rear": "liga-inggris/2026-27/everton/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/crystal-palace",
+      "title": "Crystal Palace — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Dean Henderson",
+        "Chris Richards",
+        "Axel Disasi",
+        "Jaydee Canvot",
+        "Anan Khalaili",
+        "Tyrick Mitchell",
+        "Adam Wharton",
+        "Quinten Timber",
+        "Yeremy Pino",
+        "Ismaila Sarr",
+        "Jean-Philippe Mateta"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/31/crystal-palace/squad",
+      "views": {
+        "front": "liga-inggris/2026-27/crystal-palace/depan.png",
+        "side": "liga-inggris/2026-27/crystal-palace/samping.png",
+        "rear": "liga-inggris/2026-27/crystal-palace/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/fulham",
+      "title": "Fulham — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Bernd Leno",
+        "Kenny Tete",
+        "Joachim Andersen",
+        "Calvin Bassey",
+        "Antonee Robinson",
+        "Sander Berge",
+        "Shea Charles",
+        "Oscar Bobb",
+        "Emile Smith Rowe",
+        "Alex Iwobi",
+        "Gonzalo Garcia"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/54/fulham/squad",
+      "views": {
+        "front": "liga-inggris/2026-27/fulham/depan.png",
+        "side": "liga-inggris/2026-27/fulham/samping.png",
+        "rear": "liga-inggris/2026-27/fulham/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/everton/cadangan-pelatih",
+      "title": "Everton — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "David Moyes",
+      "roster": [
+        "David Moyes",
+        "Mark Travers",
+        "Tom King",
+        "Michael Keane",
+        "Ainsley Maitland-Niles",
+        "Christian Norgaard",
+        "Charly Alcaraz",
+        "Merlin Rohl",
+        "Harrison Armstrong",
+        "Tyrique George",
+        "Tyler Dibling",
+        "Braiden Graham"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/11/everton/squad",
+      "coach_source": "https://www.evertonfc.com/news/2026/december/24/garner-misses-out-as-everton-team-news-revealed-for-sunderland-clash/",
+      "views": {
+        "front": "liga-inggris/2026-27/everton/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/everton/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/everton/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/crystal-palace/cadangan-pelatih",
+      "title": "Crystal Palace — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Thomas Frank",
+      "roster": [
+        "Thomas Frank",
+        "Walter Benitez",
+        "Chadi Riad",
+        "Takehiro Tomiyasu",
+        "Oscar Mingueza",
+        "Ben Chilwell",
+        "Jefferson Lerma",
+        "Daichi Kamada",
+        "Cheick Doucoure",
+        "Dario Osorio",
+        "Eddie Nketiah",
+        "Jorgen Strand Larsen"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/31/crystal-palace/squad?googsrc=ai-uk",
+      "coach_source": "https://www.cpfc.co.uk/news/announcement/thomas-frank-appointed-crystal-palace-manager/",
+      "views": {
+        "front": "liga-inggris/2026-27/crystal-palace/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/crystal-palace/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/crystal-palace/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/fulham/cadangan-pelatih",
+      "title": "Fulham — Cadangan + pelatih",
+      "players": 11,
+      "coaches": 1,
+      "characters": 12,
+      "coach": "Alvaro Arbeloa",
+      "roster": [
+        "Alvaro Arbeloa",
+        "Benjamin Lecomte",
+        "Jorge Cuenca",
+        "Timothy Castagne",
+        "David Affengruber",
+        "Harrison Reed",
+        "Hugo Larsson",
+        "Tom Cairney",
+        "Josh King",
+        "Ryan Sessegnon",
+        "Rodrigo Muniz",
+        "Kevin"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/54/fulham/squad",
+      "coach_source": "https://www.fulhamfc.com/news/2026/december/24/pre-brighton-press-conference/",
+      "views": {
+        "front": "liga-inggris/2026-27/fulham/cadangan-pelatih/depan.png",
+        "side": "liga-inggris/2026-27/fulham/cadangan-pelatih/samping.png",
+        "rear": "liga-inggris/2026-27/fulham/cadangan-pelatih/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
     }
   ],
-  "total_coaches": 9,
-  "total_characters": 264,
+  "total_coaches": 21,
+  "total_characters": 507,
   "roster_sources": [
     "https://www.premierleague.com/en/news/4725682",
     "https://www.premierleague.com/en/managers",
@@ -640,6 +1344,22 @@
     "https://en.atleticodemadrid.com/jugadores-primer-equipo/",
     "https://www.inter.it/en/teams/first-team",
     "https://www.acmilan.com/en/teams/men-first-team",
-    "https://www.juventus.com/en/teams/first-team-men/squad/"
+    "https://www.juventus.com/en/teams/first-team-men/squad/",
+    "https://fcbayern.com/en/teams/first-team",
+    "https://www.bvb.de/de/en/news/news-overview/news.html/2026/8/20/These-are-the-jersey-numbers-for-the-2026/27-season.html",
+    "https://www.psg.fr/en/mens-football/squad/season/2026-2027",
+    "https://www.newcastleunited.com/en/teams/mens-team",
+    "https://www.premierleague.com/en/clubs/7/squad/squad",
+    "https://www.premierleague.com/en/clubs/36/brighton/squad",
+    "https://www.newcastleunited.com/en/news/matthias-jaissles-team-news-update-big-question-mark-over-burn-ahead-of-boxing-day-city-visit",
+    "https://www.avfc.co.uk/news/2026/december/10/news-unai-emery-signs-new-long-term-contract/",
+    "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-fulham-press-conference-december-2026",
+    "https://www.premierleague.com/en/clubs/11/everton/squad",
+    "https://www.premierleague.com/en/clubs/31/crystal-palace/squad",
+    "https://www.premierleague.com/en/clubs/54/fulham/squad",
+    "https://www.evertonfc.com/news/2026/december/24/garner-misses-out-as-everton-team-news-revealed-for-sunderland-clash/",
+    "https://www.premierleague.com/en/clubs/31/crystal-palace/squad?googsrc=ai-uk",
+    "https://www.cpfc.co.uk/news/announcement/thomas-frank-appointed-crystal-palace-manager/",
+    "https://www.fulhamfc.com/news/2026/december/24/pre-brighton-press-conference/"
   ]
 }

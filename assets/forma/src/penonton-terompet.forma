@@ -1,0 +1,5 @@
+# penonton-terompet (dibuat oleh tools/forma/kit-orang.mjs; edit generatornya, bukan file ini)
+# Meter; depan -Y; rancangan sendiri, tanpa logo atau tulisan.
+corong_0 = revolve([(0.135,0),(0.142,0.006),(0.095,0.07),(0.055,0.15),(0.03,0.26),(0.02,0.36),(0.018,0.56),(0.013,0.56),(0.014,0.36),(0.024,0.26),(0.049,0.15),(0.088,0.07)], segs=32) | mat("paint", color=(0.9412,0.4863,0.1647), roughness=0.55)
+lis_1 = torus(0.139,0.008,segs=36) | move(0,0,0.008) | add(torus(0.034,0.006,segs=24) | move(0,0,0.245)) | mat("paint", color=(0.9686,0.749,0.1686), roughness=0.55)
+mulut_2 = revolve([(0,0.55),(0.022,0.55),(0.022,0.57),(0.032,0.6),(0,0.6)], segs=20) | mat("paint", color=(0.9686,0.749,0.1686), roughness=0.55)
