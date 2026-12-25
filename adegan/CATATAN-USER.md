@@ -1,5 +1,7 @@
 # Catatan user untuk semua adegan cerita (WAJIB dibaca sebelum menulis naskah atau membuat adegan)
 
+Berkas uji yang disebut di sini (`bingkai.js`, `uji-gaya.js`, `uji-kecil.js`, `suara.py`) masih di branch `claude/bola-interior`, belum di `main`.
+
 Dikumpulkan 25 Des 2026 dari seluruh koreksi user, supaya tidak perlu diulang. Berlaku untuk semua sesi. Kalau user memberi koreksi baru, **tambahkan ke sini di hari yang sama**. Kalau dua catatan bertentangan, yang terbaru menang.
 Tanda: **[user]** = permintaan user. **[temuan]** = hasil cek kita. **[usulan]** = saran asisten, belum disetujui.
 
@@ -66,6 +68,7 @@ Di dalam ruangan: minimal dua hal kecil yang bergerak (tirai, uap makanan, lampu
 
 ## 7. Wajah, suara, dan hasil
 - **[user]** Ekspresi natural; musik dan efek suara harus memperdalam suasana. Musik dan efek suara buatan sendiri; narator ElevenLabs hanya setelah user mengizinkan kreditnya.
+- **[user]** (25 Des 2026) **Musik dan efek suara uji FDOR "masih off banget, ngerusak suasana".** Gaya tanpa kata bergantung penuh pada suara, jadi suara yang salah merusak seluruh adegan. Aturan musik dan efek suaranya di bagian 9.
 - **[user]** Naskah kedua gaya berbeda; jangan memaksakan satu naskah untuk dua gaya.
 - **[user]** Tunjukkan pratinjau yang bisa diputar, jangan render MP4 dulu.
 - Tunjukkan gambar dan tunggu persetujuan sebelum dipasang ke episode.
@@ -94,6 +97,23 @@ Dilihat ulang 25 Des 2026 dari `cerita.his` (`uji-gaya.js`):
 
 Papan ukur di `uji-kecil.js` juga belum punya angka dan tulisan cm.
 
+## 9. Musik dan efek suara
+**[user]** Uji `kecil` dinilai merusak suasana. **[temuan]** Penyebab yang terlihat di `suara.py`:
+- semua alat musiknya bunyi buatan komputer, jadi terdengar seperti gim, bukan film;
+- petikan lucu dipasang di adegan anak yang diejek, padahal perasaannya sakit hati;
+- musik berganti jenis hampir di tiap adegan (lucu, sedih, ketukan, lucu lagi), jadi suasananya tidak pernah sempat terbentuk;
+- terlalu banyak bunyi kecil: desis saat tangan bergerak, derit, goresan, dan napas yang terdengar palsu.
+
+Aturan sesudah ini **[usulan, menunggu dinilai user]**:
+1. **Satu cerita, satu lagu.** Satu nada dasar, satu tema pendek, dua atau tiga alat. Temanya tumbuh bersama cerita, bukan ganti lagu tiap adegan.
+2. Musik mengikuti **perasaan tokoh utama**, bukan leluconnya. Saat ia ditertawakan, musiknya tetap di pihak dia.
+3. Alat musik dari **rekaman alat sungguhan** yang lisensinya bebas dipakai. Lagunya tetap buatan sendiri.
+4. Efek suara hanya untuk hal yang **terlihat atau penting**, 1-2 bunyi per bidikan. Tidak ada desis untuk tangan yang bergerak.
+5. Suasana ruang (angin malam, gema lorong, riuh stadion jauh) menyambung terus di bawah adegan, tidak putus di tiap potongan.
+6. Musik masuk dan keluar pelan. Potongan tajam hanya untuk satu momen hening.
+7. Volume: musik di bawah, bunyi penting di depan. Tidak ada yang mengagetkan.
+8. Asisten tidak bisa mendengar. Ia hanya bisa mengukur, jadi **user yang menilai** dan statusnya tidak boleh ditulis "sudah pas" sebelum itu.
+
 ## Daftar cek sebelum menunjukkan adegan ke user
 - [ ] Gayanya cocok dengan ceritanya (bagian 1); untuk FDOR, tokoh dan konfliknya jelas di 3 detik pertama
 - [ ] Kejadiannya punya sumber; rumor disebut rumor
@@ -101,4 +121,4 @@ Papan ukur di `uji-kecil.js` juga belum punya angka dan tulisan cm.
 - [ ] Setiap benda penting dikenali tanpa penjelasan
 - [ ] Gerak diambil dari stok terbaru, tidak ada yang mematung, kaki tidak meluncur
 - [ ] Duduk benar, genggaman benar, tidak ada yang tembus, sudah dilihat dekat dari dua arah
-- [ ] Musik dan bunyi cocok dengan suasananya
+- [ ] Musik dan bunyi mengikuti bagian 9: satu lagu, di pihak tokoh utama, bunyi sedikit dan nyata

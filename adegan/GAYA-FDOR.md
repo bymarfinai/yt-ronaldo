@@ -63,7 +63,11 @@ Yang diikuti cara mengambil gambar dan cara bertuturnya. Adegan, lelucon, dan to
 - Satu tempat dipakai ulang dengan cahaya dan cuaca yang berbeda.
 
 ## 7. Suara (usulan kita, bukan hasil bedah)
-Musik memegang emosi karena tidak ada kata: ringan saat diejek, sepi saat sendiri, naik saat berjuang, **hening total** tepat di titik balik. Bunyi benda dibuat jelas (goresan, langkah, napas).
+Percobaan pertama ditolak user: "SFX dan musiknya masih off banget, ngerusak suasana" (25 Des 2026). Aturan lengkapnya di `CATATAN-USER.md` bagian 9. Intinya:
+- Satu lagu untuk satu cerita, satu tema pendek yang tumbuh, alat musik dari rekaman sungguhan.
+- Musik di pihak tokoh utama. Saat diejek pun ia tidak dibuat lucu.
+- Suasana ruang menyambung terus; efek suara sedikit dan hanya untuk yang penting.
+- Hening di satu titik balik saja.
 
 ## 8. Milik mereka, jangan ditiru
 Rumah bocor saat petir, ibu menjahit sepatu, sepatu di etalase, pamitan di dermaga, papan foto yang diangkut derek, papan taktik yang dihapus saat hujan, wartawan menjulurkan mikrofon ke bus, sujud di makam, pukulan wajan. Lambang klub dan merek juga tidak dipakai.
