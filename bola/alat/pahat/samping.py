@@ -20,6 +20,8 @@ def isiHalus(A,ko,sumber=None):                                                 
     ok=~ko;j=nd.distance_transform_edt(ko if sumber is None else ~(ok&sumber),return_distances=False,return_indices=True);B=A[j[0],j[1]].astype(float)
     for sg in(48,30,18,10,5): B=np.where(ko[...,None],np.stack([gs(B[...,c],sg) for c in range(3)],-1),A)
     return B
+def tanpaKeriput(C,kulit,di):                                             # sisa garis senyum/kerutan yang berdiri sendiri bukan tahi lalat; brewok dan kumis (gumpalan besar) tetap
+    l,_=nd.label(nd.binary_dilation((gs(C.mean(2),1)<.93*kulit.mean())&di,iterations=2));n=np.bincount(l.ravel());n[0]=0;return 1.-gs(nd.binary_dilation((n[l]>0)&(n[l]<2600),iterations=6).astype(float),2)
 def garisCukur(A,K,kulit):                                                # garis tipis sewarna kulit yang dicukur di rambut pendek
     L=gs(A.mean(2),1);t=L-nd.grey_opening(L,(23,23));m=nd.binary_erosion(K,iterations=5)&(t>.13*kulit.mean())&(L>.42*kulit.mean())&(np.abs(A[...,1]/(A[...,0]+1)-kulit[1]/kulit[0])<.10);l,_=nd.label(nd.binary_closing(m,iterations=2),np.ones((3,3)));o=np.zeros_like(m)
     for i,q in enumerate(nd.find_objects(l)):
@@ -103,6 +105,7 @@ class Samping:
         rx=s.kuping[1];ry=s.kuping[0];hb=ac.rambut if ac.rambut.mean()<.6*ac.kulit.mean() else ac.kulit*.25
         bl_=(1-sm(rx-45,rx-10,X)*sm(ry+70,ry+150,Y))*(1-sm(ac.dagu-6,ac.dagu+14,Y-30*bool(ac.adaBrewok)))*(sm(ry-70,ry-20,Y) if s.botak else 1);k_=sm(rx-75,rx-50,X)*sm(ry+15,ry+45,Y);bl_=bl_*(1-k_+k_*bukanBayangan(s.S,ac.kulit,hb if ac.adaBrewok else None));bl_=bl_ if ac.adaBrewok else bl_*np.where(X<rx+60,tanpaBrewok(s.S,ac.kulit,ry+20),1);bl_=bl_*np.where((X>345)&(X<rx+60),tanpaBrewok(s.S,ac.kulit,ry+20),1) *(1-(1-sm(365,385,X))*sm(ac.dagu-230,ac.dagu-200,Y)) if ac.adaBrewok=='janggutKecil' else bl_;pp=(X<rx-75)&(Y>ry-70);tl2,_=nd.label((gs(s.S.mean(2),1)<.90*ac.kulit.mean())&pp);lu=np.bincount(tl2.ravel());lu[0]=9999;kc=lu[tl2]<520;bl_=bl_*(np.where(pp&(X>300),0,1) if ac.adaBrewok in(False,'janggutKecil') else 1-nd.binary_dilation(kc&(Y<ry+75),iterations=4));lb_=np.maximum(1-sm(ry-20,ry+30,Y),sm(rx-30,rx,X))
         if s.gimbal: e_=np.where(V.any(1),np.argmax(V,1),W);e_=gs(np.minimum(e_,rx-20).astype(float),8)[:,None];bl_=bl_*np.maximum(sm(e_+20,e_+55,X),sm(ry+10,ry+40,Y))          # pelipis di depan untai tetap bersih
+        if getattr(ac,'keriput',False): bl_=bl_*tanpaKeriput(s.S,ac.kulit,(X<rx-60)&(Y>ry-40))
         s.S=polos(s.S,ac.kulit,hb,ac.rata,bl_,lb_)
         if s.lebat:                                                       # bayangan rahang di belakang brewok bukan brewok
             u=nd.binary_opening((gs(s.S.mean(2),4)<.90*ac.rata.mean())&(Y>ry+130)&(Y<ry+230)&(X<rx),iterations=6);xb=X[u]
@@ -187,6 +190,7 @@ class Samping:
         hl=lambda a,c,k:np.maximum(a,c)+np.maximum(k-np.abs(a-c),0)**2/(4*k)
         t=sm(.030,.075,np.abs(x));S=hl(S,-(am(s.sil,q,-.05)*(1-t)+am(s.silH,q,-.05)*t),.005);t=sm(.020,.055,np.abs(z+.015));S=hl(S,-(ac.ambil(ac.sil,p,-.05)*(1-t)+ac.ambil(s.sdH,p,-.05)*t),.005)          # siluet persis di garis tengahnya, tidak ditarik jadi alur
         if not b.panjang and not s.gimbal: S=np.maximum(S,jd-.009-.06*sm(.760,.835,y))          # di tengkuk rambut menempel leher
+        if getattr(s,'kupingLepas',False): ry,rx=s.kuping;S=np.maximum(S,jd-.003-.10*sm(.80,1.20,(np.abs((q[1]-rx+6)/78.)**2.3+np.abs((q[0]-ry)/104.)**2.3)**(1/2.3)));S=np.maximum(S,jd-.0075-.10*np.maximum(np.maximum(sm(rx+20,rx+110,q[1]),sm(150,330,ry-q[0])),sm(40,90,q[0]-ry)))          # rambut diselipkan ke belakang telinga: di sekitar telinga ia menempel kepala
         S=np.where((m>.004)&((y>.72)|(b.panjang is None)),np.minimum(S,jd-.0045*sm(.004,.012,m)+.001),S)
         if b.panjang: S=np.maximum(S,-am(s.dV,q)-.10*sm(.715,.745,y))
         if b.panjang: S=np.maximum(S,-b.ambil(b.dR,qd,-.05)-.12*sm(.785,.815,y))

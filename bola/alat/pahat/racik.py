@@ -393,9 +393,9 @@ def racik(id_,resep,keluar):
     if r.get('ujung') and os.path.exists(fa): fa,uj_=ujung.bersihkan(fa)          # ujung pirang dilepas dulu, dipasang lagi sebagai butiran 3D
     ac=Acuan(fa,P,0,r.get('cara',1),r.get('panjang'),bool(r.get('alisLepas')),bool(r.get('aksen')),Belakang(fa[:-4]+'.belakang.png',r.get('panjang'),**(r.get('belakang') or {})) if os.path.exists(fa[:-4]+'.belakang.png') else None,r.get('cermin')) if um=='kini' and os.path.exists(fa) else None        # muka disamakan dengan gambar kiriman user
     if ac and ac.bl is not None: ac.bl.samakan(ac,r['gaya'] not in('gimbalPanjang','cornrow'));ac.gimbal=r['gaya']=='gimbalPanjang';ac.kepang=r['gaya']=='cornrow' and bool(r.get('panjang'));ac.rata=ac.kulit*1.;ac.adaBrewok=(r.get('brewok') or {}).get('jenis',False);r['sama']=1;ac.sp=Samping(fa[:-4],ac.dagu,np.where(ac.K.sum(1)>25)[0][0],ac.bl.penuh,r.get('panjang'),ac.bl.tonjol,botak=ac.bl.botak,gimbal=ac.gimbal,rapi=bool(r.get('tengkukRapi'))) if os.path.exists(fa[:-4]+'.samping0.png') else None
-    if ac: ac.lajur=r.get('lajur',13);ac.tebal=r.get('tebal',1.);ac.depanKuping=r['gaya']=='gimbalPanjang' and not r.get('belakangKuping')
+    if ac: ac.lajur=r.get('lajur',13);ac.keriput=bool(r.get('keriput'));ac.tebal=r.get('tebal',1.);ac.depanKuping=r['gaya']=='gimbalPanjang' and not r.get('belakangKuping')
     if ac: ac.bintik=bool(r.get('bintik'))
-    if ac and ac.sp: ac.sp.garis=bool(r.get('garis'))
+    if ac and ac.sp: ac.sp.garis=bool(r.get('garis'));ac.sp.kupingLepas=bool(r.get('kupingLepas'))
     if ac: r['kulit']='#%02x%02x%02x'%tuple(int(v) for v in np.clip(ac.kulit/[1.02,.97,.90],0,255));r['rambut']='#%02x%02x%02x'%tuple(int(v) for v in ac.rambut);r['kepala']=dict(lebar=1,tinggi=1);r['telinga']=1.12;r['tahi']=None;r['kumis']=None;r['wajah']={**r['wajah'],'hidung':[1.05,1.2,1.2],'cekung':0,'ujung':0}
     T=warnai(r,u);P2=bentuk(P,Nr,{**r,'brewok':None} if ac else r,u);n1=normal(P2,I,ke);S=None if ac else rambut(r,rng);bagian=[]
     if ac: P2=halusMata(P2);P2=halusBatok(P2) if ac.cara>1 or ac.bl is not None else P2;P2=haluskan(halusPelipis(ac.sp.rapikanBatok(P2)),P,ke,I,normal) if ac.sp else P2;n1=normal(P2,I,ke);P2,T,bagian,depan=ikutAcuan(ac,P2,n1,T,r)
