@@ -5,12 +5,15 @@
    Jenis bahan busana disimpan racik-npc.py di kanal alfa warna titik (JENIS di bawah); badan dibedakan dari letak dan warnanya. */
 (root => {
   const JENIS = { polos: 0, kaos: 1, rib: 2, celana: 3, katun: 4, wol: 5, pet: 6, bucket: 7, beludru: 8, kerudung: 9, rambut: 10, kulit: 11, sepatu: 12, karet: 13, rompi: 14, tenun: 15, handuk: 16 };
-  const GLSL = `
+  // alat dasar: acak, derau, ukuran titik layar, garis, dan miring permukaan (dipakai juga oleh tools/forma/serat-benda.js)
+  const DASAR = `
 float srH(vec3 p) { p = fract(p * vec3(.1031, .1130, .1370)); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z); }
 float srN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mix(srH(i), srH(i + vec3(1, 0, 0)), f.x), mix(srH(i + vec3(0, 1, 0)), srH(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(srH(i + vec3(0, 0, 1)), srH(i + vec3(1, 0, 1)), f.x), mix(srH(i + vec3(0, 1, 1)), srH(i + vec3(1, 1, 1)), f.x), f.y), f.z); }
 float srP;                                                  // besar satu titik layar di badan (satuan model, tinggi badan = 1)
 float srL(float d) { return 1. - smoothstep(.22, .55, srP / d); }          // 1 = pola selebar d masih terbaca, 0 = terlalu jauh
 float srG(float x, float l) { float w = max(l, srP * .7); return (1. - smoothstep(w * .5, w * 1.1, abs(x))) * min(1., l / w); }      // garis selebar l
+vec3 srB(vec3 vp, vec3 N, float h, float hx, float hy, float sk, float fd) { vec3 sx = dFdx(vp), sy = dFdy(vp), r1 = cross(sy, N), r2 = cross(N, sx); float det = dot(sx, r1) * fd; vec3 g = sign(det) * (clamp((hx - h) * sk, -.02, .02) * r1 + clamp((hy - h) * sk, -.02, .02) * r2); return normalize(max(abs(det), 1e-12) * N - g); }
+`, GLSL = DASAR + `
 // koordinat kain: x keliling, y memanjang; lengan, kaki, kepala, dan badan punya tabungnya sendiri
 vec2 srU(int j, vec3 p) { float q = abs(p.x), s = (q - .0918) * .6027 - (p.y - .5918) * .798, t = -(q - .0918) * .798 - (p.y - .5918) * .6027;
   if (p.y > .67) { vec2 a = p.xz + vec2(0., .012); bool datar = j == 6 || j == 7 ? p.y > .968 || length(a) > .152 : false; return datar ? p.xz : vec2(atan(a.x, a.y) * .13, p.y); }
@@ -52,7 +55,6 @@ vec3 srM(int j, vec3 p, vec3 c, inout float h) { vec2 u = srU(j, p); float lm = 
   return c; }
 float srR(int j) { return j == 10 ? .52 : j == 11 ? .62 : j == 12 ? .42 : j == 13 ? .6 : j == 0 ? .55 : j == 14 ? .72 : .93; }           // kasar
 float srF(int j) { return j == 8 ? .55 : j == 5 || j == 16 ? .30 : j == 1 || j == 9 ? .16 : j == 11 ? .10 : j == 10 ? .0 : j > 0 && j < 12 ? .08 : 0.; }   // bulu halus di tepi
-vec3 srB(vec3 vp, vec3 N, float h, float hx, float hy, float sk, float fd) { vec3 sx = dFdx(vp), sy = dFdy(vp), r1 = cross(sy, N), r2 = cross(N, sx); float det = dot(sx, r1) * fd; vec3 g = sign(det) * (clamp((hx - h) * sk, -.02, .02) * r1 + clamp((hy - h) * sk, -.02, .02) * r2); return normalize(max(abs(det), 1e-12) * N - g); }
 `;
   // potongan yang dipasang sesudah warna dasar diketahui: j = jenis, p = letak titik di pose dasar
   const warna = (j, p, k = '1.') => `
@@ -74,5 +76,5 @@ vec3 srB(vec3 vp, vec3 N, float h, float hx, float hy, float sk, float fd) { vec
       s.fragmentShader = sisa(s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vSr; uniform float srZ; uniform vec3 srKl, srRb;\n' + GLSL + GLOBAL).replace('#include <color_fragment>', '#include <color_fragment>\n' + (busana ? 'diffuseColor.a = opacity;\nint srj0 = int(vColor.a * 255. + .5); if (srj0 > 16) srj0 = 0;' : `int srj0 = 0; { vec3 c = pow(max(diffuseColor.rgb, 0.), vec3(1. / 2.2)), kl = srKl, d = srRb - kl; float mx = max(c.r, max(c.g, c.b)), mk = max(kl.r, max(kl.g, kl.b)); bool klt = distance(c / max(mx, .02), kl / mk) < (vSr.y < .110 ? .09 : .17) && mx > mk * (vSr.y < .110 ? .72 : .45) && mx < mk * 1.14; float t = dot(d, d) > .03 ? dot(c - kl, d) / dot(d, d) : 0.;
   if (vSr.y > .668 && abs(vSr.x) < .2) srj0 = t > .5 ? 10 : 11; else if (klt) srj0 = 11; else if (vSr.y < .110) srj0 = 12; else if (vSr.y < .245) srj0 = 2; else srj0 = vSr.y < .40 && abs(vSr.x) < .16 ? 4 : 1; }`) + warna('srj0', 'vSr', 'srZ'))); }; o.material = m; }
     return L.length; }
-  root.YTSerat = { JENIS, GLSL, GLOBAL, warna, sisa, pasang, kuat: 1 };
+  root.YTSerat = { JENIS, DASAR, GLSL, GLOBAL, warna, sisa, pasang, kuat: 1 };
 })(typeof window !== 'undefined' ? window : globalThis);
