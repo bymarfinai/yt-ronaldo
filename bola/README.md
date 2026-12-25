@@ -17,7 +17,7 @@
 | `muka-pahat.js` | mesin ekspresi tokoh pahatan: 17 ekspresi, kedip, lirik, mulut bicara |
 | `bola.js` | bola klasik hitam-putih, gawang berjaring, dan pemutar gerak bola |
 | `gerak/ronaldo.json` | 24 gerak siap putar. **Semua disetujui user 24 Des 2026** untuk dipakai sebagai stok gerak: umpan dan oper (`umpan` = tahan lalu oper, oper, terobosan, umpanJauh, umpanLambung, umpanSilang), tembak (tendangan, sundul, salto), kiper (terbang = tepis atas, terbangBawah, terbangTangkap, tepisMistar, tinju, tangkap, selamatkan), olah bola (giring, juggling, tekel), reaksi (selebrasi, kecewa, protes, kalah, tepuk). Jangan ubah tampilannya tanpa izin user |
-| `gerak/messi.json` | 17 gerak Messi. 10 gerak kaki dicerminkan karena Messi kidal; selebrasinya sendiri `selebrasiLangit` (dua telunjuk ke langit). Gerak kiper dan selebrasi lompat putar (ciri Ronaldo) sengaja tidak dipasang. Belum disetujui user |
+| `gerak/messi.json` | 17 gerak Messi. 10 gerak kaki dicerminkan karena Messi kidal; selebrasinya sendiri `selebrasiLangit` (dua telunjuk ke langit). Gerak kiper dan selebrasi lompat putar (ciri Ronaldo) sengaja tidak dipasang. **Disetujui user 25 Des 2026**; belum dipasang ke episode |
 | `alat/lapis-bola.js`, `adegan-bola.js`, `panggang.cjs` | pembuat gerak bola + gerbang mutunya |
 | `pratinjau-bola.cjs`, `lembar-bola.cjs` | halaman putar gerak bola, lembar kontak |
 | `alat/`, `pratinjau-tokoh.cjs`, `lembar-muka.cjs` | pembuat tokoh pahatan, halaman putar, lembar ekspresi |

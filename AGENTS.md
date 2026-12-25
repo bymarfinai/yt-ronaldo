@@ -32,7 +32,7 @@ node bola/galeri-tokoh.cjs dist/bola/resep.json dist/bola/tokoh dist/bola/galeri
 - `bola/tokoh/ronaldo.glb` dan `messi.glb` adalah pahatan khusus dan tetap dipakai sebagai versi utama kedua pemain itu.
 
 ## Status
-- Gerak Ronaldo (24) disetujui user. Muka Messi dinilai mirip; geraknya belum disetujui.
+- Gerak Ronaldo (24) dan gerak Messi (17, `bola/gerak/messi.json`, kidal) disetujui user (24 dan 25 Des 2026). Muka Messi dinilai mirip. Belum dipasang ke episode.
 - **90 pemain dari gambar user** (24 timnas, Arsenal, Chelsea, Spurs, Man Utd, Man City, Liverpool): disetujui user, cacatnya sudah dibetulkan, GLB-nya di `bola/tokoh/pemain/`. Diracik ulang 25 Des 2026 supaya dagu dan panjang mukanya sesuai gambar (diganti atas izin user). Ke-90 pemain lulus uji 15 gerak (1350/1350). Belum dipasang ke episode.
 - **174 karakter berikutnya** (Real Madrid, Barcelona, Atletico Madrid, Inter, Milan, Juventus, serta cadangan dan pelatih): disetujui user 25 Des 2026, GLB-nya sudah di folder yang sama. Semua lulus uji 15 gerak. Belum dipasang ke episode.
 - **300 karakter berikutnya** (Bayern, Dortmund, PSG inti, Newcastle, Aston Villa, Brighton, Everton, Crystal Palace, Fulham, Brentford, Bournemouth, Nottingham Forest, serta cadangan dan pelatih Inter, Milan, Juventus): disetujui user 25 Des 2026, GLB-nya sudah di folder yang sama. Semua lulus uji 15 gerak. Belum dipasang ke episode.
