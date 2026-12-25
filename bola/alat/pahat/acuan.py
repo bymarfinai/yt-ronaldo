@@ -213,7 +213,10 @@ class Acuan:
             B=polos(B,s.kulit,s.rambut,s.rata,bl_,sm(150,185,np.abs(X-400))*(1-sm(500,560,Y)),pt)
         if getattr(s,'bintik',False): from mulus import bintik;B=bintik(B,s.A,s.K)
         if (s.tambal or {}).get('nodaDepan'): t=nd.gaussian_filter(tambal(np.zeros(s.K.shape,bool),s.tambal,'nodaDepan',np.ones(s.K.shape,bool)).astype(float),6)[...,None];B=B*(1-t)+s.rata*t          # opsi: kerutan yang tertinggal jadi goresan disapu warna kulit (satuan gambar depan)
-        if s.sudutMulut and s.sp is not None: y0,y1,x0,x1=s.mulut;e=(np.abs(X-(x0+x1)/2)/((x1-x0)/2+s.sudutMulut))**4+(np.abs(Y-(y0+y1)/2+6)/((y1-y0)/2+22))**4;t=nd.gaussian_filter((e<1).astype(float),3)[...,None];B=B*(1-t)+s.rata*t          # ujung garis senyum di gambar tidak tertinggal jadi titik
+        ks_=s.adaBrewok not in(None,False,'janggutKecil')
+        if s.adaBrewok=='janggutKecil': ks_=(B.mean(2)[(Y>s.mulut[0]-45)&(Y<s.mulut[0]-30)&(np.abs(X-400)<80)]<.80*np.mean(s.rata)).mean()>.04          # ada kumis di gambar
+        sm_=s.sudutMulut or (0 if ks_ else 72);sb_=0 if s.sudutMulut else 8
+        if sm_ and s.sp is not None: y0,y1,x0,x1=s.mulut;e=(np.abs(X-(x0+x1)/2)/((x1-x0)/2+sm_))**4+(np.abs(Y-(y0+y1)/2+6+sb_)/((y1-y0)/2+22+sb_))**4;t=nd.gaussian_filter((e<1).astype(float),3)[...,None];B=B*(1-t)+s.rata*t          # ujung garis senyum di gambar tidak tertinggal jadi titik (bawaan untuk yang tanpa kumis)
         q=s.A[r][:,1]/(s.A[r][:,0]+1) if r.any() else np.array([9.]);C[...,1]=np.minimum(C[...,1],C[...,0]*max(np.median(q)*1.04,np.percentile(q,90)))                 # pantulan layar hijau
         s.muka=B;s.rmb=C;return [np.asarray(Image.fromarray(v.clip(0,255).astype('u1')).resize((n,n),Image.LANCZOS)).astype(float) for v in(B,C)]
     def tepi(s,p):                                                        # warna di tepi muka tiap tinggi (fade, cambang), untuk samping dan belakang kepala
