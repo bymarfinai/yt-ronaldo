@@ -1,7 +1,7 @@
 # Panduan gaya FDOR (tanpa kata)
 
 Hasil bedah 6 video kanal FDOR (25 Des 2026): 96 sampai 200 gambar diam per video, posisi kepala diukur dari 192 gambar, gerak kamera diukur dari 81 pasang gambar berurutan. **Suaranya tidak pernah didengar**, jadi bagian musik di bawah usulan kita. Enam video belum cukup untuk memastikan rumus kanalnya.
-Yang diikuti cara mengambil gambar dan cara bertuturnya. Adegan, lelucon, dan tokohnya tidak disalin. Kapan memakai gaya ini: `CATATAN-USER.md` bagian 1 dan 2.
+Yang diikuti cara mengambil gambar dan cara bertuturnya. Adegan, lelucon, dan tokohnya tidak disalin. Kapan memakai gaya ini: `CATATAN-USER.md` bagian 1 dan 2. Cara menyusun ceritanya: `CERITA-FDOR.md`.
 
 ## 1. Kamera
 | Hal | Aturan |

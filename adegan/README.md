@@ -6,7 +6,7 @@ Status: **uji coba, belum disetujui user, belum dipasang ke episode.** User mint
 
 Dua uji yang berlaku sekarang:
 - `his` (`uji-his.js`), 21,2 detik: narator, kamera bergerak, teks Inggris 1 sampai 3 kata, lapangan yang hidup (kawan, lawan, wasit, warga, angin).
-- `bangku` (`uji-bangku.js`), 54,1 detik, gaya FDOR tanpa kata: dibuka dengan Ronaldo yang dicadangkan, lalu masuk ke masa kecil (`kecil`), lalu kembali ke stadion.
+- `bangku` (`uji-bangku.js`), 54,1 detik, gaya FDOR tanpa kata: dibuka dengan Ronaldo yang dicadangkan, lalu masuk ke masa kecil (`kecil`), lalu kembali ke stadion. **Ceritanya ditolak user** (25 Des 2026: FDOR jangan diubah ke masa kecil). Bangku, stadion, dan kameranya tetap dipakai; cerita penggantinya `NASKAH-KURSI.md`.
 
 Sumber cerita: [artikel Ronaldo di The Players' Tribune](https://www.theplayerstribune.com/articles/cristiano-ronaldo-madrid-english). Yang ada di sumber: umur 7, bapaknya selalu sendirian di pinggir lapangan, tiap malam bapaknya bercerita jumlah gol, ibu dan kakaknya akhirnya datang dan melambai saat pemanasan. **Tambahan kita**: hitungan jari, warna seragam, kawan, lawan, wasit, dan warga di undakan (orang karangan). Tidak ada klaim dia mencetak gol atau menang hari itu.
 

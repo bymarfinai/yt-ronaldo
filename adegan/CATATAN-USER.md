@@ -6,7 +6,7 @@ Dikumpulkan 25 Des 2026 dari seluruh koreksi user, supaya tidak perlu diulang. B
 Tanda: **[user]** = permintaan user. **[temuan]** = hasil cek kita. **[usulan]** = saran asisten, belum disetujui.
 
 ## 1. Pilih gaya dari ceritanya
-Panduan lengkap bidikan, kamera, narasi, dan temponya: **`GAYA-FDOR.md`** dan **`GAYA-HIS.md`**. Baca panduan gaya yang dipakai sebelum mulai.
+Panduan lengkap bidikan, kamera, narasi, dan temponya: **`GAYA-FDOR.md`** dan **`GAYA-HIS.md`**. Cara menyusun cerita FDOR: **`CERITA-FDOR.md`** (wajib untuk naskah FDOR). Baca panduan gaya yang dipakai sebelum mulai.
 
 | | FDOR (tanpa kata) | HIS (pakai narator) |
 |---|---|---|
@@ -24,7 +24,8 @@ Panduan lengkap bidikan, kamera, narasi, dan temponya: **`GAYA-FDOR.md`** dan **
 - **[user]** Sudut kamera 1:1 dengan FDOR, gaya bertuturnya sama; bedanya orang dan semua aset kita 3D.
 - **[temuan]** Dari 157 judul FDOR yang dicatat, 94 menyebut nama orang terkenal dan 121 menyebut orang atau klub terkenal. Kira-kira 70 berisi konflik, kepergian, krisis, atau pertanyaan "kenapa" (hitungan kata kunci, jadi perkiraan). Tiga yang paling banyak ditonton justru kisah hidup lengkap (Ronaldo dua kali, Messi). Jadi **nama terkenal** syarat utamanya, konflik bahan yang paling sering.
 - **[temuan]** Dari 6 video yang dibedah, 4 dibuka dengan masalah dan 2 dibuka hangat. Semuanya tanpa logo atau sapaan.
-- **[usulan]** Masa kecil tetap bisa, asal dibuka dulu dengan tokoh dewasanya di tengah konflik, baru mundur ke masa kecil.
+- **[user]** (25 Des 2026) **Ceritanya harus tetap cerita ala FDOR. "Gak cocok kalau diubah ke story masa kecil."** Tidak ada masa kecil dan tidak ada kilas balik masa kecil di gaya FDOR, juga sebagai sisipan. Saran lama "dibuka dewasa lalu mundur ke masa kecil" sudah dicoba di `uji-bangku.js` dan **ditolak**. Masa kecil hanya untuk gaya HIS.
+- **[temuan]** Intinya dua orang berebut satu tempat, tiap adegan ada yang naik dan ada yang turun, sambungannya "karena itu" atau "tetapi", dan akhirnya ironis. Isi dulu daftar di `CERITA-FDOR.md` bagian 8 sebelum menulis naskah.
 - **[usulan]** Uji 3 detik: tunjukkan gambar pertama saja. Kalau orang tidak bisa menjawab "ini siapa" dan "masalahnya apa", ganti pembukanya.
 - Informasi ditempel di benda (papan skor, koran, layar HP, papan taktik), bukan keterangan panjang.
 - **Kejadian nyata harus ada sumbernya.** Rumor ditulis sebagai rumor, dengan sumber, dan tidak digambarkan sebagai fakta. Jangan mengarang ucapan, pikiran, atau kelakuan buruk orang sungguhan.
@@ -64,6 +65,7 @@ Di dalam ruangan: minimal dua hal kecil yang bergerak (tirai, uap makanan, lampu
 - Duduk: pantat dan paha menempel di dudukan, lutut menekuk kira-kira siku-siku, telapak kaki di lantai, punggung dekat sandaran, kursi dekat meja, dan orangnya jelas lebih rendah daripada saat berdiri.
 - **[user]** (25 Des 2026) **"Itu duduknya masih pada ngambang."** Penyebabnya: tinggi kursi terbagi skala badan dua kali (makin kecil orangnya, makin melayang) dan pose lamanya bersandar miring, bukan duduk. Pakai **`adegan/duduk.js`** untuk semua orang duduk, jangan `U.duduk({ maju: .34 })`. Cek dari samping, bukan dari depan saja.
 - **[user]** (25 Des 2026) **"Itu tangan megang sendok/garpunya juga salah."** Sendok dan garpu: telapak menghadap ke **bawah**, jari menutup ke gagang, telunjuk di atas gagang, ujungnya sampai ke piring. Contohnya di `uji-his.js` (`sendok`).
+- **[temuan]** Orang yang bersorak berdampingan: tangannya masuk ke rambut teman sebelah walau dari depan terlihat baik. Beri jarak, lalu ukur.
 - Tokoh kita berjari empat (jempol dan tiga jari). Hitungan "tiga" = tiga jari terbuka semua, jempol dilipat.
 - Anak kecil di kursi orang dewasa diberi bantal supaya sampai ke meja; kursi dirapatkan ke meja.
 - Tangan: benda digenggam di gagangnya, tidak menggantung di ujung jari. Lengan tidak masuk ke badan. Tangan di paha santai dan tidak kembar kiri-kanan.
@@ -120,6 +122,8 @@ Aturan sesudah ini **[usulan, menunggu dinilai user]**:
 
 ## Daftar cek sebelum menunjukkan adegan ke user
 - [ ] Gayanya cocok dengan ceritanya (bagian 1); untuk FDOR, tokoh dan konfliknya jelas di 3 detik pertama
+- [ ] FDOR: tanpa masa kecil, saingannya muncul di layar, tiap adegan menggeser kedudukan (`CERITA-FDOR.md`)
+- [ ] Orang yang bersorak atau berdekatan tidak saling menembus (ukur jarak tangan ke kepala tetangganya)
 - [ ] Kejadiannya punya sumber; rumor disebut rumor
 - [ ] Ada angin atau cuaca, dan orang sekitar yang hidup
 - [ ] Setiap benda penting dikenali tanpa penjelasan
