@@ -7,7 +7,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from kepalaLembar 
 A=np.asarray(Image.open(sys.argv[1]).convert('RGB')).astype(float);D=sys.argv[2];ID=sys.argv[3:];os.makedirs(D,exist_ok=True)
 sat=A.max(2)-A.min(2);lum=A.mean(2);H,W=lum.shape
 putih=(lum>215)&(sat<26);bg=np.median(A[int(H*.02)+30:int(H*.05)+40,W//3:W//2].reshape(-1,3),0)
-hijau=bg[1]>200 and bg[0]<90 and bg[2]<90;latar=(np.abs(A-bg).max(2)<16);lb,n=nd.label(latar);besar=np.bincount(lb.ravel());latar=np.isin(lb,[i for i in range(1,n+1) if besar[i]>H*W*.02]);
+tp_=np.median(np.r_[A[:6].reshape(-1,3),A[:,:6].reshape(-1,3)],0);bg=tp_ if tp_[1]>200 and tp_[0]<90 and tp_[2]<90 else bg;hijau=bg[1]>200 and bg[0]<90 and bg[2]<90;latar=(np.abs(A-bg).max(2)<16);lb,n=nd.label(latar);besar=np.bincount(lb.ravel());latar=np.isin(lb,[i for i in range(1,n+1) if besar[i]>H*W*.02]);
 if hijau:                                                              # layar hijau: sela rambut ikut dibuang, pantulan hijau di tepi diganti warna dalam
     latar=A[...,1]>np.maximum(A[...,0],A[...,2])*1.12+14;i_=nd.distance_transform_edt(nd.binary_dilation(latar,iterations=2),return_distances=False,return_indices=True);A=np.where(latar[...,None]|(nd.binary_dilation(latar,iterations=2)&(A[...,1]>A[...,0]))[...,None],A[i_[0],i_[1]],A);sat=A.max(2)-A.min(2);lum=A.mean(2)
 kep=nd.binary_opening(~latar,iterations=2);lk,_=nd.label(kep)
