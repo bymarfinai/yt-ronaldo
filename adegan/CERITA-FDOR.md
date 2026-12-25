@@ -8,6 +8,9 @@ Dibaca ulang 25 Des 2026 dari 6 video yang sudah dibedah, terutama dua video kon
 - Ada **pihak ketiga yang memutuskan**: pelatih, bos klub, atau penonton.
 - Hal yang direbut dibuat jadi **benda yang terlihat**: nama di papan, spanduk, layar raksasa, kursi.
 
+## 1b. Mulai di puncak, tetap di situ
+**[user]** Tanpa perkenalan, langsung puncak konflik, lalu tetap di konfliknya (aturan lengkap di `CATATAN-USER.md` bagian 1). Video Neymar-Mbappe dibuka dengan bos klub yang sudah berlutut di hujan petir; krisis Man United dibuka dengan Ronaldo yang sedang ditarik keluar. Pilih satu tempat konflik dan kembali ke sana terus.
+
 ## 2. Tiap adegan menggeser kedudukan
 - Di akhir adegan harus ada yang **naik atau turun** dibanding awalnya. Kalau tidak ada yang bergeser, adegannya dibuang.
 - Saat satu orang naik, kamera langsung memperlihatkan muka orang yang turun.
@@ -39,6 +42,7 @@ Ironis, bukan "akhirnya ia bahagia": yang menang ternyata kehilangan sesuatu, at
 
 ## 8. Isian wajib sebelum menulis naskah
 1. Judul berupa pertanyaan: …
+   Gambar pertama (puncak konfliknya): …
 2. Dua orangnya, dan apa yang diinginkan masing-masing: …
 3. Benda yang direbut: …
 4. Siapa yang memutuskan: …

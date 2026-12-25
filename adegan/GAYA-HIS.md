@@ -19,6 +19,7 @@ Kapan memakai gaya ini: `CATATAN-USER.md` bagian 1.
 - Teks layar 1-3 kata, putih, kecil, di tengah bawah, bahasa Inggris.
 
 ## 2. Menahan penonton
+- **[user]** Tanpa perkenalan, langsung puncak konflik, lalu tetap di konfliknya. Video yang dibedah juga begitu: dibuka saat waktu laga tersisa 10 detik, dan lawan sebenarnya muncul di detik 38. Uji `his` kita **belum** memenuhi ini: kalimat pertamanya "He was seven", itu perkenalan. Harus ditulis ulang.
 - Tenggat yang mengecil (3 minggu, 2 minggu, 1 hari).
 - Tanam satu benda atau kebiasaan di awal, sebut 2-3 kali, bayar di puncak.
 - Rahasia yang cuma diketahui penonton.

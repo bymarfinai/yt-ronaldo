@@ -12,8 +12,15 @@ Panduan lengkap bidikan, kamera, narasi, dan temponya: **`GAYA-FDOR.md`** dan **
 |---|---|---|
 | Cocok untuk | konflik, rumor, persaingan, kepindahan, kekalahan yang memang terjadi **[user]** | adegan indah, haru, dramatis, kenangan, keluarga **[user]** |
 | Tokoh | pemain yang **sudah terkenal** dan langsung dikenali **[user]** | boleh masa kecil atau orang biasa, karena narator yang menjelaskan siapa dia |
-| Pembuka | **langsung ke konfliknya**, tanpa perkenalan **[user]** | tenggat atau taruhan di kalimat pertama, tanpa sapaan |
+| Pembuka | **langsung ke puncak konfliknya**, tanpa perkenalan **[user]** | sama: **langsung ke puncak konfliknya** **[user]**; tenggat atau taruhan di kalimat pertama, tanpa sapaan |
+| Sesudahnya | **tetap di konflik itu** sampai selesai **[user]** | sama **[user]**; adegan hangat boleh, asal menambah taruhannya |
 | Kamera | diam, sudut persis cetakan `bingkai.js` **[user]** | melayang halus, lewat bahu, ada benda buram di depan, satu bidikan berisi dua hal |
+
+**[user]** (25 Des 2026) **Berlaku untuk FDOR dan HIS: tidak usah perkenalan, langsung ke puncak konfliknya, lalu tetap di konflik itu.** Artinya:
+- Gambar pertama = momen paling panas, bukan kejadian yang menyebabkannya. Jangan mulai dari awal kronologi.
+- Sebabnya cukup 3-5 detik, menempel pada benda (papan pergantian, layar stadion), tanpa meninggalkan tempat konfliknya. Di HIS cukup satu kalimat.
+- Tidak ada adegan yang gunanya hanya mengenalkan orang, tempat, atau latar belakang.
+- Uji: tutup satu adegan. Kalau konfliknya tidak berubah, adegan itu dibuang.
 
 - Uji `kecil` ("Too Small"): sudut dan gayanya **sudah pas** menurut user, tetapi ceritanya kurang mengikat karena penonton tidak tahu anak itu siapa. Sudutnya dipakai terus, ceritanya diganti.
 - Uji `fdor` yang pertama ditolak: ceritanya tidak cocok untuk gaya tanpa kata.
@@ -122,6 +129,7 @@ Aturan sesudah ini **[usulan, menunggu dinilai user]**:
 
 ## Daftar cek sebelum menunjukkan adegan ke user
 - [ ] Gayanya cocok dengan ceritanya (bagian 1); untuk FDOR, tokoh dan konfliknya jelas di 3 detik pertama
+- [ ] FDOR dan HIS: gambar pertama sudah puncak konflik, tidak ada adegan perkenalan, dan ceritanya tidak keluar dari konflik itu
 - [ ] FDOR: tanpa masa kecil, saingannya muncul di layar, tiap adegan menggeser kedudukan (`CERITA-FDOR.md`)
 - [ ] Orang yang bersorak atau berdekatan tidak saling menembus (ukur jarak tangan ke kepala tetangganya)
 - [ ] Kejadiannya punya sumber; rumor disebut rumor

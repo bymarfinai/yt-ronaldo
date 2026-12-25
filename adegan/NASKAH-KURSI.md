@@ -1,30 +1,28 @@
 # Usulan naskah gaya FDOR: "Who Took Ronaldo's Seat?"
 
-**Status: usulan, belum disetujui user.** Belum ada yang dianimasikan. Perkiraan 5 menit, 15 adegan, tanpa kata, tanpa masa kecil.
+**Status: usulan kedua, belum disetujui user.** Belum ada yang dianimasikan. Perkiraan 3,5 menit, 11 adegan, tanpa kata, tanpa masa kecil. Usulan pertama (15 adegan) dibuang karena mulai dari awal kronologi dan keluar ke kantor pelatih.
 
-1. **Dua orang**: Ronaldo ingin tetap jadi pemain utama Portugal. Gonçalo Ramos, 21 tahun waktu itu, ingin kesempatan pertamanya.
-2. **Benda yang direbut**: satu kursi di bangku cadangan. Siapa yang duduk di situ, dia yang kalah.
-3. **Yang memutuskan**: pelatih, dengan dua nama di papan taktiknya.
-4. **Gambar terbalik**: 2022, semua orang melompat dan Ronaldo satu-satunya yang duduk. 2026, Ramos mencetak gol dan Ronaldo yang melompat dari kursi yang sama.
-5. **Akhir ironis**: pelatih yang mencadangkan Ronaldo kalah lalu pergi. Pelatih yang mempertahankan Ronaldo juga kalah lalu pergi. Kursinya kosong.
+1. **Gambar pertama**: Ramos mencetak gol, seluruh bangku cadangan melompat, hanya Ronaldo yang duduk.
+2. **Dua orang**: Ronaldo ingin tetap jadi pemain utama Portugal. Gonçalo Ramos, 21 tahun waktu itu, memakai kesempatannya.
+3. **Benda yang direbut**: tempat di lapangan. Kebalikannya satu kursi cadangan: yang duduk di situ yang kalah.
+4. **Yang memutuskan**: pelatih di pinggir lapangan, dengan papan pergantian.
+5. **Gambar terbalik**: 2022, semua melompat dan Ronaldo duduk. 2026, Ramos mencetak gol dan Ronaldo paling depan merayakan.
+6. **Akhir ironis**: satu pelatih mencadangkan Ronaldo, kalah, lalu pergi. Satu lagi mempertahankannya, kalah, lalu pergi. Kursinya kosong.
+7. **Tidak pernah meninggalkan konflik**: semua adegan terjadi di kursi itu, di pinggir lapangan, atau di lapangan di depannya.
 
 | # | Adegan | Sambungan | Naik / turun |
 |---|---|---|---|
-| 1 | Lawan Korea Selatan, menit 65. Papan pergantian menyala merah: 7. Ronaldo keluar dengan muka kesal, pelatih melihatnya | pembuka | Ronaldo turun |
-| 2 | Malam, papan taktik. Tangan pelatih ragu di atas nama RONALDO, lalu melepasnya | karena itu | Ramos naik |
-| 3 | Pagi hari laga. Pelatih menjelaskan, muka Ronaldo berubah. Pintu tertutup | karena itu | hubungan retak |
-| 4 | Lawan Swiss. Ronaldo menemukan kursinya. Ramos lewat di depannya menuju lapangan, gugup | karena itu | tempat bertukar |
-| 5 | Gol pertama Ramos. Satu bangku melompat, Ronaldo duduk | tetapi | Ramos naik |
-| 6 | Gol kedua, ketiga. Tiap gol, bidikan yang sama. Ronaldo sempat tersenyum saat pemanasan | karena itu | Ramos di puncak |
-| 7 | Penonton memanggil Ronaldo. Menit 74 ia masuk dan stadion bergemuruh paling keras, padahal skornya sudah 5-1 | tetapi | penonton memihak Ronaldo |
-| 8 | Laga usai 6-1. Tim berpesta di lapangan, Ronaldo tidak ikut | tetapi | menang, tetapi terpisah |
-| 9 | Lawan Maroko. Kursi yang sama. Ramos buntu, pelatih menoleh ke kursi itu. Ronaldo masuk, tetap 0-1 | tetapi | semua turun |
-| 10 | Pelatih mengemasi mejanya. Telepon di meja tidak berbunyi | karena itu | pelatih jatuh |
-| 11 | Pelatih baru memasang lagi nama RONALDO. Sekarang Ramos yang duduk di kursi itu. Papan skor melompat sampai 2026 | tetapi | berbalik |
-| 12 | Lawan Kroasia, tertinggal 0-1. Ronaldo, 41 tahun, menyamakan lewat penalti. Lalu papan pergantian menyala lagi: 7 | tetapi | cermin adegan 1 |
-| 13 | Ronaldo duduk di kursi itu. Menit 94, Ramos menyundul gol. Ronaldo melompat paling dulu | tetapi | cermin adegan 5 |
-| 14 | Lawan Spanyol. Kali ini pelatih membiarkan Ronaldo tetap di lapangan. Menit 90+1 Spanyol mencetak gol | tetapi | semua turun |
-| 15 | Ronaldo berkaca-kaca menyalami penonton. Pelatih kedua juga pergi. Kursi kosong, lampu stadion padam satu per satu | karena itu | tidak ada yang memiliki kursi itu |
+| 1 | **Gol.** Satu bangku melompat, Ronaldo duduk sendirian di tengah kaki orang-orang yang bersorak. Di lapangan, nomor 26 dikerubungi | puncak konflik | Ramos naik |
+| 2 | Layar stadion memutar ulang 4 detik: papan 7 merah, muka kesalnya di laga sebelumnya. Pelatih melirik ke kursi itu, Ronaldo membalas tatapannya | karena itu ia di kursi | Ronaldo turun |
+| 3 | Gol kedua, bidikan yang sama. Kali ini Ronaldo sedang pemanasan dan tersenyum tipis | tetapi | Ramos naik lagi |
+| 4 | Gol ketiga. Pelatih akhirnya tersenyum. Kursi itu makin kecil di layar | karena itu | pelatih merasa benar |
+| 5 | Penonton memanggil Ronaldo. Pelatih menoleh, skornya sudah 5-1, ia tetap ditekan | tetapi | penonton memihak Ronaldo |
+| 6 | Papan 7 menyala hijau, stadion bergemuruh. Laga selesai 6-1, tim berpesta, Ronaldo tidak ikut | tetapi | menang, tetapi terpisah |
+| 7 | Potongan langsung: kursi yang sama, lawan Maroko, 0-1. Sekarang pelatih yang butuh orang di kursi itu. Ronaldo masuk, terlambat. Tempat pelatih kosong | tetapi | semua turun |
+| 8 | Potongan langsung: papan skor 2026, Kroasia. Ronaldo baru menyamakan lewat penalti, lalu papan 7 menyala merah **lagi**. Ia tidak senang | tetapi | cermin adegan 2 |
+| 9 | Kursi yang sama. Menit 94, Ramos menyundul gol. Semua menoleh ke Ronaldo: ia paling depan berlari merayakan | tetapi | cermin adegan 1 |
+| 10 | Lawan Spanyol. Pelatih kedua tidak menggantinya. Menit 90+1, Spanyol mencetak gol. Ronaldo berkaca-kaca menyalami penonton | tetapi | semua turun |
+| 11 | Tempat pelatih kosong lagi, kursinya juga kosong. Lampu stadion padam satu per satu | karena itu | tidak ada yang menang |
 
 ## Fakta dan sumber
 Dari ringkasan hasil pencarian, 25 Des 2026. Hanya halaman Goal soal Santos yang dibaca penuh. **Semua dicek ulang ke halaman aslinya sebelum dianimasikan.**
@@ -44,12 +42,12 @@ Dari ringkasan hasil pencarian, 25 Des 2026. Hanya halaman Goal soal Santos yang
 | Roberto Martínez mundur sesudah kalah dari Spanyol | [beIN Sports](https://www.beinsports.com/en-us/soccer/fifa-world-cup-2026/articles/martinez-confirms-he-will-leave-portugal-following-world-cup-exit-2026-07-06), [Tempo English](https://en.tempo.co/read/2112259/roberto-martnez-resigns-as-portugal-coach-after-world-cup-exit) |
 | Ramos bernomor 26 dan berumur 21 tahun di Qatar | [FBref](https://aws.fbref.com/en/squads/4a1b4ea8/2022/Portugal-Men-Stats) |
 
-**Masih harus dicek**: Ronaldo main penuh lawan Spanyol; apakah Ramos cadangan di seluruh laga 2023-2026 (kedudukannya berganti-ganti, jadi adegan 11 dibuat sebagai rangkuman); siapa saja yang duduk di mana.
+**Masih harus dicek**: Ronaldo main penuh lawan Spanyol; reaksi Ronaldo di tiap gol tahun 2022; siapa saja yang duduk di mana.
 **Jangan salah gambar**: menit 81 Ronaldo digantikan Ruben Neves menurut satu laporan, bukan Ramos. Jadi keduanya tidak bertukar langsung di laga itu.
-**Tambahan kita, bukan fakta**: kursinya selalu kursi yang sama, tangan ragu di papan taktik, telepon di meja, lampu padam.
+**Tambahan kita, bukan fakta**: kursinya selalu kursi yang sama, tayangan ulang di layar stadion, saling tatap dengan pelatih, posisi duduk Ronaldo saat tiap gol, lampu padam.
 **Tidak boleh**: menggambarkan Ronaldo dan Ramos bermusuhan. Tidak ada sumbernya; yang direbut tempatnya, bukan orangnya.
 
 ## Yang perlu dibuat
 - Sudah ada: Ronaldo, Gonçalo Ramos (`POR-goncalo-ramos.glb`), rekan setim, stadion, bangku cadangan, papan pergantian, penonton.
-- Belum ada: dua pelatih (Santos dan Martínez), papan taktik dengan nama yang bisa dilepas, kantor pelatih.
-- Uji pertama kalau disetujui: adegan 1 sampai 6, ±1 menit, memakai bangku cadangan dari `uji-bangku.js`.
+- Belum ada: dua pelatih (Santos dan Martínez). Kantor pelatih dan papan taktik tidak diperlukan lagi.
+- Uji pertama kalau disetujui: adegan 1 sampai 5, ±1 menit, memakai bangku cadangan dari `uji-bangku.js`.
