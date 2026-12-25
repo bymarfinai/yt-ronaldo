@@ -1,11 +1,12 @@
 """Uji semua gerak di semua tokoh (pemain, NPC, keluarga, warga). Rangkanya sama persis, jadi satu data gerak dipasang ke tiap tokoh lalu diukur bentuk badannya.
      python3 npc/uji-semua-gerak.py keluar.json gerak.json[,gerak2.json] tokoh.glb …        (JARAK=detik antar potret, bawaan .25)
    gerak.json = bola/gerak/ronaldo.json atau hasil panggang gerak umum ({tulang, pinggul, k, fps, gerak: {nama: {M, q, h}}}).
+   JAGA=folder = uji gerak yang sudah dijaga npc/jaga.js (keluaran npc/alat/panggang-jaga.cjs, satu JSON per tokoh); kain dan kulit di balik baju diperlakukan seperti di jaga.js.
    Ukuran (cm, untuk tokoh 1,75 m; tokoh kecil dikecilkan utuh):
      tanah  = bagian badan atau baju yang turun di bawah lantai
      tangan = lengan bawah dan telapak yang masuk ke kepala, rambut, badan, kaki, atau baju
      kepala = rambut atau kepala yang masuk ke badan
-     kain   = kulit yang tertutup baju saat berdiri tapi keluar menembus bajunya
+     kain   = kulit yang tertutup baju saat berdiri tapi keluar menembus bajunya (lengan yang keluar dari lubang rompi atau jaket tidak dihitung)
      bola   = bola yang masuk ke badan
    Tiap ukuran dikurangi keadaan berdiri diam, dan ditulis juga jumlah titiknya. Tetap lihat gambarnya: angka tidak tahu gerak yang janggal. """
 import json, struct, sys, os, base64, re, numpy as np
@@ -74,15 +75,19 @@ def muat(files):
             x['q'] = x['h'] = x['b'] = None; G[nama] = (D, x)
     return G
 
-def uji(p, G, jarak=.25):
+def susut(t):   # kulit di balik baju dikecilkan, sama dengan npc/jaga.js
+    c, s = np.flatnonzero(t.B == 1), np.flatnonzero(t.B == 0); d, q = cKDTree(t.P[c]).query(t.P[s], distance_upper_bound=3 / 176.9); ok = np.isfinite(d); s, q = s[ok], c[q[ok]]; z = np.einsum('ij,ij->i', t.P[s] - t.P[q], t.NR[q]) * 176.9; m = z < -.2; t.P[s[m]] -= t.NR[s[m]] * (1.2 / 176.9 * np.minimum(1, (-z[m] - .2) / .5))[:, None]
+def uji(p, G, jarak=.25, jaga=False):
     t = Tokoh(p); ut = t.utama; pk = t.pakai; k = 176.9; tangan = np.array([bool(re.search(r'Hand|ForeArm', u)) for u in ut]); kep = np.array([bool(re.search(r'Head|Neck', u)) for u in ut]); lengan = np.array([bool(re.search(r'Arm|Hand|Shoulder', u)) for u in ut]); rng = np.random.default_rng(1)
     pilih = lambda m, n: (lambda i: i if len(i) <= n else np.sort(rng.choice(i, n, replace=False)))(np.flatnonzero(m & pk))
     iT = pilih(tangan & (t.B == 0), 420); iS = pilih(~lengan, 7000); iK = pilih((ut == 'Head') & (t.B != 2) & (t.P[:, 1] < .80), 420); iBdn = pilih(~kep & ~lengan, 5000); LS = luas(t, iS, ~lengan); LB = luas(t, iBdn, ~kep & ~lengan); kain = (t.B == 1).any()
     if kain:
-        iC = pilih(t.B == 1, 9000); iU = pilih(t.B == 0, 9000)
+        iC = pilih(t.B == 1, 9000); iU = pilih((t.B == 0) & ~np.array([bool(re.search('Hand|Foot|Toe|Head|Neck', u)) for u in ut]), 9000)   # tangan, kaki, dan kepala memang keluar dari bukaan baju
+    if jaga and (t.B == 1).any(): susut(t)
     M0 = t.rangka(({'tulang': [], 'pinggul': ''}, {'_q': None, '_h': None}), '', np.array([0]))[0]; lantai = Kulit(t, np.flatnonzero(pk))(M0)[0][:, 1].min(); KS, KT, KK, KB = (Kulit(t, i) for i in (iS, iT, iK, iBdn))
     if kain:   # titik kulit yang tertutup baju saat berdiri: titik baju terdekat < 3 cm dan kulitnya di dalam
         KC = Kulit(t, iC); VU, _ = Kulit(t, iU)(M0); VC, AC = KC(M0); NC = arah(AC, t.NR[iC]); d, q = cKDTree(VC).query(VU); s = np.einsum('ij,ij->i', VU - VC[q], NC[q]); iU = iU[(d * k < 3) & (s * k < -.2)]; iU = iU if len(iU) <= 1800 else np.sort(rng.choice(iU, 1800, replace=False)); kain = len(iU) > 30; KU = Kulit(t, iU)
+    lipat = lambda V, b: np.where((b == 1)[:, None] & (np.arange(3) == 1), np.maximum(V, lantai), V) if jaga else V
     def dalam(V, S, NS, bts, luar=False):   # kedalaman titik V di balik permukaan S (cm)
         d, q = cKDTree(S, leafsize=16, compact_nodes=False, balanced_tree=False).query(V, distance_upper_bound=bts / k); ok = np.isfinite(d); q = np.where(ok, q, 0); s = np.einsum('ij,ij->i', V - S[q], NS[q]) * k * (1 if luar else -1); h = np.linalg.norm(V - S[q], axis=1) * k; return np.where(ok & (s > .7 * h), s, 0)
     def masuk(V, S, NS, AS, L):   # kedalaman (cm) titik V yang sungguh di dalam badan; calon dipilih dulu lewat arah permukaan terdekat
@@ -90,10 +95,10 @@ def uji(p, G, jarak=.25):
         if len(c): w = di_dalam(V[c], S, np.einsum('sab,sb->sa', AS[:, :3, :3], L)); z[c] = np.where(w > .5, d[c] * k, 0)
         return z
     def ukur(M, b, jr):
-        o = {}; VS, AS = KS(M); NS = arah(AS, t.NR[iS]); VT, _ = KT(M); o['tanah'] = max(0, (lantai - min(VS[:, 1].min(), VT[:, 1].min())) * k), int((lantai - VS[:, 1] > .01 / 1.77).sum())
+        o = {}; VS, AS = KS(M); VS = lipat(VS, t.B[iS]); NS = arah(AS, t.NR[iS]); VT, _ = KT(M); o['tanah'] = max(0, (lantai - min(VS[:, 1].min(), VT[:, 1].min())) * k), int((lantai - VS[:, 1] > .01 / 1.77).sum())
         z = masuk(VT, VS, NS, AS, LS); o['tangan'] = z.max(), int((z > 1.5).sum()); im = z.argmax(); o['di'] = ut[iS[cKDTree(VS).query(VT[im])[1]]] if z.max() > 1.5 else ''
         if len(iK): VK, _ = KK(M); VB, AB = KB(M); z = masuk(VK, VB, arah(AB, t.NR[iBdn]), AB, LB); o['kepala'] = z.max(), int((z > 1.5).sum())
-        if kain: VU, _ = KU(M); VC, AC = KC(M); z = dalam(VU, VC, arah(AC, t.NR[iC]), 8, True); o['kain'] = z.max(), int((z > .8).sum())
+        if kain: VU, _ = KU(M); VC, AC = KC(M); z = dalam(VU, VC, arah(AC, t.NR[iC]), 8, True); z[lengan[iU] & ~lengan[iC[cKDTree(VC).query(VU)[1]]]] = 0; o['kain'] = z.max(), int((z > .8).sum())
         if b is not None: d = min(np.linalg.norm(VS - b, axis=1).min(), np.linalg.norm(VT - b, axis=1).min()); o['bola'] = max(0, (jr - d) * k), 1
         return o
     z0 = ukur(M0, None, 0); H = {}
@@ -109,10 +114,15 @@ def uji(p, G, jarak=.25):
     return H
 
 if __name__ == '__main__':
-    os.environ.setdefault('OMP_NUM_THREADS', '1'); keluar, ger, *T = sys.argv[1:]; G = muat(ger.split(',')); pilih = os.environ.get('GERAK'); G = {n: g for n, g in G.items() if not pilih or n in pilih.split(',')}; H = json.load(open(keluar)) if os.path.exists(keluar) else {}
+    os.environ.setdefault('OMP_NUM_THREADS', '1'); keluar, ger, *T = sys.argv[1:]; G = {} if os.environ.get('JAGA') else muat(ger.split(',')); pilih = os.environ.get('GERAK'); G = {n: g for n, g in G.items() if not pilih or n in pilih.split(',')}; jg = os.environ.get('JAGA'); H = json.load(open(keluar)) if os.path.exists(keluar) else {}
     for p in T:
         n = os.path.basename(p)[:-4]
         if n in H: continue
-        try: H[n] = uji(p, G, float(os.environ.get('JARAK', .25)))
+        if jg:
+            if not os.path.exists(f'{jg}/{n}.json'): continue
+            G = {}
+            for m, x in json.load(open(f'{jg}/{n}.json')).items():
+                nt = len(x['tulang']); G[m] = (x, x); x['_q'] = np.frombuffer(base64.b64decode(x['q']), np.int16).reshape(-1, nt, 4) / 32767.; x['_h'] = np.frombuffer(base64.b64decode(x['h']), np.float32).reshape(-1, 3).astype(float); x['_b'] = np.frombuffer(base64.b64decode(x['b']), np.float32).reshape(-1, 7).astype(float) if x.get('b') else None; x['jr'] = x.get('jari2')
+        try: H[n] = uji(p, G, float(os.environ.get('JARAK', .25)), bool(jg))
         except Exception as e: print('GALAT', n, repr(e)[:200], flush=True); continue
         json.dump(H, open(keluar + '.tmp', 'w')); os.replace(keluar + '.tmp', keluar)
