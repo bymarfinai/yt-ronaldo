@@ -4,7 +4,7 @@ Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pema
 
 ## Katalog
 
-140 lembar PNG, 1920 × 1080, total 540 karakter (519 pemain + 21 pelatih) pada 47 batch. Nama di bawah kepala dan urutan pemain sama untuk tampak yang tersedia. 46 batch memiliki tiga tampak lengkap; batch cadangan + pelatih PSG memiliki tampak depan dan belakang, profil samping belum tersedia.
+149 lembar PNG, 1920 × 1080, total 576 karakter (552 pemain + 24 pelatih) pada 50 batch. Nama di bawah kepala dan urutan pemain sama untuk tampak yang tersedia. 49 batch memiliki tiga tampak lengkap; batch cadangan + pelatih PSG memiliki tampak depan dan belakang, profil samping belum tersedia.
 
 | Batch | Karakter | Depan | Samping (profil kiri) | Belakang |
 |---|---:|---|---|---|
@@ -55,6 +55,11 @@ Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pema
 | Brentford — Starting XI | 11 | [Depan](liga-inggris/2026-27/brentford/depan.png) | [Samping](liga-inggris/2026-27/brentford/samping.png) | [Belakang](liga-inggris/2026-27/brentford/belakang.png) |
 | Bournemouth — Starting XI | 11 | [Depan](liga-inggris/2026-27/bournemouth/depan.png) | [Samping](liga-inggris/2026-27/bournemouth/samping.png) | [Belakang](liga-inggris/2026-27/bournemouth/belakang.png) |
 | Nottingham Forest — Starting XI | 11 | [Depan](liga-inggris/2026-27/nottingham-forest/depan.png) | [Samping](liga-inggris/2026-27/nottingham-forest/samping.png) | [Belakang](liga-inggris/2026-27/nottingham-forest/belakang.png) |
+| Brentford — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/brentford/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/brentford/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/brentford/cadangan-pelatih/belakang.png) |
+| Bournemouth — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/bournemouth/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/bournemouth/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/bournemouth/cadangan-pelatih/belakang.png) |
+| Nottingham Forest — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/nottingham-forest/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/nottingham-forest/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/nottingham-forest/cadangan-pelatih/belakang.png) |
+
+Cadangan + pelatih Brentford, Bournemouth, Nottingham Forest: [Keith Andrews](https://www.brentfordfc.com/en/news/match-previews-ipswich-town-v-brentford-premier-league-26-12-2026), [Marco Rose](https://www.afcb.co.uk/news/2026/december/17/marco-rose-provides-injury-update-and-coventry-preview), [Oliver Glasner](https://www.nottinghamforest.co.uk/news/2026/december/24/forest-preview---man-utd-await-after-christmas/). Skuad resmi klub sebagaimana sumber XI; diperiksa 25 Desember 2026 WIB.
 
 Starting XI Brentford, Bournemouth, Nottingham Forest: [Brentford](https://www.premierleague.com/en/clubs/94/brentford/squad?se=578), [Bournemouth](https://www.premierleague.com/en/clubs/91/bournemouth/squad), [Nottingham Forest](https://www.premierleague.com/en/clubs/17/nottingham-forest/squad). Pilihan referensi berdasarkan skuad resmi musim 2026/27; diperiksa 25 Desember 2026 WIB.
 
