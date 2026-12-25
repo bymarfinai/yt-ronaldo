@@ -10,7 +10,7 @@ def polos(C,kulit,rambut,rata,boleh=1.,lembut=None,putih=None,gradasi=None):    
     if putih is not None: q=lambda a:(a[...,0]-a[...,2])/(a[...,0]+1);b=np.maximum(b,(sm(.06,.14,q(kulit)-q(np.stack([gs(C[...,i],1.5) for i in range(3)],-1)))*putih*boleh)[...,None])
     O=rata*(1-b)+C*b
     if lembut is not None and gradasi is not None:                                    # opsi `gradasi` (baris batas bawahnya, tiap kolom): cukuran tipis mengikuti gambar apa adanya dan habis di setinggi kuping, supaya leher tetap satu warna
-        H=np.stack([gs(C[...,i],8) for i in range(3)],-1);b=gs(sm(.03,.15,1-gs(H.mean(2),3)/lk)*boleh*(1-sm(-40,45,np.arange(C.shape[0])[:,None]-gradasi)),9)[...,None];O=O*(1-lembut[...,None])+(rata*(1-b)+H*(rata/kulit)*b)*lembut[...,None]
+        H=np.stack([gs(C[...,i],8) for i in range(3)],-1);b=gs(sm(.03,.15,1-gs(H.mean(2),3)/lk)*boleh*(1-sm(-40,45,np.arange(C.shape[0])[:,None]-gradasi)),9)[...,None];q=H*(rata/kulit);q[...,1]=np.minimum(q[...,1],q[...,0]*.95);q[...,2]=np.minimum(q[...,2],q[...,0]*.90);O=O*(1-lembut[...,None])+(rata*(1-b)+q*b)*lembut[...,None]          # rambut hitam di atas kulit oranye tidak jadi kebiruan
     elif lembut is not None: H=np.stack([gs(C[...,i],7) for i in range(3)],-1);b=gs(f(H,3,.6),9)[...,None];O=O*(1-lembut[...,None])+(rata*(1-b)+H*b)*lembut[...,None]
     return O
 def bintik(B,A,K):                                                        # bintik di pipi dan hidung (hanya pemain ber-`bintik` di acuan.json): dibawa apa adanya di atas kulit yang sudah halus
