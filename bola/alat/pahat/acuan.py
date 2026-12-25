@@ -96,8 +96,8 @@ class Acuan:
     def masukkan(s,w0,P2,lo,h,n,P,k=None,F=None):                                       # batok di bawah rambut dimundurkan sedikit supaya tidak menyembul
         from mulus import _telinga
         n=P2-[0,0,-.018];n[:,1]=np.maximum(P2[:,1]-.86,0);n/=np.linalg.norm(n,axis=1)[:,None]+1e-9                 # arah keluar dari sumbu kepala: mulus, tidak terlipat di pangkal telinga
-        d=nd.map_coordinates(s.Vh,((P2-lo)/h).T,order=1,cval=.03);te=_telinga(P,.004);b=(P[:,1]>.68)*(np.abs(P[:,0])<.2)*sm(.001,.012,cKDTree(P[te]).query(P,distance_upper_bound=.05)[0].clip(0,.05));g=.0055*sm(.0012,.0032,-d)*b;t=w0-s.lengkung(P2)[0]
-        for _ in range(3): e=nd.map_coordinates(s.Vh,((P2+t-n*g[:,None]-lo)/h).T,order=1,cval=.03);g=np.minimum(g+np.clip(e+.0040,0,.012)*sm(.0008,.0022,-d)*b,.022)      # yang masih menyembul didorong lagi sampai benar-benar di bawah rambut
+        d=nd.map_coordinates(s.Vh,((P2-lo)/h).T,order=1,cval=.03);te=_telinga(P,.004);b=(P[:,1]>.68)*(np.abs(P[:,0])<.2)*sm(.001,.012,cKDTree(P[te]).query(P,distance_upper_bound=.05)[0].clip(0,.05));ha=bool(getattr(s.sp,'cepakHalus',False));g=(.0018 if ha else .0055)*sm(.0012,.0032,-d)*b;t=w0-s.lengkung(P2)[0]
+        for _ in range(3): e=nd.map_coordinates(s.Vh,((P2+t-n*g[:,None]-lo)/h).T,order=1,cval=.03);g=np.minimum(g+np.clip(e+(.0010 if ha else .0040),0,.012)*sm(.0008,.0022,-d)*b,.022)      # yang masih menyembul didorong lagi sampai benar-benar di bawah rambut
         if k is not None:                                                  # besar dorongan diratakan ke titik tetangga
             from scipy.sparse import coo_matrix
             m=k.max()+1;c=np.maximum(np.bincount(k,minlength=m),1);a=np.bincount(k,g,m)/c;e=np.concatenate([k[F[:,[0,1]]],k[F[:,[1,2]]],k[F[:,[2,0]]]]);A=coo_matrix((np.ones(len(e)*2),(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),(m,m)).tocsr();q=np.maximum(np.asarray(A.sum(1)).ravel(),1);mx=a.copy()
