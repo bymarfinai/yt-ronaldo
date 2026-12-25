@@ -13,7 +13,7 @@ for a in sys.argv[2:]:
         im = Image.new('RGB', (W * KL, H * BR))
         for i, f in enumerate(F[k:k + n]): im.paste(Image.open(f).convert('RGB').resize((W, H)), (i % KL * W, i // KL * H))
         L.append(f'{g}-{k // n:02d}.webp'); im.save(f'{o}/{L[-1]}', quality=78, method=4)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', 'loudnorm=I=-15:TP=-1.5:LRA=14', '-ar', '44100', '-b:a', '128k', f'{o}/{g}.mp3'], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', 'loudnorm=I=-15:TP=-3:LRA=14', '-ar', '44100', '-b:a', '128k', f'{o}/{g}.mp3'], check=True)
     D.append(dict(id=g, judul=JUDUL[g], ket=KET[g], teks=TEKS.get(g, []), n=len(F), lembar=L, suara=g + '.mp3'))
 HTML = """<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Pratinjau gaya HIS dan FDOR</title><meta name="claude:search" content="Pemutar pratinjau animasi 3D pendek tentang Ronaldo, dalam dua gaya: FDOR tanpa kata (45 detik pertama Who Took Ronaldo's Seat) dan HIS dengan narator. Ada tombol ganti gaya, putar, jeda, dan geser. Nama lain: animatic, video preview, storyboard player."><meta name="viewport" content="width=device-width,initial-scale=1"><style>
 :root{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;background:#17191b;color:#f1f0ec;font:16px/1.45 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:16px}button{font:inherit;cursor:pointer;color:inherit}
