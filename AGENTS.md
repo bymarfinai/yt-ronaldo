@@ -5,7 +5,7 @@ Repo cerita bola 3D, dipindah dari `YT-Perang/bola/` (24 Des 2026, permintaan us
 ## Mulai dari mana
 - Karakter: `bola/README.md` (data pemain, jersey, gerak) dan bagian "Racik karakter" di bawah.
 - Folder `engine/`, `tools/tripo/`, `assets/` adalah salinan dari YT-Perang yang dibutuhkan alat bola. Perubahan di sini tidak kembali ke sana.
-- **507 karakter siap pakai ada di `bola/tokoh/pemain/<id>.glb`**: 486 pemain dan 21 pelatih berjas (`PEL-…`). Disetujui user 24 dan 25 Des 2026. Pilih dari sini dulu; jangan ubah tampilannya tanpa izin user.
+- **564 karakter siap pakai ada di `bola/tokoh/pemain/<id>.glb`**: 541 pemain dan 23 pelatih berjas (`PEL-…`). Disetujui user 24 dan 25 Des 2026. Pilih dari sini dulu; jangan ubah tampilannya tanpa izin user.
 - Hasil kerja lain ada di `dist/` dan **tidak di-commit** (550 tokoh ±2 GB). Yang disimpan resepnya; tokohnya diracik ulang kapan saja.
 
 ## Racik karakter (tanpa Tripo)
@@ -35,8 +35,8 @@ node bola/galeri-tokoh.cjs dist/bola/resep.json dist/bola/tokoh dist/bola/galeri
 - Gerak Ronaldo (24) disetujui user. Muka Messi dinilai mirip; geraknya belum disetujui.
 - **90 pemain dari gambar user** (24 timnas, Arsenal, Chelsea, Spurs, Man Utd, Man City, Liverpool): disetujui user, cacatnya sudah dibetulkan, GLB-nya di `bola/tokoh/pemain/`. Diracik ulang 25 Des 2026 supaya dagu dan panjang mukanya sesuai gambar (diganti atas izin user). Ke-90 pemain lulus uji 15 gerak (1350/1350). Belum dipasang ke episode.
 - **174 karakter berikutnya** (Real Madrid, Barcelona, Atletico Madrid, Inter, Milan, Juventus, serta cadangan dan pelatih): disetujui user 25 Des 2026, GLB-nya sudah di folder yang sama. Semua lulus uji 15 gerak. Belum dipasang ke episode.
-- **243 karakter berikutnya** (Bayern, Dortmund, PSG inti, Newcastle, Aston Villa, Brighton, Everton, Crystal Palace, Fulham, serta cadangan dan pelatih Inter, Milan, Juventus, Nottingham Forest): disetujui user 25 Des 2026, GLB-nya sudah di folder yang sama. Semua lulus uji 15 gerak. Belum dipasang ke episode.
-- **57 karakter lagi** (Brentford, Bournemouth, Nottingham Forest inti) sudah diracik, belum disetujui user.
+- **300 karakter berikutnya** (Bayern, Dortmund, PSG inti, Newcastle, Aston Villa, Brighton, Everton, Crystal Palace, Fulham, Brentford, Bournemouth, Nottingham Forest, serta cadangan dan pelatih Inter, Milan, Juventus): disetujui user 25 Des 2026, GLB-nya sudah di folder yang sama. Semua lulus uji 15 gerak. Belum dipasang ke episode.
+- **12 karakter belum dibuat**: cadangan dan pelatih PSG, menunggu gambar samping dari user.
 - Pemain racikan lain (tanpa gambar user) dan versi umur (`@anak`, `@remaja`, `@muda`): **belum disetujui user**.
 - Istilah: "umpan" untuk umpan jauh, silang, lambung, terobosan; bola pendek disebut "oper" (koreksi user).
 
@@ -61,7 +61,7 @@ node bola/galeri-tokoh.cjs dist/bola/resep.json dist/bola/tokoh dist/bola/galeri
 - **Stadion dan ruang dalamnya sudah disetujui user** (24 Des 2026). 58 benda lain (lapangan, latihan, kampung, piala, perlengkapan, pers, penonton, kendaraan; gambar `assets/forma/semua-aset.jpg`) juga sudah disetujui.
 - **Tekstur prosedural benda** (`tools/forma/serat-benda.js`, muat setelah `npc/serat.js`): `YTSeratBenda.pasang(THREE, gltf.scene, kunci)` untuk ke-58 benda; GLB-nya tidak berubah. Contoh kiri polos, kanan bertekstur: `assets/forma/serat-benda.jpg`. **Sudah disetujui user** (25 Des 2026), belum dipasang di `tempat/` dan episode.
 - **Kostum rinci pemain** (`kostum/README.md`): `YTKostum.pasang(THREE, gltf.scene, YTBola.resep(id, tim))` untuk jersey, celana, kaus kaki, sepatu, dan sarung tangan kiper; jersey tim lain bisa dipasang tanpa meracik ulang GLB. **disetujui sementara oleh user** (25 Des 2026, masih bisa berubah), belum dipasang di `tempat/` dan episode.
-- **Jas pelatih** (`bola/alat/pahat/jas.py`) dan **jas ikut angin** (`bola/jas-angin.js`, wajib untuk tokoh berjas supaya tangan tidak masuk ke jas): cara pakai di `bola/README.md`. Disetujui user 25 Des 2026, sudah dipasang di 9 pelatih.
+- **Jas pelatih** (`bola/alat/pahat/jas.py`) dan **jas ikut angin** (`bola/jas-angin.js`, wajib untuk tokoh berjas supaya tangan tidak masuk ke jas): cara pakai di `bola/README.md`. Disetujui user 25 Des 2026, sudah dipasang di 23 pelatih.
 - **Kain dan benda yang ikut angin dan gerakan** (`angin/README.md`): `YTAngin.baju(...)` menggantikan `YTKostum.pasang` kalau jersey dan celana harus berkibar; `YTAngin.benda(...)` untuk bendera, jemuran, jaring, daun, medali (16 benda). Panggil `.waktu(t)` tiap frame setelah pose. **disetujui sementara oleh user** (25 Des 2026, masih bisa berubah), belum dipasang di `tempat/` dan episode.
 - **NPC dan penonton tribun** (`npc/README.md`): 26 NPC, penonton bergerak, dan isi ke-235 stadion menurut warna tim (`npc/isi-stadion.js`). **Semuanya sudah disetujui user** (24 Des 2026). Kalau `stadion/` berubah, kursi penonton dihitung ulang (caranya di README itu). Topi (pet, bucket, peci) dibentuk ulang setelahnya karena user menilainya aneh; topi baru **sudah disetujui user** (25 Des 2026). Tekstur prosedural kain, rambut, dan kulit (`npc/serat.js`) **sudah disetujui user** (25 Des 2026).
 - **Tempat cerita** (`tempat/README.md`): kota kelahiran, rumah, lapangan klub pertama, asrama, kelas, dan seterusnya untuk naskah satu tokoh. Pertama: Ronaldo, 8 adegan (`tempat/cerita-ronaldo.json`), **disetujui sementara oleh user** (25 Des 2026, masih bisa berubah).
