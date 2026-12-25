@@ -39,6 +39,7 @@ node bola/galeri-tokoh.cjs dist/bola/resep.json dist/bola/tokoh dist/bola/galeri
 - **12 karakter belum dibuat**: cadangan dan pelatih PSG, menunggu gambar samping dari user.
 - Pemain racikan lain (tanpa gambar user) dan versi umur (`@anak`, `@remaja`, `@muda`): **belum disetujui user**.
 - Istilah: "umpan" untuk umpan jauh, silang, lambung, terobosan; bola pendek disebut "oper" (koreksi user).
+- **Gerak harian** (`assets/gerak/harian/README.md`): 28 gerak duduk, meja, kasur, minum kopi, dan menggenggam benda, dipakai lewat `bola/gerak-harian.js`. **Belum disetujui user**, belum dipasang ke episode.
 
 ## Aturan tetap
 - **Sebelum menulis naskah atau membuat adegan cerita, WAJIB baca `adegan/CATATAN-USER.md`, lalu panduan gayanya: `adegan/GAYA-FDOR.md` atau `adegan/GAYA-HIS.md`** (bidikan, kamera, narasi, tempo). Isinya seluruh catatan user soal pilihan gaya (FDOR untuk konflik pemain terkenal, HIS untuk adegan dramatis), suasana yang hidup, benda yang menjelaskan dirinya, gerakan terbaru, duduk, dan tembus. Koreksi baru dari user ditambahkan ke sana di hari yang sama.

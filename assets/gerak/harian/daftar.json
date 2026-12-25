@@ -1,0 +1,145 @@
+{
+ "_": "Daftar gerak harian; dibaca bola/pratinjau-harian.html",
+ "gerak": {
+  "duduk_bercerita": {
+   "kat": "duduk",
+   "l": "Teman duduk bercerita, kedua tangan bergerak bergantian (berulang 5 dtk)",
+   "dur": 5.0
+  },
+  "duduk_tertawa": {
+   "kat": "duduk",
+   "l": "Duduk: tertawa terbahak, badan berguncang, tangan kiri di perut, kanan menepuk paha (berulang 2 dtk)",
+   "dur": 2.0
+  },
+  "duduk_menoleh": {
+   "kat": "duduk",
+   "l": "Duduk di kursi: tenang lalu menoleh tajam ke KIRI-nya (+X) seperti mendengar suara, ditahan (2,5 dtk)",
+   "dur": 2.5
+  },
+  "duduk_angkat_tangan": {
+   "kat": "duduk",
+   "l": "Duduk: mengangkat tangan kanan tinggi (\"angkat tangan di komentar\"), sedikit melambai, lalu turun ke paha (4 dtk)",
+   "dur": 4.0
+  },
+  "duduk_terangguk": {
+   "kat": "duduk",
+   "l": "Duduk di kursi (dudukan .48), lengan terlipat, kepala tertunduk tertidur lalu tersentak (loop 4 dtk)",
+   "dur": 4.0
+  },
+  "cerita_gantung": {
+   "kat": "duduk",
+   "l": "Duduk bercerita dua tangan, condong berbisik, MENDADAK berhenti: telunjuk di bibir (f80–122) (6 dtk)",
+   "dur": 6.0
+  },
+  "rogoh_saku_duduk": {
+   "kat": "duduk",
+   "l": "Duduk di kursi: tersentak, merogoh saku kanan, melihat HP, menaruhnya di meja (5 dtk)",
+   "dur": 5.0
+  },
+  "duduk_gugup": {
+   "kat": "meja",
+   "l": "Duduk di meja kafe: dua tangan memutar cangkir, melirik ke depan lalu menunduk, kaki bergoyang (berulang 4 dtk)",
+   "dur": 4.0
+  },
+  "duduk_topang_dagu": {
+   "kat": "meja",
+   "l": "Duduk di meja: bertopang dagu bosan membaca, kepala merosot pelan (berulang 5 dtk)",
+   "dur": 5.0
+  },
+  "duduk_dejavu": {
+   "kat": "meja",
+   "l": "Duduk terpaku menatap cangkir, lalu perlahan menengok ke sekeliling dengan heran (6 dtk)",
+   "dur": 6.0
+  },
+  "ketik_hidup_duduk": {
+   "kat": "meja",
+   "l": "Duduk di meja: mengetik sambil membaca, berhenti menggulir touchpad, condong mengetik cepat, bersandar sedikit (berulang 6 dtk)",
+   "dur": 6.0
+  },
+  "minum_duduk": {
+   "kat": "meja",
+   "l": "Duduk di meja: tangan kanan meraih gelas di kanan, menyeruput, menaruh, kembali mengetik (3 dtk; gelas di tangan f18–54)",
+   "dur": 3.0
+  },
+  "aduk_kopi_duduk": {
+   "kat": "meja",
+   "l": "Duduk di meja mengaduk kopi dengan sendok di tangan kanan (berulang 2 dtk)",
+   "dur": 2.0
+  },
+  "menulis_pena": {
+   "kat": "meja",
+   "l": "Duduk di meja: menulis dengan pena bulu, sekali mencelup tinta (berulang 4 dtk)",
+   "dur": 4.0
+  },
+  "duduk_tepi_hp": {
+   "kat": "kasur",
+   "l": "Duduk di tepi kasur/kursi rendah, HP di pangkuan, mengangguk mendengarkan (berulang 3 dtk)",
+   "dur": 3.0
+  },
+  "duduk_tepi_mikir": {
+   "kat": "kasur",
+   "l": "Duduk di tepi kasur, tangan kanan ke dagu berpikir/menebak, HP di tangan kiri (4 dtk)",
+   "dur": 4.0
+  },
+  "selonjor_main_hp": {
+   "kat": "kasur",
+   "l": "Duduk selonjor bersandar bantal di kasur, HP dua tangan, jempol menggulir (berulang 4 dtk)",
+   "dur": 4.0
+  },
+  "tidur_bersandar": {
+   "kat": "kasur",
+   "l": "Tertidur bersandar bantal di kasur, napas pelan, kepala miring (loop 4 dtk)",
+   "dur": 4.0
+  },
+  "kaget_tegak": {
+   "kat": "kasur",
+   "l": "Dari selonjor tersentak tegak, HP didekatkan ke wajah, menahan",
+   "dur": 2.0
+  },
+  "letakkan_cangkir": {
+   "kat": "genggam",
+   "l": "Pelayan membungkuk meletakkan cangkir di meja (turun f14–32, lepas f36), lalu tegak (3 dtk)",
+   "dur": 3.0
+  },
+  "rogoh_saku_hp": {
+   "kat": "genggam",
+   "l": "Berdiri: merogoh saku kanan, HP diangkat & dilihat (kosong), bahu turun, HP dimasukkan lagi (5 dtk)",
+   "dur": 5.0
+  },
+  "jalan_lihat_hp": {
+   "kat": "genggam",
+   "l": "Jalan santai sambil melihat HP di tangan kanan (siklus berulang)",
+   "dur": 1.46
+  },
+  "jabat_tangan": {
+   "kat": "genggam",
+   "l": "Jabat tangan: dipakai DUA tokoh berhadapan 1,05 m, telapak bertemu di garis tengah f15–54, dua ayunan (3 dtk)",
+   "dur": 2.62
+  },
+  "sodorkan_kartu": {
+   "kat": "genggam",
+   "l": "Menyodorkan kartu nama dengan dua tangan (f8–26), dilepas f50 (3 dtk)",
+   "dur": 3.0
+  },
+  "terima_kartu": {
+   "kat": "genggam",
+   "l": "Menerima kartu dengan dua tangan (jepit f16), menatapnya (f34–70), mengangguk (f80–94) (4 dtk)",
+   "dur": 4.0
+  },
+  "tarik_koper": {
+   "kat": "genggam",
+   "l": "Jalan menarik koper beroda di belakang, tangan kanan di gagang (siklus berulang)",
+   "dur": 2.04
+  },
+  "buka_tas_periksa": {
+   "kat": "genggam",
+   "l": "Berdiri di meja: membuka tutup tas (f8–24), merogoh (f34–50), mengangkat isinya untuk diperiksa (f56–84) (5 dtk)",
+   "dur": 5.0
+  },
+  "angkat_bahu": {
+   "kat": "berdiri",
+   "l": "Berdiri: angkat bahu, telapak terbuka ke atas, kepala miring \"ya begitulah\" (2 dtk)",
+   "dur": 2.0
+  }
+ }
+}
