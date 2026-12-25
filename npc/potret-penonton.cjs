@@ -1,6 +1,6 @@
 /* Potret penonton di stadion:  node npc/potret-penonton.cjs keluar.jpg <id stadion> "<suasana>;<detik>;<mata x,y,z>;<lihat x,y,z>;<fov>" …
    LEBAR=960 KOLOM=2 SISI=S (sisi yang diisi; kosong = semua)  DPR=1
-   LAYAR=nama,skor,iklan,sorak = isi layar stadion tiap gambar (bergiliran); suasana gol selalu "GOOOL!"
+   LAYAR=nama,skor,iklan,sorak = isi layar stadion tiap gambar (bergiliran); suasana gol selalu "GOAL!"
    Bawaannya diisi lewat isi-stadion.js (warna tim, tribun tamu); TIM=1, LAWAN=ARG, OPSI='{"setia":.9}'. WARNA='#aaa,#bbb' KULIT=eropa|… = isian polos tanpa resep stadion. */
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), A = path.join(__dirname, '..'), baca = f => fs.readFileSync(path.join(A, f), 'utf8'), [, , keluar, id, ...P] = process.argv, e = process.env, L = +(e.LEBAR || 960), KL = +(e.KOLOM || 2);
 const semua = fs.readdirSync(path.join(A, 'stadion/data')).filter(f => f.endsWith('.json') && f !== 'khusus.json').flatMap(f => JSON.parse(baca('stadion/data/' + f))), kh = JSON.parse(baca('stadion/data/khusus.json')), resep = semua.find(s => s.id === id);

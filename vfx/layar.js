@@ -2,7 +2,7 @@
      const L = YTVfx.layar(THREE, renderer);  L.ukuran(lebar, tinggi);  L.gambar(scene, kamera, { kilat: .5, garis: .8, … });     // pengganti renderer.render
    Isian (semua boleh kosong): pendar 0–2 · kilat 0–1 + warnaKilat · garis 0–1 + warnaGaris + pusat [x, y] (0–1) · vinyet 0–1 · abu 0–1 · kenangan 0–1 ·
      buram 0–1 (tarikan dari pusat) · fokus (meter dari kamera) + lembut 0–1 (latar buram) · kroma 0–1 · negatif 0–1 · letter 0–1 (pita hitam) ·
-     transisi: [jenis, 0–1, warna]  jenis = bola, sapuan, titik, garis, cat, tirai ·  tulisan: { teks, kecil, warna, warna2, maju 0–1, y } */
+     transisi: [jenis, 0–1, warna]  jenis = bola, sapuan, titik, garis, cat, tirai ·  tulisan: { teks, kecil, warna, warna2, maju 0–1, x, y } */
 (root => { const V = root.YTVfx, F = () => root.YTHuruf;
   const TR = { bola: 1, sapuan: 2, titik: 3, garis: 4, cat: 5, tirai: 6 };
   V.layar = (T, r) => { const op = { type: T.HalfFloatType, minFilter: T.LinearFilter, magFilter: T.LinearFilter, depthBuffer: false }, U = new T.WebGLRenderTarget(4, 4, { ...op, depthBuffer: true, samples: 4 }); U.depthTexture = new T.DepthTexture(4, 4); U.depthTexture.type = T.UnsignedIntType;
@@ -61,7 +61,7 @@ gl_FragColor=vec4(c,1.);}`);
   L('kilasBalik', 'Kilas balik (warna pudar)', 3.4, t => ({ kenangan: halus(.4, 1.1, t), letter: .6 * halus(.4, 1.1, t), pendar: .8 + .5 * halus(.4, 1.1, t) }));
   L('layarGelap', 'Layar menggelap', 3, t => ({ vinyet: .25 + .75 * tampil(t, .5, 2.9, .6), abu: .55 * tampil(t, .5, 2.9, .6) }));
   L('bioskop', 'Pita hitam bioskop', 3, t => ({ letter: tampil(t, .4, 2.9, .4) }));
-  L('judul', 'Tulisan besar', 2.6, (t, o) => ({ tulisan: { teks: o.teks || 'Gol spektakuler', kecil: o.kecil, warna: o.warna || '#ffd84d', warna2: o.warna2 || '#e8380f', maju: (t - .3) / 2, y: .24 } }));
-  L('tahunKemudian', 'Bertahun-tahun kemudian', 3.4, (t, o) => ({ transisi: ['bola', t < 1.7 ? halus(.2, .8, t) : 1 - halus(2.6, 3.2, t), '#0b1020'], tulisan: { teks: o.teks || '10 tahun kemudian', warna: '#ffffff', warna2: '#2f4fb0', maju: (t - .7) / 2, x: .5, y: .5 } }));
-  for (const [j, l, w] of [['bola', 'Transisi lingkaran', '#0b1020'], ['sapuan', 'Transisi sapuan kuas', '#e53945'], ['titik', 'Transisi titik-titik', '#ffd23f'], ['garis', 'Transisi garis cepat', '#1d4fd8'], ['cat', 'Transisi cipratan cat', '#2fae5a'], ['tirai', 'Transisi tirai', '#0b1020']]) L('transisi' + j[0].toUpperCase() + j.slice(1), l, 2.2, (t, o) => ({ transisi: [j, t < 1.1 ? halus(.25, .95, t) : 1 - halus(1.25, 1.95, t), o.warna || w] }), { tukar: 1.1 });
+  L('judul', 'Tulisan besar', 2.6, (t, o) => ({ tulisan: { teks: o.teks || 'What a goal', kecil: o.kecil, warna: o.warna || '#ffd84d', warna2: o.warna2 || '#e8380f', maju: (t - .3) / 2, y: .24 } }));
+  L('tahunKemudian', 'Bertahun-tahun kemudian', 3.4, (t, o) => ({ transisi: ['bola', t < 1.7 ? halus(.2, .8, t) : 1 - halus(2.6, 3.2, t), '#0b1020'], tulisan: { teks: o.teks || '10 years later', warna: '#ffffff', warna2: '#2f4fb0', maju: (t - .7) / 2, x: .5, y: .5 } }));
+  for (const [j, l, w] of [['bola', 'Transisi lingkaran', '#0b1020'], ['sapuan', 'Transisi sapuan kuas', '#e53945'], ['titik', 'Transisi titik-titik', '#ffd23f'], ['garis', 'Transisi garis cepat', '#1d4fd8'], ['cat', 'Transisi cipratan cat', '#2fae5a'], ['tirai', 'Transisi tirai', '#0b1020']]) L('transisi' + j[0].toUpperCase() + j.slice(1), l, 2.2, (t, o) => ({ transisi: [j, t < 1.1 ? halus(.25, .95, t) : 1 - halus(1.25, 1.95, t), o.warna || w] }), { tukar: 1.1, puncak: .62 });
 })(typeof window !== 'undefined' ? window : globalThis);
