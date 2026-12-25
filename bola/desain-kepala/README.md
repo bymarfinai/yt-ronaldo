@@ -4,7 +4,7 @@ Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pema
 
 ## Katalog
 
-113 lembar PNG, 1920 × 1080, total 438 karakter (420 pemain + 18 pelatih) pada 38 batch. Nama di bawah kepala dan urutan pemain sama untuk tampak yang tersedia. 37 batch memiliki tiga tampak lengkap; batch cadangan + pelatih PSG memiliki tampak depan dan belakang, profil samping belum tersedia.
+122 lembar PNG, 1920 × 1080, total 471 karakter (453 pemain + 18 pelatih) pada 41 batch. Nama di bawah kepala dan urutan pemain sama untuk tampak yang tersedia. 40 batch memiliki tiga tampak lengkap; batch cadangan + pelatih PSG memiliki tampak depan dan belakang, profil samping belum tersedia.
 
 | Batch | Karakter | Depan | Samping (profil kiri) | Belakang |
 |---|---:|---|---|---|
@@ -46,6 +46,11 @@ Referensi visual kepala karakter 3D kartun bergaya clay-toy, untuk produksi pema
 | Newcastle United — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/newcastle-united/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/newcastle-united/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/newcastle-united/cadangan-pelatih/belakang.png) |
 | Aston Villa — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/aston-villa/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/aston-villa/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/aston-villa/cadangan-pelatih/belakang.png) |
 | Brighton & Hove Albion — Cadangan + pelatih | 12 | [Depan](liga-inggris/2026-27/brighton/cadangan-pelatih/depan.png) | [Samping](liga-inggris/2026-27/brighton/cadangan-pelatih/samping.png) | [Belakang](liga-inggris/2026-27/brighton/cadangan-pelatih/belakang.png) |
+| Everton — Starting XI | 11 | [Depan](liga-inggris/2026-27/everton/depan.png) | [Samping](liga-inggris/2026-27/everton/samping.png) | [Belakang](liga-inggris/2026-27/everton/belakang.png) |
+| Crystal Palace — Starting XI | 11 | [Depan](liga-inggris/2026-27/crystal-palace/depan.png) | [Samping](liga-inggris/2026-27/crystal-palace/samping.png) | [Belakang](liga-inggris/2026-27/crystal-palace/belakang.png) |
+| Fulham — Starting XI | 11 | [Depan](liga-inggris/2026-27/fulham/depan.png) | [Samping](liga-inggris/2026-27/fulham/samping.png) | [Belakang](liga-inggris/2026-27/fulham/belakang.png) |
+
+Starting XI Everton, Crystal Palace, Fulham: [Everton](https://www.premierleague.com/en/clubs/11/everton/squad), [Crystal Palace](https://www.premierleague.com/en/clubs/31/crystal-palace/squad), [Fulham](https://www.premierleague.com/en/clubs/54/fulham/squad). Pilihan referensi berdasarkan skuad resmi musim 2026/27; diperiksa 25 Desember 2026 WIB.
 
 Cadangan + pelatih tambahan Premier League: [Matthias Jaissle](https://www.newcastleunited.com/en/news/matthias-jaissles-team-news-update-big-question-mark-over-burn-ahead-of-boxing-day-city-visit), [Unai Emery](https://www.avfc.co.uk/news/2026/december/10/news-unai-emery-signs-new-long-term-contract/), [Fabian Hurzeler](https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-fulham-press-conference-december-2026). Skuad resmi klub sebagaimana sumber XI tambahan; diperiksa 25 Desember 2026 WIB.
 

@@ -5,8 +5,8 @@
     "width": 1920,
     "height": 1080
   },
-  "total_players": 420,
-  "total_sheets": 113,
+  "total_players": 453,
+  "total_sheets": 122,
   "batches": [
     {
       "id": "timnas-indonesia/batch-01",
@@ -1130,10 +1130,106 @@
         "side": "green",
         "rear": "green"
       }
+    },
+    {
+      "id": "liga-inggris/2026-27/everton",
+      "title": "Everton — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Jordan Pickford",
+        "Jake O'Brien",
+        "James Tarkowski",
+        "Jarrad Branthwaite",
+        "Vitalii Mykolenko",
+        "James Garner",
+        "Hayden Hackney",
+        "Kiernan Dewsbury-Hall",
+        "Brennan Johnson",
+        "Jack Grealish",
+        "Thierno Barry"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/11/everton/squad",
+      "views": {
+        "front": "liga-inggris/2026-27/everton/depan.png",
+        "side": "liga-inggris/2026-27/everton/samping.png",
+        "rear": "liga-inggris/2026-27/everton/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/crystal-palace",
+      "title": "Crystal Palace — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Dean Henderson",
+        "Chris Richards",
+        "Axel Disasi",
+        "Jaydee Canvot",
+        "Anan Khalaili",
+        "Tyrick Mitchell",
+        "Adam Wharton",
+        "Quinten Timber",
+        "Yeremy Pino",
+        "Ismaila Sarr",
+        "Jean-Philippe Mateta"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/31/crystal-palace/squad",
+      "views": {
+        "front": "liga-inggris/2026-27/crystal-palace/depan.png",
+        "side": "liga-inggris/2026-27/crystal-palace/samping.png",
+        "rear": "liga-inggris/2026-27/crystal-palace/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
+    },
+    {
+      "id": "liga-inggris/2026-27/fulham",
+      "title": "Fulham — Starting XI",
+      "players": 11,
+      "coaches": 0,
+      "characters": 11,
+      "roster": [
+        "Bernd Leno",
+        "Kenny Tete",
+        "Joachim Andersen",
+        "Calvin Bassey",
+        "Antonee Robinson",
+        "Sander Berge",
+        "Shea Charles",
+        "Oscar Bobb",
+        "Emile Smith Rowe",
+        "Alex Iwobi",
+        "Gonzalo Garcia"
+      ],
+      "roster_source": "https://www.premierleague.com/en/clubs/54/fulham/squad",
+      "views": {
+        "front": "liga-inggris/2026-27/fulham/depan.png",
+        "side": "liga-inggris/2026-27/fulham/samping.png",
+        "rear": "liga-inggris/2026-27/fulham/belakang.png"
+      },
+      "side_direction": "left",
+      "background": {
+        "front": "green",
+        "side": "green",
+        "rear": "green"
+      }
     }
   ],
   "total_coaches": 18,
-  "total_characters": 438,
+  "total_characters": 471,
   "roster_sources": [
     "https://www.premierleague.com/en/news/4725682",
     "https://www.premierleague.com/en/managers",
@@ -1152,6 +1248,9 @@
     "https://www.premierleague.com/en/clubs/36/brighton/squad",
     "https://www.newcastleunited.com/en/news/matthias-jaissles-team-news-update-big-question-mark-over-burn-ahead-of-boxing-day-city-visit",
     "https://www.avfc.co.uk/news/2026/december/10/news-unai-emery-signs-new-long-term-contract/",
-    "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-fulham-press-conference-december-2026"
+    "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-fulham-press-conference-december-2026",
+    "https://www.premierleague.com/en/clubs/11/everton/squad",
+    "https://www.premierleague.com/en/clubs/31/crystal-palace/squad",
+    "https://www.premierleague.com/en/clubs/54/fulham/squad"
   ]
 }
