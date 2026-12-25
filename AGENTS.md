@@ -5,7 +5,7 @@ Repo cerita bola 3D, dipindah dari `YT-Perang/bola/` (24 Des 2026, permintaan us
 ## Mulai dari mana
 - Karakter: `bola/README.md` (data pemain, jersey, gerak) dan bagian "Racik karakter" di bawah.
 - Folder `engine/`, `tools/tripo/`, `assets/` adalah salinan dari YT-Perang yang dibutuhkan alat bola. Perubahan di sini tidak kembali ke sana.
-- **264 karakter siap pakai ada di `bola/tokoh/pemain/<id>.glb`**: 255 pemain dan 9 pelatih berjas (`PEL-…`). Disetujui user 24 dan 25 Des 2026. Pilih dari sini dulu; jangan ubah tampilannya tanpa izin user.
+- **507 karakter siap pakai ada di `bola/tokoh/pemain/<id>.glb`**: 486 pemain dan 21 pelatih berjas (`PEL-…`). Disetujui user 24 dan 25 Des 2026. Pilih dari sini dulu; jangan ubah tampilannya tanpa izin user.
 - Hasil kerja lain ada di `dist/` dan **tidak di-commit** (550 tokoh ±2 GB). Yang disimpan resepnya; tokohnya diracik ulang kapan saja.
 
 ## Racik karakter (tanpa Tripo)
@@ -35,7 +35,8 @@ node bola/galeri-tokoh.cjs dist/bola/resep.json dist/bola/tokoh dist/bola/galeri
 - Gerak Ronaldo (24) disetujui user. Muka Messi dinilai mirip; geraknya belum disetujui.
 - **90 pemain dari gambar user** (24 timnas, Arsenal, Chelsea, Spurs, Man Utd, Man City, Liverpool): disetujui user, cacatnya sudah dibetulkan, GLB-nya di `bola/tokoh/pemain/`. Diracik ulang 25 Des 2026 supaya dagu dan panjang mukanya sesuai gambar (diganti atas izin user). Ke-90 pemain lulus uji 15 gerak (1350/1350). Belum dipasang ke episode.
 - **174 karakter berikutnya** (Real Madrid, Barcelona, Atletico Madrid, Inter, Milan, Juventus, serta cadangan dan pelatih): disetujui user 25 Des 2026, GLB-nya sudah di folder yang sama. Semua lulus uji 15 gerak. Belum dipasang ke episode.
-- **243 karakter baru** (21 lembar di `bola/desain-kepala/`) sedang diracik, belum disetujui user.
+- **243 karakter berikutnya** (Bayern, Dortmund, PSG inti, Newcastle, Aston Villa, Brighton, Everton, Crystal Palace, Fulham, serta cadangan dan pelatih Inter, Milan, Juventus, Nottingham Forest): disetujui user 25 Des 2026, GLB-nya sudah di folder yang sama. Semua lulus uji 15 gerak. Belum dipasang ke episode.
+- **57 karakter lagi** (Brentford, Bournemouth, Nottingham Forest inti) sudah diracik, belum disetujui user.
 - Pemain racikan lain (tanpa gambar user) dan versi umur (`@anak`, `@remaja`, `@muda`): **belum disetujui user**.
 - Istilah: "umpan" untuk umpan jauh, silang, lambung, terobosan; bola pendek disebut "oper" (koreksi user).
 
