@@ -22,6 +22,9 @@ node latar/lembar.cjs karier|efek|kampung|penjelas|baju keluar.jpg              
 ```
 
 ## Yang harus diketahui
+- **Tidak boleh ada yang tembus** (permintaan user). Setelah mengubah tempat, orang, atau posenya: `node kampung/cek-tembus.cjs <kunci>` untuk satu tempat, `node kampung/cek-tembus.cjs lama` untuk ke-15 tempat di sini dan 8 adegan Ronaldo. Keluarannya harus "bersih" (25 Des 2026: ke-23-nya bersih). Setelah itu tetap lihat potret dekatnya, karena pengecek tidak tahu pose yang janggal atau kepala yang menutupi kamera.
+- Orang duduk: `{ duduk: .41, maju: .34, lantai: .24 }` (sesuaikan `duduk` dengan tinggi dudukan + 4 cm). Tanpa `maju` dan `lantai` badannya masuk ke kursi. Mencari pose yang bersih: `CARI='{"i":[0],"y":[0.4,0.45],"maju":[0.34],"lantai":0.24,"d":[-0.1,0,0.1]}' node kampung/cek-tembus.cjs <kunci>`.
+- Rumah deret: `X.gedung(…, { samping: false })`, atap dan lisnya tidak menjulur ke rumah sebelah.
 - `ry` gawang = arah mulutnya; jaringnya di belakang. Gerak `giring`, `oper`, dan `timang` membawa bola sendiri, jadi jangan menaruh bola kedua.
 - Angka dan kota di alat penjelas adalah isian naskah: cek dulu sumbernya, jangan dikarang.
 - Orang harus cocok dengan ceritanya. `MESSI-kampung` dan `MESSI-klub` adalah Messi kecil racikan; mukanya perkiraan, bukan dari foto masa kecil.

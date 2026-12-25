@@ -46,6 +46,7 @@ node tempat/pratinjau-pohon.cjs dist/pohon/hal                      # halaman un
 - `pohon.js` dimuat sebelum `madeira.js`, `umum.js`, dan `stadion/stadion.js`. Tanpa berkas ini stadion kembali memakai pohon bulat yang lama.
 
 ## Menambah tokoh lain
+- Cek tembus tiap adegan: `node kampung/cek-tembus.cjs ronaldo:<bab>` (bab dari `tempat/cerita-ronaldo.json`; berkas cerita lain lewat `CERITA=`). Orang duduk memakai `{ "duduk": 0.5, "maju": 0.34, "lantai": 0.24 }`.
 1. Cari sumber: kota dan rumah kelahiran, klub pertama, perpindahan, kejadian penting. Tulis mana yang pasti dan mana yang berbeda antar sumber.
 2. Buat `tempat/<kota>.js` untuk kampungnya. Pakai lagi `umum.js` untuk kelas, bandara, rumah sakit, asrama.
 3. Buat `orang-<tokoh>.json` dan `cerita-<tokoh>.json`.
