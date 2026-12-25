@@ -1,5 +1,7 @@
 # Cara FDOR menyusun cerita (baca sebelum menulis naskah gaya FDOR)
 
+**Mulai dari [`RESEP.md`](RESEP.md)** (saringan ide, lima langkah R.E.B.U.T, letak waktunya, uji naskah). Berkas ini rincian konfliknya.
+
 Dibaca ulang 25 Des 2026 dari 6 video yang sudah dibedah, terutama dua video konflik pemain dewasa: Neymar lawan Mbappe (±200 gambar) dan krisis Man United (96 gambar). Hanya dari gambar, tanpa suara. Tafsir sebab-akibat di bawah adalah bacaan kita, bukan keterangan pembuatnya. Sudut kamera dan tempo: `GAYA-FDOR.md`.
 
 ## 1. Mesinnya: dua orang, satu tempat

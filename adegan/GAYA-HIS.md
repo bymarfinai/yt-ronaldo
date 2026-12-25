@@ -1,5 +1,7 @@
 # Panduan gaya HIS (memakai narator)
 
+Cara menyusun ceritanya: `RESEP.md` (kolom HIS di bagian 4). Baca sebelum menulis narasi.
+
 Hasil bedah satu video kanal His Story, 20:44 (25 Des 2026): transkrip otomatis dibaca penuh, gambar diam tiap 1 detik (0,5 detik di bagian penting), kira-kira 308 bidikan di 40 adegan. **Suaranya tidak pernah didengar.** Baru satu video, jadi ini belum tentu rumus kanalnya. Olahraganya American football dan tokohnya fiktif; yang dipelajari cara bertuturnya.
 Kapan memakai gaya ini: `CATATAN-USER.md` bagian 1.
 

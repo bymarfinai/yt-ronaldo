@@ -6,7 +6,7 @@ Dikumpulkan 25 Des 2026 dari seluruh koreksi user, supaya tidak perlu diulang. B
 Tanda: **[user]** = permintaan user. **[temuan]** = hasil cek kita. **[usulan]** = saran asisten, belum disetujui.
 
 ## 1. Pilih gaya dari ceritanya
-Panduan lengkap bidikan, kamera, narasi, dan temponya: **`GAYA-FDOR.md`** dan **`GAYA-HIS.md`**. Cara menyusun cerita FDOR: **`CERITA-FDOR.md`** (wajib untuk naskah FDOR). Baca panduan gaya yang dipakai sebelum mulai.
+Panduan lengkap bidikan, kamera, narasi, dan temponya: **`GAYA-FDOR.md`** dan **`GAYA-HIS.md`**. **Resep cerita untuk kedua gaya: `RESEP.md`** (R.E.B.U.T, disusun atas permintaan user 25 Des 2026, belum dinilai user). Cara menyusun konflik FDOR: **`CERITA-FDOR.md`** (wajib untuk naskah FDOR). Baca panduan gaya yang dipakai sebelum mulai.
 
 | | FDOR (tanpa kata) | HIS (pakai narator) |
 |---|---|---|
@@ -130,6 +130,7 @@ Aturan sesudah ini **[usulan, menunggu dinilai user]**:
 ## Daftar cek sebelum menunjukkan adegan ke user
 - [ ] Gayanya cocok dengan ceritanya (bagian 1); untuk FDOR, tokoh dan konfliknya jelas di 3 detik pertama
 - [ ] FDOR dan HIS: gambar pertama sudah puncak konflik, tidak ada adegan perkenalan, dan ceritanya tidak keluar dari konflik itu
+- [ ] Naskah lolos saringan ide dan uji naskah di `RESEP.md` (bagian 1 dan 6)
 - [ ] FDOR: tanpa masa kecil, saingannya muncul di layar, tiap adegan menggeser kedudukan (`CERITA-FDOR.md`)
 - [ ] Orang yang bersorak atau berdekatan tidak saling menembus (ukur jarak tangan ke kepala tetangganya)
 - [ ] Kejadiannya punya sumber; rumor disebut rumor
