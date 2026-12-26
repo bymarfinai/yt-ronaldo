@@ -42,6 +42,12 @@ node bola/galeri-tokoh.cjs dist/bola/resep.json dist/bola/tokoh dist/bola/galeri
 
 ## Aturan tetap
 - **Sebelum menulis naskah atau membuat adegan cerita, WAJIB baca `adegan/CATATAN-USER.md`, `adegan/RESEP.md`, lalu panduan gayanya: `adegan/GAYA-FDOR.md` atau `adegan/GAYA-HIS.md`** (bidikan, kamera, narasi, tempo). Isinya seluruh catatan user soal pilihan gaya (FDOR untuk konflik pemain terkenal, HIS untuk adegan dramatis), suasana yang hidup, benda yang menjelaskan dirinya, gerakan terbaru, duduk, dan tembus. Koreksi baru dari user ditambahkan ke sana di hari yang sama.
+- **Supaya produksi cepat** (permintaan user, 26 Des 2026, berlaku untuk semua sesi). Satu putaran yang diukur: 73% waktunya habis untuk menggambar dan mengecek, hanya 22% untuk membuat adegan.
+  1. **Aset yang sudah ada dipakai, jangan dibuat ulang.** Cari dulu di `assets/forma/`, `stadion/`, `tempat/`, `latar/`, `kampung/`, `npc/`, `kostum/`, `vfx/`, `bola/`. Tokoh atau benda yang mirip cukup diganti warna atau kausnya.
+  2. **Gerak diambil dari library**: `bola/gerak/`, `assets/gerak/v3/`, `assets/gerak/tripo/`. Bikin baru hanya kalau memang belum ada.
+  3. **Cek dengan angka dulu** (uji tembus), baru dipotret. Potret cek kecil dan sedikit; gambar penuh sekali di akhir.
+  4. **Gambar ulang hanya yang berubah**, dan bagian yang tidak saling bergantung dijalankan bersamaan.
+  5. **Tunjukkan beberapa adegan sekaligus** ke user. Pengecekan tidak boleh dilewati demi cepat.
 - **Tidak boleh datar** (permintaan user, berlaku untuk SEMUA aset baru sejak gambar pertama, jangan menunggu diminta):
   1. **Tekstur**: tiap permukaan punya bahan yang terbaca dari dekat (serat kayu, kain, plester, bata, rumput, aspal, kulit). Benda: `tools/forma/serat-benda.js`. Tempat: warna ditulis `'#warna|jenis'`, dipasang `latar/panggung-latar.js`. Orang: `npc/serat.js`, kostum: `kostum/`. Tidak ada bidang besar berwarna polos.
   2. **Kedalaman**: bentuknya sungguhan, bukan gambar tempel. Kusen menjorok, bantal empuk, kain berlipat, tanah bergelombang, daun berlapis; ditambah bayangan, sudut yang menggelap, dan langit berawan (`stadion/suasana.js`).
