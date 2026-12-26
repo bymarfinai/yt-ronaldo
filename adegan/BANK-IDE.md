@@ -2,19 +2,63 @@
 
 **[user]** 26 Des 2026: kumpulkan dulu ide yang lolos nilai dan simpan, lalu cari lagi. Setelah itu baru membuat aset baru yang kurang, terakhir digabung menjadi video. **Jangan membuat adegan sebelum tahap itu.**
 
-## Cara menilai (dari user, 26 Des 2026, WAJIB dan menggantikan skor 0-10)
-| Yang dinilai | Poin |
-|---|---|
-| Pembuka: bahayanya terbaca dalam 2 detik | 25 |
-| Jam: ada yang habis, dan angkanya asli | 20 |
-| Penutup: fakta asli yang membalik cerita | 20 |
-| Gambar: aksinya besar dan asetnya ada | 15 |
-| Kebaruan: jarang di YouTube, tidak mirip episode kita | 10 |
-| Fakta: sumbernya kuat dan tidak dibantah | 10 |
+## Cara menilai: dua jalur (26 Des 2026, menggantikan semua versi sebelumnya)
+Dari user: naskah **Haaland** bagus dan nyambung dengan berita sekarang, jadi itu patokan jalur utama; metode seri perang cocok untuk kejadian lain, dan nilainya disesuaikan. Pembagian bobot jalur Berita disusun asisten.
 
-- **85 ke atas dibuat, 70-84 disimpan, di bawah 70 dibuang.** Penutup belum ketemu = tidak lolos, berapa pun totalnya.
-- Nilai diberi asisten, poin per baris selalu ditampilkan supaya user bisa membantah. Jangan menaikkan nilai supaya lolos; perbaiki pembuka, jam, atau penutupnya.
-- Ide selalu ditunjukkan sebagai tabel: **#, Cerita, Pembuka, Jam yang habis, Kalimat terakhir, Skor**. Pembuka dan kalimat terakhir ditulis dalam bahasa Inggris, siap pakai.
+| | **Berita** (utama) | **Kisah** (metode perang) |
+|---|---|---|
+| Untuk | berita dan rumor minggu ini yang **belum selesai** | satu kejadian yang **sudah selesai** dan ditentukan dalam hitungan menit |
+| Contoh | Haaland, Pochettino, Ronaldo 1.000 gol | Brahim Díaz, Trubin, kiper Australia |
+| Jamnya | tanggal: putusan, laga berikutnya, bursa tutup, kontrak habis | menit atau detik |
+| Penutup | fakta yang **sudah terjadi** tetapi jarang diketahui, lalu pertanyaan terbuka | fakta yang membalik cerita |
+
+| Berita | Poin | | Kisah (tabel asli dari user) | Poin |
+|---|---|---|---|---|
+| Taruhannya terbaca dalam 2 detik | 20 | | Pembuka: bahayanya terbaca dalam 2 detik | 25 |
+| Jam: tanggalnya asli, dan masih cukup waktu untuk membuat filmnya | 15 | | Jam: ada yang habis, angkanya asli | 20 |
+| Penutup: fakta yang membalik cerita | 20 | | Penutup: fakta asli yang membalik cerita | 20 |
+| Nama dikenal dan sedang ramai (ada bukti penonton) | 20 | | Gambar: aksinya besar dan asetnya ada | 15 |
+| Belum selesai: orang menunggu hasilnya | 10 | | Kebaruan: jarang di YouTube, tidak mirip episode kita | 10 |
+| Gambar: bisa dibuat dengan aset yang ada | 5 | | Fakta: sumbernya kuat, tidak dibantah | 10 |
+| Fakta: rumor punya sumber asli dan disebut rumor | 10 | | | |
+
+- Batas 85 dibuat, 70-84 disimpan, di bawahnya dibuang. **Penutup belum ketemu = tidak lolos.** Rumor boleh jadi bahan cerita, tidak boleh jadi penutup.
+- Jalur Berita: kalau jamnya habis dalam 2-3 hari, lewati, kecuali ceritanya tetap hidup sesudah tanggal itu.
+- Poin per baris selalu ditampilkan. Ide selalu ditunjukkan sebagai tabel **#, Cerita, Pembuka, Jam yang habis, Kalimat terakhir, Skor**.
+
+### Jalur Berita (dinilai 26 Des 2026)
+| # | Cerita | Pembuka | Jam yang habis | Kalimat terakhir | Skor |
+|---|---|---|---|---|---|
+| 1 | **Ronaldo, delapan gol lagi** | *You're forty one, you're eight goals from a thousand, and your contract's running out.* | 8 gol sebelum musim habis, Mei 2027 | *One of those goals? The league says it's his. The stats people say it was an own goal.* | 90 |
+| 2 | **Haaland, satu putusan** | *You've just scored twice, you've won the game, and three strangers have thirty days to decide something that could wipe it all out.* | 30 hari, sekitar 20 Januari | *When he signed his contract, the charges were already out there. And he signed anyway.* | 89 |
+| 3 | **Pochettino dan Arteta** | *You're the manager of Manchester United, you're dead last at Christmas, and reports say your bosses are already being told to fire you.* | 2 laga tersisa tahun ini | *The guy who just beat him is the kid he used to look after. And he's the one defending him.* | 88 |
+| 4 | **Vinicius, "Don't Leave."** | *You just signed until 2032, and you've already lost your place.* | Bursa tutup 1 Februari | *The man keeping him on the bench is the one who told him, don't leave.* | 84 |
+| 5 | **Donnarumma, lima kesalahan** | *There's four minutes left, you're winning, and you've just passed the ball straight to the other team.* | 6 Januari di kandang Leeds | *One of those five mistakes came against Paris, the club that dropped him.* | 79 |
+| 6 | **Xabi Alonso di Chelsea** | *You're the manager of Chelsea, you're tenth, and the man in the other dugout used to have your job.* | Coventry, 27 Desember | *Real Madrid let him go in January. It's almost January.* | 76 |
+| 7 | **Gonçalo Ramos, kursi Ronaldo** | *You took Cristiano Ronaldo's place, and now your own fans are booing you.* | 2 Januari lawan Monza | *Four days later, Ronaldo lifted a trophy. He's forty one.* | 72 |
+
+| Cerita | Taruhan /20 | Jam /15 | Penutup /20 | Nama /20 | Belum selesai /10 | Gambar /5 | Fakta /10 | Total |
+|---|---|---|---|---|---|---|---|---|
+| Ronaldo, delapan gol lagi | 16 | 13 | 18 | 20 | 10 | 5 | 8 | 90 |
+| Haaland, satu putusan | 17 | 14 | 17 | 19 | 10 | 4 | 8 | 89 |
+| Pochettino dan Arteta | 17 | 12 | 19 | 19 | 9 | 4 | 8 | 88 |
+| Vinicius, "Don't Leave." | 16 | 12 | 19 | 19 | 7 | 3 | 8 | 84 |
+| Donnarumma, lima kesalahan | 16 | 10 | 16 | 17 | 8 | 4 | 8 | 79 |
+| Xabi Alonso di Chelsea | 15 | 9 | 18 | 16 | 8 | 3 | 7 | 76 |
+| Gonçalo Ramos, kursi Ronaldo | 13 | 9 | 16 | 15 | 7 | 4 | 8 | 72 |
+
+Gugur, penutup belum ada: Van Dijk (mulai 1 Januari boleh bicara dengan klub luar negeri), Ivan Toney ke Man United, Amad Diallo.
+
+**Ronaldo.** 992 gol per 23 Des 2026; laga berikutnya Al Wasl 27 Des dan Al Hilal 1 Jan; laga liga terakhir sekitar 28 Mei 2027; kontraknya habis akhir musim. Gol ke-982 (Al Nassr 3-1 Al Faisaly, 23 Okt 2026, menit 49): liga mencatatnya milik Ronaldo, Opta mencatat gol bunuh diri Girotto. Kalimat gantung: *So when he gets to a thousand, is it really a thousand?*
+- Sumber: https://www.goal.com/en-in/news/won-t-retire-saudi-journalist-drops-bombshell-over-ronaldo-s-al-nassr-future/blt23ebf9f7808e0696 (dibaca) · https://en.wikipedia.org/wiki/List_of_career_achievements_by_Cristiano_Ronaldo (992, dibaca) · https://www.espn.com/soccer/story/_/id/50258631/cristiano-ronaldo-portugal-al-nassr-goal-saudi-pro-league dan https://sports.yahoo.com/articles/cristiano-ronaldo-celebrates-982nd-career-144550557.html (gol yang diperdebatkan, ringkasan).
+- **Bisa basi tiap laga:** angka "eight" hanya boleh muncul di satu atau dua kalimat yang mudah diganti. Jangan bilang ia curang atau mengaku-aku; dua pencatat memang berbeda. Kabar perpanjangan (90%, target 1.010) dari satu wartawan: "one report says". Jangan bilang "nobody's ever done it": Pelé dan Romário punya klaim sendiri, belum dicek.
+- Aset: Ronaldo, kaus, stadion ada. Terdekat untuk dibuat.
+
+**Vinicius.** Kontrak sampai 2032 (6 Agu 2026). Mourinho bercerita ia berkata kepadanya: "Don't leave. It's not worth it" (https://www.goal.com/en-us/lists/jose-mourinho-vinicius-junior-real-madrid-arsenal/bltbee5ca3bb9909b2f, 19 Agu 2026, dibaca). Nilainya di bawah batas karena rumornya sedang mendingin: Romano bilang ia tidak berencana pergi Januari dan Madrid tidak mau menjual. Mourinho menyebut keputusan mencadangkannya sangat sulit; jangan digambarkan sebagai hukuman. `NASKAH-VINI.md` harus ditulis ulang dengan PULSE kalau dipakai.
+
+**Alonso.** Chelsea melawan Coventry asuhan Lampard 27 Des, terlalu dekat. Lihat hasilnya dulu. Bursa Inggris tutup 1 Feb 2027 pukul 23.00 GMT (ringkasan Sports Mole).
+
+Nilai jalur **Kisah** memakai kolom "Asli" di tabel-tabel di bawah.
 
 ## Daftar ide (dinilai 26 Des 2026)
 | # | Cerita | Pembuka | Jam yang habis | Kalimat terakhir | Skor |
@@ -75,7 +119,7 @@ Naskah Haaland dan Pochettino sudah disetujui user sebelum cara nilai ini ada; a
 | 4 | **Orlando Gill lawan Jerman**, Jun 2026 | *Germany's five kicks from knocking you out, and you're the only one who can stop them.* | Lima tendangan penalti | *He once sold his Paraguay shirt to pay for his newborn's hospital bills.* | 80 |
 | 5 | **Perjalanan Irak**, Mar 2026 | *The biggest game of your life is in Mexico, and your country's sky is closed.* | 20 jam bus, lalu tanggal laga | *It was Iraq's first World Cup in forty years.* | 72 |
 
-### Usulan penyesuaian untuk bola (BELUM disetujui user)
+### Usulan penyesuaian untuk bola (TIDAK dipakai, diganti dua jalur di atas; kolom "Asli" tetap berlaku untuk jalur Kisah)
 Pembuka 25 (taruhannya terbaca dalam 2 detik: karier, posisi, harga diri, bukan hanya nyawa), Jam 15, Penutup 20, **Nama dikenal dan lagi ramai 15**, Gambar 10, Kebaruan 5, Fakta 10. Batas 85 dan aturan penutup tetap. Jam, Gambar, dan Kebaruan dihitung sebanding dari nilai asli. Selama belum disetujui, yang berlaku nilai asli.
 
 | Cerita | Asli | Usulan | Pembuka /25 | Jam /15 | Penutup /20 | Nama /15 | Gambar /10 | Kebaruan /5 | Fakta /10 |
