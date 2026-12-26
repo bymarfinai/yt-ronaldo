@@ -39,3 +39,19 @@ Sumber awal, **baru dari ringkasan pencarian, baca aslinya sebelum menulis naska
 
 ## Jalur B
 Vinicius "Don't Leave." (`NASKAH-VINI.md`, menunggu persetujuan), lalu empat ide lain di `IDE-SHORT.md`.
+
+## Skor 0-10 (26 Des 2026, diminta user)
+Hanya kolom **Ramai** yang bersandar pada angka penonton; sisanya penilaian kita. Nilai akhir rata-rata enam kolom, jadi beda di bawah 0,5 tidak berarti. Ramai = penonton topik serupa · Konflik = orang lawan orang · Gantung = jawabannya belum ada dan tidak cepat basi · Luar = dikenal penonton luar · Fakta = kuatnya sumber yang sudah kita baca · Aset = karakter dan tempat siap.
+
+| Ide | Jalur | Ramai | Konflik | Gantung | Luar | Fakta | Aset | **Nilai** | Bukti ramai |
+|---|---|---|---|---|---|---|---|---|---|
+| Vinicius: "Don't Leave." | B | 9 | 9 | 9 | 10 | 8 | 9 | **9,0** | Tifo 703 ribu / 4 hari; Starting Eleven 69 ribu / 4 hari |
+| Rashford: Last Chance | B | 10 | 7 | 7 | 10 | 6 | 9 | **8,2** | debat Keane dan Micah di Sky 2,97 juta / 5 hari |
+| Amorim: dipecat Man United, bangkit di Milan | A | 8 | 8 | 7 | 9 | 7 | 8 | **7,8** | 108 ribu / 4 hari; 59 ribu / 22 jam |
+| Haaland kalau Man City dihukum | A | 8 | 6 | 9 | 10 | 6 | 8 | **7,8** | 131 ribu / 9 hari; kasusnya di Sky 1,18 juta |
+| Bruno: Better Off Without Him | B | 9 | 8 | 7 | 9 | 7 | 7 | **7,8** | Rio Ferdinand Presents 929 ribu |
+| Ronaldo: Eight Goals Away | B | 8 | 5 | 10 | 10 | 7 | 6 | **7,7** | 541 ribu / 19 hari; 109 ribu / 7 hari |
+| Endrick: The Door Is Shut | B | 6 | 8 | 8 | 8 | 6 | 9 | **7,5** | 56 ribu; 55 ribu / 7 hari |
+| Thom Haye menendang botol | A | 9 | 9 | 7 | 2 | 7 | 5 | **6,5** | 381 ribu / 4 hari; 131 ribu / 1 hari |
+| Gattuso menghidupkan pemain buangan | A | 9 | 7 | 6 | 7 | 5 | 2 | **6,0** | 383 ribu / 7 hari; 97 ribu / 3 hari |
+| Marselino dan label wonderkid | A | 10 | 6 | 5 | 3 | 5 | 6 | **5,8** | 640 ribu / 7 hari |
