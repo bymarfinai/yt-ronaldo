@@ -149,3 +149,4 @@ Aturan sesudah ini **[usulan, menunggu dinilai user]**:
 - [ ] Gerak diambil dari stok terbaru, tidak ada yang mematung, kaki tidak meluncur
 - [ ] Duduk benar, genggaman benar, tidak ada yang tembus, sudah dilihat dekat dari dua arah
 - [ ] Musik dan bunyi mengikuti bagian 9: satu lagu, di pihak tokoh utama, bunyi sedikit dan nyata
+- **[user]** 26 Des 2026: topik boleh diambil dari kanal berita bola Indonesia yang terbukti ramai dan masih baru, diceritakan dengan 3D dan gaya naskah kita; tetap siapkan juga cerita bikinan sendiri. Aturannya di `DUA-JALUR.md`.
