@@ -46,7 +46,8 @@ Permintaan user: sudut dan bingkai persis FDOR, gaya bertuturnya sama, tetapi or
 | `benda-short.js`, `potret-benda.cjs` | benda short Haaland (amplop, berkas, jam, klasemen, kalender, kaus) dan alat potretnya; **belum dinilai user** |
 | `tempat-short.js`, `orang-short.json`, `uji-sidang.js` | ruang sidang, delapan orang karangannya, cerita uji `sidang`; **belum dinilai user** |
 | `alam-short.js`, `uji-alam.js` | contoh kecil bekas pijakan, pantulan genangan, air mengalir, cerita uji `alam`; **belum dinilai user** |
-| `orang-hull.json`, `resep-hull.js`, `racik-hull.cjs`, `uji-hull.js` | enam pemain Hull karangan dan adegan City 2-1 Hull, cerita uji `hull`; **belum dinilai user** |
+| `orang-hull.json`, `resep-hull.js`, `racik-hull.cjs`, `uji-hull.js` | enam pemain Hull karangan dan adegan City 2-1 Hull, cerita uji `hull`; **disetujui user** (26 Des 2026), belum dipasang ke episode |
+| `orang-kontrak.json`, `foto-haaland.jpg`, `uji-kontrak.js` | tanda tangan kontrak, garis tanda tangan kosong, layar HP, terowongan; tiga orang kantor karangan (cara racik di baris `_`), foto dinding dari adegan 3D kita; cerita uji `kontrak`; `CEKKONTRAK` mengukur tembus, `INTIP` memotret dari arah lain; **belum dinilai user** |
 | `cek-tabrak.js` | ukur tembus sepanjang adegan: orang lawan orang, bola, dan tanah (`YTAdegan.cekTabrak`) |
 | `render.cjs` | lembar gambar diam atau bingkai |
 | `orkes.py` | memainkan not kita dengan rekaman alat musik sungguhan |
