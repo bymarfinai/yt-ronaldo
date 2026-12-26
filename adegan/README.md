@@ -43,6 +43,9 @@ Permintaan user: sudut dan bingkai persis FDOR, gaya bertuturnya sama, tetapi or
 | `uji-bangku.js` | cerita uji `bangku` |
 | `pelatih-jas.py` | tokoh berjas dari resep saja |
 | `uji-kecil.js` | cerita uji `kecil` |
+| `benda-short.js`, `potret-benda.cjs` | benda short Haaland (amplop, berkas, jam, klasemen, kalender, kaus) dan alat potretnya; **belum dinilai user** |
+| `tempat-short.js`, `orang-short.json`, `uji-sidang.js` | ruang sidang, delapan orang karangannya, cerita uji `sidang`; **belum dinilai user** |
+| `alam-short.js`, `uji-alam.js` | contoh kecil bekas pijakan, pantulan genangan, air mengalir, cerita uji `alam`; **belum dinilai user** |
 | `render.cjs` | lembar gambar diam atau bingkai |
 | `orkes.py` | memainkan not kita dengan rekaman alat musik sungguhan |
 | `skor.py` | lagu, bunyi, dan campuran suara untuk `his`, `kursi`, dan `bangku` |

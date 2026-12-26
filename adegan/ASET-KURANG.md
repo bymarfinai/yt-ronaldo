@@ -2,6 +2,13 @@
 
 **[user]** 26 Des 2026: naskah versi 4 kedua cerita **disetujui**. Asetnya dibuat di **sesi baru**; catatan tambahannya sudah masuk di bawah dan di `CATATAN-USER.md` bagian 3. Dicek ke isi repo pada tanggal yang sama.
 
+## Status tahap 1 (26 Des 2026): dibuat, **menunggu pendapat user**, belum dipasang ke episode
+- Sudah ada: amplop, berkas, jam, klasemen, kalender, kaus, ruang sidang dengan delapan orang, dan contoh kecil alam (bekas pijakan, pantulan, air mengalir).
+- Belum: pemain Hull, sepatu kiper City, adegan pertandingan, dan semua aset Pochettino.
+- Kiper City 19 Des: Donnarumma (ESPN, City 2-1 Hull). Cuaca hari itu tidak ditemukan di sumber.
+- Isi klasemen: keadaan 21 Des 2026 setelah 16 laga, dari Wikipedia lewat ringkasan; cek ulang sebelum tayang.
+- Cacat kecil: jahitan bahu kaus agak menonjol; satu tangan pengacara liga masuk meja sampai 4,8 mm; sepatu dua orang masuk lantai sampai 6 mm.
+
 ## Dipakai dua cerita
 | Aset | Untuk |
 |---|---|
