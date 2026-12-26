@@ -58,6 +58,33 @@ Gugur, penutup belum ada: Van Dijk (mulai 1 Januari boleh bicara dengan klub lua
 
 **Alonso.** Chelsea melawan Coventry asuhan Lampard 27 Des, terlalu dekat. Lihat hasilnya dulu. Bursa Inggris tutup 1 Feb 2027 pukul 23.00 GMT (ringkasan Sports Mole).
 
+### Jalur Berita, putaran kedua (26 Des 2026)
+User: **Ronaldo disimpan dulu.** Ide baru:
+
+| # | Cerita | Pembuka | Jam yang habis | Kalimat terakhir | Skor |
+|---|---|---|---|---|---|
+| 1 | **Garnacho, tiga laga lagi** | *You've got three games left. Play them, and your club has to buy you for forty two million pounds.* | 3 kali main lagi, atau bursa tutup 1 Februari | *United dropped him on a Sunday. On the Tuesday, he won the best goal in the world.* | 88 |
+| 2 | **Endrick, pintu yang dikunci** | *You're twenty, you've just told the world you want to leave Real Madrid, and your manager's already locked the door.* | Bursa tutup 1 Februari | *Last January, they let him go. Two weeks after his first game, he scored a hat-trick.* | 87 |
+| 3 | **Rashford, juara lalu juru kunci** | *You've just won the league with Barcelona, and now you're dead last with Manchester United.* | Belum ada tanggal yang kuat | *Barcelona could've kept him for about thirty million. He wanted to stay. They said no.* | 82 |
+
+| Cerita | Taruhan /20 | Jam /15 | Penutup /20 | Nama /20 | Belum selesai /10 | Gambar /5 | Fakta /10 | Total |
+|---|---|---|---|---|---|---|---|---|
+| Garnacho, tiga laga lagi | 19 | 14 | 18 | 16 | 10 | 5 | 6 | 88 |
+| Endrick, pintu yang dikunci | 18 | 13 | 16 | 17 | 10 | 5 | 8 | 87 |
+| Rashford, juara lalu juru kunci | 18 | 8 | 16 | 19 | 8 | 5 | 8 | 82 |
+
+Gugur, penutup belum ada atau ceritanya sudah selesai: Lisandro Martínez ke Atletico, Lamine Yamal cedera, Bellingham, Neymar (sudah perpanjang), Salah (sudah di Trabzonspor), Piala Asia (ditunda ke Desember 2027).
+
+**Garnacho.** Dipinjam Villa dari Chelsea sejak 23 Jul 2026, wajib dibeli kalau syaratnya terpenuhi.
+- Sudah dibaca (Wikipedia): dicoret dari skuad derby 15 Des 2024 (Minggu); Puskás 17 Des 2024 (Selasa) untuk gol salto lawan Everton 26 Nov 2023. https://en.wikipedia.org/wiki/Alejandro_Garnacho · https://en.wikipedia.org/wiki/The_Best_FIFA_Football_Awards_2024
+- Baru ringkasan pencarian: batas 10 kali main (disebut dari Sky Sports), sudah 7, semuanya dari bangku, 95 atau 101 menit, £42,5 juta sampai £43 juta. https://onefootball.com/en/news/how-many-games-alejandro-garnacho-must-play-to-trigger-aston-villa-clause-finally-revealed-44013978 · https://theprideoflondon.com/new-alejandro-garnacho-contract-detail-emerges-as-chelsea-face-january-transfer-headache
+- **Diperdebatkan:** Romano menyebut Villa sengaja membatasi; The Athletic dan Emery menyebut alasannya murni permainan. Naskah harus memuat keduanya dan memakai "reports say". Jangan bilang Emery menghukumnya. Belum jelas laga piala ikut dihitung.
+- **Cek dulu:** apakah ia main lawan Leeds 26 Des (kalau ya, sisa dua); lawan Liverpool 30 Des. Kabar "pensiun" yang beredar tidak terbukti, jangan dipakai. Urusan pribadinya juga tidak.
+
+**Endrick.** 17 Des 2026, setelah Real Ávila 1-3 Real Madrid di piala: "of course I want to leave to get more minutes". Mourinho sebelum laga: "The player will stay." Sebelum laga itu baru 170 menit musim ini. https://www.goal.com/en/news/endrick-publicly-defies-mourinho-i-want-to-leave-real-madrid/blt7d7c18220bae700f (dibaca). Lyon: debut 11 Jan 2026, tiga gol lawan Metz 25 Jan 2026, https://en.wikipedia.org/wiki/Endrick (dibaca). Mourinho juga memuji kerja kerasnya sesudah laga; harus ikut diceritakan.
+
+**Rashford.** Barcelona 2025-26: 49 laga, 14 gol, 14 asis, juara La Liga; opsi beli (€30 juta atau €35 juta, sumbernya beda) tidak dipakai. https://www.goal.com/en/news/rashford-returns-after-two-months-out-as-manchester-united-await-his-barcelona-version/blt557c4d913193de4c · https://en.wikipedia.org/wiki/Marcus_Rashford. Posisi juru kunci bisa berubah sesudah 27 Des. Berdempetan dengan cerita Pochettino.
+
 Nilai jalur **Kisah** memakai kolom "Asli" di tabel-tabel di bawah.
 
 ## Daftar ide (dinilai 26 Des 2026)
