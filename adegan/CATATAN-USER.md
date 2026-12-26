@@ -173,3 +173,4 @@ Aturan sesudah ini **[usulan, menunggu dinilai user]**:
 - **[user]** 26 Des 2026: naskah short mengikuti cara naskah perang 042-048 (`POLA-NASKAH.md`, wajib dibaca sebelum menulis short): penonton ditaruh di dalam kejadian, kalimatnya mengalir, tokohnya berbuat sesuatu, ditutup fakta mengejutkan atau pertanyaan.
 - **[user]** 26 Des 2026: naskah short wajib memakai rumus PULSE dari naskah perang, dan tiap baris naskah diberi tanda P, U, L, S, E (`POLA-NASKAH.md`).
 - **[user]** 26 Des 2026: naskah harus punya **urgensi** seperti naskah perang: jam yang jalan, ada yang hilang kalau telat, makin sempit (`POLA-NASKAH.md`).
+- **[user]** 26 Des 2026: "kalau yg assetnya udh ada, gak lu bikin lagi kan ya?" Sebelum membuat benda, orang, atau tempat baru, cari dulu di `assets/forma/`, `kampung/perabot.js`, `tempat/`, `latar/`, `npc/`, dan `bola/`; yang sudah ada dipakai, yang baru hanya yang memang belum ada.

@@ -1,0 +1,5 @@
+// Meracik tokoh tahun 2001 (adegan/orang-paris.json) → dist/adegan/short/PARIS-*.glb. Pakai: node adegan/racik-paris.cjs [berkas.json] [id …]
+const fs = require('fs'), path = require('path'), { spawn } = require('child_process'), A = path.join(__dirname, '..'); for (const f of ['pemain', 'klub', 'pindah', 'tim']) (0, eval)(fs.readFileSync(`${A}/bola/${f}.js`, 'utf8'));
+const O = JSON.parse(fs.readFileSync(process.argv[2] || __dirname + '/orang-paris.json')), R = {}, d = `${A}/dist/adegan/short`; delete O._; for (const k in O) R[k.split('@')[0]] = { ...require('./resep-hull.js')(globalThis.YTBola.resep, O[k], k), tim: '', pola: null };
+fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(d + '/paris.json', JSON.stringify(R)); const pilih = process.argv.slice(3), id = Object.keys(O).filter(k => !pilih.length || pilih.includes(k)), n = Math.min(4, id.length); // empat sekaligus
+for (let i = 0; i < n; i++) spawn('python3', [A + '/bola/alat/pahat/racik.py', d + '/paris.json', d, ...id.filter((_, j) => j % n === i)], { stdio: 'inherit' });

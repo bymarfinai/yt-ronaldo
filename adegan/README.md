@@ -47,7 +47,9 @@ Permintaan user: sudut dan bingkai persis FDOR, gaya bertuturnya sama, tetapi or
 | `tempat-short.js`, `orang-short.json`, `uji-sidang.js` | ruang sidang, delapan orang karangannya, cerita uji `sidang`; **belum dinilai user** |
 | `alam-short.js`, `uji-alam.js` | contoh kecil bekas pijakan, pantulan genangan, air mengalir, cerita uji `alam`; **belum dinilai user** |
 | `orang-hull.json`, `resep-hull.js`, `racik-hull.cjs`, `uji-hull.js` | enam pemain Hull karangan dan adegan City 2-1 Hull, cerita uji `hull`; **disetujui user** (26 Des 2026), belum dipasang ke episode |
-| `orang-kontrak.json`, `foto-haaland.jpg`, `uji-kontrak.js` | tanda tangan kontrak, garis tanda tangan kosong, layar HP, terowongan; tiga orang kantor karangan (cara racik di baris `_`), foto dinding dari adegan 3D kita; cerita uji `kontrak`; `CEKKONTRAK` mengukur tembus, `INTIP` memotret dari arah lain; **belum dinilai user** |
+| `orang-kontrak.json`, `foto-haaland.jpg`, `uji-kontrak.js` | tanda tangan kontrak, garis tanda tangan kosong, layar HP, terowongan; tiga orang kantor karangan (cara racik di baris `_`), foto dinding dari adegan 3D kita; cerita uji `kontrak`; `CEKKONTRAK` mengukur tembus, `INTIP` memotret dari arah lain; **disetujui user** (26 Des 2026), belum dipasang ke episode |
+| `tempat-paris.js`, `benda-paris.js`, `uji-paris.js`, `uji-benda-paris.js` | Paris 2001: lobi hotel, ruang sarapan (tiga pagi), jalan basah, kunci kamar 17; cerita uji `paris`; `CEKPARIS` mengukur tembus, `TULANG` menunjukkan bagian yang masuk, `INTIP` memotret dari arah lain; **belum dinilai user** |
+| `orang-paris.json`, `racik-paris.cjs`, `racik-dulu.py`, `orang-hotel.json` | Pochettino muda dan Arteta remaja (diracik dari tokoh yang ada: `node adegan/racik-paris.cjs && python3 adegan/racik-dulu.py adegan/orang-paris.json dist/adegan/short`), tiga pemain baru dan lima orang hotel karangan (`npc/alat/racik-npc.py`); **belum dinilai user** |
 | `cek-tabrak.js` | ukur tembus sepanjang adegan: orang lawan orang, bola, dan tanah (`YTAdegan.cekTabrak`) |
 | `render.cjs` | lembar gambar diam atau bingkai |
 | `orkes.py` | memainkan not kita dengan rekaman alat musik sungguhan |
