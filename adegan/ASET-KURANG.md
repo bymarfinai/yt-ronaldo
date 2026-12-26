@@ -4,10 +4,11 @@
 
 ## Status tahap 1 (26 Des 2026): dibuat, **menunggu pendapat user**, belum dipasang ke episode
 - Sudah ada: amplop, berkas, jam, klasemen, kalender, kaus, ruang sidang dengan delapan orang, dan contoh kecil alam (bekas pijakan, pantulan, air mengalir).
-- Belum: pemain Hull, sepatu kiper City, adegan pertandingan, dan semua aset Pochettino.
-- Kiper City 19 Des: Donnarumma (ESPN, City 2-1 Hull). Cuaca hari itu tidak ditemukan di sumber.
+- Tahap 2 (26 Des 2026), **menunggu pendapat user**, belum dipasang: enam pemain Hull karangan, sepatu kiper City di tanah aus, dan sepuluh bidikan pertandingan (`uji-hull.js`).
+- Belum: tanda tangan kontrak Haaland, lorong, layar HP, dan semua aset Pochettino.
+- Pertandingan 19 Des 2026 (Sky Sports lewat ringkasan, ESPN): kick-off 15.00; gol 42', 76' (Sky menulis 77'), 86'; kiper City Donnarumma. Keluar 78' Fernandez dan Ndiaye, 83' Dias, Anderson, Cherki; masuk O'Reilly, Semenyo, Nunes, Foden, Bouaddi. Cuaca tidak ditemukan. Matahari terbenam sekitar 15.50, jadi gol pertama senja dan babak kedua malam berlampu.
 - Isi klasemen: keadaan 21 Des 2026 setelah 16 laga, dari Wikipedia lewat ringkasan; cek ulang sebelum tayang.
-- Cacat kecil: jahitan bahu kaus agak menonjol; satu tangan pengacara liga masuk meja sampai 4,8 mm; sepatu dua orang masuk lantai sampai 6 mm.
+- Cacat kecil tahap 1 (bahu kaus, tangan di meja, sepatu di lantai, jejak bola) sudah dibetulkan.
 
 ## Dipakai dua cerita
 | Aset | Untuk |
