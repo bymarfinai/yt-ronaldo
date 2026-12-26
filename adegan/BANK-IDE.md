@@ -9,16 +9,21 @@ Rata-rata lima kolom. **Ramai** dari angka penonton topiknya, sisanya penilaian 
 |---|---|---|---|---|---|---|---|---|
 | **Ronaldo: surat yang tidak dikirim** | A/B | 10 | 9 | 9 | 10 | 8 | **9,2** | gol 990-991 5,6 juta / 9 hari; gol 992 3,7 juta / 2 hari |
 | **Pochettino: "Six Games"** | B | 10 | 9 | 9 | 10 | 8 | **9,2** | Neville soal United juru kunci 1,75 juta / 5 hari; Keane 467 ribu |
+| **Gonçalo Ramos: "He Got the Seat"** | B | 9 | 9 | 9 | 9 | 9 | **9,0** | gol 992 Ronaldo 3,7 juta / 2 hari; video khusus Ramos dan Ronaldo 84 ribu / 1 hari |
+| **Donnarumma: "Five Mistakes"** | A/B | 10 | 9 | 9 | 8 | 9 | **9,0** | 247 ribu / 4 hari, 178 ribu / 2 hari, siaran Indonesia 190 ribu / 4 hari; cuplikan lawan Hull 1,8 juta |
 | **Vinicius: "Don't Leave."** | B | 9 | 9 | 9 | 10 | 8 | **9,0** | Tifo 703 ribu / 4 hari |
 | **Arteta dan Pochettino: anak yang diasuh** | B | 9 | 9 | 8 | 10 | 9 | **9,0** | video Arteta menenangkan Pochettino 347 ribu / 5 hari; laganya jutaan |
 | **Haaland: "One Verdict"** | A/B | 9 | 9 | 10 | 10 | 7 | **9,0** | sidang banding Man City 778 ribu / 4 hari; Haaland ke La Liga 503 ribu / 4 hari |
 | Ronaldo dan anaknya: "Same Shirt" | B | 9 | 7 | 10 | 10 | 8 | **8,8** | nomor punggung Ronaldo Jr 189 ribu / 1 hari; gol 992 2-3,7 juta / 2 hari |
 | Messi dan Ronaldo: dua cara pamit | B | 10 | 8 | 8 | 10 | 7 | **8,6** | Messi di laga pamit Tevez 7,3 juta / 4 hari |
+| Rashford: dari klub malam ke umpan gol | B | 10 | 8 | 8 | 9 | 8 | **8,6** | Keane marah soal Rashford 190 ribu / 1 hari |
 | Messi: "What About Barcelona?" | B | 10 | 6 | 9 | 10 | 7 | **8,4** | laga pamit Tevez 7,3 juta / 4 hari; soal Barcelona sendiri 53 ribu |
 | Rashford: Last Chance | B | 10 | 7 | 7 | 10 | 7 | **8,2** | debat Keane dan Micah 2,97 juta / 5 hari |
 | Garnacho: "34 Minutes" | A/B | 8 | 8 | 8 | 9 | 8 | **8,2** | 564 ribu / 2 minggu |
+| Trent: pintu terkunci di dua sisi | B | 9 | 8 | 8 | 9 | 6 | **8,0** | Sky soal pulang ke Inggris 175 ribu / 2 hari |
 | Bruno: Better Off Without Him | B | 9 | 8 | 7 | 9 | 7 | **8,0** | 929 ribu; Rooney 672 ribu / 9 hari |
 | Amorim: bangkit di Milan | A | 8 | 8 | 7 | 9 | 7 | **7,8** | 108 ribu / 4 hari |
+| Lampard melawan klub yang memecatnya | B | 7 | 9 | 7 | 8 | 8 | **7,8** | jumpa pers 46 ribu / 2 hari; lihat hasilnya 27 Des |
 | Endrick: The Door Is Shut | B | 6 | 8 | 8 | 8 | 6 | **7,2** | 56 ribu |
 | Nicolas Jackson pulang ke Chelsea | A | 7 | 8 | 5 | 8 | 8 | **7,2** | 88 ribu / 9 hari |
 | Cherki dicoret karena latihan | B | 6 | 8 | 6 | 8 | 7 | **7,0** | 96 ribu / 4 hari |
@@ -48,7 +53,28 @@ Jalur A = topik dari kanal Indonesia, B = temuan sendiri (lihat `DUA-JALUR.md`).
 - **Hati-hati:** "Pochettino menangis lalu ditenangkan Arteta" hanya dari judul video, **belum terbukti**. Jangan dipakai sebelum ada beritanya.
 - **Aset kurang:** Arteta remaja, Pochettino usia 30, hotel Paris 2001, kaus Paris tanpa lambang.
 
+### 6. Gonçalo Ramos: "He Got the Seat"
+Dicari 26 Des 2026, sudah disaring dengan PULSE dan urgensi.
+- **P:** kamu mengambil kursi milik Ronaldo, dan sekarang penontonmu sendiri menyorakimu. **U:** dan kamu jauh lebih bagus waktu masih duduk di bangku cadangan.
+- **L:** Desember 2022 menggantikan Ronaldo di Piala Dunia, tiga gol. Di Paris jadi pencetak gol terbanyak klub dari bangku cadangan (17). Oktober 2026 bilang yang pantas main itu dia. 5 November Ronaldo pensiun dari Portugal, kursinya kosong. Milan membelinya sekitar 74 juta euro. Tiga gol dalam 16 laga liga; lawan Como ia gagal di depan gawang dan disoraki waktu diganti menit 85.
+- **S (kejutan):** empat hari kemudian Ronaldo, 41 tahun, mencetak gol ke-992 dan mengangkat piala. Dan lawan Milan berikutnya Monza, tempat Gustavo Varela (13 gol dalam 15 laga liga) yang baru dipanggil Portugal untuk posisi yang sama.
+- **Jam:** Monza lawan Milan, 2 Januari. **E:** kursi itu sebenarnya punya siapa? **Benda:** kursi cadangan.
+- **Sumber:** https://www.goal.com/en-za/news/milan-san-siro-crowd-boo-goncalo-ramos-for-the-first-time-after-miss-against-como-and-substitution-for-camarda/blt66e38bffa87884e5 (dibaca) · https://www.goal.com/en/news/portugal-squad-ramos-and-leao-included-first-call-up-for-varela/blta4a3908fc757b349 (dibaca) · gol 992, 23 Des: https://saudigazette.com.sa/article/667201/sports/ronaldo-leads-al-nassr-to-saudi-super-cup-glory-with-992nd-career-goal (ringkasan) · Varela: https://sport.sky.it/calciomercato/2026/12/24/varela-osmajic-scouting-calciomercato-monza-genoa (ringkasan) · jadwal: https://www.acmilan.com/en/news/articles/serie-a/2026-06-05/serie-a-2026-27-starts-with-torino-v-ac-milan (ringkasan, 2 atau 3 Jan).
+- **Hati-hati:** Ramos dan Ronaldo **bukan musuh**. Ramos justru bilang "I don't know soccer without Cristiano". Kalimat "it's me" perlu dibaca di sumber aslinya. Amorim membelanya: "for the first time in his career he feels the pressure."
+- Menyambung dengan "Who Took Ronaldo's Seat?" yang sudah kita punya.
+
+### 7. Donnarumma: "Five Mistakes"
+Dicari 26 Des 2026, sudah disaring dengan PULSE dan urgensi.
+- **P:** kamu juara Eropa, dan tim yang kamu bawa juara membuangmu tiga bulan kemudian. **U:** sekarang klub barumu menjual kiper lain supaya kamu yang main, dan kamu sudah membuat lima kesalahan yang jadi gol.
+- **L:** Agustus 2025 Luis Enrique bilang mencari tipe kiper yang berbeda. City mengambilnya, lalu Agustus 2026 menjual James Trafford ke Leeds sekitar 40 juta pound. 19 Desember, menit 86, ia mengoper langsung ke kaki lawan. Pelatihnya mengaku ikut gemetar, tetapi tetap membelanya.
+- **S (kejutan):** salah satu dari lima kesalahan itu terjadi waktu **melawan Paris**, klub yang membuangnya (14 Oktober, kalah 2-4). Malam yang sama ia juga menahan penalti menit 90.
+- **Jam:** 6 Januari City main di kandang Leeds. Di gawang seberang: kiper yang mereka jual. **E:** kamu pilih kiper yang mana? **Benda:** sepasang sarung tangan.
+- **Sumber:** https://www.skysports.com/football/news/13625888/man-city-2-1-hull-enzo-maresca-says-he-was-shaking-after-gianluigi-donnarumma-error (sebagian dibaca) · PSG: https://www.cbssports.com/soccer/news/gianluigi-donnarumma-breaks-silence-on-psg-exit-rumors-as-luis-enrique-seeks-different-profile-of-goalkeeper · City 2-4 PSG: https://www.espn.com/soccer/match/_/gameId/401915407/paris-saint-germain-manchester-city · Trafford: https://www.skysports.com/football/news/13567585/leeds-united-transfer-news-james-trafford-agrees-deal-for-club-record-move-from-man-city · jadwal: https://www.mancity.com/fixtures/mens (empat terakhir ringkasan).
+- **Hati-hati:** jangan menghina dan jangan bilang kariernya habis. Tuduhan pengaturan skor yang beredar di sebagian kanal **tidak dipakai**. Alasan PSG yang tercatat hanya "tipe berbeda", bukan "kakinya jelek". City main lawan Newcastle 26 Des malam: cek dulu apakah ia tampil dan jumlah kesalahannya.
+- Orang, stadion, dan bidikan menit 86 bisa dipakai bersama short Haaland.
+
 ## Hampir lolos
+- Rashford (8,6): dipanggil Pochettino setelah ketahuan ke klub malam sesudah kalah, lalu laga berikutnya memberi umpan gol di Arsenal. Kurang di fakta: isi pembicaraannya tidak diketahui.
 - Messi dan Ronaldo, dua cara pamit (8,6): musim gugur yang sama, Messi pamit lewat laga perpisahan, Ronaldo lewat video. Perlu dibaca sumber laga Messi lawan Benin. Bisa juga dilebur ke ide 1.
 
 ## Lima ide rumor (26 Des 2026, menunggu pilihan user)
