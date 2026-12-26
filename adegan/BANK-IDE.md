@@ -66,6 +66,55 @@ Naskah Haaland dan Pochettino sudah disetujui user sebelum cara nilai ini ada; a
 
 **Eloy Room** (Ekuador 0-0 Curaçao, Jun 2026). FIFA menghitung 16 penyelamatan, media lain 15; pilih satu dan sebut sumbernya. Sumber (ringkasan): https://www.skysports.com/football/news/29910/13553789/world-cup-2026-ecuador-0-0-curacao-eloy-room-makes-history-with-incredible-15-saves-to-earn-blue-wave-first-ever-point · https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/magic-moments-eloy-room-curacao-ecuador
 
+## Putaran kedua (26 Des 2026): cari 85 ke atas
+| # | Cerita | Pembuka | Jam yang habis | Kalimat terakhir | Skor |
+|---|---|---|---|---|---|
+| 1 | **Brahim Díaz, satu tendangan**, Jan-Nov 2026 | *You've got one kick to win the Africa Cup at home, and the other team's walked off the pitch.* | 14 menit menunggu, satu tendangan | *He missed. Two months later, they gave his country the trophy anyway. Eight months after that, they took it back.* | 90 |
+| 2 | **Kiper Australia diganti menit 119**, Jul 2026 | *You've kept your country alive for a hundred and nineteen minutes, and your coach is taking you off.* | 1 menit sebelum adu penalti | *Four years earlier, the goalkeeper they took off in the last minute was him. That time, it worked.* | 87 |
+| 3 | **Eriksen, alat di dadanya**, Jun-Des 2026 | *You're playing for your country, and the thing that keeps you alive just went off in your chest.* | Detik sampai ia sadar (angka pastinya belum ada) | *Italy wouldn't let him play with that thing in his chest. It's what got him back up.* | 83 |
+| 4 | **Orlando Gill lawan Jerman**, Jun 2026 | *Germany's five kicks from knocking you out, and you're the only one who can stop them.* | Lima tendangan penalti | *He once sold his Paraguay shirt to pay for his newborn's hospital bills.* | 80 |
+| 5 | **Perjalanan Irak**, Mar 2026 | *The biggest game of your life is in Mexico, and your country's sky is closed.* | 20 jam bus, lalu tanggal laga | *It was Iraq's first World Cup in forty years.* | 72 |
+
+### Usulan penyesuaian untuk bola (BELUM disetujui user)
+Pembuka 25 (taruhannya terbaca dalam 2 detik: karier, posisi, harga diri, bukan hanya nyawa), Jam 15, Penutup 20, **Nama dikenal dan lagi ramai 15**, Gambar 10, Kebaruan 5, Fakta 10. Batas 85 dan aturan penutup tetap. Jam, Gambar, dan Kebaruan dihitung sebanding dari nilai asli. Selama belum disetujui, yang berlaku nilai asli.
+
+| Cerita | Asli | Usulan | Pembuka /25 | Jam /15 | Penutup /20 | Nama /15 | Gambar /10 | Kebaruan /5 | Fakta /10 |
+|---|---|---|---|---|---|---|---|---|---|
+| Brahim Díaz, satu tendangan | 90 | 88 | 23 | 13 | 20 | 10 | 9 | 4 | 9 |
+| Trubin | 89 | 87 | 24 | 14 | 19 | 9 | 9 | 3 | 9 |
+| Kiper Australia diganti menit 119 | 87 | 78 | 20 | 14 | 20 | 4 | 8 | 4 | 8 |
+| Vozinha | 84 | 83 | 21 | 12 | 20 | 9 | 9 | 3 | 9 |
+| Eriksen, alat di dadanya | 83 | 85 | 24 | 10 | 20 | 12 | 7 | 4 | 8 |
+| Chaâl | 83 | 80 | 24 | 14 | 17 | 8 | 7 | 4 | 6 |
+| Pochettino dan Arteta | 82 | 85 | 19 | 13 | 19 | 15 | 7 | 4 | 8 |
+| Haaland | 81 | 85 | 20 | 14 | 16 | 15 | 8 | 4 | 8 |
+| Orlando Gill lawan Jerman | 80 | 74 | 20 | 11 | 18 | 5 | 9 | 3 | 8 |
+| Donnarumma | 79 | 83 | 21 | 11 | 17 | 14 | 9 | 3 | 8 |
+| Eloy Room | 76 | 69 | 20 | 12 | 14 | 4 | 8 | 4 | 7 |
+| Perjalanan Irak | 72 | 66 | 18 | 11 | 14 | 5 | 6 | 4 | 8 |
+| Gonçalo Ramos | 71 | 75 | 17 | 8 | 17 | 13 | 8 | 4 | 8 |
+| Rashford | 71 | 74 | 18 | 8 | 15 | 13 | 8 | 4 | 8 |
+| Surat Ronaldo | 70 | 74 | 17 | 10 | 16 | 14 | 7 | 3 | 7 |
+| Vinicius | 63 | 67 | 14 | 9 | 14 | 13 | 7 | 3 | 7 |
+
+**Brahim Díaz** (final Piala Afrika, Senegal 1-0 Maroko, 18 Jan 2026, Rabat). Penalti menit 90+8, Senegal keluar lapangan, laga berhenti sekitar 14 menit, Sadio Mané membujuk kawannya kembali. Tendangan cungkil Díaz ditangkap Mendy. Pape Gueye mencetak gol di menit 94. 17 Mar CAF memberikan gelar ke Maroko (3-0), 24 Nov pengadilan olahraga (CAS) mengembalikannya ke Senegal. Maroko terakhir juara 1976.
+- Sumber: https://www.aljazeera.com/sports/2026/11/24/senegal-reinstated-as-2025-africa-cup-of-nations-winners-over-morocco (dibaca) · https://en.wikipedia.org/wiki/2025_Africa_Cup_of_Nations_final (dibaca) · https://www.skysports.com/football/news/13615545/senegal-crowned-afcon-2025-champions-by-court-of-arbitration-for-sport-following-appeal (sebagian)
+- **Hati-hati:** topiknya sensitif bagi dua negara; jangan memihak dan jangan mengulang tuduhan kecurangan. Maroko menyatakan akan menempuh jalur hukum lagi: cek sebelum tayang. Penonton pekan ini kecil di YouTube.
+- Aset: Díaz, Hakimi, stadion Rabat ada. Kurang: Mendy, Mané, Gueye, pelatih Senegal, kaus tanpa lambang.
+
+**Kiper Australia** (Mesir menang adu penalti 4-2, 3 Jul 2026). Beach diganti Mathew Ryan di menit 119, dan keduanya baru tahu menjelang kejadian; Ryan tidak menahan satu pun dari empat tendangan. 13 Jun 2022 Ryan, kapten, ditarik di menit 120 untuk Redmayne, yang lalu menahan penalti penentu lawan Peru.
+- Sumber: https://en.wikipedia.org/wiki/Andrew_Redmayne (dibaca) · https://en.wikipedia.org/wiki/Patrick_Beach (dibaca) · https://www.espn.com/soccer/story/_/id/49262918/australia-goalkeepers-egypt-penalty-shootout-substitution-ryan-beach (ringkasan)
+- Kurang: Ryan, Beach, Redmayne, pelatih. Jangan mengejek Ryan. "Him" di kalimat terakhir harus jelas menunjuk Ryan, kiper yang masuk.
+
+**Eriksen** (pingsan menit 65, Denmark lawan Ukraina, Odense, 7 Jun 2026; pensiun 9 Des 2026). Alat di dadanya memberi kejutan listrik, ia sadar dan berjalan sendiri. Italia melarangnya bermain dengan alat itu; kontraknya di Inter diakhiri 17 Des 2021.
+- Sumber: https://www.aljazeera.com/sports/2026/12/9/denmarks-eriksen-who-collapsed-on-pitch-twice-retires-from-football (dibaca) · https://en.wikipedia.org/wiki/Christian_Eriksen (sebagian)
+- **Hati-hati:** bukan henti jantung kedua; jangan bilang "jantungnya berhenti". Hormat, tanpa memperlihatkan muka saat pingsan. Pensiun keputusannya sendiri. Kurang: Eriksen, stadion Odense.
+
+**Orlando Gill** (Paraguay menang adu penalti 4-3 atas Jerman, 29 Jun 2026; menahan Havertz dan Woltemade). Menjual kaus tim mudanya sesudah anaknya lahir 8 Des 2022; pembelinya menawarkan mengembalikannya. Agustus pindah ke Lille.
+- Sumber: https://en.wikipedia.org/wiki/Orlando_Gill (dibaca) · https://cnnespanol.cnn.com/2026/07/07/deportes/orlando-gill-arquero-paraguay-camiseta-trax (ringkasan). Apakah kausnya sudah kembali: belum terbukti.
+
+**Irak** (2-1 Bolivia, Monterrey, 31 Mar 2026). Sumber: https://www.aljazeera.com/sports/2026/6/5/we-are-fighters-iraq-aim-to-shock-rivals-at-2026-world-cup (dibaca). Penutupnya masih lemah.
+
 ## Skor cara lama (0-10, tidak dipakai lagi; kolom "Bukti ramai" masih berguna)
 Rata-rata lima kolom. **Ramai** dari angka penonton topiknya, sisanya penilaian kita. Kesiapan aset tidak dihitung karena dibuat belakangan. Beda di bawah 0,5 tidak berarti.
 
