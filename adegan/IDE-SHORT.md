@@ -52,3 +52,22 @@ Dibaca di laptop user 26 Des 2026: 9 video, 7 di antaranya bernarasi (5 dibaca p
 ### Jangan
 - Judul menjanjikan konflik yang tidak ada di isinya; "reports say" tanpa sumber yang kita catat; menutup dengan promosi.
 - Meniru sudut video lain. Untuk Vinicius, Tifo memakai "apakah Madrid lebih baik tanpa dia" dan membuka dengan peribahasa; kita memakai kalimat "Don't leave" dan dua tanda tangan. Naskahnya: `NASKAH-VINI.md`.
+
+## Kanal bola Indonesia: pola yang dipelajari
+**[user]** meminta ini 26 Des 2026. Dibaca di laptop: 6 video dari 6 kanal (Starting Eleven Story, Skema Bola, Icammm Sport, Fash Sports dibaca penuh; Kilas Football dan Starting Eleven Momen hanya awal dan penutup). Pola yang terlihat, bukan bukti penyebab ramai.
+| | Indonesia | Luar |
+|---|---|---|
+| Kata per menit | 106-141 | 143-233 |
+| Posisi narator | teman yang ikut berpendapat, menyapa "kita" dan "kalian" | lebih berjarak |
+| Penutup | nasihat, pesan, atau kembali ke awal | pertanyaan terbuka atau ajakan |
+
+Yang kita ambil untuk cerita berbahasa Inggris:
+- **Tebakan penonton disebut lalu dipatahkan**, cukup 5 detik.
+- **Satu benda kecil jadi pintu masuk** dan kembali di akhir.
+- **Kejadian atau kalimat yang sama, dua arti.** Berhenti di antara keduanya.
+- Fakta yang terasa salah ("mencetak gol di dua laga terakhir, tetap cadangan").
+- Angka berpasangan supaya terasa jatuh.
+
+Hanya untuk penonton Indonesia: julukan klub dan suporter, perumpamaan lokal, kebanggaan "pemain kita", sapaan terus-menerus.
+Jangan: menjelaskan pesan moral di akhir (mematikan gantungannya), judul yang isinya hal lain, mengejek fans, "kabarnya" tanpa nama sumber, pembuka lambat.
+Sudut Madrid yang sudah dipakai kanal lain: Vinicius lewat taktik, Endrick lewat telepon, Mourinho lewat hitungan gelandang.
