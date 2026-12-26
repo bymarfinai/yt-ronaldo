@@ -1,5 +1,5 @@
 {
- "muat": ["stadion/ruang.js", "adegan/alam-short.js", "adegan/resep-hull.js", "adegan/uji-hull.js", "adegan/benda-short.js", "adegan/tempat-short.js", "adegan/uji-sidang.js", "adegan/papan-haaland.js"],
+ "muat": ["stadion/ruang.js", "adegan/alam-short.js", "adegan/resep-hull.js", "adegan/uji-hull.js", "adegan/benda-short.js", "adegan/tempat-short.js", "adegan/uji-sidang.js", "adegan/uji-kontrak.js", "adegan/papan-haaland.js"],
  "bidikan": [
   {"n": 1, "a": 0, "tugas": "P", "ucap": "You've just scored twice,", "gambar": "Dari mata si penembak: bola masuk jaring, tribun meledak", "kamera": "Setinggi mata, terdorong maju ikut bola", "orang": "Kiper Hull terbang telat; penonton di belakang gawang melompat bergantian", "suasana": "Senja, matahari rendah", "kartu": "19 DEC 2026 · MAN CITY v HULL", "sketsa": ["01"], "aset": "ada", "b": 1.68},
   {"n": 2, "a": 1.68, "tugas": "P", "ucap": "you've won the game,", "gambar": "Tangan terangkat, kawan-kawan datang memeluk", "kamera": "Rendah, mendekat ke mukanya", "orang": "Gvardiol dan Fernandez lari menyambut; bek Hull memukul rumput; kiper memungut bola", "suasana": "Sama, rumput bergerak kena angin", "kartu": "", "sketsa": ["02"], "aset": "ada", "b": 2.63},

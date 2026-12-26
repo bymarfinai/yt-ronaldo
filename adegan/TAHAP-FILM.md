@@ -26,5 +26,12 @@ Sama dengan seri perang. Dimulai kalau naskahnya sudah disetujui user; tahap 3 k
 | Haaland | selesai | **disetujui user** (26 Des 2026) |
 | Pochettino | suara dan waktu per kata selesai | belum |
 
-- Tahap 3 sampai 5 Haaland (26 Des 2026): bidikan 1, 2, dan 9 sampai 16 (laga Hull, asetnya disetujui user) sudah bergerak, **menunggu pendapat user**. Empat belas bidikan lain menunggu asetnya disetujui.
-- Bidikan bergerak: isi `film-haaland.json`, cek dulu dengan `ASET=folder_aset POTRET=4 node adegan/film.cjs haaland folder`, lalu tanpa `POTRET` untuk gerak penuh (belasan menit), lalu `python3 adegan/papan-halaman.py haaland folder_sketsa dist/adegan/papan-haaland "One Verdict" folder_gerak`.
+- Tahap 3 sampai 5 Haaland (26 Des 2026): semua aset **disetujui user**, ke-24 bidikan sudah bergerak. Geraknya **menunggu pendapat user**; musik dan efek suara belum ada.
+- Racik tokohnya dulu (hasilnya di `dist/`, tidak di-commit): `node adegan/racik-hull.cjs`, baris `_` di `orang-short.json` dan `orang-kontrak.json`, lalu `python3 npc/alat/racik-npc.py npc/npc.json dist/npc/tokoh NPC-fotografer NPC-suporter-putri NPC-anak-gawang NPC-keamanan NPC-wasit NPC-wasit-cadangan NPC-asisten-pelatih`.
+- Urutan cepat, semua lewat `node adegan/film.cjs haaland folder [nomor,nomor]`, resepnya `film-haaland.json`:
+  1. `DRAF=1 POTRET=3` (atau `DETIK=0.5,0.6`): lihat bingkai kunci, betulkan.
+  2. `SENTUH=1`: ukur jarak bola ke kaki dan kepala. `CEK=1`: tembus.
+  3. `DRAF=1` tanpa `POTRET`: gerak penuh 288 px, 12 gambar per detik. Bidikan yang tidak berubah dilewati.
+  4. `python3 adegan/papan-halaman.py haaland folder_sketsa dist/adegan/papan-haaland "One Verdict" folder`, terbitkan sebagai artifact.
+  5. Sesudah disetujui baru tanpa `DRAF` (360 px, 24 gambar per detik).
+- Tiap pekerja (`KERJA`, bawaan 4) memakai browser sendiri. Kalau satu browser dipakai bersama, semua pekerja mengantre di satu jalur gambar.

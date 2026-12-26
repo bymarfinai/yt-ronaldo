@@ -45,9 +45,9 @@ Permintaan user: sudut dan bingkai persis FDOR, gaya bertuturnya sama, tetapi or
 | `uji-kecil.js` | cerita uji `kecil` |
 | `suara-short.py`, `kalimat-short.json`, `kata-<nama>.json`, `cek-kata.py` | suara narator short, waktu tiap kata, dan pemeriksanya |
 | `papan-haaland.json`, `papan.cjs`, `papan-haaland.js`, `papan-halaman.py` | papan cerita Haaland: isi bidikan, pembuat gambar kasar tegak 9:16, sketsa yang asetnya belum ada, dan halaman yang bisa diputar. Ringkasannya `PAPAN-HAALAND.md`; **disetujui user** (26 Des 2026) |
-| `film-haaland.json`, `film.cjs` | sepuluh bidikan laga Hull yang sudah bergerak, tegak 9:16 dan ikut waktu suara; keluarannya lembar gambar untuk pratinjau, bukan MP4. User: sentuhan bola masih salah (26 Des 2026) |
-| `benda-short.js`, `potret-benda.cjs` | benda short Haaland (amplop, berkas, jam, klasemen, kalender, kaus) dan alat potretnya; **belum dinilai user** |
-| `tempat-short.js`, `orang-short.json`, `uji-sidang.js` | ruang sidang, delapan orang karangannya, cerita uji `sidang`; **belum dinilai user** |
+| `film-haaland.json`, `film.cjs` | seluruh film Haaland (24 bidikan, 69 detik) bergerak, tegak 9:16 dan ikut waktu suara; keluarannya lembar gambar untuk pratinjau, bukan MP4. `SENTUH=1` mengukur jarak bola ke kaki dan kepala. **Geraknya belum disetujui user** |
+| `benda-short.js`, `potret-benda.cjs` | benda short Haaland (amplop, berkas, jam, klasemen, kalender, kaus) dan alat potretnya; **disetujui user** (26 Des 2026) |
+| `tempat-short.js`, `orang-short.json`, `uji-sidang.js` | ruang sidang, delapan orang karangannya, cerita uji `sidang`; **disetujui user** (26 Des 2026) |
 | `alam-short.js`, `uji-alam.js` | contoh kecil bekas pijakan, pantulan genangan, air mengalir, cerita uji `alam`; **belum dinilai user** |
 | `orang-hull.json`, `resep-hull.js`, `racik-hull.cjs`, `uji-hull.js` | enam pemain Hull karangan dan adegan City 2-1 Hull, cerita uji `hull`; **disetujui user** (26 Des 2026), belum dipasang ke episode |
 | `orang-kontrak.json`, `foto-haaland.jpg`, `uji-kontrak.js` | tanda tangan kontrak, garis tanda tangan kosong, layar HP, terowongan; tiga orang kantor karangan (cara racik di baris `_`), foto dinding dari adegan 3D kita; cerita uji `kontrak`; `CEKKONTRAK` mengukur tembus, `INTIP` memotret dari arah lain; **disetujui user** (26 Des 2026), belum dipasang ke episode |
