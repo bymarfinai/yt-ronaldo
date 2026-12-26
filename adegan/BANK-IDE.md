@@ -64,3 +64,6 @@ Jalur A = topik dari kanal Indonesia, B = temuan sendiri (lihat `DUA-JALUR.md`).
 **Tidak dipakai:** Guardiola ke Man United (hanya judul video, tidak ada berita yang mendukung); Lewandowski ke Man United (baru saran Paul Scholes, belum ada minat klub).
 
 **Tokoh yang belum ada:** Ronaldo Jr, Tevez, Eddie Howe, Lewandowski versi yang disetujui. Pochettino, Haaland, Maresca, Garnacho, Emery, Messi, Ronaldo sudah ada.
+
+## Dipilih user (26 Des 2026)
+Pochettino (dilebur dengan Arteta) → `NASKAH-POCHETTINO.md`. Haaland → `NASKAH-HAALAND.md`. Keduanya menunggu persetujuan naskah.
