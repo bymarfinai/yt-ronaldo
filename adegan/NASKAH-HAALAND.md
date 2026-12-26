@@ -18,6 +18,7 @@ Rumus: `POLA-NASKAH.md`. Kokoro `am_michael` kecepatan 1,1: 205 kata, 69,0 detik
 | **E** | 68 | Would you have signed it? | pulpen berhenti di atas garis tanda tangan kosong, potong ke hitam | terbuka |
 
 - "Thirty days": papan banding wajib memutuskan paling lama 30 hari sesudah sidang (dibaca di Sky, 22 Des 2026). **Bisa basi** kalau putusan keluar lebih cepat.
+- **Cek 26 Des 2026:** belum ada putusan. Sidang selesai 21 Des, tenggat 30 hari jatuh sekitar 20 Januari; ESPN menulis akhir Januari atau awal Februari. City main lagi 26 Des (Newcastle) dan 29 Des (Everton), jadi "You've just scored twice" dan isi klasemen (16 laga) cepat basi. Usulan pengganti kalau tayangnya lewat, **belum disetujui user**: "You score twice, you win the game, and three strangers have thirty days to decide something that could wipe it all out."; kalau tayang Januari, "It's December" diganti "It's January".
 - Hull 19 Des, saat sidang (mulai 14 Des) masih berjalan, jadi "while the lawyers argue".
 
 ## Versi 3 (diganti versi 4; catatan faktanya tetap berlaku)

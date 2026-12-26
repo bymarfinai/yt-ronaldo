@@ -17,3 +17,11 @@ Sama dengan seri perang. Dimulai kalau naskahnya sudah disetujui user; tahap 3 k
 - Suara: `python3 adegan/suara-short.py haaland FOLDER_MODEL`, kalimatnya di `kalimat-short.json` (Kokoro `am_michael`, 1,1). Model `kokoro-v1.0.onnx` dan `voices-v1.0.bin` dari rilis GitHub `thewh1teagle/kokoro-onnx` (`model-files-v1.0`), disimpan sebagai `k.onnx` dan `voices.bin` di luar repo. ElevenLabs hanya dengan izin user.
 - Kalau naskah berubah: ubah `NASKAH-*.md` dan `kalimat-short.json` bersamaan, lalu ulangi tahap 1.
 - Fakta yang bisa basi dicek ulang sebelum tahap 7.
+- Waktu per kata: `kata-<nama>.json`, ditulis otomatis oleh `suara-short.py` dari hitungan Kokoro sendiri (butuh `pip install onnx`). Diperiksa dengan `cek-kata.py`: 205 kata Haaland dan 204 kata Pochettino, selisih tengah ke alat pembanding 37 dan 42 milidetik, 24 dari 24 guntingan kata dikenali.
+- Papan cerita: ubah `papan-<nama>.json`, lalu `ASET=folder_branch_aset node adegan/papan.cjs adegan/papan-haaland.json folder_sketsa hull,sidang,papanMeja,papanStadion` dan `python3 adegan/papan-halaman.py haaland folder_sketsa dist/adegan/papan-haaland "One Verdict"`. Selama aset belum disetujui, `ASET` menunjuk salinan branch `claude/aset-short`.
+- Videonya tegak 9:16; bidikan di `uji-hull.js` dan `uji-sidang.js` dibuat mendatar, jadi kameranya memakai angka di `papan-haaland.json`.
+
+| Status 26 Des 2026 | Tahap 1 | Tahap 2 |
+|---|---|---|
+| Haaland | selesai | papan cerita dibuat, **menunggu user** |
+| Pochettino | suara dan waktu per kata selesai | belum |
