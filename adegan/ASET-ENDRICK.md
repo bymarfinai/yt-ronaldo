@@ -2,21 +2,42 @@
 
 **[user]** 26 Des 2026: naskah **disetujui**, urutannya **sesudah Haaland**. Gaya HIS. Semua aturan di `CATATAN-USER.md` berlaku: adegan tidak sepi, tidak ada yang tembus, tidak datar, tanpa logo dan merek. Tunjukkan gambar ke user dulu.
 
-## Sudah ada
-Endrick, Mourinho (berjas), pemain Real Madrid, warna kaus Lyon (`bola/klub.js`), stadion Lyon dan Lille, ruang pers, lorong, bangku cadangan, mikrofon genggam, kamera TV, gerak giring dan oper, salju dan kabut. Dari short Haaland: kalender, jam, kaus di gantungan (`benda-short.js` di `claude/aset-short`).
+## Aturan membuat (user, 26 Des 2026)
+**[user]** "asset yg udh ada kan gausah lu bikin lagi kan? trus gerak ambil dari library aja itu kan udh banyak ya kecuali gerak yg belum ada." Jadi: cari dulu, pakai yang ada, bikin baru hanya yang tidak ditemukan.
 
-## Belum ada
-| Aset | Untuk | Catatan |
-|---|---|---|
-| **Pintu besi stadion**: menutup, mengunci, membuka, cahaya di baliknya | P, ruang pers, S, E | benda yang kembali di empat bagian; daun pintu, gagang, dan kunci harus bergerak |
-| **Stadion kecil Ávila** (Estadio Adolfo Suárez) malam hari | cerita utama | belum ada di 235 stadion. Cukup satu tribun dan pagar sesuai bidikan; riset bentuknya dulu |
-| **Pemain Real Ávila** (4-6 orang) dan kipernya | gocekan | orang karangan; **warna kausnya dan kaus Madrid malam itu dicek dulu**, belum ketemu |
-| **Gocekan tiga lawan lalu mengumpan**, sekali jalan | bidikan utama | lawan bereaksi wajar: salah langkah, terpeleset, telat; bukan versi jurus `vfx/` |
-| **Penerima umpan** (Carlos Espí) | ujung gocekan | tokohnya belum ada; bidik dari belakang atau jauh, naskah menyebut "somebody else" |
-| **Lorong wartawan**: 6-8 orang dengan mikrofon, HP, kamera | pengakuan | mikrofon polos; Endrick berhenti, menoleh, bicara |
-| **Jam 170 menit**: jam laga berputar lalu berhenti sebelum dua laga penuh | L pertama | |
-| **Kaus belang merah hitam polos** | rumor Milan | tinggal ganti warna kaus gantung Haaland |
-| **Tiga gol di Lyon** | S | tiga gol lawan Metz terjadi di kandang Metz (stadionnya belum ada): bidik dekat. Gol pertama di kandang Lille. Kaus tandang Lyon musim itu dicek dulu |
+## Pakai yang ada
+| Butuh | Ambil dari |
+|---|---|
+| Endrick, Mourinho berjas, pemain Madrid | `bola/tokoh/pemain/` |
+| Pemain Real Ávila dan kipernya | enam pemain karangan Hull (`adegan/orang-hull.json` di `claude/aset-short`), **ganti kaus saja** |
+| Stadion Ávila | stadion terkecil yang cocok dari `stadion/data/` atau stadion kecil di `stadion/kompleks/`; bidik satu tribun dan pagar, tulis "perkiraan" |
+| Stadion Lyon dan Lille | `stadion/data/` |
+| Ruang pers, lorong, bangku cadangan, terowongan | `stadion/ruang.js` |
+| Wartawan, fotografer, petugas | `npc/` |
+| Mikrofon, kamera TV, meja pers | `assets/forma/` |
+| Kalender, jam, kaus gantung (ganti warna jadi merah hitam) | `benda-short.js` di `claude/aset-short` |
+| Kabut napas, keringat | `vfx/` dan `latar/efek.js` |
+
+| Gerak | Ambil dari library |
+|---|---|
+| Menggiring, mengoper, menendang, menyundul, selebrasi | `bola/gerak/ronaldo.json` |
+| Lari, mulai lari, berhenti, jalan samping dan mundur, joging | `assets/gerak/v3/` |
+| Duduk, menunggu, melihat sekeliling, tepuk tangan, bersorak, kesal, tertunduk, pemanasan, berbalik | `assets/gerak/tripo/` |
+
+## Bikin baru (hanya ini)
+| Yang baru | Kenapa |
+|---|---|
+| **Pintu besi yang bisa menutup, terkunci, dan membuka**, cahaya di baliknya | pintu di `ruang.js` diam di tempat; ini benda yang kembali di empat bagian |
+| **Tiga lawan yang terlewati**: salah langkah, terpeleset, telat | belum ketemu di library; giringan Endrick sendiri memakai yang ada. Bukan versi jurus `vfx/` |
+
+Penerima umpan (Carlos Espí) belum punya tokoh: pakai pemain Madrid lain dari belakang, mukanya tidak terlihat. Warna kaus Ávila, kaus Madrid malam itu, dan kaus tandang Lyon dicek dulu; belum ketemu. Tiga gol di Metz dibidik dekat karena stadionnya belum ada.
+
+## Supaya cepat
+Diukur dari putaran Paris sesi aset (26 Des 2026): 21,6 menit, **73% menggambar dan mengecek**, 22% menulis adegan, sisanya menunggu.
+1. Cek pakai gambar kecil dan sedikit; gambar penuh sekali di akhir.
+2. Yang digambar ulang hanya bidikan yang berubah (sesi film sedang memasangnya di `film.cjs`).
+3. Uji tembus dengan angka dulu, baru dipotret.
+4. Tunjukkan beberapa adegan sekaligus ke user, tidak satu per satu.
 
 ## Orang per adegan
 | Adegan | Orang dan kerjaannya |
@@ -33,4 +54,4 @@ Endrick, Mourinho (berjas), pemain Real Madrid, warna kaus Lyon (`bola/klub.js`)
 - Laga: https://www.fotmob.com/matches/real-madrid-vs-real-avila/918ktmc (umpan Endrick, gol Espí menit 63) dan https://avilared.com/art/96417/real-avila-real-madrid-copa-del-rey (ringkasan pencarian).
 
 ## Urutan
-1. Pintu. 2. Stadion Ávila dan pemainnya. 3. Gocekan. 4. Lorong wartawan. 5. Sisanya.
+1. Pintu. 2. Gocekan tiga lawan. 3. Susun adegan dari yang sudah ada.

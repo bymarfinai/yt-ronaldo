@@ -79,6 +79,7 @@ Di dalam ruangan: minimal dua hal kecil yang bergerak (tirai, uap makanan, lampu
 - Benda dan orang cocok dengan tempat ceritanya (keluarga Ronaldo orang Madeira, bukan kampung Indonesia).
 
 ## 5. Gerakan
+**[user]** 26 Des 2026: gerak **diambil dari library**, bikin baru hanya kalau memang belum ada. Aset yang sudah ada juga tidak dibuat ulang.
 **[user]** Gerakan harus halus dan wajar, memakai yang terbaru. Di YT-Perang sudah banyak.
 - **[temuan]** Uji HIS **belum** memakai yang terbaru. Isinya pose diam buatan tangan yang dicampur, ditambah beberapa gerak bola (`bola/gerak/ronaldo.json`). Itu sebabnya terlihat kaku.
 - Urutan mencari gerak:
