@@ -6,10 +6,13 @@
 **[user]** "asset yg udh ada kan gausah lu bikin lagi kan? trus gerak ambil dari library aja itu kan udh banyak ya kecuali gerak yg belum ada." Jadi: cari dulu, pakai yang ada, bikin baru hanya yang tidak ditemukan.
 
 ## Status (sesi aset, 26 Des 2026)
-- **Dibuat, menunggu pendapat user**: pintu besi (menutup, palang masuk sendiri, terbuka, tangan di gagang) dan gocekan tiga lawan; `pintu-endrick.js`, `uji-endrick.js`.
+- **Disetujui user (26 Des 2026)**: pintu besi (menutup, palang masuk sendiri, terbuka, tangan di gagang) dan gocekan tiga lawan; `pintu-endrick.js`, `uji-endrick.js`.
 - Dari sumber: gol Espi menit 63 = **sundulan** dari umpan silang Endrick di sisi **kiri** ([Real Madrid](https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/cronicas/cronica-avila-real-madrid-dieciseisavos-de-final-copa-del-rey-17-12-2026), [Al Jazeera](https://www.aljazeera.com/sports/2026/12/18/real-madrid-copa-del-rey-avila-vinicius-dumfries-espi-football)). Bidikan umpannya mengikuti ini.
 - Perkiraan: kaus Avila merah, celana biru, kaus kaki hitam (warna klub menurut [Wikipedia](https://en.wikipedia.org/wiki/Real_%C3%81vila_CF); kaus malam itu tidak ketemu), Madrid putih, stadionnya `hayes-lane` (6.000 kursi, sama dengan kapasitas Adolfo Suarez) dengan papan netral.
-- Belum: umpan silang + sundulan, bangku cadangan, lorong wartawan, ruang pers, kaus merah hitam + kalender, Lyon.
+- **Dibuat, menunggu pendapat user** (`uji-endrick2.js`, `tempat-endrick.js`): bangku cadangan (dua cadangan dipanggil, Endrick tinggal di ujung bersama medis), umpan silang + sundulan Espi dari belakang (nomor 19), papan 170 menit, lorong wartawan, ruang pers, kaus belang merah hitam + kalender di depan pintu yang sama, gol di Lille, tiga gol di Metz.
+- Lille 1-2 Lyon, 11 Jan 2026: menit 42 atau 43 (sumber berbeda), menyambar umpan silang dari kiri ([beIN](https://www.beinsports.com/en-us/soccer/coupe-de-france/articles/endrick-makes-instant-impact-with-first-goal-for-lyon-2026-01-11), [AP](https://wtop.com/news/2026/01/brazil-forward-endrick-scores-in-lyon-debut-in-french-cup-win-at-lille)). Metz 2-5 Lyon, 25 Jan 2026: 11' dari umpan tarik, akhir babak pertama lewat sela kaki kiper, 87' penalti rendah ke kanan kiper ([Flashscore](https://www.flashscore.com/news/metz-lyon-ligue-1-report-2026-01-25/SxLWSZk3), [Goal](https://www.goal.com/en/lists/endrick-hat-trick-lyon-metz-real-madrid-loanee-france/blt25f8fc8ad6595051)).
+- Perkiraan: kaus Lyon memakai yang ada di `bola/klub.js` (kaus kedua laga itu tidak ketemu), Lille merah-biru tua, Metz merah tua, kiper dan letak orang karangan; gawang Metz memakai stadion Lille dan hanya dibidik dekat. Muka Endrick saat papan 170 menit: berdiri di belakang wasit cadangan, bukan kejadian yang tercatat.
+- Belum: kerumunan pembuka di Avila (napas berasap, lampu menyala).
 
 ## Pakai yang ada
 | Butuh | Ambil dari |

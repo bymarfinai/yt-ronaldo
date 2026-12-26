@@ -7,7 +7,7 @@
 - Tahap 2, **disetujui user** (26 Des 2026), belum dipasang: enam pemain Hull karangan, sepatu kiper City di tanah aus, dan sepuluh bidikan pertandingan (`uji-hull.js`).
 - Tahap 3, **disetujui user** (26 Des 2026), belum dipasang: tanda tangan kontrak, garis tanda tangan kosong, layar HP dengan kaus di gantungan, dan terowongan (`uji-kontrak.js`).
 - Pochettino tahap 1, **menunggu pendapat user**, belum dipasang: Paris 2001 (kunci lama, lobi, tiga pagi sarapan, jalan basah; `uji-paris.js`). Tampilan hotel, nomor 17, baju, dan rambut 2001 adalah perkiraan kita.
-- Haaland, tiga aset sisa (loker kosong, tangan petugas di berkas dan klasemen, ruang sidang kosong), **menunggu pendapat user**, belum dipasang: `uji-sisa.js` dan akhir `uji-sidang.js`.
+- Haaland, tiga aset sisa (loker kosong, tangan petugas di berkas dan klasemen, ruang sidang kosong), **disetujui user (26 Des 2026)**, belum dipasang: `uji-sisa.js` dan akhir `uji-sidang.js`.
 - Belum: Pochettino selain Paris (laga Emirates, pembuka, ruang pemilik klub, ruang pers, pintu penutup).
 - Pertandingan 19 Des 2026 (Sky Sports lewat ringkasan, ESPN): kick-off 15.00; gol 42', 76' (Sky menulis 77'), 86'; kiper City Donnarumma. Keluar 78' Fernandez dan Ndiaye, 83' Dias, Anderson, Cherki; masuk O'Reilly, Semenyo, Nunes, Foden, Bouaddi. Cuaca tidak ditemukan. Matahari terbenam sekitar 15.50, jadi gol pertama senja dan babak kedua malam berlampu.
 - Isi klasemen: keadaan 21 Des 2026 setelah 16 laga, dari Wikipedia lewat ringkasan; cek ulang sebelum tayang.
