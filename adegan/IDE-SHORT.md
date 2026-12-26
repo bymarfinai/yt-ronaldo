@@ -10,6 +10,15 @@ Angka penonton dicatat 26 Des 2026 sekitar 03.00 UTC.
 - Endrick: 56 ribu (sudut "kejatuhan yang tak terhindarkan").
 - Short yang judulnya pertanyaan juga jalan: "What's Really Happened To Alejandro Garnacho?" 142 ribu.
 
+- Pencarian kedua, diurutkan dari penonton terbanyak dalam sebulan: Man Utd terdegradasi (PedTalksSports 2,15 juta), Vinicius di Madrid (Tifo 703 ribu dalam 4 hari), Ronaldo lawan Mourinho (ArtSoccer 1,29 juta), gol ke-1.000 Ronaldo (Football addict 540 ribu).
+
+## Supaya tidak ketinggalan berita
+**[user]** menanyakan ini 26 Des 2026.
+- Kanal lain hanya dipelajari **susunan naskahnya**; faktanya selalu dari berita terbaru.
+- Pilih cerita yang **jawabannya belum ada** dan punya tanggal di depan (bursa Januari, laga berikutnya), bukan hasil laga kemarin.
+- Angka yang cepat berubah (klasemen, jumlah gol) ditaruh di satu kalimat yang gampang direkam ulang.
+- Cek berita lagi tepat sebelum tayang. Kalau jawabannya sudah keluar, ganti kalimat penutupnya.
+
 ## Lima ide (urutan saran)
 | # | Judul sementara | Konflik | Akhir menggantung | Karakter |
 |---|---|---|---|---|
