@@ -56,7 +56,7 @@ Permintaan user: sudut dan bingkai persis FDOR, gaya bertuturnya sama, tetapi or
 | `cek-tabrak.js` | ukur tembus sepanjang adegan: orang lawan orang, bola, dan tanah (`YTAdegan.cekTabrak`) |
 | `render.cjs` | lembar gambar diam atau bingkai |
 | `orkes.py` | memainkan not kita dengan rekaman alat musik sungguhan |
-| `skor.py` | lagu, bunyi, dan campuran suara untuk `his`, `kursi`, dan `bangku` |
+| `skor.py` | lagu, bunyi, dan campuran suara untuk `his`, `kursi`, `bangku`, `kursihis`, dan `haaland` (`haaland` **belum dinilai user**) |
 | `pratinjau.py` | satu folder halaman yang bisa diputar (gambar + suara + teks); terbitkan sebagai artifact, jangan dikirim sebagai kartu berkas |
 | `gabung.py` | MP4; jalankan hanya kalau user minta |
 

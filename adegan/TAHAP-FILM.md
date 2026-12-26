@@ -26,7 +26,8 @@ Sama dengan seri perang. Dimulai kalau naskahnya sudah disetujui user; tahap 3 k
 | Haaland | selesai | **disetujui user** (26 Des 2026) |
 | Pochettino | suara dan waktu per kata selesai | belum |
 
-- Tahap 3 sampai 5 Haaland (26 Des 2026): semua aset **disetujui user**, ke-24 bidikan sudah bergerak. Geraknya **menunggu pendapat user**; musik dan efek suara belum ada.
+- Tahap 3 sampai 5 Haaland (26 Des 2026): semua aset **disetujui user**, ke-24 bidikan sudah bergerak. User menyuruh lanjut setelah HP di tangan dibetulkan (sudah). Tahap 6: lagu dan bunyi `haaland` di `skor.py` sudah ada, **menunggu pendapat user**. MP4 belum dibuat.
+- Suara gabungan: `python3 adegan/skor.py haaland keluar.wav dist/adegan/suara/haaland.wav`, jadikan `dist/adegan/suara/haaland-lengkap.mp3`; `papan-halaman.py` memakainya otomatis. Bunyi dan alat musiknya: lihat `README.md` bagian suara. Asisten tidak bisa mendengar; yang dicek hanya waktu dan keras-pelannya.
 - Racik tokohnya dulu (hasilnya di `dist/`, tidak di-commit): `node adegan/racik-hull.cjs`, baris `_` di `orang-short.json` dan `orang-kontrak.json`, lalu `python3 npc/alat/racik-npc.py npc/npc.json dist/npc/tokoh NPC-fotografer NPC-suporter-putri NPC-anak-gawang NPC-keamanan NPC-wasit NPC-wasit-cadangan NPC-asisten-pelatih`.
 - Urutan cepat, semua lewat `node adegan/film.cjs haaland folder [nomor,nomor]`, resepnya `film-haaland.json`:
   1. `DRAF=1 POTRET=3` (atau `DETIK=0.5,0.6`): lihat bingkai kunci, betulkan.
