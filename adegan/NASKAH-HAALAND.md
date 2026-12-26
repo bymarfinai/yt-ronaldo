@@ -1,8 +1,26 @@
 # Naskah short gaya HIS: "One Verdict" (Haaland dan Man City, ±61 detik)
 
-**Versi 1 di bawah dinilai user "agak kurang". Yang berlaku **versi 3**.** Status: **usulan 26 Des 2026, menunggu persetujuan user. Adegan dan asetnya belum dibuat.** Narator Kokoro `am_michael` 1,03; 147 kata, 61,5 detik (diukur).
+**Versi 1 di bawah dinilai user "agak kurang". Yang berlaku versi 4.** Status: **usulan 26 Des 2026, menunggu persetujuan user. Adegan dan asetnya belum dibuat.** Narator Kokoro `am_michael` 1,03; 147 kata, 61,5 detik (diukur).
 
-## Versi 3, memakai rumus PULSE (26 Des 2026, menunggu persetujuan)
+## Versi 4, PULSE + urgensi (26 Des 2026, menunggu persetujuan)
+Rumus: `POLA-NASKAH.md`. Kokoro `am_michael` kecepatan 1,1: 205 kata, 69,0 detik (diukur).
+
+| | Detik | Narator | Gambar | Tugas |
+|---|---|---|---|---|
+| **P** | 0 | You've just scored twice, you've won the game, and three strangers have thirty days to decide something that could wipe it all out. | dari mata si penembak: bola masuk, tribun meledak; potong ke tiga punggung, amplop tertutup, jam meja | **jam:** 30 hari. **Taruhan:** hasil laganya |
+| **U** | 7 | And there's nothing you can do about it. Most of it happened years before you even got there. | kalender mundur bertahun-tahun, berkas lama, kursi ganti yang masih kosong | **jalan keluar tertutup**, dan bukan salah dia |
+| **L** | 13 | It's December, and this is Erling Haaland, at Manchester City. In September, his club was found guilty of breaking a hundred and fourteen rules. They deny it, and they've appealed. | Haaland dari belakang di terowongan; berkas jatuh satu per satu di meja | kapan, siapa; lalu 114 |
+| **L** | 24 | So while the lawyers argue, he plays. Against Hull, he scores, and then he scores again. | ruang sidang dan lapangan bersahutan; sundulan, lalu gol kedua | dua gol |
+| **L** | 30 | There's four minutes left, and his own goalkeeper passes the ball straight to the other team. Two one. One more mistake, and the win is gone. | papan 86', sepatu kiper, bola ke kaki lawan, muka Haaland; menit terus jalan | **makin sempit:** satu salah lagi, hilang |
+| **L** | 38 | They hold on. But off the pitch, one report says he's already agreed to join Barcelona. Another one says there's no deal at all. | peluit; malam, layar HP; kaus belang merah biru polos di gantungan, lalu layar kedua menutupnya | rumor dan bantahannya |
+| **L** | 47 | Now the hearing's over, and the clock is running. The answer could come any day, and it's due around January twentieth. | amplop di meja, lembar kalender lepas satu per satu | **jam jalan:** bisa hari apa saja |
+| **S** | 54 | If City win, it all goes away. If they lose, it could be points, it could even be relegation. And here's the thing. When he signed his contract, the charges were already out there. And he signed anyway, until twenty thirty four. | klasemen: angka dicoret, baris klub meluncur turun; lalu tangan Haaland menandatangani di depan berkas yang sudah menumpuk | jawaban, lalu **kejutan:** tuduhannya sudah ada waktu ia tanda tangan |
+| **E** | 68 | Would you have signed it? | pulpen berhenti di atas garis tanda tangan kosong, potong ke hitam | terbuka |
+
+- "Thirty days": papan banding wajib memutuskan paling lama 30 hari sesudah sidang (dibaca di Sky, 22 Des 2026). **Bisa basi** kalau putusan keluar lebih cepat.
+- Hull 19 Des, saat sidang (mulai 14 Des) masih berjalan, jadi "while the lawyers argue".
+
+## Versi 3 (diganti versi 4; catatan faktanya tetap berlaku)
 Rumus: `POLA-NASKAH.md`. Kokoro `am_michael` kecepatan 1,1: 192 kata, 66,1 detik (diukur).
 
 | | Detik | Narator | Gambar | Tugas |

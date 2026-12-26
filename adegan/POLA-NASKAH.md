@@ -17,6 +17,19 @@ Urutan menulis: **S dulu** (apa kejutannya?), lalu U yang menyimpan petunjuknya,
 
 Hubungannya dengan R.E.B.U.T di `RESEP.md`: tugasnya sama. PULSE untuk short, R.E.B.U.T untuk cerita beberapa menit.
 
+## Urgensi: jam yang jalan di dalam PULSE (WAJIB)
+**[user]** 26 Des 2026: naskah perang punya urgensi, naskah kita belum. PULSE menahan rasa penasaran; urgensi menjawab "kenapa harus sekarang?".
+
+| Syarat | Contoh di naskah perang |
+|---|---|
+| **Ada jamnya**, disebut sebelum detik 15 | 22 menit terbang lurus; 8 menit lagi sampai; baterai tinggal sedikit |
+| **Ada yang hilang kalau telat atau gagal** | tanpa kapal ini pulaunya menyerah |
+| **Jalan keluarnya tertutup** | tidak bisa lari, tidak boleh menembak |
+| **Makin sempit di bagian L**, minimal dua kali | peluru artileri makin dekat ke dirinya sendiri |
+| **Terasa di kalimatnya** | kalimat menghitung mundur, bukan cuma menyebut tanggal |
+
+Jamnya harus dari fakta (jadwal, menit laga, tenggat putusan). Jam yang bisa basi ditulis di satu kalimat saja supaya gampang diganti sebelum tayang.
+
 ## Ukurannya
 | | Naskah perang | Naskah kita versi 1 | Versi 2 |
 |---|---|---|---|

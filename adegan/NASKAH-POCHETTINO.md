@@ -1,8 +1,27 @@
 # Naskah short gaya HIS: "Who Looks After Him?" (Pochettino dan Arteta, 60 detik)
 
-**Versi 1 di bawah dinilai user "agak kurang". Yang berlaku **versi 3**.** Status: **usulan 26 Des 2026, menunggu persetujuan user. Adegan dan asetnya belum dibuat.** Narator Kokoro `am_michael` 1,03; 151 kata, 59,9 detik (diukur). Menggabungkan ide "Six Games" dan "anak yang diasuh" dari `BANK-IDE.md`.
+**Versi 1 di bawah dinilai user "agak kurang". Yang berlaku versi 4.** Status: **usulan 26 Des 2026, menunggu persetujuan user. Adegan dan asetnya belum dibuat.** Narator Kokoro `am_michael` 1,03; 151 kata, 59,9 detik (diukur). Menggabungkan ide "Six Games" dan "anak yang diasuh" dari `BANK-IDE.md`.
 
-## Versi 3, memakai rumus PULSE (26 Des 2026, menunggu persetujuan)
+## Versi 4, PULSE + urgensi (26 Des 2026, menunggu persetujuan)
+Rumus: `POLA-NASKAH.md`. Kokoro `am_michael` kecepatan 1,1: 204 kata, 67,9 detik (diukur).
+
+| | Detik | Narator | Gambar | Tugas |
+|---|---|---|---|---|
+| **P** | 0 | You're the manager of Manchester United, you're dead last at Christmas, and reports say your bosses are already being told to fire you. | pinggir lapangan dari mata si pelatih; barisnya jatuh ke dasar klasemen; HP di meja rapat bergetar | **taruhan:** pekerjaannya |
+| **U** | 8 | You've got two games left this year. And the guy who just beat you? The two of you used to live in the same hotel. | dua kotak tersisa di kalender Desember; pelatih lawan membelakangi kita, mulai menoleh, dipotong; kunci kamar tua jatuh | **jam:** dua laga. Pertanyaan kedua: hotel apa? |
+| **L** | 15 | It's December twentieth, at Arsenal, and this is Mauricio Pochettino, about four weeks into the job. | Emirates malam, Pochettino dari balik bahu orang yang bersorak | kapan, di mana, siapa |
+| **L** | 22 | His team goes two down, and they fight back. It's three two, with half an hour left. Then twenty minutes. Then ten. And that last goal never comes. | gol berbalasan; papan waktu 60', 70', 80', tiap angka bidikannya makin dekat | **hitung mundur** |
+| **L** | 32 | Now they're two points from safety, and reports say there's already a favorite to replace him. | pintu ruang rapat setengah tertutup, siluet orang bicara, satu kursi kosong ditarik | **makin sempit:** sudah ada calon pengganti |
+| **L** | 37 | So who's still on his side? Go back twenty five years, to that hotel in Paris. One's a grown man, one's a teenager, and neither of them speaks French. | kunci yang sama di resepsionis, hujan di kaca; dua orang dengan tas, dari belakang | siapa yang masih di pihaknya? |
+| **L** | 47 | For three months, the older one looks after the kid. He put me under his arm, the kid says later, and he carried me. | meja sarapan, cahaya pagi berganti; lengan merangkul bahu remaja di jalan basah | siapa mereka? |
+| **S** | 54 | That kid is Mikel Arteta, the Arsenal manager, the guy who just beat him. And after the game, he's the one saying Pochettino's going to turn it around. | remaja mengangkat muka, larut ke Arteta sekarang; lalu ruang pers | **kejutan:** yang mengalahkan justru yang membela |
+| **E** | 64 | So now you're the boss. Do you fire him, or do you give him time? | kursi pemilik dari mata kita, pintu terbuka, Pochettino berdiri menunggu | terbuka: penonton yang memutuskan |
+
+- **Bisa basi:** "two games left this year" = Forest 27 Des dan Sunderland 30 Des (https://www.manutd.com/en/news/christmas-and-new-year-fixtures-confirmed-2026-27, ringkasan pencarian). Tayang sesudah salah satunya: ganti kalimat U, skor, posisi, dan cek apakah ia masih menjabat.
+- "told to fire you" dan "a favorite to replace him": El País lewat Goal, belum dikomentari klub, jadi selalu dengan "reports say".
+- "half an hour, twenty minutes, ten" hanya menghitung waktu laga; gol terakhir menit 52.
+
+## Versi 3 (diganti versi 4; catatan faktanya tetap berlaku)
 Rumus: `POLA-NASKAH.md`. Kokoro `am_michael` kecepatan 1,1: 202 kata, 67,2 detik (diukur).
 
 | | Detik | Narator | Gambar | Tugas |

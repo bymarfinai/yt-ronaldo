@@ -154,3 +154,4 @@ Aturan sesudah ini **[usulan, menunggu dinilai user]**:
 - **[user]** 26 Des 2026: cerita dari rumor boleh. Tetap harus ada sumber aslinya dan disebut sebagai rumor di video.
 - **[user]** 26 Des 2026: naskah short mengikuti cara naskah perang 042-048 (`POLA-NASKAH.md`, wajib dibaca sebelum menulis short): penonton ditaruh di dalam kejadian, kalimatnya mengalir, tokohnya berbuat sesuatu, ditutup fakta mengejutkan atau pertanyaan.
 - **[user]** 26 Des 2026: naskah short wajib memakai rumus PULSE dari naskah perang, dan tiap baris naskah diberi tanda P, U, L, S, E (`POLA-NASKAH.md`).
+- **[user]** 26 Des 2026: naskah harus punya **urgensi** seperti naskah perang: jam yang jalan, ada yang hilang kalau telat, makin sempit (`POLA-NASKAH.md`).
