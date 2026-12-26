@@ -37,5 +37,18 @@ Angka penonton dicatat 26 Des 2026 sekitar 03.00 UTC.
 
 Cadangan: Mbappé 50 gol di 2026 tetapi tertinggal 8 poin dari Barcelona; Salah di Trabzonspor (karakternya belum ada).
 
-## Naskah kanal lain: belum dipelajari
-YouTube meminta login dari komputer cloud, jadi teks ucapannya belum terbaca. Perlu laptop user (cara yang sama dengan bedah FDOR dan HIS). Yang dipelajari hanya susunannya; transkrip dan gambarnya tidak masuk repo.
+## Naskah kanal lain: pola yang dipelajari
+Dibaca di laptop user 26 Des 2026: 9 video, 7 di antaranya bernarasi (5 dibaca penuh, 2 hanya awal dan penutup). Transkrip tidak masuk repo. Ini pola yang terlihat, **bukan bukti penyebab ramai**.
+- Keadaan sekarang dulu, riwayat belakangan. Tokoh disebut dalam 2 detik pertama (short).
+- Selalu ada satu belokan "but". Angka selalu dibandingkan dengan sesuatu.
+- Pertanyaan utama di pembuka: detik 0 untuk short, detik 30-60 untuk video panjang.
+- Yang awet bertumpu pada pertanyaan yang belum terjawab; yang cepat basi bertumpu pada "minggu ini".
+- Short mereka 199-233 kata per menit dengan kalimat 17-23 kata. Kita jauh lebih longgar karena adegannya harus terlihat.
+
+### Resep short 45-60 detik (rancangan kita)
+1. 0-3 kejadian konkret · 2. 3-8 pertentangan · 3. 8-12 pertanyaan yang tidak basi (boleh tersirat) · 4. mundur sekali ke satu penyebab · 5. harapan · 6. berbalik dengan "but" · 7. alasan pihak lain · 8. kembali ke benda atau kalimat awal, berhenti sebelum jawabannya.
+125-155 kata, kalimat 8-11 kata atau kurang. Angka yang cepat berubah ditaruh di teks layar.
+
+### Jangan
+- Judul menjanjikan konflik yang tidak ada di isinya; "reports say" tanpa sumber yang kita catat; menutup dengan promosi.
+- Meniru sudut video lain. Untuk Vinicius, Tifo memakai "apakah Madrid lebih baik tanpa dia" dan membuka dengan peribahasa; kita memakai kalimat "Don't leave" dan dua tanda tangan. Naskahnya: `NASKAH-VINI.md`.
