@@ -1,0 +1,337 @@
+{
+ "_": "Orang sidang banding (adegan/tempat-short.js). Semua KARANGAN, tidak menyerupai siapa pun. Berjas: python3 adegan/pelatih-jas.py adegan/orang-short.json dist/adegan/short SIDANG-ketua SIDANG-kanan SIDANG-bela-a SIDANG-liga-a. Lainnya: python3 npc/alat/racik-npc.py adegan/orang-short.json dist/adegan/short SIDANG-kiri SIDANG-bela-b SIDANG-liga-b SIDANG-petugas",
+ "SIDANG-kiri": {
+  "nama": "Anggota sidang kiri",
+  "kulit": "#eec3a2",
+  "rambut": "#b9b4ae",
+  "wanita": true,
+  "gaya": "botak",
+  "baju": "#f3efe6",
+  "warnaKerah": "#f3efe6",
+  "sepatu": "#2a2020",
+  "telinga": 1.0,
+  "skala": 0.95,
+  "wajah": {
+   "hidung": [
+    0.95,
+    1.05,
+    1.1
+   ],
+   "alis": 0.8,
+   "bibir": "#a8634c",
+   "mata": 0.98,
+   "kerut": 0.6
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "rahang": -0.35,
+   "pipi": 0.1
+  },
+  "busana": {
+   "celana": {
+    "warna": "#27365a"
+   },
+   "atasan": {
+    "warna": "#27365a",
+    "kerah": "#1f2c4a",
+    "buka": [
+     0.455,
+     0.6,
+     0.036
+    ],
+    "kancing": [
+     0.438
+    ],
+    "hem": 0.355
+   },
+   "kerah": "#f3efe6",
+   "rambut": {
+    "jenis": "bob",
+    "belah": 0.03,
+    "panjang": 0.68
+   },
+   "alas": "sepatu"
+  }
+ },
+ "SIDANG-ketua": {
+  "nama": "Ketua sidang",
+  "kulit": "#e3ab86",
+  "rambut": "#d9d6d0",
+  "gaya": "cepak",
+  "baju": "#f4f2ec",
+  "warnaKerah": "#f4f2ec",
+  "sepatu": "#1d1a1a",
+  "telinga": 1.15,
+  "skala": 1.0,
+  "wajah": {
+   "hidung": [
+    1.25,
+    1.2,
+    1.3
+   ],
+   "alis": 1.1,
+   "bibir": "#a8634c",
+   "mata": 0.98,
+   "alisWarna": "#a8a49d",
+   "kerut": 0.9
+  },
+  "kepala": {
+   "lebar": 1.03,
+   "rahang": 0.1
+  },
+  "jas": {
+   "jas": "#2b2d33",
+   "celana": "#2b2d33",
+   "dasi": "#6b2430",
+   "sepatu": "#1d1a1a",
+   "kemeja": "#f3efe6"
+  },
+  "gemuk": 0.12,
+  "perut": 0.3,
+  "garisRambut": "mundur"
+ },
+ "SIDANG-kanan": {
+  "nama": "Anggota sidang kanan",
+  "kulit": "#7a4a30",
+  "rambut": "#5a5552",
+  "gaya": "cepak",
+  "baju": "#f4f2ec",
+  "warnaKerah": "#f4f2ec",
+  "sepatu": "#1d1a1a",
+  "telinga": 1.15,
+  "skala": 1.0,
+  "wajah": {
+   "hidung": [
+    1.45,
+    1.05,
+    1.2
+   ],
+   "alis": 1.1,
+   "bibir": "#6b3f33",
+   "mata": 0.98,
+   "iris": "#2a1a12",
+   "kerut": 0.4
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "rahang": 0.12
+  },
+  "jas": {
+   "jas": "#5a3f2e",
+   "celana": "#5a3f2e",
+   "dasi": "#2f5d57",
+   "sepatu": "#1d1a1a",
+   "kemeja": "#f3efe6"
+  }
+ },
+ "SIDANG-bela-a": {
+  "nama": "Pengacara klub a",
+  "kulit": "#d79f73",
+  "rambut": "#241c1a",
+  "gaya": "sapuFade",
+  "baju": "#f4f2ec",
+  "warnaKerah": "#f4f2ec",
+  "sepatu": "#1d1a1a",
+  "telinga": 1.15,
+  "skala": 1.0,
+  "wajah": {
+   "hidung": [
+    1.2,
+    1.15,
+    1.25
+   ],
+   "alis": 1.2,
+   "bibir": "#a8634c",
+   "mata": 0.98
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "rahang": 0.2
+  },
+  "jas": {
+   "jas": "#1f3f6b",
+   "celana": "#1f3f6b",
+   "dasi": "#c9a13c",
+   "sepatu": "#1d1a1a",
+   "kemeja": "#f3efe6"
+  },
+  "penuh": true,
+  "arah": 1
+ },
+ "SIDANG-bela-b": {
+  "nama": "Pengacara klub b",
+  "kulit": "#f0c4a3",
+  "rambut": "#7a3d22",
+  "wanita": true,
+  "gaya": "botak",
+  "baju": "#f6efe2",
+  "warnaKerah": "#f6efe2",
+  "sepatu": "#2a2020",
+  "telinga": 1.0,
+  "skala": 0.95,
+  "wajah": {
+   "hidung": [
+    0.88,
+    1.0,
+    1.05
+   ],
+   "alis": 0.8,
+   "bibir": "#c4545a",
+   "mata": 0.98,
+   "iris": "#4f7f86"
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "rahang": -0.35,
+   "pipi": 0.1
+  },
+  "busana": {
+   "celana": {
+    "warna": "#6a2d3f"
+   },
+   "atasan": {
+    "warna": "#6a2d3f",
+    "kerah": "#58243a",
+    "buka": [
+     0.455,
+     0.6,
+     0.036
+    ],
+    "kancing": [
+     0.438
+    ],
+    "hem": 0.355
+   },
+   "kerah": "#f6efe2",
+   "rambut": {
+    "jenis": "kuncir",
+    "belah": -0.02,
+    "panjang": 0.72
+   },
+   "alas": "sepatu"
+  }
+ },
+ "SIDANG-liga-a": {
+  "nama": "Pengacara liga a",
+  "kulit": "#efbd97",
+  "rambut": "#c79a55",
+  "gaya": "sisir",
+  "baju": "#f4f2ec",
+  "warnaKerah": "#f4f2ec",
+  "sepatu": "#1d1a1a",
+  "telinga": 1.15,
+  "skala": 1.0,
+  "wajah": {
+   "hidung": [
+    1.0,
+    1.25,
+    1.35
+   ],
+   "alis": 1.0,
+   "bibir": "#a8634c",
+   "mata": 0.98,
+   "iris": "#5f8fb8"
+  },
+  "kepala": {
+   "lebar": 0.98,
+   "rahang": 0.05
+  },
+  "jas": {
+   "jas": "#4a5058",
+   "celana": "#4a5058",
+   "dasi": "#30528f",
+   "sepatu": "#1d1a1a",
+   "kemeja": "#f3efe6"
+  },
+  "penuh": true
+ },
+ "SIDANG-liga-b": {
+  "nama": "Pengacara liga b",
+  "kulit": "#8d5b3b",
+  "rambut": "#1b1514",
+  "wanita": true,
+  "gaya": "botak",
+  "baju": "#f6efe2",
+  "warnaKerah": "#f6efe2",
+  "sepatu": "#2a2020",
+  "telinga": 1.0,
+  "skala": 0.95,
+  "wajah": {
+   "hidung": [
+    1.2,
+    1.0,
+    1.1
+   ],
+   "alis": 0.9,
+   "bibir": "#8a4a40",
+   "mata": 0.98,
+   "iris": "#2a1a12"
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "rahang": -0.35,
+   "pipi": 0.1
+  },
+  "busana": {
+   "celana": {
+    "warna": "#2f5a4c"
+   },
+   "atasan": {
+    "warna": "#2f5a4c",
+    "kerah": "#264a3f",
+    "buka": [
+     0.455,
+     0.6,
+     0.036
+    ],
+    "kancing": [
+     0.438
+    ],
+    "hem": 0.355
+   },
+   "kerah": "#f6efe2",
+   "rambut": {
+    "jenis": "sanggul",
+    "belah": 0,
+    "panjang": 0.6
+   },
+   "alas": "sepatu"
+  }
+ },
+ "SIDANG-petugas": {
+  "nama": "Petugas sidang",
+  "kulit": "#e6b48d",
+  "rambut": "#4a2f20",
+  "gaya": "acak",
+  "baju": "#dfe7ee",
+  "warnaKerah": "#dfe7ee",
+  "sepatu": "#2a2020",
+  "telinga": 1.2,
+  "skala": 0.99,
+  "wajah": {
+   "hidung": [
+    1.05,
+    1.0,
+    1.15
+   ],
+   "alis": 1.0,
+   "bibir": "#a8634c",
+   "mata": 0.98
+  },
+  "kepala": {
+   "lebar": 0.98,
+   "rahang": 0
+  },
+  "busana": {
+   "celana": {
+    "warna": "#3a3f4a"
+   },
+   "rompi": {
+    "warna": "#5a4a3a",
+    "saku": "#4c3e30"
+   },
+   "kerahBulat": "#dfe7ee",
+   "alas": "sepatu"
+  }
+ }
+}

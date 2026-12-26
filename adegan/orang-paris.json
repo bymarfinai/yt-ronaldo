@@ -1,0 +1,139 @@
+{
+ "_": "Pochettino dan Arteta tahun 2001 (Paris): kepala dari tokoh PEL- yang sudah disetujui, brewok dihapus, tanpa Tripo dan tanpa foto. Rambut tahun itu perkiraan. node adegan/racik-paris.cjs && python3 adegan/racik-dulu.py adegan/orang-paris.json dist/adegan/short. PARIS-baru-* = pemain baru lain di hotel yang sama, KARANGAN, tidak menyerupai siapa pun",
+ "PARIS-mauricio": {
+  "nomor": 5,
+  "kulit": "#f8c1a6",
+  "rambut": "#3a241a",
+  "gaya": "cepak",
+  "skala": 1.0,
+  "sepatu": "#5a3d2a",
+  "baju": "#3b4a63",
+  "celana": "#3b4a63",
+  "wajah": {
+   "hidung": [
+    1.15,
+    1.15,
+    1.2
+   ],
+   "alis": 1.15,
+   "bibir": "#b06a58",
+   "mata": 1.0,
+   "iris": "#3a2416"
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "rahang": 0.18,
+   "tirus": 0.1
+  },
+  "dulu": {
+   "dari": "bola/tokoh/pemain/PEL-mauricio-pochettino.glb",
+   "gondrong": 0.055
+  }
+ },
+ "PARIS-mikel@remaja": {
+  "nomor": 8,
+  "kulit": "#f7bb99",
+  "rambut": "#231a18",
+  "gaya": "cepak",
+  "skala": 1.0,
+  "sepatu": "#e9e9ec",
+  "baju": "#8a2f33",
+  "celana": "#8a2f33",
+  "wajah": {
+   "hidung": [
+    1.05,
+    1.15,
+    1.15
+   ],
+   "alis": 1.3,
+   "bibir": "#b26a5c",
+   "mata": 1.0,
+   "iris": "#2f1d14"
+  },
+  "kepala": {
+   "lebar": 0.98,
+   "rahang": 0,
+   "tirus": 0.05
+  },
+  "dulu": {
+   "dari": "bola/tokoh/pemain/PEL-mikel-arteta.glb",
+   "kepala": 1.07,
+   "rahang": 0.07
+  }
+ },
+ "PARIS-baru-a": {
+  "nomor": 14,
+  "kulit": "#6f4430",
+  "rambut": "#171212",
+  "gaya": "cepak",
+  "skala": 1.02,
+  "sepatu": "#e4e2dc",
+  "baju": "#4a5a4a",
+  "celana": "#33404f",
+  "wajah": {
+   "hidung": [
+    1.4,
+    1.0,
+    1.15
+   ],
+   "alis": 1.05,
+   "bibir": "#6b3f33",
+   "mata": 1.02,
+   "iris": "#2a1a12"
+  },
+  "kepala": {
+   "lebar": 1.0,
+   "rahang": 0.08
+  }
+ },
+ "PARIS-baru-b": {
+  "nomor": 15,
+  "kulit": "#f0c6a6",
+  "rambut": "#8a5a30",
+  "gaya": "sapuFade",
+  "skala": 1.0,
+  "sepatu": "#2a2a30",
+  "baju": "#6a5a3a",
+  "celana": "#33404f",
+  "wajah": {
+   "hidung": [
+    1.05,
+    1.2,
+    1.1
+   ],
+   "alis": 0.9,
+   "bibir": "#c0796a",
+   "mata": 0.98,
+   "iris": "#5a7488"
+  },
+  "kepala": {
+   "lebar": 0.97,
+   "rahang": 0.0,
+   "tirus": 0.1
+  }
+ },
+ "PARIS-baru-c": {
+  "nomor": 16,
+  "kulit": "#c98f66",
+  "rambut": "#1c1513",
+  "gaya": "cepak",
+  "skala": 0.98,
+  "sepatu": "#d9d6cc",
+  "baju": "#7a3a2a",
+  "celana": "#33404f",
+  "wajah": {
+   "hidung": [
+    1.25,
+    1.0,
+    1.1
+   ],
+   "alis": 1.2,
+   "bibir": "#a4604e",
+   "mata": 1.0
+  },
+  "kepala": {
+   "lebar": 1.03,
+   "rahang": 0.2
+  }
+ }
+}

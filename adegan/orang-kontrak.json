@@ -1,0 +1,124 @@
+{
+ "_": "Orang kantor di adegan tanda tangan kontrak (adegan/uji-kontrak.js). Semua KARANGAN, tidak menyerupai siapa pun. python3 adegan/pelatih-jas.py adegan/orang-kontrak.json dist/adegan/short KANTOR-pengacara KANTOR-telepon; python3 npc/alat/racik-npc.py adegan/orang-kontrak.json dist/adegan/short KANTOR-staf",
+ "KANTOR-pengacara": {
+  "nama": "Pengacara kontrak",
+  "kulit": "#f0c8a8",
+  "rambut": "#6d6660",
+  "gaya": "cepak",
+  "baju": "#f4f2ec",
+  "warnaKerah": "#f4f2ec",
+  "sepatu": "#1d1a1a",
+  "telinga": 1.2,
+  "skala": 0.98,
+  "wajah": {
+   "hidung": [
+    1.25,
+    1.25,
+    1.3
+   ],
+   "alis": 1.15,
+   "bibir": "#b8756a",
+   "mata": 0.93,
+   "kerut": 0.7
+  },
+  "kepala": {
+   "lebar": 1.02,
+   "rahang": 0.1
+  },
+  "jas": {
+   "jas": "#3a3f49",
+   "celana": "#3a3f49",
+   "dasi": "#5b8fc4",
+   "sepatu": "#1d1a1a",
+   "kemeja": "#f3efe6"
+  },
+  "penuh": true,
+  "arah": 1
+ },
+ "KANTOR-telepon": {
+  "nama": "Orang di pintu",
+  "kulit": "#a66e47",
+  "rambut": "#17120f",
+  "gaya": "fade",
+  "baju": "#dfe9f2",
+  "warnaKerah": "#dfe9f2",
+  "sepatu": "#2a1d16",
+  "telinga": 1.05,
+  "skala": 1.03,
+  "wajah": {
+   "hidung": [
+    1.3,
+    1.05,
+    1.15
+   ],
+   "alis": 1.2,
+   "bibir": "#85503f",
+   "mata": 1.0,
+   "iris": "#2a1a12"
+  },
+  "kepala": {
+   "lebar": 0.99,
+   "rahang": 0.25
+  },
+  "jas": {
+   "jas": "#6a5038",
+   "celana": "#3b3230",
+   "dasi": "#28465f",
+   "sepatu": "#2a1d16",
+   "kemeja": "#dfe9f2"
+  },
+  "penuh": true,
+  "arah": -1
+ },
+ "KANTOR-staf": {
+  "nama": "Staf klub",
+  "kulit": "#dfae86",
+  "rambut": "#6b3f25",
+  "wanita": true,
+  "gaya": "botak",
+  "baju": "#3f6ea3",
+  "warnaKerah": "#3f6ea3",
+  "sepatu": "#2a2020",
+  "telinga": 1.0,
+  "skala": 0.96,
+  "wajah": {
+   "hidung": [
+    1.0,
+    1.0,
+    1.1
+   ],
+   "alis": 0.9,
+   "bibir": "#a85f52",
+   "mata": 1.02
+  },
+  "kepala": {
+   "lebar": 0.98,
+   "rahang": -0.35,
+   "pipi": 0.15
+  },
+  "busana": {
+   "celana": {
+    "warna": "#2b3b57"
+   },
+   "atasan": {
+    "warna": "#3f6ea3",
+    "kerah": "#345c89",
+    "buka": [
+     0.455,
+     0.6,
+     0.036
+    ],
+    "kancing": [
+     0.438
+    ],
+    "hem": 0.355
+   },
+   "kerah": "#3f6ea3",
+   "rambut": {
+    "jenis": "bob",
+    "belah": 0.03
+   },
+   "alas": "sepatu"
+  }
+ }
+}

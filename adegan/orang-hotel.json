@@ -1,0 +1,234 @@
+{
+ "_": "Orang hotel dan jalan di Paris 2001 (adegan/uji-paris.js). Semua KARANGAN, tidak menyerupai siapa pun. python3 npc/alat/racik-npc.py adegan/orang-hotel.json dist/adegan/short HOTEL-resepsionis …",
+ "HOTEL-resepsionis": {
+  "nama": "Resepsionis",
+  "kulit": "#ecc09c",
+  "rambut": "#7a3b22",
+  "wanita": true,
+  "gaya": "botak",
+  "baju": "#6d2530",
+  "warnaKerah": "#f4f0e6",
+  "sepatu": "#1d1a1a",
+  "telinga": 1.0,
+  "skala": 0.96,
+  "wajah": {
+   "hidung": [
+    1,
+    1.05,
+    1.1
+   ],
+   "alis": 0.85,
+   "bibir": "#a8433f",
+   "mata": 1.03
+  },
+  "kepala": {
+   "lebar": 0.99,
+   "rahang": -0.3,
+   "pipi": 0.1
+  },
+  "busana": {
+   "celana": {
+    "warna": "#2b2630"
+   },
+   "atasan": {
+    "warna": "#6d2530",
+    "kerah": "#561b25",
+    "buka": [
+     0.455,
+     0.6,
+     0.036
+    ],
+    "kancing": [
+     0.438
+    ],
+    "hem": 0.355
+   },
+   "kerah": "#f4f0e6",
+   "rambut": {
+    "jenis": "sanggul"
+   },
+   "alas": "sepatu"
+  }
+ },
+ "HOTEL-porter": {
+  "nama": "Porter",
+  "kulit": "#a8683f",
+  "rambut": "#1b1412",
+  "gaya": "rapi",
+  "baju": "#f1ede2",
+  "warnaKerah": "#f1ede2",
+  "sepatu": "#1d1a1a",
+  "telinga": 1.15,
+  "skala": 1.0,
+  "wajah": {
+   "hidung": [
+    1.3,
+    1,
+    1.15
+   ],
+   "alis": 1.1,
+   "bibir": "#8a4d3e",
+   "mata": 1.0
+  },
+  "kepala": {
+   "lebar": 1.02,
+   "rahang": 0.12
+  },
+  "busana": {
+   "celana": {
+    "warna": "#2b2630"
+   },
+   "rompi": {
+    "warna": "#6d2530",
+    "garis": "#c9a052"
+   },
+   "kerah": "#f1ede2",
+   "alas": "sepatu"
+  }
+ },
+ "HOTEL-payung": {
+  "nama": "Tamu berpayung",
+  "kulit": "#f0cdb0",
+  "rambut": "#c9a468",
+  "wanita": true,
+  "gaya": "botak",
+  "baju": "#b98a52",
+  "warnaKerah": "#b98a52",
+  "sepatu": "#4a2f22",
+  "telinga": 1.0,
+  "skala": 0.96,
+  "wajah": {
+   "hidung": [
+    0.95,
+    1.15,
+    1.05
+   ],
+   "alis": 0.8,
+   "bibir": "#b9635c",
+   "mata": 1.0,
+   "alisWarna": "#a07c46"
+  },
+  "kepala": {
+   "lebar": 0.97,
+   "rahang": -0.25,
+   "pipi": 0.05
+  },
+  "busana": {
+   "celana": {
+    "warna": "#3a3f4c"
+   },
+   "atasan": {
+    "warna": "#b98a52",
+    "kerah": "#9c7140",
+    "buka": [
+     0.5,
+     0.6,
+     0.03
+    ],
+    "kancing": [
+     0.485,
+     0.44,
+     0.395
+    ],
+    "hem": 0.31
+   },
+   "kerah": "#d8cdb6",
+   "rambut": {
+    "jenis": "bob",
+    "belah": -0.03
+   },
+   "alas": "sepatu"
+  }
+ },
+ "HOTEL-pelayan": {
+  "nama": "Pelayan sarapan",
+  "kulit": "#e4b48c",
+  "rambut": "#2a1e18",
+  "gaya": "rapi",
+  "baju": "#f4f2ec",
+  "warnaKerah": "#f4f2ec",
+  "sepatu": "#1d1a1a",
+  "telinga": 1.2,
+  "skala": 1.01,
+  "wajah": {
+   "hidung": [
+    1.15,
+    1.2,
+    1.25
+   ],
+   "alis": 1.1,
+   "bibir": "#b06a58",
+   "mata": 0.97
+  },
+  "kepala": {
+   "lebar": 0.99,
+   "rahang": 0.05,
+   "tirus": 0.1
+  },
+  "kumis": "#2a1e18",
+  "bentukKumis": "tebal",
+  "busana": {
+   "celana": {
+    "warna": "#23222a"
+   },
+   "kerah": "#f4f2ec",
+   "celemek": {
+    "warna": "#7a2c34",
+    "saku": "#64212a",
+    "tali": "#64212a"
+   },
+   "alas": "sepatu"
+  }
+ },
+ "HOTEL-koran": {
+  "nama": "Tamu membaca koran",
+  "kulit": "#efc6a8",
+  "rambut": "#bdb7ae",
+  "gaya": "cepak",
+  "baju": "#55636b",
+  "warnaKerah": "#e9e3d4",
+  "sepatu": "#4a3326",
+  "telinga": 1.35,
+  "gemuk": 0.15,
+  "perut": 0.3,
+  "skala": 0.97,
+  "wajah": {
+   "hidung": [
+    1.35,
+    1.15,
+    1.3
+   ],
+   "alis": 1.25,
+   "bibir": "#a8655a",
+   "mata": 0.93,
+   "alisWarna": "#a5a19b",
+   "kerut": 0.7
+  },
+  "kepala": {
+   "lebar": 1.03,
+   "rahang": 0.05
+  },
+  "busana": {
+   "celana": {
+    "warna": "#6a5a48"
+   },
+   "atasan": {
+    "warna": "#55636b",
+    "kerah": "#46535b",
+    "buka": [
+     0.47,
+     0.6,
+     0.034
+    ],
+    "kancing": [
+     0.45,
+     0.41
+    ],
+    "hem": 0.35
+   },
+   "kerah": "#e9e3d4",
+   "kacamata": "#5a4634",
+   "alas": "sepatu"
+  }
+ }
+}
