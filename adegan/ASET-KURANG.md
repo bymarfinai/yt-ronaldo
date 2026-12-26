@@ -1,6 +1,6 @@
 # Aset yang kurang untuk short Haaland dan Pochettino
 
-**[user]** 26 Des 2026: naskah versi 4 kedua cerita **disetujui**. Asetnya dibuat di **sesi baru**; catatan tambahan dari user menyusul dan ditulis di sini sebelum sesi itu dibuka. Dicek ke isi repo pada tanggal yang sama.
+**[user]** 26 Des 2026: naskah versi 4 kedua cerita **disetujui**. Asetnya dibuat di **sesi baru**; catatan tambahannya sudah masuk di bawah dan di `CATATAN-USER.md` bagian 3. Dicek ke isi repo pada tanggal yang sama.
 
 ## Dipakai dua cerita
 | Aset | Untuk |
@@ -32,3 +32,33 @@
 
 ## Sudah ada, tinggal dipakai
 Haaland, Pochettino, Arteta, stadion City dan Arsenal, terowongan, lorong, ruang pers, ruang kontrak, kontrak, pulpen, HP, surat, hujan.
+
+## Alam dan cuaca
+| | Keadaan sekarang | Yang harus dibuat |
+|---|---|---|
+| Rumput 3D | ada di stadion (`stadion/tekstur.js`) | dipakai dan dicek dari jarak dekat setinggi sepatu |
+| Tanah tidak rata, pohon fraktal | ada (`tempat/timbul.js`, `tempat/pohon.js`) | dipakai |
+| Hujan, salju, kabut, permukaan basah | ada (`latar/efek.js`) | dipakai, pilih satu per adegan |
+| Bekas sepatu, bola, ban | tidak ditemukan yang mengikuti orang lewat | **baru** |
+| Pantulan sungguhan di genangan dan lantai basah | tidak ditemukan | **baru** |
+| Air mengalir (selokan, kaca jendela) dan percik saat diinjak | tidak ditemukan yang siap pakai | **baru** |
+
+## Orang per adegan (usulan, boleh diubah asal tetap bercerita)
+| Adegan | Orang dan kerjaannya |
+|---|---|
+| Gol Haaland | kawan berlari memeluk; bek lawan jatuh dan memukul rumput; kiper lawan memungut bola dari jaring; wasit menunjuk tengah; penonton belakang gawang melompat tidak serempak |
+| Bola salah oper, menit 86 | bek City mengangkat tangan, pelatih berbalik ke bangku, pemain cadangan berdiri, penonton memegang kepala |
+| Ruang sidang | tiga orang dari belakang: satu membalik berkas, satu mencatat, satu menatap jam; pengacara dua pihak berbisik; petugas menambah tumpukan |
+| Haaland tanda tangan | staf menggeser kertas, fotografer membidik, pengacara membaca, satu orang di pintu menelepon |
+| Emirates, kalah 3-2 | pemain United membungkuk memegang lutut; asisten menunjuk jam; ofisial keempat memegang papan; penonton tuan rumah berpelukan, pendukung tamu mulai pulang |
+| Ruang pemilik klub | siluet: satu berdiri di jendela, satu menelepon, satu menarik kursi kosong, satu diam menatap HP |
+| Hotel Paris 2001 | resepsionis mencari kunci, tamu lain mengibaskan payung, porter mengangkat koper, pemain baru lain menunggu di sofa |
+| Meja sarapan | pelayan menuang kopi, tamu membaca koran, pemain lain bercanda di meja sebelah |
+| Arteta di ruang pers | wartawan mengacungkan tangan, mengetik, memegang perekam; juru kamera menggeser fokus |
+| Pochettino menunggu di pintu (penutup) | sengaja sepi; satu orang lewat di ujung lorong dan membuang muka |
+
+## Cuaca (usulan)
+Paris: hujan, jalan basah, lampu memantul. Lorong dan ruang rapat: hujan di kaca. Laga City dan Emirates: cek cuaca aslinya dulu. Salju hanya kalau tempat dan tanggalnya cocok.
+
+## Urutan
+Haaland dulu (naskahnya lebih awet sampai sekitar 20 Januari), lalu Pochettino (hasil laga 27 dan 30 Desember harus diperbarui dulu).

@@ -54,6 +54,22 @@ Panduan lengkap bidikan, kamera, narasi, dan temponya: **`GAYA-FDOR.md`** dan **
 
 Di dalam ruangan: minimal dua hal kecil yang bergerak (tirai, uap makanan, lampu, layar TV, bayangan orang lewat).
 
+### Orang sekitar dan alam (catatan user 26 Des 2026, WAJIB)
+**[user]** Karakter kita banyak, jadi dipakai seoptimal mungkin. Jangan sampai sepi seperti "di deck cuma 1 orang". **Tiap orang punya kerjaan sendiri yang menggambarkan situasinya.** Tidak berlebihan.
+1. Tulis daftar orang tiap adegan **sebelum** membuat gambarnya: siapa, sedang apa, dan apa yang ia ceritakan tentang situasinya. Orang yang tidak menceritakan apa-apa dibuang.
+2. Tiga lapis: **depan** 1-2 orang (tokoh), **tengah** 3-8 orang dengan kegiatan yang berbeda-beda, **belakang** keramaian yang tetap bergerak.
+3. Gerak dan waktunya tidak boleh seragam. Tidak ada dua orang bersebelahan dengan pose yang sama.
+4. Mata penonton tetap ke tokoh: orang sekitar lebih redup, lebih buram, atau geraknya lebih kecil.
+5. Sepi hanya boleh kalau sepinya memang inti cerita, dan tetap ada satu tanda hidup.
+
+**[user]** Tanah, pohon, dan air (dari catatan YT-Perang), cukup, jangan lebay:
+1. Rumput seperti rumput betulan; tanah tidak rata dan tidak semuanya halus, ada bagian yang becek (displacement mapping).
+2. **Yang lewat meninggalkan bekas**: sepatu, bola, ban. Bekasnya tetap ada di bidikan berikutnya.
+3. Pohon fraktal.
+4. Air: genangan memantulkan orang dan lampu di atasnya (planar reflection), air mengalir, ada percik dan butirannya.
+
+**[user]** Cuaca (hujan, salju, dan lainnya) boleh untuk menambah dramatis, **mendukung saja**. Satu cuaca per adegan, sesuai tempat dan musimnya. Kalau hujan: tanah, rambut, dan baju ikut basah. Cuaca di pertandingan sungguhan dicek ke berita; kalau tidak ketemu, pakai yang netral dan catat sebagai tambahan kita.
+
 ## 4. Benda harus menjelaskan dirinya
 - **[user]** Aset harus rinci. Contoh: papan ukur tinggi badan harus langsung terbaca sebagai penggaris, ada garis ukurnya dan tulisan **cm**.
 - Penggaris: garis tiap 1 cm, lebih panjang tiap 5 cm, angka tiap 10 cm, tulisan `cm`, dan skalanya cocok dengan tinggi tokohnya. Aturan lama "tanpa angka dan tulisan" **tidak berlaku** untuk benda yang memang punya angka; yang tetap dilarang logo, merek, dan lambang.
@@ -145,6 +161,8 @@ Aturan sesudah ini **[usulan, menunggu dinilai user]**:
 - [ ] Orang yang bersorak atau berdekatan tidak saling menembus (ukur jarak tangan ke kepala tetangganya)
 - [ ] Kejadiannya punya sumber; rumor disebut rumor. Cek juga **raut dan reaksi** tokohnya saat kejadian itu (Ronaldo hampir digambar murung saat gol Ramos, padahal ia ikut merayakan)
 - [ ] Ada angin atau cuaca, dan orang sekitar yang hidup
+- [ ] Tiap orang di layar punya kerjaan yang menggambarkan situasinya; tidak sepi, tidak seragam, tidak menutupi tokoh
+- [ ] Tanah tidak rata, yang lewat meninggalkan bekas, genangan memantulkan
 - [ ] Setiap benda penting dikenali tanpa penjelasan
 - [ ] Gerak diambil dari stok terbaru, tidak ada yang mematung, kaki tidak meluncur
 - [ ] Duduk benar, genggaman benar, tidak ada yang tembus, sudah dilihat dekat dari dua arah
