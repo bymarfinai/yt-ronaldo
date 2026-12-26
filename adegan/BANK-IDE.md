@@ -277,3 +277,5 @@ Dicari 26 Des 2026, sudah disaring dengan PULSE dan urgensi.
 
 ## Dipilih user (26 Des 2026)
 Pochettino (dilebur dengan Arteta) → `NASKAH-POCHETTINO.md`. Haaland → `NASKAH-HAALAND.md`. Keduanya menunggu persetujuan naskah.
+
+**Antrean (26 Des 2026):** 1. Haaland (sedang dibuat). 2. **Endrick** (naskah disetujui, `NASKAH-ENDRICK.md`). 3. Pochettino (naskah disetujui, diperbarui sesudah laga 27 dan 30 Des). Disimpan: Ronaldo, Garnacho (`NASKAH-GARNACHO.md`), Trubin.

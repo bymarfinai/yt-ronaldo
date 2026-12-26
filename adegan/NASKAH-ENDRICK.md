@@ -1,6 +1,6 @@
 # Naskah short gaya HIS: "Locked Door" (Endrick)
 
-Status: **usulan 26 Des 2026, belum disetujui user.** Rumus PULSE + urgensi (`POLA-NASKAH.md`), patokan `NASKAH-HAALAND.md` versi 4. Kokoro `am_michael` 1,1: 204 kata, 67.6 detik (diukur).
+Status: **disetujui user 26 Des 2026, dibuat sesudah Haaland.** Asetnya: `ASET-ENDRICK.md`; kalimatnya: `kalimat-short.json` (`endrick`). Rumus PULSE + urgensi (`POLA-NASKAH.md`), patokan `NASKAH-HAALAND.md` versi 4. Kokoro `am_michael` 1,1: 204 kata, 67.6 detik (diukur).
 
 | | Detik | Narator | Gambar |
 |---|---|---|---|
