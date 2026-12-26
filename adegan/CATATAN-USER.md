@@ -152,3 +152,4 @@ Aturan sesudah ini **[usulan, menunggu dinilai user]**:
 - **[user]** 26 Des 2026: topik boleh diambil dari kanal berita bola Indonesia yang terbukti ramai dan masih baru, diceritakan dengan 3D dan gaya naskah kita; tetap siapkan juga cerita bikinan sendiri. Aturannya di `DUA-JALUR.md`.
 - **[user]** 26 Des 2026: urutan kerja: kumpulkan ide bernilai 9 ke atas → cari lagi → buat aset yang kurang → gabungkan. Tabungannya di `BANK-IDE.md`.
 - **[user]** 26 Des 2026: cerita dari rumor boleh. Tetap harus ada sumber aslinya dan disebut sebagai rumor di video.
+- **[user]** 26 Des 2026: naskah short mengikuti cara naskah perang 042-048 (`POLA-NASKAH.md`, wajib dibaca sebelum menulis short): penonton ditaruh di dalam kejadian, kalimatnya mengalir, tokohnya berbuat sesuatu, ditutup fakta mengejutkan atau pertanyaan.

@@ -1,6 +1,25 @@
 # Naskah short gaya HIS: "Who Looks After Him?" (Pochettino dan Arteta, 60 detik)
 
-**Status: usulan 26 Des 2026, menunggu persetujuan user. Adegan dan asetnya belum dibuat.** Narator Kokoro `am_michael` 1,03; 151 kata, 59,9 detik (diukur). Menggabungkan ide "Six Games" dan "anak yang diasuh" dari `BANK-IDE.md`.
+**Versi 1 di bawah dinilai user "agak kurang". Yang berlaku versi 2.** Status: **usulan 26 Des 2026, menunggu persetujuan user. Adegan dan asetnya belum dibuat.** Narator Kokoro `am_michael` 1,03; 151 kata, 59,9 detik (diukur). Menggabungkan ide "Six Games" dan "anak yang diasuh" dari `BANK-IDE.md`.
+
+## Versi 2 (26 Des 2026, menunggu persetujuan)
+Mengikuti `POLA-NASKAH.md`. Kokoro `am_michael` kecepatan 1,1: 202 kata, 66,2 detik (diukur).
+
+| Detik | Gambar | Narator |
+|---|---|---|
+| 0 | pinggir lapangan dari mata si pelatih, papan skor 3-2 di atas; klasemen, garisnya jatuh ke paling bawah | You're the manager of Manchester United, it's almost Christmas, and you're dead last in the league. That hasn't happened in ninety years. |
+| 8 | di seberang, pelatih lawan membelakangi kita, buram; ia mulai menoleh, dipotong | And the guy who just put you there? You used to take care of him when he was a kid. |
+| 13 | Emirates malam, Pochettino dari balik bahu orang yang bersorak | It's December twentieth, at Arsenal, and this is Mauricio Pochettino. He's had the job for about four weeks. |
+| 20 | dua gol cepat, dua balasan, papan skor berganti dalam satu bidikan; lalu kiper, tiang, tangan di kepala | His team goes two down, and they fight back. It's three two, with more than half an hour left. They chase that one goal, and it never comes. |
+| 29 | kunci kamar jatuh ke meja resepsionis, hujan di kaca; dua orang dengan tas, dari belakang | Now go back twenty five years. Two new players in Paris end up in the same hotel. One's a grown man, the other's a teenager, and neither of them speaks French. |
+| 40 | meja sarapan, cahaya pagi berganti; lengan merangkul bahu remaja di jalan basah | So for three months, the older one looks after the kid. He put me under his arm, the kid says later, and he carried me. |
+| 47 | si remaja mengangkat muka, larut ke Arteta sekarang | That kid is Mikel Arteta. And now he runs Arsenal, and they're top of the league. |
+| 52 | Arteta di ruang pers; lalu pintu ruang rapat setengah tertutup, siluet orang bicara | After the game, he says Pochettino's going to turn it around. But that same week, a Spanish paper reports that people close to United's owner already want him out. |
+| 62 | Pochettino sendirian di lorong, kunci lama di telapak tangan; lampu padam | So the kid he carried still believes in him. Do his own bosses? |
+
+- Tambahan fakta: gol menit 7, 49, 52 dan penalti sebelum jeda dibaca di Goal dan Sky; 2-0 sebelum penalti (gol kedua menit 32) dari ringkasan OneFootball. "About four weeks" dari Goal.
+
+## Versi 1 (tidak dipakai)
 
 | Detik | Gambar | Kamera | Keterangan di layar | Narator |
 |---|---|---|---|---|

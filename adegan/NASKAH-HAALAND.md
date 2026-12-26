@@ -1,6 +1,25 @@
 # Naskah short gaya HIS: "One Verdict" (Haaland dan Man City, ±61 detik)
 
-**Status: usulan 26 Des 2026, menunggu persetujuan user. Adegan dan asetnya belum dibuat.** Narator Kokoro `am_michael` 1,03; 147 kata, 61,5 detik (diukur).
+**Versi 1 di bawah dinilai user "agak kurang". Yang berlaku versi 2.** Status: **usulan 26 Des 2026, menunggu persetujuan user. Adegan dan asetnya belum dibuat.** Narator Kokoro `am_michael` 1,03; 147 kata, 61,5 detik (diukur).
+
+## Versi 2 (26 Des 2026, menunggu persetujuan)
+Mengikuti `POLA-NASKAH.md`. Kokoro `am_michael` kecepatan 1,1: 193 kata, 66,9 detik (diukur).
+
+| Detik | Gambar | Narator |
+|---|---|---|
+| 0 | dari mata si penembak: bola masuk, tribun meledak; potong ke tiga punggung dan satu amplop tertutup | You've just scored twice, you've won the game for your team, and three people in London could make it all count for nothing. |
+| 7 | tangan menandatangani, pintu di belakangnya terkunci | And you can't just walk away. You signed a contract until twenty thirty four. |
+| 12 | Haaland dari belakang di terowongan; berkas jatuh satu per satu di meja | It's December, and this is Erling Haaland, at Manchester City. In September, his club was found guilty of breaking a hundred and fourteen financial rules. They say they did nothing wrong, and they've appealed. |
+| 25 | sundulan, lalu gol kedua, satu gerakan kamera | So he waits, and while he waits, he plays. Against Hull, he scores, and then he scores again. |
+| 30 | sepatu kiper, bola menggelinding ke kaki lawan, muka Haaland; papan 86' | With four minutes left, his own goalkeeper passes the ball straight to the other team. It's two one, and now they're hanging on. |
+| 38 | malam, layar HP; kaus belang merah biru polos di gantungan, lalu layar kedua menutupnya | And off the pitch, it gets weirder. A Spanish journalist says he's already agreed to join Barcelona, whatever happens. Other reports say there's no deal at all. |
+| 48 | amplop dan kalender Januari; klasemen: angka dicoret, baris klub meluncur turun | The hearing's over, and those three people have until around January twentieth. If City win, it all goes away. If they lose, it could be a fine, it could be points, it could even be relegation. |
+| 61 | dua bola di jaring kosong, lampu stadion mati satu per satu; jari menyentuh segel amplop, potong ke hitam | So right now, nobody knows what those two goals are worth. Would you stay until twenty thirty four? |
+
+- Gol Hull menit 86 karena operan kiper City sendiri: ringkasan Sky dan Reuters. Kepergian poin baru mungkin **sesudah** banding gagal, lewat sidang hukuman; karena itu "could".
+- Ucapan Maresca tidak dipakai di versi 2 karena tanggalnya belum pasti.
+
+## Versi 1 (tidak dipakai)
 
 | Detik | Gambar | Kamera | Keterangan di layar | Narator |
 |---|---|---|---|---|
