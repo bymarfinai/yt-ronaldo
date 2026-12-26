@@ -23,5 +23,8 @@ Sama dengan seri perang. Dimulai kalau naskahnya sudah disetujui user; tahap 3 k
 
 | Status 26 Des 2026 | Tahap 1 | Tahap 2 |
 |---|---|---|
-| Haaland | selesai | papan cerita dibuat, **menunggu user** |
+| Haaland | selesai | **disetujui user** (26 Des 2026) |
 | Pochettino | suara dan waktu per kata selesai | belum |
+
+- Tahap 3 sampai 5 Haaland (26 Des 2026): bidikan 1, 2, dan 9 sampai 16 (laga Hull, asetnya disetujui user) sudah bergerak, **menunggu pendapat user**. Empat belas bidikan lain menunggu asetnya disetujui.
+- Bidikan bergerak: isi `film-haaland.json`, cek dulu dengan `ASET=folder_aset POTRET=4 node adegan/film.cjs haaland folder`, lalu tanpa `POTRET` untuk gerak penuh (belasan menit), lalu `python3 adegan/papan-halaman.py haaland folder_sketsa dist/adegan/papan-haaland "One Verdict" folder_gerak`.

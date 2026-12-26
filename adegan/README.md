@@ -44,7 +44,8 @@ Permintaan user: sudut dan bingkai persis FDOR, gaya bertuturnya sama, tetapi or
 | `pelatih-jas.py` | tokoh berjas dari resep saja |
 | `uji-kecil.js` | cerita uji `kecil` |
 | `suara-short.py`, `kalimat-short.json`, `kata-<nama>.json`, `cek-kata.py` | suara narator short, waktu tiap kata, dan pemeriksanya |
-| `papan-haaland.json`, `papan.cjs`, `papan-haaland.js`, `papan-halaman.py` | papan cerita Haaland: isi bidikan, pembuat gambar kasar tegak 9:16, sketsa yang asetnya belum ada, dan halaman yang bisa diputar. Ringkasannya `PAPAN-HAALAND.md`; **menunggu persetujuan user** |
+| `papan-haaland.json`, `papan.cjs`, `papan-haaland.js`, `papan-halaman.py` | papan cerita Haaland: isi bidikan, pembuat gambar kasar tegak 9:16, sketsa yang asetnya belum ada, dan halaman yang bisa diputar. Ringkasannya `PAPAN-HAALAND.md`; **disetujui user** (26 Des 2026) |
+| `film-haaland.json`, `film.cjs` | sepuluh bidikan laga Hull yang sudah bergerak, tegak 9:16 dan ikut waktu suara; keluarannya lembar gambar untuk pratinjau, bukan MP4. **Menunggu pendapat user** |
 | `render.cjs` | lembar gambar diam atau bingkai |
 | `orkes.py` | memainkan not kita dengan rekaman alat musik sungguhan |
 | `skor.py` | lagu, bunyi, dan campuran suara untuk `his`, `kursi`, dan `bangku` |

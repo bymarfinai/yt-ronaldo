@@ -1,6 +1,6 @@
 # Papan cerita "One Verdict"
 
-Dibuat dari `papan-haaland.json` oleh `papan-halaman.py`; ubah JSON-nya, bukan berkas ini. Status: **menunggu persetujuan user**. Waktunya dari `kata-haaland.json` (diukur dari rekaman). Gambarnya masih kasar.
+Dibuat dari `papan-haaland.json` oleh `papan-halaman.py`; ubah JSON-nya, bukan berkas ini. Status: **disetujui user** (26 Des 2026). Waktunya dari `kata-haaland.json` (diukur dari rekaman). Gambarnya masih kasar.
 
 | # | Detik | Narator | Gambar | Kamera | Orang dan kerjaannya | Suasana | Tulisan di layar | Belum ada |
 |---|---|---|---|---|---|---|---|---|
