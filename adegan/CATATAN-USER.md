@@ -151,3 +151,4 @@ Aturan sesudah ini **[usulan, menunggu dinilai user]**:
 - [ ] Musik dan bunyi mengikuti bagian 9: satu lagu, di pihak tokoh utama, bunyi sedikit dan nyata
 - **[user]** 26 Des 2026: topik boleh diambil dari kanal berita bola Indonesia yang terbukti ramai dan masih baru, diceritakan dengan 3D dan gaya naskah kita; tetap siapkan juga cerita bikinan sendiri. Aturannya di `DUA-JALUR.md`.
 - **[user]** 26 Des 2026: urutan kerja: kumpulkan ide bernilai 9 ke atas → cari lagi → buat aset yang kurang → gabungkan. Tabungannya di `BANK-IDE.md`.
+- **[user]** 26 Des 2026: cerita dari rumor boleh. Tetap harus ada sumber aslinya dan disebut sebagai rumor di video.

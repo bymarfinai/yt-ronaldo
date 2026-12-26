@@ -8,14 +8,17 @@ Rata-rata lima kolom. **Ramai** dari angka penonton topiknya, sisanya penilaian 
 | Ide | Jalur | Ramai | Konflik | Gantung | Luar | Fakta | Nilai | Bukti ramai |
 |---|---|---|---|---|---|---|---|---|
 | **Ronaldo: surat yang tidak dikirim** | A/B | 10 | 9 | 9 | 10 | 8 | **9,2** | gol 990-991 5,6 juta / 9 hari; gol 992 3,7 juta / 2 hari |
+| **Pochettino: "Six Games"** | B | 10 | 9 | 9 | 10 | 8 | **9,2** | Neville soal United juru kunci 1,75 juta / 5 hari; Keane 467 ribu |
 | **Vinicius: "Don't Leave."** | B | 9 | 9 | 9 | 10 | 8 | **9,0** | Tifo 703 ribu / 4 hari |
 | **Arteta dan Pochettino: anak yang diasuh** | B | 9 | 9 | 8 | 10 | 9 | **9,0** | video Arteta menenangkan Pochettino 347 ribu / 5 hari; laganya jutaan |
+| **Haaland: "One Verdict"** | A/B | 9 | 9 | 10 | 10 | 7 | **9,0** | sidang banding Man City 778 ribu / 4 hari; Haaland ke La Liga 503 ribu / 4 hari |
+| Ronaldo dan anaknya: "Same Shirt" | B | 9 | 7 | 10 | 10 | 8 | **8,8** | nomor punggung Ronaldo Jr 189 ribu / 1 hari; gol 992 2-3,7 juta / 2 hari |
 | Messi dan Ronaldo: dua cara pamit | B | 10 | 8 | 8 | 10 | 7 | **8,6** | Messi di laga pamit Tevez 7,3 juta / 4 hari |
+| Messi: "What About Barcelona?" | B | 10 | 6 | 9 | 10 | 7 | **8,4** | laga pamit Tevez 7,3 juta / 4 hari; soal Barcelona sendiri 53 ribu |
 | Rashford: Last Chance | B | 10 | 7 | 7 | 10 | 7 | **8,2** | debat Keane dan Micah 2,97 juta / 5 hari |
+| Garnacho: "34 Minutes" | A/B | 8 | 8 | 8 | 9 | 8 | **8,2** | 564 ribu / 2 minggu |
 | Bruno: Better Off Without Him | B | 9 | 8 | 7 | 9 | 7 | **8,0** | 929 ribu; Rooney 672 ribu / 9 hari |
 | Amorim: bangkit di Milan | A | 8 | 8 | 7 | 9 | 7 | **7,8** | 108 ribu / 4 hari |
-| Haaland kalau Man City dihukum | A | 8 | 6 | 9 | 10 | 6 | **7,8** | 131 ribu / 9 hari |
-| Garnacho: peringatan Ronaldo | A/B | 9 | 7 | 7 | 9 | 6 | **7,6** | 564 ribu / 2 minggu; 142 ribu |
 | Endrick: The Door Is Shut | B | 6 | 8 | 8 | 8 | 6 | **7,2** | 56 ribu |
 | Nicolas Jackson pulang ke Chelsea | A | 7 | 8 | 5 | 8 | 8 | **7,2** | 88 ribu / 9 hari |
 | Cherki dicoret karena latihan | B | 6 | 8 | 6 | 8 | 7 | **7,0** | 96 ribu / 4 hari |
@@ -47,3 +50,17 @@ Jalur A = topik dari kanal Indonesia, B = temuan sendiri (lihat `DUA-JALUR.md`).
 
 ## Hampir lolos
 - Messi dan Ronaldo, dua cara pamit (8,6): musim gugur yang sama, Messi pamit lewat laga perpisahan, Ronaldo lewat video. Perlu dibaca sumber laga Messi lawan Benin. Bisa juga dilebur ke ide 1.
+
+## Lima ide rumor (26 Des 2026, menunggu pilihan user)
+
+**[user]** Rumor boleh. Syaratnya: ada sumber aslinya, dan di video disebut sebagai rumor ("reports say"). Kolom **Fakta** untuk rumor = seberapa jelas asalnya.
+
+1. **Pochettino, "Six Games" (9,2).** Enam laga liga, satu menang, United juru kunci saat Natal (pertama dalam 90 tahun). Rumor: penasihat pemilik minta ia dipecat, Eddie Howe favorit pengganti (El País lewat Goal, 22 Des, dibaca). Sumber lain mengutip orang klub yang membantah. Kata Pochettino: "Do I look sad or negative or pessimistic? No, I am very optimistic about this club." Bisa dilebur dengan ide Arteta. https://www.goal.com/en/news/after-just-six-games-mauricio-pochettino-reportedly-facing-manchester-united-sack/blta77fc4d766a4a812
+2. **Haaland, "One Verdict" (9,0).** Man City bersalah atas 114 dari 115 tuduhan; sidang banding sudah selesai, putusan dikabarkan Januari. Rumor: Haaland sudah memberi tahu Barcelona bahwa ia terbuka pindah musim panas 2027 (satu sumber). Maresca: tidak ada klausul rilis, kontrak sampai 2034. Baru dari ringkasan pencarian; halaman aslinya tidak bisa dibuka dari sini. https://www.football365.com/news/erling-haaland-barcelona-on-2027-man-city-guilty-verdict
+3. **Ronaldo dan anaknya, "Same Shirt" (8,8).** Ronaldo 41 tahun, kontrak sampai musim panas 2027, kurang delapan gol. Anaknya 16 tahun sudah latihan dengan tim utama (30 Nov). Rumor: kontrak profesional pertama tiga tahun (Calciomercato lewat Goal, 12 Des, dibaca). Anak di bawah umur: tampilkan sopan, hanya sepak bolanya. https://www.goal.com/en/news/cristiano-ronaldo-jr-al-nassr-three-year-contract-salary/bltf89cdf041e809949
+4. **Messi, "What About Barcelona?" (8,4).** 20 Des, laga pamit Tevez; di ruang ganti Tevez menanyakan masa depannya. Jawaban Messi condong ke Miami. Rumor: pulang ke Barcelona enam bulan; presiden Barcelona menyebutnya tidak realistis (Nov 2025). Percakapan ruang ganti baru dari ringkasan. https://bolavip.com/en/soccer/lionel-messi-all-but-rules-out-barcelona-return-during-locker-room-conversation-with-carlos-tevez
+5. **Garnacho, "34 Minutes" (8,2).** Hanya 34 menit di liga sejak Juli, dicoret tiga laga beruntun, unggahan soal Villa dihapus tetapi foto Piala FA bersama United tetap disematkan. Rumor: Villa mau memulangkannya Januari (The Athletic lewat Goal, 27 Nov, dibaca). Angka menit perlu dicek ulang. Tidak ada bukti Ronaldo memperingatkannya. https://www.goal.com/en/news/aston-villa-open-alejandro-garnacho-january-exit-overseas-clubs-chelsea/blt6dd703f80e1365e6
+
+**Tidak dipakai:** Guardiola ke Man United (hanya judul video, tidak ada berita yang mendukung); Lewandowski ke Man United (baru saran Paul Scholes, belum ada minat klub).
+
+**Tokoh yang belum ada:** Ronaldo Jr, Tevez, Eddie Howe, Lewandowski versi yang disetujui. Pochettino, Haaland, Maresca, Garnacho, Emery, Messi, Ronaldo sudah ada.
