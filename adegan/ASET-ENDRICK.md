@@ -5,6 +5,12 @@
 ## Aturan membuat (user, 26 Des 2026)
 **[user]** "asset yg udh ada kan gausah lu bikin lagi kan? trus gerak ambil dari library aja itu kan udh banyak ya kecuali gerak yg belum ada." Jadi: cari dulu, pakai yang ada, bikin baru hanya yang tidak ditemukan.
 
+## Status (sesi aset, 26 Des 2026)
+- **Dibuat, menunggu pendapat user**: pintu besi (menutup, palang masuk sendiri, terbuka, tangan di gagang) dan gocekan tiga lawan; `pintu-endrick.js`, `uji-endrick.js`.
+- Dari sumber: gol Espi menit 63 = **sundulan** dari umpan silang Endrick di sisi **kiri** ([Real Madrid](https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/cronicas/cronica-avila-real-madrid-dieciseisavos-de-final-copa-del-rey-17-12-2026), [Al Jazeera](https://www.aljazeera.com/sports/2026/12/18/real-madrid-copa-del-rey-avila-vinicius-dumfries-espi-football)). Bidikan umpannya mengikuti ini.
+- Perkiraan: kaus Avila merah, celana biru, kaus kaki hitam (warna klub menurut [Wikipedia](https://en.wikipedia.org/wiki/Real_%C3%81vila_CF); kaus malam itu tidak ketemu), Madrid putih, stadionnya `hayes-lane` (6.000 kursi, sama dengan kapasitas Adolfo Suarez) dengan papan netral.
+- Belum: umpan silang + sundulan, bangku cadangan, lorong wartawan, ruang pers, kaus merah hitam + kalender, Lyon.
+
 ## Pakai yang ada
 | Butuh | Ambil dari |
 |---|---|
