@@ -2,6 +2,8 @@
 
 **[user]** 26 Des 2026: naskah Pochettino dan Haaland versi pertama "agak kurang"; pelajari naskah 042-048 seri perang. Kedelapan naskah (041-048) dibaca penuh beserta tabel adegan dan cek faktanya, di repo YT-Perang cabang `claude/perang-041-048`. Naskah itu masih draf dan belum tayang, jadi ini **selera user**, bukan bukti angka penonton. **Berlaku untuk short bernarator**; kamera tetap ikut `GAYA-HIS.md`.
 
+**Sebelum ditulis, idenya harus lolos nilai 85 dari 100** dan penutupnya sudah ketemu. Tabel nilainya di `BANK-IDE.md` (dari user, 26 Des 2026).
+
 ## Rumusnya: PULSE (WAJIB ditulis di tiap naskah short)
 **[user]** 26 Des 2026: rumus naskah perang dipasang di naskah kita. Naskah perang 041-048 menandai tiap bagiannya P, U, L, S, E. Asalnya buku panduan milik user; di bawah ini ringkasan dengan kata kita, detiknya hasil ukur untuk short ±66 detik.
 

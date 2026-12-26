@@ -1,8 +1,72 @@
 # Tabungan ide cerita
 
-**[user]** 26 Des 2026: kumpulkan dulu ide yang nilainya 9 ke atas dan simpan, lalu cari lagi. Setelah itu baru membuat aset baru yang kurang, terakhir digabung menjadi video. **Jangan membuat adegan sebelum tahap itu.**
+**[user]** 26 Des 2026: kumpulkan dulu ide yang lolos nilai dan simpan, lalu cari lagi. Setelah itu baru membuat aset baru yang kurang, terakhir digabung menjadi video. **Jangan membuat adegan sebelum tahap itu.**
 
-## Skor (dicatat 26 Des 2026)
+## Cara menilai (dari user, 26 Des 2026, WAJIB dan menggantikan skor 0-10)
+| Yang dinilai | Poin |
+|---|---|
+| Pembuka: bahayanya terbaca dalam 2 detik | 25 |
+| Jam: ada yang habis, dan angkanya asli | 20 |
+| Penutup: fakta asli yang membalik cerita | 20 |
+| Gambar: aksinya besar dan asetnya ada | 15 |
+| Kebaruan: jarang di YouTube, tidak mirip episode kita | 10 |
+| Fakta: sumbernya kuat dan tidak dibantah | 10 |
+
+- **85 ke atas dibuat, 70-84 disimpan, di bawah 70 dibuang.** Penutup belum ketemu = tidak lolos, berapa pun totalnya.
+- Nilai diberi asisten, poin per baris selalu ditampilkan supaya user bisa membantah. Jangan menaikkan nilai supaya lolos; perbaiki pembuka, jam, atau penutupnya.
+- Ide selalu ditunjukkan sebagai tabel: **#, Cerita, Pembuka, Jam yang habis, Kalimat terakhir, Skor**. Pembuka dan kalimat terakhir ditulis dalam bahasa Inggris, siap pakai.
+
+## Daftar ide (dinilai 26 Des 2026)
+| # | Cerita | Pembuka | Jam yang habis | Kalimat terakhir | Skor |
+|---|---|---|---|---|---|
+| 1 | **Trubin, kiper yang disuruh naik**, Jan 2026 | *You're a goalkeeper, your team's winning, there are seconds left, and everybody's screaming at you to leave your goal.* | Hitungan detik di menit 98 | *It was the first goal of his life. And the coach who sent him up there? Real Madrid hired him.* | 89 |
+| 2 | **Vozinha menahan Spanyol**, Jun 2026 | *You're forty years old, your contract's running out, and Spain won't stop shooting at you.* | 90 menit, 27 tembakan | *Spain won the World Cup that summer. They scored against everybody else.* | 84 |
+| 3 | **Chaâl, kiper yang menolong lawannya**, 18 Des 2026 | *There's a player out cold on the grass, he can't keep his own airway open, and the game's still going.* | 45 detik sampai petugas medis datang | *The man who kept him breathing was the goalkeeper he'd just crashed into.* | 83 |
+| 4 | **Pochettino dan Arteta**, 20 Des 2026 | *You're the manager of Manchester United, you're dead last at Christmas, and reports say your bosses are already being told to fire you.* | 2 laga tersisa tahun ini | *The guy who just beat him is the kid he used to look after. And he's the one defending him.* | 82 |
+| 5 | **Haaland, satu putusan**, 19 Des 2026 | *You've just scored twice, you've won the game, and three strangers have thirty days to decide something that could wipe it all out.* | 30 hari, sekitar 20 Januari | *When he signed his contract, the charges were already out there. And he signed anyway.* | 81 |
+| 6 | **Donnarumma, lima kesalahan**, 19 Des 2026 | *There's four minutes left, you're winning, and you've just passed the ball straight to the other team.* | 4 menit, lalu 6 Januari di Leeds | *One of those five mistakes came against Paris, the club that dropped him.* | 79 |
+| 7 | **Eloy Room, 15 penyelamatan**, Jun 2026 | *You lost your last game seven one, and now Ecuador won't stop shooting at you.* | 90 menit, 15 penyelamatan | *The record's sixteen. And that goalkeeper had extra time.* | 76 |
+| 8 | **Gonçalo Ramos, kursi Ronaldo**, 19 Des 2026 | *You took Cristiano Ronaldo's place, and now your own fans are booing you.* | 2 Januari lawan Monza | *Four days later, Ronaldo lifted a trophy. He's forty one.* | 71 |
+| 9 | **Rashford dan klub malam**, Des 2026 | *You got caught at a nightclub after a loss, and now your manager wants you in his office.* | Sampai laga berikutnya | *The next time he started, he set up a goal at Arsenal.* | 71 |
+| 10 | **Ronaldo, surat yang tidak dikirim**, Jul-Nov 2026 | *You've written the letter that ends it all, and you haven't sent it.* | Satu babak menunggu dipanggil masuk | *He's eight goals from a thousand. None of them can be for Portugal.* | 70 |
+| 11 | **Vinicius, "Don't Leave."**, 20 Des 2026 | *The whole stadium's singing at you, and they're right. You're a substitute.* | 9 menit bermain, lalu Januari | *The day he signed until 2032, his club signed another winger.* | 63 |
+| 12 | **Trent di bangku Madrid**, Des 2026 | *You can't play, and you're not allowed to leave.* | Jendela Januari | Belum ada | 49 |
+| 13 | **Lampard melawan Chelsea**, 27 Des 2026 | *You've got to beat the club that fired you.* | Belum ada | Belum ada | 46 |
+
+| Cerita | Pembuka /25 | Jam /20 | Penutup /20 | Gambar /15 | Kebaruan /10 | Fakta /10 | Total | Putusan |
+|---|---|---|---|---|---|---|---|---|
+| Trubin, kiper yang disuruh naik | 24 | 18 | 19 | 14 | 5 | 9 | 89 | **dibuat** |
+| Vozinha menahan Spanyol | 21 | 16 | 20 | 13 | 5 | 9 | 84 | disimpan |
+| Chaâl, kiper yang menolong lawannya | 24 | 18 | 17 | 10 | 8 | 6 | 83 | disimpan |
+| Pochettino dan Arteta | 19 | 17 | 19 | 11 | 8 | 8 | 82 | disimpan |
+| Haaland, satu putusan | 20 | 18 | 16 | 12 | 7 | 8 | 81 | disimpan |
+| Donnarumma, lima kesalahan | 21 | 14 | 17 | 13 | 6 | 8 | 79 | disimpan |
+| Eloy Room, 15 penyelamatan | 20 | 16 | 14 | 12 | 7 | 7 | 76 | disimpan |
+| Gonçalo Ramos, kursi Ronaldo | 17 | 10 | 17 | 12 | 7 | 8 | 71 | disimpan |
+| Rashford dan klub malam | 18 | 11 | 15 | 12 | 7 | 8 | 71 | disimpan |
+| Ronaldo, surat yang tidak dikirim | 17 | 13 | 16 | 11 | 6 | 7 | 70 | disimpan |
+| Vinicius, "Don't Leave." | 14 | 12 | 14 | 10 | 6 | 7 | 63 | dibuang |
+| Trent di bangku Madrid | 15 | 13 | 0 | 10 | 6 | 5 | 49 | gugur, penutup belum ada |
+| Lampard melawan Chelsea | 13 | 8 | 0 | 11 | 7 | 7 | 46 | gugur, penutup belum ada |
+
+Naskah Haaland dan Pochettino sudah disetujui user sebelum cara nilai ini ada; asetnya tetap dikerjakan kecuali user bilang lain. Baris Arteta dan Pochettino sudah digabung ke naskah Pochettino. Ide lama yang tidak ada di tabel ini belum dinilai ulang.
+
+### Catatan ide baru
+**Trubin** (Benfica 4-2 Real Madrid, 28 Jan 2026). Menang 3-2 tetapi tetap tersingkir karena selisih gol. Mourinho diberi tahu skornya cukup, menutup pertahanan dengan pergantian terakhir, lalu beberapa detik kemudian baru tahu kurang satu gol. Trubin: "I didn't know what we needed." Tendangan bebas Aursnes, sundulan Trubin menit 98, gol pertama seumur hidupnya ("I'm 24 years old and it's the first time"). Marseille yang tersingkir.
+- **S:** Mourinho melatih Real Madrid sejak Juli 2026. **Jujur:** 25 Feb Madrid menyingkirkan Benfica 3-1 agregat; sebut kalau ada ruang.
+- Peristiwa Januari, jadi kaitan terbarunya adalah Mourinho di Madrid. Golnya sudah sangat terkenal: nilai kebaruannya rendah. Bahwa Trubin sempat mengulur waktu **belum terbukti**, jangan dipakai.
+- Sumber: https://www.aljazeera.com/sports/2026/1/28/mourinhos-benfica-drag-real-madrid-with-them-to-champions-league-playoffs (dibaca) · https://www.goal.com/en-sa/lists/jose-mourinho-confusion-98th-minute-heroics-benfica-goalkeeper-real-madrid-apologised-alvaro-arbeloa-celebrations/blt61b4212d2e62be3f (dibaca) · https://www.aljazeera.com/sports/2026/2/25/vinicius-hits-winner-as-real-madrid-eliminate-benfica-from-champions-league (dibaca) · https://en.wikipedia.org/wiki/Jos%C3%A9_Mourinho (dibaca)
+- Aset: Mourinho, Mbappé, Bellingham, Rodrygo, Courtois ada. Kurang: Trubin, Aursnes, beberapa pemain Benfica.
+
+**Vozinha** (Spanyol 0-0 Cape Verde, 15 Jun 2026). Umur 40, main di divisi dua Portugal, 1 Juni mengumumkan keluar karena kontraknya hampir habis. Tujuh penyelamatan dari 27 tembakan. Spanyol juara: 7 menang, 1 seri, 14 gol; satu-satunya yang tidak bisa dikalahkan dan dibobol adalah Cape Verde. Julukannya berarti "nenek kecil". Agustus pindah ke Colo-Colo dan juara Chile 8 Nov.
+- Sumber: https://www.aljazeera.com/sports/2026/6/16/who-is-vozinha-cape-verdes-viral-goalkeeper-at-the-world-cup (dibaca) · https://en.wikipedia.org/wiki/Vozinha (dibaca) · https://en.wikipedia.org/wiki/Spain_at_the_FIFA_World_Cup (rekor dibaca, skor fase gugur ringkasan). Kurang: Vozinha, kaus Cape Verde.
+
+**Chaâl** (CR Belouizdad 2-0 Maniema Union, 18 Des 2026). **Semua masih ringkasan pencarian**; situs aslinya belum bisa dibuka. "Menyelamatkan nyawa" kata media, belum ada pernyataan dokter. Tuduhan klub kepada wasit jangan dipakai sebagai fakta. Pemain yang jatuh harus digambarkan hormat, tanpa darah.
+- Sumber: https://gulfnews.com/sport/football/farid-chaal-praised-for-helping-injured-defender-exoucia-moanda-in-caf-clash-1.500790559 · https://www.archysport.com/2026/12/least-45-seconds-passed-medical-staff-reached-exaucia-moanda/
+
+**Eloy Room** (Ekuador 0-0 Curaçao, Jun 2026). FIFA menghitung 16 penyelamatan, media lain 15; pilih satu dan sebut sumbernya. Sumber (ringkasan): https://www.skysports.com/football/news/29910/13553789/world-cup-2026-ecuador-0-0-curacao-eloy-room-makes-history-with-incredible-15-saves-to-earn-blue-wave-first-ever-point · https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/magic-moments-eloy-room-curacao-ecuador
+
+## Skor cara lama (0-10, tidak dipakai lagi; kolom "Bukti ramai" masih berguna)
 Rata-rata lima kolom. **Ramai** dari angka penonton topiknya, sisanya penilaian kita. Kesiapan aset tidak dihitung karena dibuat belakangan. Beda di bawah 0,5 tidak berarti.
 
 | Ide | Jalur | Ramai | Konflik | Gantung | Luar | Fakta | Nilai | Bukti ramai |
@@ -33,7 +97,7 @@ Rata-rata lima kolom. **Ramai** dari angka penonton topiknya, sisanya penilaian 
 
 Jalur A = topik dari kanal Indonesia, B = temuan sendiri (lihat `DUA-JALUR.md`).
 
-## Lolos (9 ke atas)
+## Bahan ide lama (nilai yang berlaku ada di tabel atas)
 
 ### 1. Ronaldo: surat yang tidak dikirim
 - **Inti:** seusai Piala Dunia ia menulis surat pensiun dari Portugal tetapi tidak mengirimnya; ketua federasi membujuknya bertahan. Lawan Norwegia ia pemanasan sejak babak kedua, menunggu, dan tidak pernah dipanggil. Ia meninggalkan kamp, minta maaf, minta dihukum. Tanggal 5 November ia pensiun dari timnas. Sekarang kurang delapan gol dari 1.000.
