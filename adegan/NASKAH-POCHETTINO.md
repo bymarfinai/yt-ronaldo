@@ -1,8 +1,8 @@
 # Naskah short gaya HIS: "Who Looks After Him?" (Pochettino dan Arteta, 60 detik)
 
-**Versi 1 di bawah dinilai user "agak kurang". Yang berlaku versi 4.** Status: **usulan 26 Des 2026, menunggu persetujuan user. Adegan dan asetnya belum dibuat.** Narator Kokoro `am_michael` 1,03; 151 kata, 59,9 detik (diukur). Menggabungkan ide "Six Games" dan "anak yang diasuh" dari `BANK-IDE.md`.
+**Versi 1 di bawah dinilai user "agak kurang". Yang berlaku versi 4.** Status: **usulan 26 Des 2026, versi 4 disetujui user 26 Des 2026. Adegan dan asetnya belum dibuat.** Narator Kokoro `am_michael` 1,03; 151 kata, 59,9 detik (diukur). Menggabungkan ide "Six Games" dan "anak yang diasuh" dari `BANK-IDE.md`.
 
-## Versi 4, PULSE + urgensi (26 Des 2026, menunggu persetujuan)
+## Versi 4, PULSE + urgensi (disetujui user 26 Des 2026)
 Rumus: `POLA-NASKAH.md`. Kokoro `am_michael` kecepatan 1,1: 204 kata, 67,9 detik (diukur).
 
 | | Detik | Narator | Gambar | Tugas |

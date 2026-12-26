@@ -1,8 +1,8 @@
 # Naskah short gaya HIS: "One Verdict" (Haaland dan Man City, ±61 detik)
 
-**Versi 1 di bawah dinilai user "agak kurang". Yang berlaku versi 4.** Status: **usulan 26 Des 2026, menunggu persetujuan user. Adegan dan asetnya belum dibuat.** Narator Kokoro `am_michael` 1,03; 147 kata, 61,5 detik (diukur).
+**Versi 1 di bawah dinilai user "agak kurang". Yang berlaku versi 4.** Status: **usulan 26 Des 2026, versi 4 disetujui user 26 Des 2026. Adegan dan asetnya belum dibuat.** Narator Kokoro `am_michael` 1,03; 147 kata, 61,5 detik (diukur).
 
-## Versi 4, PULSE + urgensi (26 Des 2026, menunggu persetujuan)
+## Versi 4, PULSE + urgensi (disetujui user 26 Des 2026)
 Rumus: `POLA-NASKAH.md`. Kokoro `am_michael` kecepatan 1,1: 205 kata, 69,0 detik (diukur).
 
 | | Detik | Narator | Gambar | Tugas |
