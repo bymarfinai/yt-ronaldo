@@ -2,6 +2,21 @@
 
 **[user]** 26 Des 2026: naskah Pochettino dan Haaland versi pertama "agak kurang"; pelajari naskah 042-048 seri perang. Kedelapan naskah (041-048) dibaca penuh beserta tabel adegan dan cek faktanya, di repo YT-Perang cabang `claude/perang-041-048`. Naskah itu masih draf dan belum tayang, jadi ini **selera user**, bukan bukti angka penonton. **Berlaku untuk short bernarator**; kamera tetap ikut `GAYA-HIS.md`.
 
+## Rumusnya: PULSE (WAJIB ditulis di tiap naskah short)
+**[user]** 26 Des 2026: rumus naskah perang dipasang di naskah kita. Naskah perang 041-048 menandai tiap bagiannya P, U, L, S, E. Asalnya buku panduan milik user; di bawah ini ringkasan dengan kata kita, detiknya hasil ukur untuk short ±66 detik.
+
+| | Bagian | Detik | Tugasnya | Lolos kalau |
+|---|---|---|---|---|
+| **P** | Provoke | 0-7 | Hasil yang aneh + ukuran yang jelas + **satu hal yang ditahan** | orang tahu apa yang bikin penasaran, tetapi belum tahu jawabannya |
+| **U** | Uncertainty | 7-11 | Pertanyaan kedua di atas yang pertama, atau satu dugaan dipatahkan | ada dua pertanyaan menggantung, dan **kejutan S belum bocor** |
+| **L** | Lock | 11-50 | Usaha, halangan, usaha lagi | tiap 5-7 detik ada satu hal baru (kejadian, fakta berlawanan, pertanyaan) |
+| **S** | Satisfy | 50-63 | Jawaban pertanyaan P atau U **+ satu kejutan** | kejutannya baru terdengar di sini |
+| **E** | Echo | 63-67 | Sisa: terbuka (pertanyaan) atau tertutup (fakta yang ingin dibagikan) | bukan rangkuman, tanpa ajakan subscribe |
+
+Urutan menulis: **S dulu** (apa kejutannya?), lalu U yang menyimpan petunjuknya, P, E, dan terakhir L. Tanpa kejutan untuk S, idenya belum siap ditulis.
+
+Hubungannya dengan R.E.B.U.T di `RESEP.md`: tugasnya sama. PULSE untuk short, R.E.B.U.T untuk cerita beberapa menit.
+
 ## Ukurannya
 | | Naskah perang | Naskah kita versi 1 | Versi 2 |
 |---|---|---|---|

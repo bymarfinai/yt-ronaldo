@@ -153,3 +153,4 @@ Aturan sesudah ini **[usulan, menunggu dinilai user]**:
 - **[user]** 26 Des 2026: urutan kerja: kumpulkan ide bernilai 9 ke atas → cari lagi → buat aset yang kurang → gabungkan. Tabungannya di `BANK-IDE.md`.
 - **[user]** 26 Des 2026: cerita dari rumor boleh. Tetap harus ada sumber aslinya dan disebut sebagai rumor di video.
 - **[user]** 26 Des 2026: naskah short mengikuti cara naskah perang 042-048 (`POLA-NASKAH.md`, wajib dibaca sebelum menulis short): penonton ditaruh di dalam kejadian, kalimatnya mengalir, tokohnya berbuat sesuatu, ditutup fakta mengejutkan atau pertanyaan.
+- **[user]** 26 Des 2026: naskah short wajib memakai rumus PULSE dari naskah perang, dan tiap baris naskah diberi tanda P, U, L, S, E (`POLA-NASKAH.md`).

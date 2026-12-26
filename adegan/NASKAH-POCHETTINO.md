@@ -1,8 +1,26 @@
 # Naskah short gaya HIS: "Who Looks After Him?" (Pochettino dan Arteta, 60 detik)
 
-**Versi 1 di bawah dinilai user "agak kurang". Yang berlaku versi 2.** Status: **usulan 26 Des 2026, menunggu persetujuan user. Adegan dan asetnya belum dibuat.** Narator Kokoro `am_michael` 1,03; 151 kata, 59,9 detik (diukur). Menggabungkan ide "Six Games" dan "anak yang diasuh" dari `BANK-IDE.md`.
+**Versi 1 di bawah dinilai user "agak kurang". Yang berlaku **versi 3**.** Status: **usulan 26 Des 2026, menunggu persetujuan user. Adegan dan asetnya belum dibuat.** Narator Kokoro `am_michael` 1,03; 151 kata, 59,9 detik (diukur). Menggabungkan ide "Six Games" dan "anak yang diasuh" dari `BANK-IDE.md`.
 
-## Versi 2 (26 Des 2026, menunggu persetujuan)
+## Versi 3, memakai rumus PULSE (26 Des 2026, menunggu persetujuan)
+Rumus: `POLA-NASKAH.md`. Kokoro `am_michael` kecepatan 1,1: 202 kata, 67,2 detik (diukur).
+
+| | Detik | Narator | Gambar | Tugas |
+|---|---|---|---|---|
+| **P** | 0 | You're the manager of Manchester United, and you're dead last at Christmas, for the first time in ninety years. | pinggir lapangan dari mata si pelatih, papan skor 3-2; barisnya jatuh ke dasar klasemen | ditahan: siapa yang mengalahkan |
+| **U** | 7 | And the guy who just beat you? The two of you used to live in the same hotel. | pelatih lawan membelakangi kita, buram, mulai menoleh, dipotong; kunci kamar tua jatuh ke meja | pertanyaan kedua: hotel apa? |
+| **L** | 12 | It's December twentieth, at Arsenal, and this is Mauricio Pochettino. He's had the job for about four weeks. | Emirates malam, Pochettino dari balik bahu orang yang bersorak | kapan, di mana, siapa |
+| **L** | 19 | His team goes two down, and they fight back. It's three two, with more than half an hour left, and that last goal never comes. | dua gol, dua balasan, satu lagi; kiper, tiang, tangan di kepala | harapan naik, lalu putus |
+| **L** | 27 | And that same week, a Spanish paper reports that people close to the club's owner already want him out. | pintu ruang rapat setengah tertutup, siluet orang bicara | ancaman baru dari dalam |
+| **L** | 33 | So what about that hotel? It's Paris, twenty five years ago. One new player's a grown man, another one's a teenager, and neither of them speaks French. | kunci yang sama di resepsionis, hujan di kaca; dua orang dengan tas, dari belakang | pertanyaan U dibuka lagi |
+| **L** | 42 | For three months, the older one looks after the kid. He put me under his arm, the kid says later, and he carried me. | meja sarapan, cahaya pagi berganti; lengan merangkul bahu remaja di jalan basah | siapa mereka? |
+| **S** | 49 | The older one was Pochettino. And the kid is Mikel Arteta, the Arsenal manager, the guy who just beat him. And after the game, he's the one telling everybody that Pochettino's going to turn it around. | remaja mengangkat muka, larut ke Arteta sekarang; lalu Arteta di ruang pers | **jawaban:** anak itu Arteta. **Kejutan:** yang mengalahkan justru yang membela |
+| **E** | 63 | So the man who beat him still believes in him. Do the people who hired him? | Pochettino sendirian di lorong, kunci di telapak tangan, lampu padam | terbuka |
+
+- Versi 2 gagal di U dan S: detik 8 sudah membocorkan bahwa ia dulu merawat si anak.
+- Ucapan Arteta keluar **sesudah** laga: https://www.goal.com/en-gb/news/arsenal-mikel-arteta-backs-mauricio-pochettino-man-utd-turnaround/bltf336e153785a4db4 (ringkasan pencarian). Halaman Goal soal El País terakhir diperbarui 22 Des 2026. Hotel: tiga bulan bersama setiap hari, ada pemain baru lain juga.
+
+## Versi 2 (diganti versi 3)
 Mengikuti `POLA-NASKAH.md`. Kokoro `am_michael` kecepatan 1,1: 202 kata, 66,2 detik (diukur).
 
 | Detik | Gambar | Narator |
