@@ -29,6 +29,9 @@ Panduan lengkap bidikan, kamera, narasi, dan temponya: **`GAYA-FDOR.md`** dan **
 - **[user]** (25 Des 2026) **Drama HIS datang dari sudut pengambilan gambar, bukan dari fakta yang dibuat lebih dramatis.** Pakai `GAYA-HIS.md` bagian 3 dan 4 di tiap bidikan. Memindahkan cerita FDOR ke HIS berarti mengambil ulang gambarnya, bukan menempelkan narator.
 - **[user]** (25 Des 2026) **Naskahnya juga ditulis ulang mengikuti gaya naskah HIS** (`GAYA-HIS.md` bagian 1 dan 2), bukan narasi pendek yang menerangkan gambar FDOR.
 
+- **[user]** (26 Des 2026) **Akhir cerita menggantung.** User suka naskah kursi Ronaldo karena tidak ditutup selesai. Pakai di cerita berikutnya: berhenti tepat sebelum jawabannya.
+- **[user]** (26 Des 2026) **Episode berikutnya harus dari kejadian terbaru** supaya penonton merasa dekat. Cek berita di minggu pembuatan, dan cek lagi tepat sebelum tayang. Formatnya **short dulu**. Daftar ide: `IDE-SHORT.md`.
+
 ## 2. Cerita gaya FDOR
 - **[user]** Pemain terkenal, versi dewasa yang mudah dikenali, muncul sejak gambar pertama.
 - **[user]** Detik pertama sudah konflik.
@@ -85,6 +88,7 @@ Di dalam ruangan: minimal dua hal kecil yang bergerak (tirai, uap makanan, lampu
 
 ## 7. Wajah, suara, dan hasil
 - **[user]** Ekspresi natural; musik dan efek suara harus memperdalam suasana. Musik dan efek suara buatan sendiri; narator ElevenLabs hanya setelah user mengizinkan kreditnya.
+- **[user]** (26 Des 2026) **Narator selanjutnya memakai Kokoro v1.0**, bukan ElevenLabs: paket `kokoro-onnx`, suara `am_michael`, kecepatan 1,03, dibacakan per paragraf, jedanya diatur sendiri. Lisensi bobotnya Apache 2.0 (tertulis di README resmi `hexgrad/kokoro`), jadi boleh untuk video komersial. Berkas model dari rilis GitHub `thewh1teagle/kokoro-onnx` (`model-files-v1.0`), tidak di-commit. Kokoro tidak mengenal tanda `[tense]` dan sejenisnya; tekanannya diatur lewat tanda baca, panjang kalimat, dan jeda.
 - **[user]** (25 Des 2026) **Musik dan efek suara uji FDOR "masih off banget, ngerusak suasana".** Gaya tanpa kata bergantung penuh pada suara, jadi suara yang salah merusak seluruh adegan. Aturan musik dan efek suaranya di bagian 9.
 - **[user]** Naskah kedua gaya berbeda; jangan memaksakan satu naskah untuk dua gaya.
 - **[user]** Tunjukkan pratinjau yang bisa diputar, jangan render MP4 dulu.
