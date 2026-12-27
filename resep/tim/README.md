@@ -22,3 +22,7 @@ YTTimKarangan.resep('KARANGAN-kiper', 'Arsenal', 1)                        // kl
 YTTimKarangan.skuad()                                                    // 14 id pemain, tanpa pelatih
 ```
 Pelatih dimuat tanpa `resep`, lalu dipasangi `YTJasAngin.pasang(T, A.U.G)` dan `kain.waktu(t)` tiap frame (contoh di `uji-tim.js`). Satu GLB hanya bisa memakai satu kaus, jadi dua tim di satu adegan perlu dua salinan aktor.
+
+## Uji gerak (27 Des 2026)
+25 gerak bola diuji di ke-15 orang dengan `bola/alat/panggang.cjs`: **360 dari 375 lulus**. Ke-15 yang gagal adalah gerak yang sama, `tepisMistar` (kiper menepis lewat mistar): sesudah ditepis, bola menyerempet rambut 0,9 sampai 8,6 cm (dua kiper: 1,1 dan 1,2 cm, batasnya 0,5 cm). Jadi jangan pakai `tepisMistar` untuk tim ini; pakai `terbang`, `terbangBawah`, `terbangTangkap`, `tinju`, `tangkap`, atau `selamatkan`. Pemain asli juga bisa kena (Saka 5,8 cm; Ronaldo dan Donnarumma lulus), jadi yang perlu dibetulkan geraknya, di `bola/alat/adegan-bola.js`.
+Gambarnya `gerak.jpg` (`CERITA=gerakTim node resep/pratinjau.cjs resep/tim/gerak.jpg semua 230`, sebagian: `PEGANG=lari,sundul`). Gambar itu memakai gerak panggangan Ronaldo, jadi bola sundulan sedikit masuk ke rambut afro `KARANGAN-tengah-c`; untuk adegan sundulan dekat, panggang geraknya khusus untuk orang itu.
