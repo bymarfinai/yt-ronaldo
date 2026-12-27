@@ -1,6 +1,6 @@
 # Daftar pusat aset
 
-Dibuat otomatis oleh `katalog/katalog.cjs` (isi sampai 2026-12-27), dari 8 cabang: `main` eaa4615, `claude/aset-short` 975ce7f, `claude/beautiful-franklin-lxpdif` 8bd5b5f, `claude/bola-aset` 18543ad, `claude/bola-interior` 7c3b615, `claude/bola-karakter` 4e65f9e, `claude/film-short` fc050c0, `claude/gerak-harian` efb4156. **Jangan diedit tangan**; kalau bentrok saat digabung, jalankan ulang programnya.
+Dibuat otomatis oleh `katalog/katalog.cjs` (isi sampai 2026-12-27), dari 8 cabang: `main` 3df1199, `claude/aset-short` 975ce7f, `claude/beautiful-franklin-lxpdif` 8bd5b5f, `claude/bola-aset` 18543ad, `claude/bola-interior` 3df1199, `claude/bola-karakter` 4e65f9e, `claude/film-short` fc050c0, `claude/gerak-harian` efb4156. **Jangan diedit tangan**; kalau bentrok saat digabung, jalankan ulang programnya.
 
 **Cari dulu sebelum membuat apa pun** (Indonesia atau Inggris, ikut mencari di semua cabang):
 ```
