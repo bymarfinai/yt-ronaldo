@@ -96,6 +96,7 @@ Di dalam ruangan: minimal dua hal kecil yang bergerak (tirai, uap makanan, lampu
 - Duduk: pantat dan paha menempel di dudukan, lutut menekuk kira-kira siku-siku, telapak kaki di lantai, punggung dekat sandaran, kursi dekat meja, dan orangnya jelas lebih rendah daripada saat berdiri.
 - **[user]** (25 Des 2026) **"Itu duduknya masih pada ngambang."** Penyebabnya: tinggi kursi terbagi skala badan dua kali (makin kecil orangnya, makin melayang) dan pose lamanya bersandar miring, bukan duduk. Pakai **`adegan/duduk.js`** untuk semua orang duduk, jangan `U.duduk({ maju: .34 })`. Cek dari samping, bukan dari depan saja.
 - **[user]** (25 Des 2026) **"Itu tangan megang sendok/garpunya juga salah."** Sendok dan garpu: telapak menghadap ke **bawah**, jari menutup ke gagang, telunjuk di atas gagang, ujungnya sampai ke piring. Contohnya di `uji-his.js` (`sendok`).
+- **[user]** (27 Des 2026) **"Itu kayanya belum bener-bener megang."** Benda dipegang berarti telapak dan jari menyentuh dan menutup di gagangnya, bukan tangan di dekat benda. Pakai pose jadi di `resep/pegang.js`; pose baru wajib lulus `node resep/cek-pegang.cjs` lalu dipotret dekat. Benda memakai ukuran aslinya, jangan dikecilkan.
 - **[temuan]** Orang yang bersorak berdampingan: tangannya masuk ke rambut teman sebelah walau dari depan terlihat baik. Beri jarak, lalu ukur.
 - Tokoh kita berjari empat (jempol dan tiga jari). Hitungan "tiga" = tiga jari terbuka semua, jempol dilipat.
 - Anak kecil di kursi orang dewasa diberi bantal supaya sampai ke meja; kursi dirapatkan ke meja.

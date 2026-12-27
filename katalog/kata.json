@@ -1234,6 +1234,16 @@
       "main hp",
       "pegang hp",
       "phone"
+    ],
+    "pose pegang|bawaPiala": [
+      "trophy",
+      "hold trophy",
+      "foto juara"
+    ],
+    "pose pegang|angkatPiala": [
+      "trophy lift",
+      "lift trophy",
+      "angkat trofi"
     ]
   }
 }
