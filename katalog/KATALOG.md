@@ -1,6 +1,6 @@
 # Daftar pusat aset
 
-Dibuat otomatis oleh `katalog/katalog.cjs` (isi sampai 2026-12-26), dari 8 cabang: `main` 8bd5b5f, `claude/aset-short` 975ce7f, `claude/beautiful-franklin-lxpdif` 8bd5b5f, `claude/bola-aset` 18543ad, `claude/bola-interior` c154cb8, `claude/bola-karakter` 4e65f9e, `claude/film-short` fc050c0, `claude/gerak-harian` efb4156. **Jangan diedit tangan**; kalau bentrok saat digabung, jalankan ulang programnya.
+Dibuat otomatis oleh `katalog/katalog.cjs` (isi sampai 2026-12-27), dari 8 cabang: `main` fa2a00c, `claude/aset-short` 975ce7f, `claude/beautiful-franklin-lxpdif` 8bd5b5f, `claude/bola-aset` 18543ad, `claude/bola-interior` 81ec141, `claude/bola-karakter` 4e65f9e, `claude/film-short` fc050c0, `claude/gerak-harian` efb4156. **Jangan diedit tangan**; kalau bentrok saat digabung, jalankan ulang programnya.
 
 **Cari dulu sebelum membuat apa pun** (Indonesia atau Inggris, ikut mencari di semua cabang):
 ```
@@ -15,16 +15,16 @@ node katalog/katalog.cjs cek          # usul perapihan
 | [Ruang di dalam stadion](#ruang-di-dalam-stadion) | 20 | 0 |
 | [Benda 3D (GLB)](#benda-3d-glb) | 129 | 0 |
 | [Benda bergerak buatan adegan](#benda-bergerak-buatan-adegan) | 0 | 16 |
-| [Gerak](#gerak) | 114 | 46 |
+| [Gerak](#gerak) | 132 | 28 |
 | [Tokoh](#tokoh) | 566 | 0 |
-| [Orang karangan (NPC, keluarga, warga, pemain karangan)](#orang-karangan-npc-keluarga-warga-pemain-karangan) | 54 | 39 |
+| [Orang karangan (NPC, keluarga, warga, pemain karangan)](#orang-karangan-npc-keluarga-warga-pemain-karangan) | 66 | 27 |
 | [Stadion](#stadion) | 235 | 0 |
 | [Efek (VFX)](#efek-vfx) | 51 | 0 |
 | [Jurus](#jurus) | 40 | 0 |
 | [Baju di luar laga](#baju-di-luar-laga) | 7 | 0 |
 | [Kain dan benda ikut angin](#kain-dan-benda-ikut-angin) | 15 | 0 |
-| [Alat adegan](#alat-adegan) | 0 | 34 |
-| [Adegan contoh (uji)](#adegan-contoh-uji) | 0 | 14 |
+| [Alat adegan](#alat-adegan) | 15 | 19 |
+| [Adegan contoh (uji)](#adegan-contoh-uji) | 5 | 9 |
 
 ## Baru di cabang, belum di main
 
@@ -32,39 +32,24 @@ Sudah dibuat sesi lain tapi belum digabung, jadi sesi yang mulai dari main tidak
 
 | Jenis | Nama | Kunci | Letak | Cabang |
 |---|---|---|---|---|
-| alat | Aktor: satu tokoh yang berakting. Pose dan gerak yang sudah ada dicampur halus,… | `aktor.js` | `adegan/aktor.js` | claude/aset-short, claude/bola-interior, claude/film-short |
 | alat | Alat bersama adegan lapangan (dipindah dari uji-endrick.js supaya dipakai beber… | `alat-laga.js` | `adegan/alat-laga.js` | claude/aset-short |
 | alat | Benda bergerak untuk short Haaland dan Pochettino. Rancangan sendiri, tanpa log… | `benda-short.js` | `adegan/benda-short.js` | claude/aset-short, claude/film-short |
 | alat | Benda untuk bagian Paris 2001 short Pochettino (menambah YTBendaShort dari adeg… | `benda-paris.js` | `adegan/benda-paris.js` | claude/aset-short, claude/film-short |
 | alat | Bidikan yang sudah bergerak, tegak 9:16, disimpan sebagai lembar gambar untuk p… | `film.cjs` | `adegan/film.cjs` | claude/film-short |
 | alat | Cek Kata PY | `cek-kata.py` | `adegan/cek-kata.py` | claude/film-short |
-| alat | Cetakan sudut kamera, diukur dari gambar diam dua video FDOR (25 Des 2026). Isi… | `bingkai.js` | `adegan/bingkai.js` | claude/aset-short, claude/bola-interior, claude/film-short |
 | alat | Ciri muka orang karangan + seragam Hull dari bola/klub.js → satu resep lengkap … | `resep-hull.js` | `adegan/resep-hull.js` | claude/aset-short, claude/film-short |
 | alat | Dua ruang baru untuk short Endrick: 'lorong-pers' (mixed zone sesudah laga) dan… | `tempat-endrick.js` | `adegan/tempat-endrick.js` | claude/aset-short |
-| alat | Duduk sungguhan untuk tokoh berkaki pendek: pantat menempel di dudukan, paha re… | `duduk.js` | `adegan/duduk.js` | claude/aset-short, claude/bola-interior, claude/film-short |
-| alat | Gabung PY | `gabung.py` | `adegan/gabung.py` | claude/aset-short, claude/bola-interior, claude/film-short |
 | alat | Gambar kasar untuk papan cerita, tegak 9:16. Belum adegan jadi: hanya menata ul… | `papan.cjs` | `adegan/papan.cjs` | claude/film-short |
-| alat | Lensa film: fokus buram (depan dan belakang), celah menggelap, warna suasana, t… | `lensa.js` | `adegan/lensa.js` | claude/aset-short, claude/bola-interior, claude/film-short |
 | alat | Meracik pemain Hull karangan (adegan/orang-hull.json) → dist/adegan/short/HULL-… | `racik-hull.cjs` | `adegan/racik-hull.cjs` | claude/aset-short, claude/film-short |
 | alat | Meracik tokoh tahun 2001 (adegan/orang-paris.json) → dist/adegan/short/PARIS-*.… | `racik-paris.cjs` | `adegan/racik-paris.cjs` | claude/aset-short, claude/film-short |
-| alat | Merender adegan uji. Gambar diam: node adegan/render.cjs lembar keluar.jpg his … | `render.cjs` | `adegan/render.cjs` | claude/aset-short, claude/bola-interior, claude/film-short |
-| alat | Orkes PY | `orkes.py` | `adegan/orkes.py` | claude/aset-short, claude/bola-interior, claude/film-short |
-| alat | Panggung adegan: tempat (YTTempat) + aktor + lensa + cahaya per bidikan. | `panggung.js` | `adegan/panggung.js` | claude/aset-short, claude/bola-interior, claude/film-short |
 | alat | Papan Halaman PY | `papan-halaman.py` | `adegan/papan-halaman.py` | claude/film-short |
-| alat | Pelatih Jas PY | `pelatih-jas.py` | `adegan/pelatih-jas.py` | claude/aset-short, claude/bola-interior, claude/film-short |
 | alat | Pintu besi yang bisa menutup, terkunci, dan membuka, dengan cahaya di baliknya … | `pintu-endrick.js` | `adegan/pintu-endrick.js` | claude/aset-short |
 | alat | Potret benda short (adegan/benda-short.js) dari beberapa arah. | `potret-benda.cjs` | `adegan/potret-benda.cjs` | claude/aset-short, claude/film-short |
-| alat | Pratinjau PY | `pratinjau.py` | `adegan/pratinjau.py` | claude/aset-short, claude/bola-interior, claude/film-short |
 | alat | Racik Dulu PY | `racik-dulu.py` | `adegan/racik-dulu.py` | claude/aset-short, claude/film-short |
 | alat | Sketsa papan cerita Haaland untuk bidikan yang adegannya BELUM ada (terowongan,… | `papan-haaland.js` | `adegan/papan-haaland.js` | claude/film-short |
-| alat | Skor PY | `skor.py` | `adegan/skor.py` | claude/aset-short, claude/bola-interior, claude/film-short |
-| alat | Stadion lengkap (lapangan, tribun, penonton bergerak, layar) sebagai tempat di … | `stadion-adegan.js` | `adegan/stadion-adegan.js` | claude/aset-short, claude/bola-interior, claude/film-short |
-| alat | Suara Short PY | `suara-short.py` | `adegan/suara-short.py` | claude/aset-short, claude/bola-interior, claude/film-short |
 | alat | Tanah becek, jejak, genangan yang memantul, dan air mengalir. Alat baru untuk s… | `alam-short.js` | `adegan/alam-short.js` | claude/aset-short, claude/film-short |
-| alat | Tangan: menaruh telapak di titik tertentu, melipat jari, meluruskan jari. Dipak… | `tangan.js` | `adegan/tangan.js` | claude/aset-short, claude/bola-interior, claude/film-short |
 | alat | Tempat bagian Paris 2001 short Pochettino. Rancangan sendiri: hotelnya karangan… | `tempat-paris.js` | `adegan/tempat-paris.js` | claude/aset-short, claude/film-short |
 | alat | Tempat untuk short Haaland dan Pochettino (gaya latar/). Rancangan sendiri: tan… | `tempat-short.js` | `adegan/tempat-short.js` | claude/aset-short, claude/film-short |
-| alat | Udara yang terlihat bergerak: kelopak bunga, daun kecil, dan debu yang terbawa … | `udara.js` | `adegan/udara.js` | claude/aset-short, claude/bola-interior, claude/film-short |
 | alat | Ukur tembus di seluruh lama adegan tanpa menggambar: orang lawan orang, bola la… | `cek-tabrak.js` | `adegan/cek-tabrak.js` | claude/aset-short, claude/film-short |
 | benda bergerak | air diam yang memantulkan seluruh pemandangan (pantulan cermin datar). G.waktu(… | `alam-short.js:genangan` | `adegan/alam-short.js` | claude/aset-short, claude/film-short |
 | benda bergerak | air mengalir berbuih, percik di batu dan di undakan. S.waktu(t) | `alam-short.js:kali` | `adegan/alam-short.js` | claude/aset-short, claude/film-short |
@@ -110,30 +95,8 @@ Sudah dibuat sesi lain tapi belum digabung, jadi sesi yang mulai dari main tidak
 | gerak | Tarik Koper | `tarik_koper` | `assets/gerak/harian/tarik_koper.json` | claude/gerak-harian |
 | gerak | Terima Kartu | `terima_kartu` | `assets/gerak/harian/terima_kartu.json` | claude/gerak-harian |
 | gerak | Tidur Bersandar | `tidur_bersandar` | `assets/gerak/harian/tidur_bersandar.json` | claude/gerak-harian |
-| gerak | Agree | `agree` | `assets/gerak/tripo/agree.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| gerak | Cheer | `cheer` | `assets/gerak/tripo/cheer.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| gerak | Depressed | `depressed` | `assets/gerak/tripo/depressed.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| gerak | Fold Arms | `fold_arms` | `assets/gerak/tripo/fold_arms.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| gerak | Greet 01 | `greet_01` | `assets/gerak/tripo/greet_01.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| gerak | Greet 02 | `greet_02` | `assets/gerak/tripo/greet_02.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| gerak | Hug | `hug` | `assets/gerak/tripo/hug.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| gerak | Laugh 01 | `laugh_01` | `assets/gerak/tripo/laugh_01.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| gerak | Laugh 02 | `laugh_02` | `assets/gerak/tripo/laugh_02.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| gerak | Look Around | `look_around` | `assets/gerak/tripo/look_around.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| gerak | Sit | `sit` | `assets/gerak/tripo/sit.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| gerak | Standing Relax | `standing_relax` | `assets/gerak/tripo/standing_relax.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| gerak | Turn | `turn` | `assets/gerak/tripo/turn.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| gerak | Victory Celebration | `victory_celebration` | `assets/gerak/tripo/victory_celebration.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| gerak | Wait | `wait` | `assets/gerak/tripo/wait.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| gerak | Warm UP | `warm_up` | `assets/gerak/tripo/warm_up.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| gerak | Wave Goodbye 01 | `wave_goodbye_01` | `assets/gerak/tripo/wave_goodbye_01.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| gerak | Wave Goodbye 02 | `wave_goodbye_02` | `assets/gerak/tripo/wave_goodbye_02.json` | claude/aset-short, claude/bola-interior, claude/film-short |
 | orang | Anggota sidang kanan | `SIDANG-kanan` | `adegan/orang-short.json` | claude/aset-short, claude/film-short |
 | orang | Anggota sidang kiri | `SIDANG-kiri` | `adegan/orang-short.json` | claude/aset-short, claude/film-short |
-| orang | Fotografer a | `KURSI-foto-a` | `adegan/orang-kursi.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| orang | Fotografer b | `KURSI-foto-b` | `adegan/orang-kursi.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| orang | Fotografer c | `KURSI-foto-c` | `adegan/orang-kursi.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| orang | Fotografer d | `KURSI-foto-d` | `adegan/orang-kursi.json` | claude/aset-short, claude/bola-interior, claude/film-short |
 | orang | Hull Bek A | `HULL-bek-a` | `adegan/orang-hull.json` | claude/aset-short, claude/film-short |
 | orang | Hull Bek B | `HULL-bek-b` | `adegan/orang-hull.json` | claude/aset-short, claude/film-short |
 | orang | Hull Depan | `HULL-depan` | `adegan/orang-hull.json` | claude/aset-short, claude/film-short |
@@ -147,11 +110,7 @@ Sudah dibuat sesi lain tapi belum digabung, jadi sesi yang mulai dari main tidak
 | orang | Paris Baru C | `PARIS-baru-c` | `adegan/orang-paris.json` | claude/aset-short, claude/film-short |
 | orang | Paris Mauricio | `PARIS-mauricio` | `adegan/orang-paris.json` | claude/aset-short, claude/film-short |
 | orang | Paris Mikel@remaja | `PARIS-mikel@remaja` | `adegan/orang-paris.json` | claude/aset-short, claude/film-short |
-| orang | Pelatih (karikatur Fernando Santos) | `KURSI-pelatih` | `adegan/orang-kursi.json` | claude/aset-short, claude/bola-interior, claude/film-short |
 | orang | Pelayan sarapan | `HOTEL-pelayan` | `adegan/orang-hotel.json` | claude/aset-short, claude/film-short |
-| orang | Pendukung berkumis | `KURSI-dukung-c` | `adegan/orang-kursi.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| orang | Pendukung bertopi | `KURSI-dukung-a` | `adegan/orang-kursi.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| orang | Pendukung putri | `KURSI-dukung-b` | `adegan/orang-kursi.json` | claude/aset-short, claude/bola-interior, claude/film-short |
 | orang | Pengacara klub a | `SIDANG-bela-a` | `adegan/orang-short.json` | claude/aset-short, claude/film-short |
 | orang | Pengacara klub b | `SIDANG-bela-b` | `adegan/orang-short.json` | claude/aset-short, claude/film-short |
 | orang | Pengacara kontrak | `KANTOR-pengacara` | `adegan/orang-kontrak.json` | claude/aset-short, claude/film-short |
@@ -160,13 +119,9 @@ Sudah dibuat sesi lain tapi belum digabung, jadi sesi yang mulai dari main tidak
 | orang | Petugas sidang | `SIDANG-petugas` | `adegan/orang-short.json` | claude/aset-short, claude/film-short |
 | orang | Porter | `HOTEL-porter` | `adegan/orang-hotel.json` | claude/aset-short, claude/film-short |
 | orang | Resepsionis | `HOTEL-resepsionis` | `adegan/orang-hotel.json` | claude/aset-short, claude/film-short |
-| orang | Ronaldo sesudah tumbuh | `AKADEMI-ronaldo-besar` | `adegan/orang-akademi.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| orang | Ronaldo umur 11 di akademi | `AKADEMI-ronaldo-kecil` | `adegan/orang-akademi.json` | claude/aset-short, claude/bola-interior, claude/film-short |
 | orang | Staf klub | `KANTOR-staf` | `adegan/orang-kontrak.json` | claude/aset-short, claude/film-short |
 | orang | Tamu berpayung | `HOTEL-payung` | `adegan/orang-hotel.json` | claude/aset-short, claude/film-short |
 | orang | Tamu membaca koran | `HOTEL-koran` | `adegan/orang-hotel.json` | claude/aset-short, claude/film-short |
-| orang | Teman berambut keriting | `AKADEMI-teman-b` | `adegan/orang-akademi.json` | claude/aset-short, claude/bola-interior, claude/film-short |
-| orang | Teman berambut pirang | `AKADEMI-teman-a` | `adegan/orang-akademi.json` | claude/aset-short, claude/bola-interior, claude/film-short |
 | tempat | Breakfast room | `sarapan-paris` | `adegan/tempat-paris.js` | claude/aset-short, claude/film-short |
 | tempat | Dark board room | `papan-gelap` | `adegan/uji-sisa.js` | claude/aset-short |
 | tempat | Dark table | `meja-gelap` | `adegan/tempat-paris.js` | claude/aset-short, claude/film-short |
@@ -539,34 +494,34 @@ Gambar: [semua-aset.jpg](../assets/forma/semua-aset.jpg) · [benda-cerita.jpg](.
 | senjata (seri perang) | Tembak Pinggul | `tembak-pinggul` |  | `assets/gerak/senjata.json` | main +7 cabang · seri perang |
 | senjata (seri perang) | Tiarap Bidik | `tiarap-bidik` |  | `assets/gerak/senjata.json` | main +7 cabang · seri perang |
 | senjata (seri perang) | Tiarap Tembak | `tiarap-tembak` |  | `assets/gerak/senjata.json` | main +7 cabang · seri perang |
-| tripo | Agree | `agree` | Mengangguk setuju | `assets/gerak/tripo/agree.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| tripo | Cheer | `cheer` | Bersorak, tangan terangkat | `assets/gerak/tripo/cheer.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| tripo | Agree | `agree` | Mengangguk setuju | `assets/gerak/tripo/agree.json` | main +3 cabang · dari library Tripo |
+| tripo | Cheer | `cheer` | Bersorak, tangan terangkat | `assets/gerak/tripo/cheer.json` | main +3 cabang · dari library Tripo |
 | tripo | Clap | `clap` | Bertepuk tangan berdiri | `assets/gerak/tripo/clap.json` | main +7 cabang · dari library Tripo |
 | tripo | Complain 01 | `complain_01` | Protes atau mengeluh, tangan terbuka | `assets/gerak/tripo/complain_01.json` | main +7 cabang · dari library Tripo |
 | tripo | Defeat 02 | `defeat_02` | Kalah, badan lunglai | `assets/gerak/tripo/defeat_02.json` | main +7 cabang · dari library Tripo |
-| tripo | Depressed | `depressed` | Tertunduk sedih | `assets/gerak/tripo/depressed.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| tripo | Fold Arms | `fold_arms` | Berdiri melipat tangan di dada | `assets/gerak/tripo/fold_arms.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| tripo | Depressed | `depressed` | Tertunduk sedih | `assets/gerak/tripo/depressed.json` | main +3 cabang · dari library Tripo |
+| tripo | Fold Arms | `fold_arms` | Berdiri melipat tangan di dada | `assets/gerak/tripo/fold_arms.json` | main +3 cabang · dari library Tripo |
 | tripo | Football Catch | `football_catch` | Kiper menangkap bola | `assets/gerak/tripo/football_catch.json` | main +7 cabang · dari library Tripo |
 | tripo | Football Pass | `football_pass` | Mengoper bola | `assets/gerak/tripo/football_pass.json` | main +7 cabang · dari library Tripo |
 | tripo | Football Save | `football_save` | Kiper menyelamatkan bola | `assets/gerak/tripo/football_save.json` | main +7 cabang · dari library Tripo |
 | tripo | Frustrated 01 | `frustrated_01` | Kesal, tangan ke kepala | `assets/gerak/tripo/frustrated_01.json` | main +7 cabang · dari library Tripo |
-| tripo | Greet 01 | `greet_01` | Menyapa, melambai | `assets/gerak/tripo/greet_01.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| tripo | Greet 02 | `greet_02` | Menyapa, mengangguk dan mengangkat tangan | `assets/gerak/tripo/greet_02.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| tripo | Hug | `hug` | Memeluk | `assets/gerak/tripo/hug.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| tripo | Greet 01 | `greet_01` | Menyapa, melambai | `assets/gerak/tripo/greet_01.json` | main +3 cabang · dari library Tripo |
+| tripo | Greet 02 | `greet_02` | Menyapa, mengangguk dan mengangkat tangan | `assets/gerak/tripo/greet_02.json` | main +3 cabang · dari library Tripo |
+| tripo | Hug | `hug` | Memeluk | `assets/gerak/tripo/hug.json` | main +3 cabang · dari library Tripo |
 | tripo | Idle | `idle` | Berdiri diam bernapas | `assets/gerak/tripo/idle.json` | main +7 cabang · dari library Tripo |
-| tripo | Laugh 01 | `laugh_01` | Tertawa | `assets/gerak/tripo/laugh_01.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| tripo | Laugh 02 | `laugh_02` | Tertawa terbahak | `assets/gerak/tripo/laugh_02.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| tripo | Look Around | `look_around` | Melihat sekeliling | `assets/gerak/tripo/look_around.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| tripo | Laugh 01 | `laugh_01` | Tertawa | `assets/gerak/tripo/laugh_01.json` | main +3 cabang · dari library Tripo |
+| tripo | Laugh 02 | `laugh_02` | Tertawa terbahak | `assets/gerak/tripo/laugh_02.json` | main +3 cabang · dari library Tripo |
+| tripo | Look Around | `look_around` | Melihat sekeliling | `assets/gerak/tripo/look_around.json` | main +3 cabang · dari library Tripo |
 | tripo | Run | `run` | Berlari | `assets/gerak/tripo/run.json` | main +7 cabang · dari library Tripo |
-| tripo | Sit | `sit` | Duduk | `assets/gerak/tripo/sit.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| tripo | Standing Relax | `standing_relax` | Berdiri santai | `assets/gerak/tripo/standing_relax.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| tripo | Turn | `turn` | Berbalik badan | `assets/gerak/tripo/turn.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| tripo | Victory Celebration | `victory_celebration` | Merayakan kemenangan | `assets/gerak/tripo/victory_celebration.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| tripo | Wait | `wait` | Menunggu, berdiri gelisah | `assets/gerak/tripo/wait.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| tripo | Sit | `sit` | Duduk | `assets/gerak/tripo/sit.json` | main +3 cabang · dari library Tripo |
+| tripo | Standing Relax | `standing_relax` | Berdiri santai | `assets/gerak/tripo/standing_relax.json` | main +3 cabang · dari library Tripo |
+| tripo | Turn | `turn` | Berbalik badan | `assets/gerak/tripo/turn.json` | main +3 cabang · dari library Tripo |
+| tripo | Victory Celebration | `victory_celebration` | Merayakan kemenangan | `assets/gerak/tripo/victory_celebration.json` | main +3 cabang · dari library Tripo |
+| tripo | Wait | `wait` | Menunggu, berdiri gelisah | `assets/gerak/tripo/wait.json` | main +3 cabang · dari library Tripo |
 | tripo | Walk | `walk` | Berjalan | `assets/gerak/tripo/walk.json` | main +7 cabang · dari library Tripo |
-| tripo | Warm UP | `warm_up` | Pemanasan | `assets/gerak/tripo/warm_up.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| tripo | Wave Goodbye 01 | `wave_goodbye_01` | Melambai pamit | `assets/gerak/tripo/wave_goodbye_01.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| tripo | Wave Goodbye 02 | `wave_goodbye_02` | Melambai pamit, dua tangan | `assets/gerak/tripo/wave_goodbye_02.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| tripo | Warm UP | `warm_up` | Pemanasan | `assets/gerak/tripo/warm_up.json` | main +3 cabang · dari library Tripo |
+| tripo | Wave Goodbye 01 | `wave_goodbye_01` | Melambai pamit | `assets/gerak/tripo/wave_goodbye_01.json` | main +3 cabang · dari library Tripo |
+| tripo | Wave Goodbye 02 | `wave_goodbye_02` | Melambai pamit, dua tangan | `assets/gerak/tripo/wave_goodbye_02.json` | main +3 cabang · dari library Tripo |
 | v3 | Baris | `baris` | Berdiri dalam barisan, tegap | `assets/gerak/v3/baris.json` | main +7 cabang · dari library seri perang |
 | v3 | Jalan Gagah | `jalan-gagah` | Berjalan gagah | `assets/gerak/v3/jalan-gagah.json` | main +7 cabang · dari library seri perang |
 | v3 | Jalan Mundur | `jalan-mundur` | Berjalan mundur | `assets/gerak/v3/jalan-mundur.json` | main +7 cabang · dari library seri perang |
@@ -640,10 +595,10 @@ Gambar: [pemain.jpg](../bola/tokoh/pemain.jpg)
 |---|---|---|---|---|---|
 | adegan | Anggota sidang kanan | `SIDANG-kanan` |  | `adegan/orang-short.json` | cabang claude/aset-short, claude/film-short |
 | adegan | Anggota sidang kiri | `SIDANG-kiri` |  | `adegan/orang-short.json` | cabang claude/aset-short, claude/film-short |
-| adegan | Fotografer a | `KURSI-foto-a` |  | `adegan/orang-kursi.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| adegan | Fotografer b | `KURSI-foto-b` |  | `adegan/orang-kursi.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| adegan | Fotografer c | `KURSI-foto-c` |  | `adegan/orang-kursi.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| adegan | Fotografer d | `KURSI-foto-d` |  | `adegan/orang-kursi.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| adegan | Fotografer a | `KURSI-foto-a` |  | `adegan/orang-kursi.json` | main +3 cabang · lihat catatan di berkasnya |
+| adegan | Fotografer b | `KURSI-foto-b` |  | `adegan/orang-kursi.json` | main +3 cabang · lihat catatan di berkasnya |
+| adegan | Fotografer c | `KURSI-foto-c` |  | `adegan/orang-kursi.json` | main +3 cabang · lihat catatan di berkasnya |
+| adegan | Fotografer d | `KURSI-foto-d` |  | `adegan/orang-kursi.json` | main +3 cabang · lihat catatan di berkasnya |
 | adegan | Hull Bek A | `HULL-bek-a` |  | `adegan/orang-hull.json` | cabang claude/aset-short, claude/film-short |
 | adegan | Hull Bek B | `HULL-bek-b` |  | `adegan/orang-hull.json` | cabang claude/aset-short, claude/film-short |
 | adegan | Hull Depan | `HULL-depan` |  | `adegan/orang-hull.json` | cabang claude/aset-short, claude/film-short |
@@ -657,11 +612,11 @@ Gambar: [pemain.jpg](../bola/tokoh/pemain.jpg)
 | adegan | Paris Baru C | `PARIS-baru-c` |  | `adegan/orang-paris.json` | cabang claude/aset-short, claude/film-short |
 | adegan | Paris Mauricio | `PARIS-mauricio` |  | `adegan/orang-paris.json` | cabang claude/aset-short, claude/film-short |
 | adegan | Paris Mikel@remaja | `PARIS-mikel@remaja` |  | `adegan/orang-paris.json` | cabang claude/aset-short, claude/film-short |
-| adegan | Pelatih (karikatur Fernando Santos) | `KURSI-pelatih` |  | `adegan/orang-kursi.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| adegan | Pelatih (karikatur Fernando Santos) | `KURSI-pelatih` |  | `adegan/orang-kursi.json` | main +3 cabang · lihat catatan di berkasnya |
 | adegan | Pelayan sarapan | `HOTEL-pelayan` |  | `adegan/orang-hotel.json` | cabang claude/aset-short, claude/film-short |
-| adegan | Pendukung berkumis | `KURSI-dukung-c` |  | `adegan/orang-kursi.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| adegan | Pendukung bertopi | `KURSI-dukung-a` |  | `adegan/orang-kursi.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| adegan | Pendukung putri | `KURSI-dukung-b` |  | `adegan/orang-kursi.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| adegan | Pendukung berkumis | `KURSI-dukung-c` |  | `adegan/orang-kursi.json` | main +3 cabang · lihat catatan di berkasnya |
+| adegan | Pendukung bertopi | `KURSI-dukung-a` |  | `adegan/orang-kursi.json` | main +3 cabang · lihat catatan di berkasnya |
+| adegan | Pendukung putri | `KURSI-dukung-b` |  | `adegan/orang-kursi.json` | main +3 cabang · lihat catatan di berkasnya |
 | adegan | Pengacara klub a | `SIDANG-bela-a` |  | `adegan/orang-short.json` | cabang claude/aset-short, claude/film-short |
 | adegan | Pengacara klub b | `SIDANG-bela-b` |  | `adegan/orang-short.json` | cabang claude/aset-short, claude/film-short |
 | adegan | Pengacara kontrak | `KANTOR-pengacara` |  | `adegan/orang-kontrak.json` | cabang claude/aset-short, claude/film-short |
@@ -670,13 +625,13 @@ Gambar: [pemain.jpg](../bola/tokoh/pemain.jpg)
 | adegan | Petugas sidang | `SIDANG-petugas` |  | `adegan/orang-short.json` | cabang claude/aset-short, claude/film-short |
 | adegan | Porter | `HOTEL-porter` |  | `adegan/orang-hotel.json` | cabang claude/aset-short, claude/film-short |
 | adegan | Resepsionis | `HOTEL-resepsionis` |  | `adegan/orang-hotel.json` | cabang claude/aset-short, claude/film-short |
-| adegan | Ronaldo sesudah tumbuh | `AKADEMI-ronaldo-besar` |  | `adegan/orang-akademi.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| adegan | Ronaldo umur 11 di akademi | `AKADEMI-ronaldo-kecil` |  | `adegan/orang-akademi.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| adegan | Ronaldo sesudah tumbuh | `AKADEMI-ronaldo-besar` |  | `adegan/orang-akademi.json` | main +3 cabang · lihat catatan di berkasnya |
+| adegan | Ronaldo umur 11 di akademi | `AKADEMI-ronaldo-kecil` |  | `adegan/orang-akademi.json` | main +3 cabang · lihat catatan di berkasnya |
 | adegan | Staf klub | `KANTOR-staf` |  | `adegan/orang-kontrak.json` | cabang claude/aset-short, claude/film-short |
 | adegan | Tamu berpayung | `HOTEL-payung` |  | `adegan/orang-hotel.json` | cabang claude/aset-short, claude/film-short |
 | adegan | Tamu membaca koran | `HOTEL-koran` |  | `adegan/orang-hotel.json` | cabang claude/aset-short, claude/film-short |
-| adegan | Teman berambut keriting | `AKADEMI-teman-b` |  | `adegan/orang-akademi.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| adegan | Teman berambut pirang | `AKADEMI-teman-a` |  | `adegan/orang-akademi.json` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| adegan | Teman berambut keriting | `AKADEMI-teman-b` |  | `adegan/orang-akademi.json` | main +3 cabang · lihat catatan di berkasnya |
+| adegan | Teman berambut pirang | `AKADEMI-teman-a` |  | `adegan/orang-akademi.json` | main +3 cabang · lihat catatan di berkasnya |
 | latar | Anak di bukit | `BRASIL-anak` |  | `latar/orang-kampung.json` | main +7 cabang · disetujui user (25 Des 2026) |
 | latar | Anak di bukit 2 | `BRASIL-anak2` |  | `latar/orang-kampung.json` | main +7 cabang · disetujui user (25 Des 2026) |
 | latar | Anak di gang bata | `INGGRIS-anak` |  | `latar/orang-kampung.json` | main +7 cabang · disetujui user (25 Des 2026) |
@@ -1117,56 +1072,56 @@ Gambar: [bendera-dan-badan.jpg](../angin/pratinjau/bendera-dan-badan.jpg)
 
 | Nama | Kunci | Keterangan | Letak | Ada di |
 |---|---|---|---|---|
-| Aktor: satu tokoh yang berakting. Pose dan gerak yang sudah ada dicampur halus, lalu dita… | `aktor.js` |  | `adegan/aktor.js` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| Aktor: satu tokoh yang berakting. Pose dan gerak yang sudah ada dicampur halus, lalu dita… | `aktor.js` |  | `adegan/aktor.js` | main +3 cabang · lihat catatan di berkasnya |
 | Alat bersama adegan lapangan (dipindah dari uji-endrick.js supaya dipakai beberapa cerita… | `alat-laga.js` |  | `adegan/alat-laga.js` | cabang claude/aset-short |
 | Benda bergerak untuk short Haaland dan Pochettino. Rancangan sendiri, tanpa logo dan mere… | `benda-short.js` |  | `adegan/benda-short.js` | cabang claude/aset-short, claude/film-short |
 | Benda untuk bagian Paris 2001 short Pochettino (menambah YTBendaShort dari adegan/benda-s… | `benda-paris.js` |  | `adegan/benda-paris.js` | cabang claude/aset-short, claude/film-short |
 | Bidikan yang sudah bergerak, tegak 9:16, disimpan sebagai lembar gambar untuk pratinjau H… | `film.cjs` |  | `adegan/film.cjs` | cabang claude/film-short |
 | Cek Kata PY | `cek-kata.py` |  | `adegan/cek-kata.py` | cabang claude/film-short |
-| Cetakan sudut kamera, diukur dari gambar diam dua video FDOR (25 Des 2026). Isinya angka … | `bingkai.js` |  | `adegan/bingkai.js` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| Cetakan sudut kamera, diukur dari gambar diam dua video FDOR (25 Des 2026). Isinya angka … | `bingkai.js` |  | `adegan/bingkai.js` | main +3 cabang · lihat catatan di berkasnya |
 | Ciri muka orang karangan + seragam Hull dari bola/klub.js → satu resep lengkap (dipakai r… | `resep-hull.js` |  | `adegan/resep-hull.js` | cabang claude/aset-short, claude/film-short |
 | Dua ruang baru untuk short Endrick: 'lorong-pers' (mixed zone sesudah laga) dan 'ruang-pe… | `tempat-endrick.js` |  | `adegan/tempat-endrick.js` | cabang claude/aset-short |
-| Duduk sungguhan untuk tokoh berkaki pendek: pantat menempel di dudukan, paha rebah ke dep… | `duduk.js` |  | `adegan/duduk.js` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| Gabung PY | `gabung.py` |  | `adegan/gabung.py` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| Duduk sungguhan untuk tokoh berkaki pendek: pantat menempel di dudukan, paha rebah ke dep… | `duduk.js` |  | `adegan/duduk.js` | main +3 cabang · lihat catatan di berkasnya |
+| Gabung PY | `gabung.py` |  | `adegan/gabung.py` | main +3 cabang · lihat catatan di berkasnya |
 | Gambar kasar untuk papan cerita, tegak 9:16. Belum adegan jadi: hanya menata ulang kamera… | `papan.cjs` |  | `adegan/papan.cjs` | cabang claude/film-short |
-| Lensa film: fokus buram (depan dan belakang), celah menggelap, warna suasana, tepi gelap,… | `lensa.js` |  | `adegan/lensa.js` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| Lensa film: fokus buram (depan dan belakang), celah menggelap, warna suasana, tepi gelap,… | `lensa.js` |  | `adegan/lensa.js` | main +3 cabang · lihat catatan di berkasnya |
 | Meracik pemain Hull karangan (adegan/orang-hull.json) → dist/adegan/short/HULL-*.glb. Pak… | `racik-hull.cjs` |  | `adegan/racik-hull.cjs` | cabang claude/aset-short, claude/film-short |
 | Meracik tokoh tahun 2001 (adegan/orang-paris.json) → dist/adegan/short/PARIS-*.glb. Pakai… | `racik-paris.cjs` |  | `adegan/racik-paris.cjs` | cabang claude/aset-short, claude/film-short |
-| Merender adegan uji. Gambar diam: node adegan/render.cjs lembar keluar.jpg his 0.5,2,4 [l… | `render.cjs` |  | `adegan/render.cjs` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| Orkes PY | `orkes.py` |  | `adegan/orkes.py` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| Panggung adegan: tempat (YTTempat) + aktor + lensa + cahaya per bidikan. | `panggung.js` |  | `adegan/panggung.js` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| Merender adegan uji. Gambar diam: node adegan/render.cjs lembar keluar.jpg his 0.5,2,4 [l… | `render.cjs` |  | `adegan/render.cjs` | main +3 cabang · lihat catatan di berkasnya |
+| Orkes PY | `orkes.py` |  | `adegan/orkes.py` | main +3 cabang · lihat catatan di berkasnya |
+| Panggung adegan: tempat (YTTempat) + aktor + lensa + cahaya per bidikan. | `panggung.js` |  | `adegan/panggung.js` | main +3 cabang · lihat catatan di berkasnya |
 | Papan Halaman PY | `papan-halaman.py` |  | `adegan/papan-halaman.py` | cabang claude/film-short |
-| Pelatih Jas PY | `pelatih-jas.py` |  | `adegan/pelatih-jas.py` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| Pelatih Jas PY | `pelatih-jas.py` |  | `adegan/pelatih-jas.py` | main +3 cabang · lihat catatan di berkasnya |
 | Pintu besi yang bisa menutup, terkunci, dan membuka, dengan cahaya di baliknya + lorongny… | `pintu-endrick.js` |  | `adegan/pintu-endrick.js` | cabang claude/aset-short |
 | Potret benda short (adegan/benda-short.js) dari beberapa arah. | `potret-benda.cjs` |  | `adegan/potret-benda.cjs` | cabang claude/aset-short, claude/film-short |
-| Pratinjau PY | `pratinjau.py` |  | `adegan/pratinjau.py` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| Pratinjau PY | `pratinjau.py` |  | `adegan/pratinjau.py` | main +3 cabang · lihat catatan di berkasnya |
 | Racik Dulu PY | `racik-dulu.py` |  | `adegan/racik-dulu.py` | cabang claude/aset-short, claude/film-short |
 | Sketsa papan cerita Haaland untuk bidikan yang adegannya BELUM ada (terowongan, kursi gan… | `papan-haaland.js` |  | `adegan/papan-haaland.js` | cabang claude/film-short |
-| Skor PY | `skor.py` |  | `adegan/skor.py` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| Stadion lengkap (lapangan, tribun, penonton bergerak, layar) sebagai tempat di mesin adeg… | `stadion-adegan.js` |  | `adegan/stadion-adegan.js` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| Suara Short PY | `suara-short.py` |  | `adegan/suara-short.py` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| Skor PY | `skor.py` |  | `adegan/skor.py` | main +3 cabang · lihat catatan di berkasnya |
+| Stadion lengkap (lapangan, tribun, penonton bergerak, layar) sebagai tempat di mesin adeg… | `stadion-adegan.js` |  | `adegan/stadion-adegan.js` | main +3 cabang · lihat catatan di berkasnya |
+| Suara Short PY | `suara-short.py` |  | `adegan/suara-short.py` | main +3 cabang · lihat catatan di berkasnya |
 | Tanah becek, jejak, genangan yang memantul, dan air mengalir. Alat baru untuk short (perm… | `alam-short.js` |  | `adegan/alam-short.js` | cabang claude/aset-short, claude/film-short |
-| Tangan: menaruh telapak di titik tertentu, melipat jari, meluruskan jari. Dipakai semua a… | `tangan.js` |  | `adegan/tangan.js` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| Tangan: menaruh telapak di titik tertentu, melipat jari, meluruskan jari. Dipakai semua a… | `tangan.js` |  | `adegan/tangan.js` | main +3 cabang · lihat catatan di berkasnya |
 | Tempat bagian Paris 2001 short Pochettino. Rancangan sendiri: hotelnya karangan (nama dan… | `tempat-paris.js` |  | `adegan/tempat-paris.js` | cabang claude/aset-short, claude/film-short |
 | Tempat untuk short Haaland dan Pochettino (gaya latar/). Rancangan sendiri: tanpa lambang… | `tempat-short.js` |  | `adegan/tempat-short.js` | cabang claude/aset-short, claude/film-short |
-| Udara yang terlihat bergerak: kelopak bunga, daun kecil, dan debu yang terbawa angin mele… | `udara.js` |  | `adegan/udara.js` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| Udara yang terlihat bergerak: kelopak bunga, daun kecil, dan debu yang terbawa angin mele… | `udara.js` |  | `adegan/udara.js` | main +3 cabang · lihat catatan di berkasnya |
 | Ukur tembus di seluruh lama adegan tanpa menggambar: orang lawan orang, bola lawan orang,… | `cek-tabrak.js` |  | `adegan/cek-tabrak.js` | cabang claude/aset-short, claude/film-short |
 
 ## Adegan contoh (uji)
 
 | Nama | Kunci | Keterangan | Letak | Ada di |
 |---|---|---|---|---|
-| 45 detik pertama "Who Took Ronaldo's Seat?" (usulan keempat di NASKAH-KURSI.md, naskahnya… | `uji-kursi.js` |  | `adegan/uji-kursi.js` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| 45 detik pertama "Who Took Ronaldo's Seat?" (usulan keempat di NASKAH-KURSI.md, naskahnya… | `uji-kursi.js` |  | `adegan/uji-kursi.js` | main +3 cabang · lihat catatan di berkasnya |
 | Adegan luar lapangan short Haaland (NASKAH-HAALAND.md versi 4): terowongan (L 13), layar … | `uji-kontrak.js` |  | `adegan/uji-kontrak.js` | cabang claude/aset-short, claude/film-short |
 | Adegan pertandingan short Haaland (NASKAH-HAALAND.md versi 4, baris P, L "two goals", dan… | `uji-hull.js` |  | `adegan/uji-hull.js` | cabang claude/aset-short, claude/film-short |
 | Aset baru short Endrick "Locked Door" (NASKAH-ENDRICK.md): pintu besi (P, L 41, S, E) dan… | `uji-endrick.js` |  | `adegan/uji-endrick.js` | cabang claude/aset-short |
-| Cerita kursi gaya HIS: orang, tempat, dan kejadiannya dari uji-kursi.js; yang berbeda car… | `uji-kursi-his.js` |  | `adegan/uji-kursi-his.js` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| Cerita kursi gaya HIS: orang, tempat, dan kejadiannya dari uji-kursi.js; yang berbeda car… | `uji-kursi-his.js` |  | `adegan/uji-kursi-his.js` | main +3 cabang · lihat catatan di berkasnya |
 | Contoh kecil: bekas pijakan, pantulan genangan, dan air mengalir (adegan/alam-short.js). … | `uji-alam.js` |  | `adegan/uji-alam.js` | cabang claude/aset-short, claude/film-short |
 | Contoh ruang sidang dengan orangnya (bidikan 2, 3, dan 7 di NASKAH-HAALAND.md). Untuk pot… | `uji-sidang.js` |  | `adegan/uji-sidang.js` | cabang claude/aset-short, claude/film-short |
 | Lembar periksa benda Paris: kunci (jatuh), payung, koper, tas, koran, sarapan. TAMBAH=ade… | `uji-benda-paris.js` |  | `adegan/uji-benda-paris.js` | cabang claude/aset-short, claude/film-short |
 | Paris 2001 untuk short Pochettino (NASKAH-POCHETTINO.md versi 4): kunci kamar (U 8), rese… | `uji-paris.js` |  | `adegan/uji-paris.js` | cabang claude/aset-short, claude/film-short |
 | Sisa adegan short Endrick (NASKAH-ENDRICK.md): bangku cadangan (U), umpan silang + sundul… | `uji-endrick2.js` |  | `adegan/uji-endrick2.js` | cabang claude/aset-short |
 | Tiga aset sisa short Haaland (PAPAN-HAALAND.md no. 5, 7, 21): loker kosong, tangan petuga… | `uji-sisa.js` |  | `adegan/uji-sisa.js` | cabang claude/aset-short |
-| Uji gaya FDOR ke-2, "terlalu kecil": tanpa kata, sudut kamera dihitung dari cetakan teruk… | `uji-kecil.js` |  | `adegan/uji-kecil.js` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| Uji gaya FDOR ke-3, "bangku": konfliknya langsung di detik pertama dan tokohnya sudah ter… | `uji-bangku.js` |  | `adegan/uji-bangku.js` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
-| Uji gaya HIS, "melambai" (21 detik): narator, kamera yang terus bergerak, dan dunia yang … | `uji-his.js` |  | `adegan/uji-his.js` | cabang claude/aset-short, claude/bola-interior, claude/film-short |
+| Uji gaya FDOR ke-2, "terlalu kecil": tanpa kata, sudut kamera dihitung dari cetakan teruk… | `uji-kecil.js` |  | `adegan/uji-kecil.js` | main +3 cabang · lihat catatan di berkasnya |
+| Uji gaya FDOR ke-3, "bangku": konfliknya langsung di detik pertama dan tokohnya sudah ter… | `uji-bangku.js` |  | `adegan/uji-bangku.js` | main +3 cabang · lihat catatan di berkasnya |
+| Uji gaya HIS, "melambai" (21 detik): narator, kamera yang terus bergerak, dan dunia yang … | `uji-his.js` |  | `adegan/uji-his.js` | main +3 cabang · lihat catatan di berkasnya |
