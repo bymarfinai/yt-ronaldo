@@ -54,6 +54,21 @@ const SUMBER = [
   { re: /^vfx\/jurus\.js$/, isi: true, f: t => [...t.matchAll(/\b(?:tambah|K)\(\s*(?:\w+|'[^']*'),\s*'([\w-]+)',\s*'([^']+)'|\bK\(\s*'([\w-]+)',\s*'([^']+)'/g)].map(m => ({ j: 'jurus', k: m[1] || m[3], n: m[2] || m[4] })) },
   { re: /^kostum\/balut\.js$/, isi: true, f: t => [...t.matchAll(/^\s+(\w+): \{ nama: '([^']+)'/gm)].map(m => ({ j: 'baju', k: m[1], n: m[2], ket: 'YTBalut.pakai(..., { jenis: \'' + m[1] + '\' })' })) },
   { re: /^angin\/angin\.js$/, isi: true, f: t => { const i = t.indexOf('BENDA = X.BENDA = {'); return i < 0 ? [] : [...t.slice(i).matchAll(/^\s+'([a-z0-9-]+)': \{ ?[a-z]+:/gm)].map(m => ({ j: 'kain', k: m[1], n: 'Kain ikut angin: ' + judul(m[1]), ket: 'YTAngin.benda(..., \'' + m[1] + '\')' })); } },
+  // pustaka kode (langit, rumput 3D, tekstur, pohon, tanah timbul, topeng, cuaca, penjelas, layar, papan, kain, kostum, muka, engine): berkasnya + tiap cara pakai di kepala berkas
+  { re: /^(stadion\/(tekstur|suasana|hidup|papan|tebing|lingkungan|kompleks|selasar|sponsor)\.js|tempat\/(pohon|timbul|topeng|alat)\.js|latar\/(efek|penjelas|peta-dunia|panggung-latar)\.js|vfx\/(layar|inti|dampak|wajah|makhluk)\.js|angin\/angin\.js|kostum\/(kostum|balut)\.js|npc\/(serat|penonton|isi-stadion)\.js|tools\/forma\/(serat-benda|foto-karakter)\.c?js|bola\/(jas-angin|muka-pahat|bola|tim)\.js|engine\/[^/]+\.js)$/, isi: true, f: (t, p) => {
+      const out = [{ j: 'alat', k: p, n: kalimat1(t).slice(0, 160) || judul(path.basename(p)), kel: path.dirname(p) }], lihat = new Set();
+      for (const l of kepala(t).split('\n')) { const m = l.match(/^\s*(?:const \w+ = )?(?:await )?(?:(YT[\w.]*?)\.)?([a-z]\w*)\(/); if (!m || lihat.has(m[2]) || (!m[1] && !/^\s{3,}/.test(l))) continue; lihat.add(m[2]); out.push({ j: 'alat', k: p + ':' + m[2], n: l.replace(/\s+/g, ' ').trim().slice(0, 170), kel: p }); }
+      return out; } },
+  { re: /^latar\/efek\.js$/, isi: true, f: t => { const m = kalimat1(t).match(/:\s*([^.]+)/); return m ? m[1].split(/,\s*|\s+dan\s+/).map(x => x.trim()).filter(Boolean).concat('selimut').map(x => ({ j: 'efek', k: x.replace(/\s+/g, '-'), n: judul(x), kel: 'cuaca dan efek (latar)', ket: x === 'selimut' ? "YTEfek.selimut(THREE, grup, { salju } | { basah }): salju menumpuk atau permukaan basah" : "YTEfek.buat(THREE, '" + x.replace(/\s+(\w)/g, (a, b) => b.toUpperCase()) + "')" })) : []; } },
+  { re: /^tempat\/pohon\.js$/, isi: true, f: t => [...t.matchAll(/^\s+(\w+): \{ nama: '([^']+)', ket: '([^']+)'/gm)].map(m => ({ j: 'pohon', k: m[1], n: m[2], ket: m[3] + " · YTPohon.buat(THREE, '" + m[1] + "')" })) },
+  { re: /^vfx\/layar\.js$/, isi: true, f: t => { const m = kepala(t).match(/jenis = ([a-z, ]+)/); return m ? m[1].split(/,\s*/).filter(Boolean).map(x => ({ j: 'transisi', k: x.trim(), n: 'Transisi ' + x.trim(), ket: "YTVfx.layar(...).gambar(scene, kamera, { transisi: ['" + x.trim() + "', 0…1, warna] })" })) : []; } },
+  { re: /^bola\/muka-pahat\.js$/, isi: true, f: t => { const i = t.indexOf('MUKA = {'); return i < 0 ? [] : [...t.slice(i).matchAll(/^\s{4}(\w+): \{/gm)].map(m => ({ j: 'raut muka', k: m[1], n: judul(m[1]), ket: "F.pose(detik, { expr: '" + m[1] + "' }) atau raut di adegan/aktor.js" })); } },
+  { re: /^adegan\/bingkai\.js$/, isi: true, f: t => { const i = t.indexOf('const C = {'); return i < 0 ? [] : [...t.slice(i).matchAll(/^\s{4}(\w+): \{/gm)].map(m => ({ j: 'bidikan kamera', k: m[1], n: judul(m[1]), ket: "cetakan sudut kamera FDOR: YTBingkai.kamera(T, tokoh, '" + m[1] + "', 1)" })); } },
+  { re: /^npc\/serat\.js$/, isi: true, f: t => { const m = t.match(/const JENIS = \{([^}]*)\}/); return m ? [...m[1].matchAll(/(\w+):/g)].map(x => ({ j: 'tekstur', k: x[1], n: 'Tekstur ' + x[1], kel: 'orang (npc/serat.js)', ket: 'bahan busana dan badan NPC, dipasang YTSerat.pasang' })) : []; } },
+  { re: /^(latar|stadion|tempat|kampung|adegan|tools\/forma)\/.*\.(js|mjs)$/, isi: true, f: t => [...new Set([...t.matchAll(/'#[0-9a-fA-F]{6}\|([a-z]+)'/g)].map(m => m[1]))].map(x => ({ j: 'tekstur', k: x, n: 'Tekstur ' + x, kel: 'permukaan', ket: "tulis warna '#rrggbb|" + x + "' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js)" })) },
+  { re: /^bola\/klub\.js$/, isi: true, f: t => [...t.matchAll(/^\s+'([^']+)': \[/gm)].map(m => ({ j: 'kaus klub', k: m[1], n: 'Kaus ' + m[1] + ' 2026/27', ket: "YTKostum.pasang(THREE, tokoh, YTBola.resep(id, '" + m[1] + "'))" })) },
+  { re: /^adegan\/skor\.py$/, isi: true, f: t => [...new Set([...t.matchAll(/'([a-z]+-\d+)'/g)].map(m => m[1]))].map(x => ({ j: 'suara', k: x, n: 'Bunyi ' + judul(x), kel: 'bunyi rekaman (CC0)', ket: 'paket game-sound-effects (CC0), disalin ke dist/adegan/bunyi/' + x + '.mp3, dipakai adegan/skor.py' })) },
+  { re: /^adegan\/orkes\.py$/, isi: true, f: t => { const m = t.match(/ALAT = dict\((.*)\)\s*$/m); return m ? [...m[1].matchAll(/(\w+)=\(/g)].map(x => ({ j: 'suara', k: x[1], n: 'Alat musik ' + judul(x[1]), kel: 'alat musik (SoundFont)', ket: "O.main('" + x[1] + "', detik, nada, lama, keras) di adegan/orkes.py" })) : []; } },
   // tempat (YTTempat): latar, tempat, kampung, dan tempat baru di adegan
   { re: /^(latar|tempat|kampung|adegan|stadion\/kompleks)\/.*\.js$/, isi: true, f: (t, p) => [...t.matchAll(/(?:daftar|tambah)\(\s*'([a-z0-9-]+)',\s*(?:\{\s*nama:\s*)?'([^']+)'/g)].map(m => ({ j: 'tempat', k: m[1], n: m[2] })) },
   // alat dan benda bergerak di adegan/: keterangan dari kepala berkasnya
@@ -73,7 +88,7 @@ function rakit() {
     if (s.isi) { X = lama[kunci] || s.f(isi[h], p); baru[kunci] = X; } else X = s.f(p);
     for (const x of X) {
       if (x.j === '_klub') { KLUB[x.k] = KLUB[x.k] || x.kel; continue; } if (x.j === '_ket') { KET[x.k] = x.ket; continue; }
-      const id = x.j + '|' + (x.j === 'gerak' ? x.kel + '|' : '') + x.k; let a = M.get(id);
+      const id = x.j + '|' + (['gerak', 'tekstur', 'suara', 'efek'].includes(x.j) ? x.kel + '|' : '') + x.k; let a = M.get(id);
       if (!a) M.set(id, a = { ...x, letak: p, ada: [] }); else if (c.nama === 'main') Object.assign(a, x, { letak: p, ada: a.ada });
       if (!a.ada.includes(c.nama)) a.ada.push(c.nama);
     }
@@ -95,7 +110,7 @@ function cariTeks(a) { const dasar = norm([a.j === 'benda bergerak' ? a.k.split(
 function cari(D, q) {   // kata di nama dan kunci paling berat, lalu kata cari tambahan (kata.json), lalu keterangan dan letak
   const Q = norm(q), T = Q.split(' ').filter(Boolean), di = (x, t) => x.includes(' ' + t + ' ') ? 1 : t.length >= 3 && x.includes(' ' + t) ? .8 : 0;
   return D.map(a => { const c = a.cari; let s = 0, kena = 0; for (const t of T) { const v = 3 * di(c.dasar, t) || 2 * di(c.kuat, t) || (c.lemah.includes(t) ? 1 : 0); if (v) { s += v; kena++; } }
-    if (T.length > 1) s += c.dasar.includes(' ' + Q + ' ') ? 5 : c.kuat.includes(' ' + Q + ' ') ? 2 : 0; if (a.ada.includes('main')) s += 1; if (a.j === 'alat' || a.j === 'adegan contoh') s -= 1.5; return { a, s, kena }; })
+    if (T.length > 1) s += c.dasar.includes(' ' + Q + ' ') ? 5 : c.kuat.includes(' ' + Q + ' ') ? 2 : 0; if (a.ada.includes('main')) s += 1; if (a.j === 'adegan contoh') s -= 1.5; else if (a.j === 'alat') s -= .5; return { a, s, kena }; })
     .filter(x => x.kena === T.length || (T.length > 2 && x.kena >= T.length - 1)).sort((x, y) => y.s - x.s || x.a.n.localeCompare(y.a.n));
 }
 const ada = a => a.ada.includes('main') ? 'main' + (a.ada.length > 1 ? ' +' + (a.ada.length - 1) + ' cabang' : '') : 'cabang ' + a.ada.join(', ');
@@ -103,8 +118,8 @@ const ada = a => a.ada.includes('main') ? 'main' + (a.ada.length > 1 ? ' +' + (a
 /* ---------- tulis ---------- */
 const sel = s => String(s || '').replace(/\|/g, '/').replace(/\n/g, ' ');
 const pendek = (s, n = 110) => (s = sel(s)).length > n ? s.slice(0, n - 1) + '…' : s;
-const JUDUL = { benda: 'Benda 3D (GLB)', 'benda bergerak': 'Benda bergerak buatan adegan', tokoh: 'Tokoh', orang: 'Orang karangan (NPC, keluarga, warga, pemain karangan)', tempat: 'Tempat', 'ruang stadion': 'Ruang di dalam stadion', stadion: 'Stadion', gerak: 'Gerak', efek: 'Efek (VFX)', jurus: 'Jurus', baju: 'Baju di luar laga', kain: 'Kain dan benda ikut angin', alat: 'Alat adegan', 'adegan contoh': 'Adegan contoh (uji)' };
-const URUT = ['tempat', 'ruang stadion', 'benda', 'benda bergerak', 'gerak', 'tokoh', 'orang', 'stadion', 'efek', 'jurus', 'baju', 'kain', 'alat', 'adegan contoh'];
+const JUDUL = { pohon: 'Pohon fraktal', tekstur: 'Tekstur (bahan permukaan)', transisi: 'Transisi layar', 'raut muka': 'Raut muka', 'bidikan kamera': 'Cetakan bidikan kamera', 'kaus klub': 'Kaus klub', suara: 'Suara: bunyi dan alat musik', benda: 'Benda 3D (GLB)', 'benda bergerak': 'Benda bergerak buatan adegan', tokoh: 'Tokoh', orang: 'Orang karangan (NPC, keluarga, warga, pemain karangan)', tempat: 'Tempat', 'ruang stadion': 'Ruang di dalam stadion', stadion: 'Stadion', gerak: 'Gerak', efek: 'Efek (VFX)', jurus: 'Jurus', baju: 'Baju di luar laga', kain: 'Kain dan benda ikut angin', alat: 'Alat adegan', 'adegan contoh': 'Adegan contoh (uji)' };
+const URUT = ['tempat', 'ruang stadion', 'benda', 'benda bergerak', 'gerak', 'tokoh', 'orang', 'stadion', 'efek', 'jurus', 'transisi', 'pohon', 'tekstur', 'suara', 'raut muka', 'bidikan kamera', 'baju', 'kaus klub', 'kain', 'alat', 'adegan contoh'];
 const GAMBAR = { benda: ['assets/forma/semua-aset.jpg', 'assets/forma/benda-cerita.jpg', 'assets/forma/perabot-ruang.jpg'], tempat: ['latar/pratinjau/tempat-karier.jpg', 'latar/pratinjau/kampung.jpg', 'kampung/pratinjau/semua-luar.jpg'], tokoh: ['bola/tokoh/pemain.jpg'], efek: ['vfx/pratinjau-efek.jpg'], jurus: ['vfx/pratinjau-jurus.jpg'], baju: ['kostum/pratinjau/baju-lain.jpg'], kain: ['angin/pratinjau/bendera-dan-badan.jpg'] };
 function tulis({ C, D }) {
   const hari = C.map(c => c.tgl).sort().pop(), J = j => D.filter(a => a.j === j), L = [];

@@ -1,6 +1,6 @@
 # Daftar pusat aset
 
-Dibuat otomatis oleh `katalog/katalog.cjs` (isi sampai 2026-12-27), dari 8 cabang: `main` fa2a00c, `claude/aset-short` 975ce7f, `claude/beautiful-franklin-lxpdif` 8bd5b5f, `claude/bola-aset` 18543ad, `claude/bola-interior` 81ec141, `claude/bola-karakter` 4e65f9e, `claude/film-short` fc050c0, `claude/gerak-harian` efb4156. **Jangan diedit tangan**; kalau bentrok saat digabung, jalankan ulang programnya.
+Dibuat otomatis oleh `katalog/katalog.cjs` (isi sampai 2026-12-27), dari 8 cabang: `main` 39da3d7, `claude/aset-short` 975ce7f, `claude/beautiful-franklin-lxpdif` 8bd5b5f, `claude/bola-aset` 18543ad, `claude/bola-interior` 39da3d7, `claude/bola-karakter` 4e65f9e, `claude/film-short` fc050c0, `claude/gerak-harian` efb4156. **Jangan diedit tangan**; kalau bentrok saat digabung, jalankan ulang programnya.
 
 **Cari dulu sebelum membuat apa pun** (Indonesia atau Inggris, ikut mencari di semua cabang):
 ```
@@ -19,11 +19,18 @@ node katalog/katalog.cjs cek          # usul perapihan
 | [Tokoh](#tokoh) | 566 | 0 |
 | [Orang karangan (NPC, keluarga, warga, pemain karangan)](#orang-karangan-npc-keluarga-warga-pemain-karangan) | 66 | 27 |
 | [Stadion](#stadion) | 235 | 0 |
-| [Efek (VFX)](#efek-vfx) | 51 | 0 |
+| [Efek (VFX)](#efek-vfx) | 62 | 0 |
 | [Jurus](#jurus) | 40 | 0 |
+| [Transisi layar](#transisi-layar) | 6 | 0 |
+| [Pohon fraktal](#pohon-fraktal) | 8 | 0 |
+| [Tekstur (bahan permukaan)](#tekstur-bahan-permukaan) | 65 | 2 |
+| [Suara: bunyi dan alat musik](#suara-bunyi-dan-alat-musik) | 24 | 3 |
+| [Raut muka](#raut-muka) | 14 | 0 |
+| [Cetakan bidikan kamera](#cetakan-bidikan-kamera) | 6 | 0 |
 | [Baju di luar laga](#baju-di-luar-laga) | 7 | 0 |
+| [Kaus klub](#kaus-klub) | 191 | 0 |
 | [Kain dan benda ikut angin](#kain-dan-benda-ikut-angin) | 15 | 0 |
-| [Alat adegan](#alat-adegan) | 15 | 19 |
+| [Alat adegan](#alat-adegan) | 108 | 19 |
 | [Adegan contoh (uji)](#adegan-contoh-uji) | 5 | 9 |
 
 ## Baru di cabang, belum di main
@@ -122,6 +129,11 @@ Sudah dibuat sesi lain tapi belum digabung, jadi sesi yang mulai dari main tidak
 | orang | Staf klub | `KANTOR-staf` | `adegan/orang-kontrak.json` | claude/aset-short, claude/film-short |
 | orang | Tamu berpayung | `HOTEL-payung` | `adegan/orang-hotel.json` | claude/aset-short, claude/film-short |
 | orang | Tamu membaca koran | `HOTEL-koran` | `adegan/orang-hotel.json` | claude/aset-short, claude/film-short |
+| suara | Bunyi Camera 2 | `camera-2` | `adegan/skor.py` | claude/film-short |
+| suara | Bunyi Camera 3 | `camera-3` | `adegan/skor.py` | claude/film-short |
+| suara | Bunyi Rain 1 | `rain-1` | `adegan/skor.py` | claude/film-short |
+| tekstur | Tekstur karpet | `karpet` | `adegan/tempat-endrick.js` | claude/aset-short |
+| tekstur | Tekstur polos | `polos` | `adegan/tempat-paris.js` | claude/aset-short, claude/film-short |
 | tempat | Breakfast room | `sarapan-paris` | `adegan/tempat-paris.js` | claude/aset-short, claude/film-short |
 | tempat | Dark board room | `papan-gelap` | `adegan/uji-sisa.js` | claude/aset-short |
 | tempat | Dark table | `meja-gelap` | `adegan/tempat-paris.js` | claude/aset-short, claude/film-short |
@@ -931,59 +943,70 @@ Gambar: [pemain.jpg](../bola/tokoh/pemain.jpg)
 
 Gambar: [pratinjau-efek.jpg](../vfx/pratinjau-efek.jpg)
 
-| Nama | Kunci | Keterangan | Letak | Ada di |
-|---|---|---|---|---|
-| Angin puting beliung | `beliung` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Asap suar | `asapSuar` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Aura semangat | `aura` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Awan murung | `awanMurung` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Bayangan tertinggal | `bayangan` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Benturan | `benturan` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Bola air | `jejakAir` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Bola api | `jejakApi` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Bola bayangan | `jejakGelap` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Bola bor | `spiralBor` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Bola es | `jejakEs` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Bola kembar | `bolaHantu` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Bola petir | `jejakPetir` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Cahaya di belakang tokoh | `sinarPenting` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Cipratan air | `cipratanAir` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Dapat ide | `lampuIde` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Debu lari | `debuLari` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Debu tanah | `debuTanah` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Detak jantung | `detak` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Garis kecepatan | `garisLari` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Hati | `hati` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Hentakan mendarat | `cincinDarat` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Hujan bintang emas | `bintangTurun` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Jaring bergetar | `jaringMeledak` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Jejak angin | `jejakAngin` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Jejak daun | `jejakDaun` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Jejak pelangi | `jejakPelangi` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Kaget | `seru` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Kembang api | `kembangApi` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Kilat kamera penonton | `kilatKamera` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Kilau kece | `kilau` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Konfeti | `konfeti` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Kristal es | `kristalEs` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Kubah pelindung | `perisai` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Ledakan | `ledakan` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Lingkaran tenaga | `lingkaranTenaga` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Lubang hitam | `lubangHitam` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Marah berasap | `marah` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Meriam kertas | `meriamKertas` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Ombak besar | `ombak` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Percikan seluncur | `seretan` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Pita kertas | `pitaKertas` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Pusing | `pusing` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Rumput muncrat | `rumputMuncrat` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Sambaran petir | `petirSambar` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Semburan api | `semburApi` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Sorot lampu | `sorotLampu` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Tanah retak | `retakTanah` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Tatapan berapi | `mataMenyala` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Tebasan bulan sabit | `bulanSabit` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
-| Tebasan kaki | `jejakKaki` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| Kelompok | Nama | Kunci | Keterangan | Letak | Ada di |
+|---|---|---|---|---|---|
+|  | Angin puting beliung | `beliung` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Asap suar | `asapSuar` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Aura semangat | `aura` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Awan murung | `awanMurung` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Bayangan tertinggal | `bayangan` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Benturan | `benturan` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Bola air | `jejakAir` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Bola api | `jejakApi` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Bola bayangan | `jejakGelap` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Bola bor | `spiralBor` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Bola es | `jejakEs` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Bola kembar | `bolaHantu` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Bola petir | `jejakPetir` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Cahaya di belakang tokoh | `sinarPenting` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Cipratan air | `cipratanAir` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Dapat ide | `lampuIde` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Debu lari | `debuLari` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Debu tanah | `debuTanah` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Detak jantung | `detak` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Garis kecepatan | `garisLari` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Hati | `hati` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Hentakan mendarat | `cincinDarat` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Hujan bintang emas | `bintangTurun` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Jaring bergetar | `jaringMeledak` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Jejak angin | `jejakAngin` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Jejak daun | `jejakDaun` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Jejak pelangi | `jejakPelangi` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Kaget | `seru` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Kembang api | `kembangApi` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Kilat kamera penonton | `kilatKamera` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Kilau kece | `kilau` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Konfeti | `konfeti` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Kristal es | `kristalEs` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Kubah pelindung | `perisai` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Ledakan | `ledakan` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Lingkaran tenaga | `lingkaranTenaga` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Lubang hitam | `lubangHitam` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Marah berasap | `marah` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Meriam kertas | `meriamKertas` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Ombak besar | `ombak` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Percikan seluncur | `seretan` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Pita kertas | `pitaKertas` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Pusing | `pusing` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Rumput muncrat | `rumputMuncrat` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Sambaran petir | `petirSambar` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Semburan api | `semburApi` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Sorot lampu | `sorotLampu` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Tanah retak | `retakTanah` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Tatapan berapi | `mataMenyala` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Tebasan bulan sabit | `bulanSabit` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+|  | Tebasan kaki | `jejakKaki` |  | `vfx/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| cuaca dan efek (latar) | Asap Suar | `asap-suar` | YTEfek.buat(THREE, 'asapSuar') | `latar/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| cuaca dan efek (latar) | Debu | `debu` | YTEfek.buat(THREE, 'debu') | `latar/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| cuaca dan efek (latar) | Hujan | `hujan` | YTEfek.buat(THREE, 'hujan') | `latar/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| cuaca dan efek (latar) | Kabut | `kabut` | YTEfek.buat(THREE, 'kabut') | `latar/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| cuaca dan efek (latar) | Kembang Api | `kembang-api` | YTEfek.buat(THREE, 'kembangApi') | `latar/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| cuaca dan efek (latar) | Keringat | `keringat` | YTEfek.buat(THREE, 'keringat') | `latar/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| cuaca dan efek (latar) | Konfeti | `konfeti` | YTEfek.buat(THREE, 'konfeti') | `latar/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| cuaca dan efek (latar) | Lumpur | `lumpur` | YTEfek.buat(THREE, 'lumpur') | `latar/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| cuaca dan efek (latar) | Rumput | `rumput` | YTEfek.buat(THREE, 'rumput') | `latar/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| cuaca dan efek (latar) | Salju | `salju` | YTEfek.buat(THREE, 'salju') | `latar/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| cuaca dan efek (latar) | Selimut | `selimut` | YTEfek.selimut(THREE, grup, { salju } / { basah }): salju menumpuk atau permukaan basah | `latar/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
 
 ## Jurus
 
@@ -1032,6 +1055,164 @@ Gambar: [pratinjau-jurus.jpg](../vfx/pratinjau-jurus.jpg)
 | Vortex Pull | `pusaranPenyedot` |  | `vfx/jurus.js` | main +7 cabang · disetujui user (25 Des 2026) |
 | Whirlwind Dribble | `gocekAngin` |  | `vfx/jurus.js` | main +7 cabang · disetujui user (25 Des 2026) |
 
+## Transisi layar
+
+| Nama | Kunci | Keterangan | Letak | Ada di |
+|---|---|---|---|---|
+| Transisi bola | `bola` | YTVfx.layar(...).gambar(scene, kamera, { transisi: ['bola', 0…1, warna] }) | `vfx/layar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| Transisi cat | `cat` | YTVfx.layar(...).gambar(scene, kamera, { transisi: ['cat', 0…1, warna] }) | `vfx/layar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| Transisi garis | `garis` | YTVfx.layar(...).gambar(scene, kamera, { transisi: ['garis', 0…1, warna] }) | `vfx/layar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| Transisi sapuan | `sapuan` | YTVfx.layar(...).gambar(scene, kamera, { transisi: ['sapuan', 0…1, warna] }) | `vfx/layar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| Transisi tirai | `tirai` | YTVfx.layar(...).gambar(scene, kamera, { transisi: ['tirai', 0…1, warna] }) | `vfx/layar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| Transisi titik | `titik` | YTVfx.layar(...).gambar(scene, kamera, { transisi: ['titik', 0…1, warna] }) | `vfx/layar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+
+## Pohon fraktal
+
+| Nama | Kunci | Keterangan | Letak | Ada di |
+|---|---|---|---|---|
+| Cemara gunung | `cemara` | Kerucut, dahannya bersirip seperti pakis · YTPohon.buat(THREE, 'cemara') | `tempat/pohon.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| Dedalu | `gantung` | Rantingnya menjuntai sampai dekat tanah · YTPohon.buat(THREE, 'gantung') | `tempat/pohon.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| Jakaranda | `jakaranda` | Bunga ungu, banyak ditanam di jalan-jalan Funchal · YTPohon.buat(THREE, 'jakaranda') | `tempat/pohon.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| Pakis pohon | `pakis` | Tiap pelepah mengulang bentuk pelepah besarnya. Untuk hutan dan lereng lembap · YTPohon.buat(THREE, 'pakis') | `tempat/pohon.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| Pinus payung | `payung` | Batang tinggi, tajuk melebar di atas. Khas pantai Portugal dan Italia · YTPohon.buat(THREE, 'payung') | `tempat/pohon.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| Pohon naga | `naga` | Dragoeiro, pohon asli Madeira. Tiap ujungnya selalu membelah lagi · YTPohon.buat(THREE, 'naga') | `tempat/pohon.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| Pohon rindang | `rindang` | Tajuk bulat, cocok untuk taman dan pinggir jalan · YTPohon.buat(THREE, 'rindang') | `tempat/pohon.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| Sipres | `sipres` | Ramping seperti lilin, untuk halaman gereja dan bukit · YTPohon.buat(THREE, 'sipres') | `tempat/pohon.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+
+## Tekstur (bahan permukaan)
+
+| Kelompok | Nama | Kunci | Keterangan | Letak | Ada di |
+|---|---|---|---|---|---|
+| orang (npc/serat.js) | Tekstur beludru | `beludru` | bahan busana dan badan NPC, dipasang YTSerat.pasang | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| orang (npc/serat.js) | Tekstur bucket | `bucket` | bahan busana dan badan NPC, dipasang YTSerat.pasang | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| orang (npc/serat.js) | Tekstur celana | `celana` | bahan busana dan badan NPC, dipasang YTSerat.pasang | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| orang (npc/serat.js) | Tekstur handuk | `handuk` | bahan busana dan badan NPC, dipasang YTSerat.pasang | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| orang (npc/serat.js) | Tekstur kaos | `kaos` | bahan busana dan badan NPC, dipasang YTSerat.pasang | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| orang (npc/serat.js) | Tekstur karet | `karet` | bahan busana dan badan NPC, dipasang YTSerat.pasang | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| orang (npc/serat.js) | Tekstur katun | `katun` | bahan busana dan badan NPC, dipasang YTSerat.pasang | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| orang (npc/serat.js) | Tekstur kerudung | `kerudung` | bahan busana dan badan NPC, dipasang YTSerat.pasang | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| orang (npc/serat.js) | Tekstur kulit | `kulit` | bahan busana dan badan NPC, dipasang YTSerat.pasang | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| orang (npc/serat.js) | Tekstur pet | `pet` | bahan busana dan badan NPC, dipasang YTSerat.pasang | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| orang (npc/serat.js) | Tekstur polos | `polos` | bahan busana dan badan NPC, dipasang YTSerat.pasang | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| orang (npc/serat.js) | Tekstur rambut | `rambut` | bahan busana dan badan NPC, dipasang YTSerat.pasang | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| orang (npc/serat.js) | Tekstur rib | `rib` | bahan busana dan badan NPC, dipasang YTSerat.pasang | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| orang (npc/serat.js) | Tekstur rompi | `rompi` | bahan busana dan badan NPC, dipasang YTSerat.pasang | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| orang (npc/serat.js) | Tekstur sepatu | `sepatu` | bahan busana dan badan NPC, dipasang YTSerat.pasang | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| orang (npc/serat.js) | Tekstur tenun | `tenun` | bahan busana dan badan NPC, dipasang YTSerat.pasang | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| orang (npc/serat.js) | Tekstur wol | `wol` | bahan busana dan badan NPC, dipasang YTSerat.pasang | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| permukaan | Tekstur air | `air` | tulis warna '#rrggbb/air' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-kampung.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur aspal | `aspal` | tulis warna '#rrggbb/aspal' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-luar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur bambu | `bambu` | tulis warna '#rrggbb/bambu' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-luar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur ban | `ban` | tulis warna '#rrggbb/ban' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-luar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur bata | `bata` | tulis warna '#rrggbb/bata' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-luar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur batang | `batang` | tulis warna '#rrggbb/batang' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `kampung/timur.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur batu | `batu` | tulis warna '#rrggbb/batu' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-kampung.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur benang | `benang` | tulis warna '#rrggbb/benang' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/penjelas.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur bening | `bening` | tulis warna '#rrggbb/bening' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `stadion/selasar.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| permukaan | Tekstur beton | `beton` | tulis warna '#rrggbb/beton' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-luar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur cat | `cat` | tulis warna '#rrggbb/cat' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `stadion/selasar.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| permukaan | Tekstur dalam | `dalam` | tulis warna '#rrggbb/dalam' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `stadion/stadion.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| permukaan | Tekstur daun | `daun` | tulis warna '#rrggbb/daun' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-luar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur emas | `emas` | tulis warna '#rrggbb/emas' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/penjelas.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur genteng | `genteng` | tulis warna '#rrggbb/genteng' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-kampung.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur handuk | `handuk` | tulis warna '#rrggbb/handuk' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-dalam.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur kaca | `kaca` | tulis warna '#rrggbb/kaca' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `stadion/stadion.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| permukaan | Tekstur kain | `kain` | tulis warna '#rrggbb/kain' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-luar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur kapur | `kapur` | tulis warna '#rrggbb/kapur' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-kampung.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur karet | `karet` | tulis warna '#rrggbb/karet' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-kampung.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur karpet | `karpet` | tulis warna '#rrggbb/karpet' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `adegan/tempat-endrick.js` | cabang claude/aset-short |
+| permukaan | Tekstur kayu | `kayu` | tulis warna '#rrggbb/kayu' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-luar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur kayucat | `kayucat` | tulis warna '#rrggbb/kayucat' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/penjelas.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur keramik | `keramik` | tulis warna '#rrggbb/keramik' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `kampung/perabot.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur kertas | `kertas` | tulis warna '#rrggbb/kertas' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-luar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur kulit | `kulit` | tulis warna '#rrggbb/kulit' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-kampung.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur lampu | `lampu` | tulis warna '#rrggbb/lampu' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `kampung/nordik.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur layar | `layar` | tulis warna '#rrggbb/layar' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `kampung/nordik.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur lensa | `lensa` | tulis warna '#rrggbb/lensa' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `kampung/perabot.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur liat | `liat` | tulis warna '#rrggbb/liat' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-kampung.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur licin | `licin` | tulis warna '#rrggbb/licin' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `tempat/alat.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| permukaan | Tekstur logam | `logam` | tulis warna '#rrggbb/logam' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `tempat/madeira.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| permukaan | Tekstur marmer | `marmer` | tulis warna '#rrggbb/marmer' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-luar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur mobil | `mobil` | tulis warna '#rrggbb/mobil' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-kampung.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur parket | `parket` | tulis warna '#rrggbb/parket' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-luar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur paving | `paving` | tulis warna '#rrggbb/paving' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-luar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur pesawat | `pesawat` | tulis warna '#rrggbb/pesawat' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-dalam.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur plastik | `plastik` | tulis warna '#rrggbb/plastik' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-luar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur plester | `plester` | tulis warna '#rrggbb/plester' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-luar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur polos | `polos` | tulis warna '#rrggbb/polos' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `adegan/tempat-paris.js` | cabang claude/aset-short, claude/film-short |
+| permukaan | Tekstur rajut | `rajut` | tulis warna '#rrggbb/rajut' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `kampung/nordik.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur rumput | `rumput` | tulis warna '#rrggbb/rumput' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-luar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur seng | `seng` | tulis warna '#rrggbb/seng' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-kampung.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur sinar | `sinar` | tulis warna '#rrggbb/sinar' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `tempat/umum.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| permukaan | Tekstur susu | `susu` | tulis warna '#rrggbb/susu' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `tempat/umum.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| permukaan | Tekstur susunbata | `susunbata` | tulis warna '#rrggbb/susunbata' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-kampung.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur susunbatu | `susunbatu` | tulis warna '#rrggbb/susunbatu' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-kampung.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur tali | `tali` | tulis warna '#rrggbb/tali' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-luar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur tanah | `tanah` | tulis warna '#rrggbb/tanah' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `latar/tempat-luar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| permukaan | Tekstur ubin | `ubin` | tulis warna '#rrggbb/ubin' (dipasang latar/panggung-latar.js, tools/forma/serat-benda.js) | `kampung/ghana.js` | main +7 cabang · disetujui user (25 Des 2026) |
+
+## Suara: bunyi dan alat musik
+
+| Kelompok | Nama | Kunci | Keterangan | Letak | Ada di |
+|---|---|---|---|---|---|
+| alat musik (SoundFont) | Alat musik Bas | `bas` | O.main('bas', detik, nada, lama, keras) di adegan/orkes.py | `adegan/orkes.py` | main +3 cabang · lihat catatan di berkasnya |
+| alat musik (SoundFont) | Alat musik Biola | `biola` | O.main('biola', detik, nada, lama, keras) di adegan/orkes.py | `adegan/orkes.py` | main +3 cabang · lihat catatan di berkasnya |
+| alat musik (SoundFont) | Alat musik Biola Sendiri | `biolaSendiri` | O.main('biolaSendiri', detik, nada, lama, keras) di adegan/orkes.py | `adegan/orkes.py` | main +3 cabang · lihat catatan di berkasnya |
+| alat musik (SoundFont) | Alat musik Biola2 | `biola2` | O.main('biola2', detik, nada, lama, keras) di adegan/orkes.py | `adegan/orkes.py` | main +3 cabang · lihat catatan di berkasnya |
+| alat musik (SoundFont) | Alat musik Cello | `cello` | O.main('cello', detik, nada, lama, keras) di adegan/orkes.py | `adegan/orkes.py` | main +3 cabang · lihat catatan di berkasnya |
+| alat musik (SoundFont) | Alat musik Getar | `getar` | O.main('getar', detik, nada, lama, keras) di adegan/orkes.py | `adegan/orkes.py` | main +3 cabang · lihat catatan di berkasnya |
+| alat musik (SoundFont) | Alat musik Harpa | `harpa` | O.main('harpa', detik, nada, lama, keras) di adegan/orkes.py | `adegan/orkes.py` | main +3 cabang · lihat catatan di berkasnya |
+| alat musik (SoundFont) | Alat musik Paduan | `paduan` | O.main('paduan', detik, nada, lama, keras) di adegan/orkes.py | `adegan/orkes.py` | main +3 cabang · lihat catatan di berkasnya |
+| alat musik (SoundFont) | Alat musik Piano | `piano` | O.main('piano', detik, nada, lama, keras) di adegan/orkes.py | `adegan/orkes.py` | main +3 cabang · lihat catatan di berkasnya |
+| alat musik (SoundFont) | Alat musik Piano Terang | `pianoTerang` | O.main('pianoTerang', detik, nada, lama, keras) di adegan/orkes.py | `adegan/orkes.py` | main +3 cabang · lihat catatan di berkasnya |
+| alat musik (SoundFont) | Alat musik Timpani | `timpani` | O.main('timpani', detik, nada, lama, keras) di adegan/orkes.py | `adegan/orkes.py` | main +3 cabang · lihat catatan di berkasnya |
+| alat musik (SoundFont) | Alat musik Tiup | `tiup` | O.main('tiup', detik, nada, lama, keras) di adegan/orkes.py | `adegan/orkes.py` | main +3 cabang · lihat catatan di berkasnya |
+| alat musik (SoundFont) | Alat musik Viola | `viola` | O.main('viola', detik, nada, lama, keras) di adegan/orkes.py | `adegan/orkes.py` | main +3 cabang · lihat catatan di berkasnya |
+| bunyi rekaman (CC0) | Bunyi Bird 1 | `bird-1` | paket game-sound-effects (CC0), disalin ke dist/adegan/bunyi/bird-1.mp3, dipakai adegan/skor.py | `adegan/skor.py` | main +3 cabang · lihat catatan di berkasnya |
+| bunyi rekaman (CC0) | Bunyi Breath 1 | `breath-1` | paket game-sound-effects (CC0), disalin ke dist/adegan/bunyi/breath-1.mp3, dipakai adegan/skor.py | `adegan/skor.py` | main +3 cabang · lihat catatan di berkasnya |
+| bunyi rekaman (CC0) | Bunyi Breath 3 | `breath-3` | paket game-sound-effects (CC0), disalin ke dist/adegan/bunyi/breath-3.mp3, dipakai adegan/skor.py | `adegan/skor.py` | main +3 cabang · lihat catatan di berkasnya |
+| bunyi rekaman (CC0) | Bunyi Camera 2 | `camera-2` | paket game-sound-effects (CC0), disalin ke dist/adegan/bunyi/camera-2.mp3, dipakai adegan/skor.py | `adegan/skor.py` | cabang claude/film-short |
+| bunyi rekaman (CC0) | Bunyi Camera 3 | `camera-3` | paket game-sound-effects (CC0), disalin ke dist/adegan/bunyi/camera-3.mp3, dipakai adegan/skor.py | `adegan/skor.py` | cabang claude/film-short |
+| bunyi rekaman (CC0) | Bunyi Crickets 2 | `crickets-2` | paket game-sound-effects (CC0), disalin ke dist/adegan/bunyi/crickets-2.mp3, dipakai adegan/skor.py | `adegan/skor.py` | main +3 cabang · lihat catatan di berkasnya |
+| bunyi rekaman (CC0) | Bunyi Crowd 1 | `crowd-1` | paket game-sound-effects (CC0), disalin ke dist/adegan/bunyi/crowd-1.mp3, dipakai adegan/skor.py | `adegan/skor.py` | main +3 cabang · lihat catatan di berkasnya |
+| bunyi rekaman (CC0) | Bunyi Dishes 2 | `dishes-2` | paket game-sound-effects (CC0), disalin ke dist/adegan/bunyi/dishes-2.mp3, dipakai adegan/skor.py | `adegan/skor.py` | main +3 cabang · lihat catatan di berkasnya |
+| bunyi rekaman (CC0) | Bunyi Leaves 1 | `leaves-1` | paket game-sound-effects (CC0), disalin ke dist/adegan/bunyi/leaves-1.mp3, dipakai adegan/skor.py | `adegan/skor.py` | main +3 cabang · lihat catatan di berkasnya |
+| bunyi rekaman (CC0) | Bunyi Pencil 1 | `pencil-1` | paket game-sound-effects (CC0), disalin ke dist/adegan/bunyi/pencil-1.mp3, dipakai adegan/skor.py | `adegan/skor.py` | main +3 cabang · lihat catatan di berkasnya |
+| bunyi rekaman (CC0) | Bunyi Pencil 2 | `pencil-2` | paket game-sound-effects (CC0), disalin ke dist/adegan/bunyi/pencil-2.mp3, dipakai adegan/skor.py | `adegan/skor.py` | main +3 cabang · lihat catatan di berkasnya |
+| bunyi rekaman (CC0) | Bunyi Porcelain 1 | `porcelain-1` | paket game-sound-effects (CC0), disalin ke dist/adegan/bunyi/porcelain-1.mp3, dipakai adegan/skor.py | `adegan/skor.py` | main +3 cabang · lihat catatan di berkasnya |
+| bunyi rekaman (CC0) | Bunyi Rain 1 | `rain-1` | paket game-sound-effects (CC0), disalin ke dist/adegan/bunyi/rain-1.mp3, dipakai adegan/skor.py | `adegan/skor.py` | cabang claude/film-short |
+| bunyi rekaman (CC0) | Bunyi Wind 4 | `wind-4` | paket game-sound-effects (CC0), disalin ke dist/adegan/bunyi/wind-4.mp3, dipakai adegan/skor.py | `adegan/skor.py` | main +3 cabang · lihat catatan di berkasnya |
+
+## Raut muka
+
+| Nama | Kunci | Keterangan | Letak | Ada di |
+|---|---|---|---|---|
+| Deadpan | `deadpan` | F.pose(detik, { expr: 'deadpan' }) atau raut di adegan/aktor.js | `bola/muka-pahat.js` | main +7 cabang |
+| Gol | `gol` | F.pose(detik, { expr: 'gol' }) atau raut di adegan/aktor.js | `bola/muka-pahat.js` | main +7 cabang |
+| Grin | `grin` | F.pose(detik, { expr: 'grin' }) atau raut di adegan/aktor.js | `bola/muka-pahat.js` | main +7 cabang |
+| Neutral | `neutral` | F.pose(detik, { expr: 'neutral' }) atau raut di adegan/aktor.js | `bola/muka-pahat.js` | main +7 cabang |
+| Sad | `sad` | F.pose(detik, { expr: 'sad' }) atau raut di adegan/aktor.js | `bola/muka-pahat.js` | main +7 cabang |
+| Sakit | `sakit` | F.pose(detik, { expr: 'sakit' }) atau raut di adegan/aktor.js | `bola/muka-pahat.js` | main +7 cabang |
+| Shock | `shock` | F.pose(detik, { expr: 'shock' }) atau raut di adegan/aktor.js | `bola/muka-pahat.js` | main +7 cabang |
+| Smirk | `smirk` | F.pose(detik, { expr: 'smirk' }) atau raut di adegan/aktor.js | `bola/muka-pahat.js` | main +7 cabang |
+| Stern | `stern` | F.pose(detik, { expr: 'stern' }) atau raut di adegan/aktor.js | `bola/muka-pahat.js` | main +7 cabang |
+| Tangis | `tangis` | F.pose(detik, { expr: 'tangis' }) atau raut di adegan/aktor.js | `bola/muka-pahat.js` | main +7 cabang |
+| Tawa | `tawa` | F.pose(detik, { expr: 'tawa' }) atau raut di adegan/aktor.js | `bola/muka-pahat.js` | main +7 cabang |
+| Tegang | `tegang` | F.pose(detik, { expr: 'tegang' }) atau raut di adegan/aktor.js | `bola/muka-pahat.js` | main +7 cabang |
+| Teriak | `teriak` | F.pose(detik, { expr: 'teriak' }) atau raut di adegan/aktor.js | `bola/muka-pahat.js` | main +7 cabang |
+| Worried | `worried` | F.pose(detik, { expr: 'worried' }) atau raut di adegan/aktor.js | `bola/muka-pahat.js` | main +7 cabang |
+
+## Cetakan bidikan kamera
+
+| Nama | Kunci | Keterangan | Letak | Ada di |
+|---|---|---|---|---|
+| Benda Depan | `bendaDepan` | cetakan sudut kamera FDOR: YTBingkai.kamera(T, tokoh, 'bendaDepan', 1) | `adegan/bingkai.js` | main +3 cabang · lihat catatan di berkasnya |
+| Berdua | `berdua` | cetakan sudut kamera FDOR: YTBingkai.kamera(T, tokoh, 'berdua', 1) | `adegan/bingkai.js` | main +3 cabang · lihat catatan di berkasnya |
+| Bertiga Dekat | `bertigaDekat` | cetakan sudut kamera FDOR: YTBingkai.kamera(T, tokoh, 'bertigaDekat', 1) | `adegan/bingkai.js` | main +3 cabang · lihat catatan di berkasnya |
+| Bertiga Utuh | `bertigaUtuh` | cetakan sudut kamera FDOR: YTBingkai.kamera(T, tokoh, 'bertigaUtuh', 1) | `adegan/bingkai.js` | main +3 cabang · lihat catatan di berkasnya |
+| Lelah | `lelah` | cetakan sudut kamera FDOR: YTBingkai.kamera(T, tokoh, 'lelah', 1) | `adegan/bingkai.js` | main +3 cabang · lihat catatan di berkasnya |
+| Sendiri | `sendiri` | cetakan sudut kamera FDOR: YTBingkai.kamera(T, tokoh, 'sendiri', 1) | `adegan/bingkai.js` | main +3 cabang · lihat catatan di berkasnya |
+
 ## Baju di luar laga
 
 Gambar: [baju-lain.jpg](../kostum/pratinjau/baju-lain.jpg)
@@ -1045,6 +1226,202 @@ Gambar: [baju-lain.jpg](../kostum/pratinjau/baju-lain.jpg)
 | Kaus dan celana chino | `santai` | YTBalut.pakai(..., { jenis: 'santai' }) | `kostum/balut.js` | main +7 cabang · disetujui user (25 Des 2026) |
 | Perban lutut | `cedera` | YTBalut.pakai(..., { jenis: 'cedera' }) | `kostum/balut.js` | main +7 cabang · disetujui user (25 Des 2026) |
 | Rompi latihan | `rompi` | YTBalut.pakai(..., { jenis: 'rompi' }) | `kostum/balut.js` | main +7 cabang · disetujui user (25 Des 2026) |
+
+## Kaus klub
+
+| Nama | Kunci | Keterangan | Letak | Ada di |
+|---|---|---|---|---|
+| Kaus AC Milan 2026/27 | `AC Milan` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'AC Milan')) | `bola/klub.js` | main +7 cabang |
+| Kaus AEK Athens 2026/27 | `AEK Athens` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'AEK Athens')) | `bola/klub.js` | main +7 cabang |
+| Kaus Ajax 2026/27 | `Ajax` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Ajax')) | `bola/klub.js` | main +7 cabang |
+| Kaus Al Ahly 2026/27 | `Al Ahly` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Al Ahly')) | `bola/klub.js` | main +7 cabang |
+| Kaus Al-Ahli 2026/27 | `Al-Ahli` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Al-Ahli')) | `bola/klub.js` | main +7 cabang |
+| Kaus Al-Ahli Doha 2026/27 | `Al-Ahli Doha` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Al-Ahli Doha')) | `bola/klub.js` | main +7 cabang |
+| Kaus Al-Diriyah 2026/27 | `Al-Diriyah` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Al-Diriyah')) | `bola/klub.js` | main +7 cabang |
+| Kaus Al-Ettifaq 2026/27 | `Al-Ettifaq` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Al-Ettifaq')) | `bola/klub.js` | main +7 cabang |
+| Kaus Al-Gharafa 2026/27 | `Al-Gharafa` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Al-Gharafa')) | `bola/klub.js` | main +7 cabang |
+| Kaus Al-Hilal 2026/27 | `Al-Hilal` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Al-Hilal')) | `bola/klub.js` | main +7 cabang |
+| Kaus Al-Ittihad 2026/27 | `Al-Ittihad` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Al-Ittihad')) | `bola/klub.js` | main +7 cabang |
+| Kaus Al-Nassr 2026/27 | `Al-Nassr` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Al-Nassr')) | `bola/klub.js` | main +7 cabang |
+| Kaus Al-Qadsiah 2026/27 | `Al-Qadsiah` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Al-Qadsiah')) | `bola/klub.js` | main +7 cabang |
+| Kaus Al-Rayyan 2026/27 | `Al-Rayyan` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Al-Rayyan')) | `bola/klub.js` | main +7 cabang |
+| Kaus Al-Riyadh 2026/27 | `Al-Riyadh` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Al-Riyadh')) | `bola/klub.js` | main +7 cabang |
+| Kaus Al-Sadd 2026/27 | `Al-Sadd` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Al-Sadd')) | `bola/klub.js` | main +7 cabang |
+| Kaus Al-Shabab 2026/27 | `Al-Shabab` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Al-Shabab')) | `bola/klub.js` | main +7 cabang |
+| Kaus Al-Shamal 2026/27 | `Al-Shamal` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Al-Shamal')) | `bola/klub.js` | main +7 cabang |
+| Kaus Al-Wasl 2026/27 | `Al-Wasl` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Al-Wasl')) | `bola/klub.js` | main +7 cabang |
+| Kaus Arema 2026/27 | `Arema` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Arema')) | `bola/klub.js` | main +7 cabang |
+| Kaus Arsenal 2026/27 | `Arsenal` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Arsenal')) | `bola/klub.js` | main +7 cabang |
+| Kaus Aston Villa 2026/27 | `Aston Villa` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Aston Villa')) | `bola/klub.js` | main +7 cabang |
+| Kaus Atalanta 2026/27 | `Atalanta` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Atalanta')) | `bola/klub.js` | main +7 cabang |
+| Kaus Athletic Bilbao 2026/27 | `Athletic Bilbao` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Athletic Bilbao')) | `bola/klub.js` | main +7 cabang |
+| Kaus Atlanta United 2026/27 | `Atlanta United` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Atlanta United')) | `bola/klub.js` | main +7 cabang |
+| Kaus Atlante 2026/27 | `Atlante` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Atlante')) | `bola/klub.js` | main +7 cabang |
+| Kaus Atlas 2026/27 | `Atlas` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Atlas')) | `bola/klub.js` | main +7 cabang |
+| Kaus Atletico Madrid 2026/27 | `Atletico Madrid` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Atletico Madrid')) | `bola/klub.js` | main +7 cabang |
+| Kaus Atletico Nacional 2026/27 | `Atletico Nacional` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Atletico Nacional')) | `bola/klub.js` | main +7 cabang |
+| Kaus Augsburg 2026/27 | `Augsburg` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Augsburg')) | `bola/klub.js` | main +7 cabang |
+| Kaus AZ Alkmaar 2026/27 | `AZ Alkmaar` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'AZ Alkmaar')) | `bola/klub.js` | main +7 cabang |
+| Kaus Bali United 2026/27 | `Bali United` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Bali United')) | `bola/klub.js` | main +7 cabang |
+| Kaus Barcelona 2026/27 | `Barcelona` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Barcelona')) | `bola/klub.js` | main +7 cabang |
+| Kaus Bayer Leverkusen 2026/27 | `Bayer Leverkusen` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Bayer Leverkusen')) | `bola/klub.js` | main +7 cabang |
+| Kaus Bayern Munich 2026/27 | `Bayern Munich` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Bayern Munich')) | `bola/klub.js` | main +7 cabang |
+| Kaus Benfica 2026/27 | `Benfica` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Benfica')) | `bola/klub.js` | main +7 cabang |
+| Kaus Besiktas 2026/27 | `Besiktas` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Besiktas')) | `bola/klub.js` | main +7 cabang |
+| Kaus BG Pathum United 2026/27 | `BG Pathum United` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'BG Pathum United')) | `bola/klub.js` | main +7 cabang |
+| Kaus Boca Juniors 2026/27 | `Boca Juniors` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Boca Juniors')) | `bola/klub.js` | main +7 cabang |
+| Kaus Bodrumspor 2026/27 | `Bodrumspor` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Bodrumspor')) | `bola/klub.js` | main +7 cabang |
+| Kaus Bologna 2026/27 | `Bologna` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Bologna')) | `bola/klub.js` | main +7 cabang |
+| Kaus Borneo FC 2026/27 | `Borneo FC` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Borneo FC')) | `bola/klub.js` | main +7 cabang |
+| Kaus Borussia Dortmund 2026/27 | `Borussia Dortmund` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Borussia Dortmund')) | `bola/klub.js` | main +7 cabang |
+| Kaus Borussia Monchengladbach 2026/27 | `Borussia Monchengladbach` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Borussia Monchengladbach')) | `bola/klub.js` | main +7 cabang |
+| Kaus Botafogo 2026/27 | `Botafogo` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Botafogo')) | `bola/klub.js` | main +7 cabang |
+| Kaus Bournemouth 2026/27 | `Bournemouth` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Bournemouth')) | `bola/klub.js` | main +7 cabang |
+| Kaus Braga 2026/27 | `Braga` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Braga')) | `bola/klub.js` | main +7 cabang |
+| Kaus Brentford 2026/27 | `Brentford` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Brentford')) | `bola/klub.js` | main +7 cabang |
+| Kaus Brighton 2026/27 | `Brighton` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Brighton')) | `bola/klub.js` | main +7 cabang |
+| Kaus Buriram United 2026/27 | `Buriram United` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Buriram United')) | `bola/klub.js` | main +7 cabang |
+| Kaus Burnley 2026/27 | `Burnley` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Burnley')) | `bola/klub.js` | main +7 cabang |
+| Kaus Cagliari 2026/27 | `Cagliari` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Cagliari')) | `bola/klub.js` | main +7 cabang |
+| Kaus Celtic 2026/27 | `Celtic` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Celtic')) | `bola/klub.js` | main +7 cabang |
+| Kaus Cerezo Osaka 2026/27 | `Cerezo Osaka` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Cerezo Osaka')) | `bola/klub.js` | main +7 cabang |
+| Kaus CF Montreal 2026/27 | `CF Montreal` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'CF Montreal')) | `bola/klub.js` | main +7 cabang |
+| Kaus Chelsea 2026/27 | `Chelsea` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Chelsea')) | `bola/klub.js` | main +7 cabang |
+| Kaus Chicago Fire 2026/27 | `Chicago Fire` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Chicago Fire')) | `bola/klub.js` | main +7 cabang |
+| Kaus Chippa United 2026/27 | `Chippa United` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Chippa United')) | `bola/klub.js` | main +7 cabang |
+| Kaus Club America 2026/27 | `Club America` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Club America')) | `bola/klub.js` | main +7 cabang |
+| Kaus Club Brugge 2026/27 | `Club Brugge` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Club Brugge')) | `bola/klub.js` | main +7 cabang |
+| Kaus Como 2026/27 | `Como` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Como')) | `bola/klub.js` | main +7 cabang |
+| Kaus Cong An Ha Noi 2026/27 | `Cong An Ha Noi` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Cong An Ha Noi')) | `bola/klub.js` | main +7 cabang |
+| Kaus Consadole Sapporo 2026/27 | `Consadole Sapporo` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Consadole Sapporo')) | `bola/klub.js` | main +7 cabang |
+| Kaus Copenhagen 2026/27 | `Copenhagen` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Copenhagen')) | `bola/klub.js` | main +7 cabang |
+| Kaus Corinthians 2026/27 | `Corinthians` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Corinthians')) | `bola/klub.js` | main +7 cabang |
+| Kaus Cruz Azul 2026/27 | `Cruz Azul` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Cruz Azul')) | `bola/klub.js` | main +7 cabang |
+| Kaus Crystal Palace 2026/27 | `Crystal Palace` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Crystal Palace')) | `bola/klub.js` | main +7 cabang |
+| Kaus Denver Summit 2026/27 | `Denver Summit` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Denver Summit')) | `bola/klub.js` | main +7 cabang |
+| Kaus Deportivo La Coruna 2026/27 | `Deportivo La Coruna` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Deportivo La Coruna')) | `bola/klub.js` | main +7 cabang |
+| Kaus Dewa United 2026/27 | `Dewa United` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Dewa United')) | `bola/klub.js` | main +7 cabang |
+| Kaus Eintracht Frankfurt 2026/27 | `Eintracht Frankfurt` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Eintracht Frankfurt')) | `bola/klub.js` | main +7 cabang |
+| Kaus Everton 2026/27 | `Everton` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Everton')) | `bola/klub.js` | main +7 cabang |
+| Kaus Fajr Sepasi 2026/27 | `Fajr Sepasi` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Fajr Sepasi')) | `bola/klub.js` | main +7 cabang |
+| Kaus FC Twente 2026/27 | `FC Twente` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'FC Twente')) | `bola/klub.js` | main +7 cabang |
+| Kaus FC Utrecht 2026/27 | `FC Utrecht` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'FC Utrecht')) | `bola/klub.js` | main +7 cabang |
+| Kaus Fenerbahce 2026/27 | `Fenerbahce` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Fenerbahce')) | `bola/klub.js` | main +7 cabang |
+| Kaus Feyenoord 2026/27 | `Feyenoord` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Feyenoord')) | `bola/klub.js` | main +7 cabang |
+| Kaus Fiorentina 2026/27 | `Fiorentina` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Fiorentina')) | `bola/klub.js` | main +7 cabang |
+| Kaus Flamengo 2026/27 | `Flamengo` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Flamengo')) | `bola/klub.js` | main +7 cabang |
+| Kaus Fluminense 2026/27 | `Fluminense` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Fluminense')) | `bola/klub.js` | main +7 cabang |
+| Kaus Fortuna Sittard 2026/27 | `Fortuna Sittard` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Fortuna Sittard')) | `bola/klub.js` | main +7 cabang |
+| Kaus Freiburg 2026/27 | `Freiburg` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Freiburg')) | `bola/klub.js` | main +7 cabang |
+| Kaus Fulham 2026/27 | `Fulham` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Fulham')) | `bola/klub.js` | main +7 cabang |
+| Kaus Galatasaray 2026/27 | `Galatasaray` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Galatasaray')) | `bola/klub.js` | main +7 cabang |
+| Kaus Genk 2026/27 | `Genk` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Genk')) | `bola/klub.js` | main +7 cabang |
+| Kaus Genoa 2026/27 | `Genoa` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Genoa')) | `bola/klub.js` | main +7 cabang |
+| Kaus Girona 2026/27 | `Girona` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Girona')) | `bola/klub.js` | main +7 cabang |
+| Kaus Go Ahead Eagles 2026/27 | `Go Ahead Eagles` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Go Ahead Eagles')) | `bola/klub.js` | main +7 cabang |
+| Kaus Gotham FC 2026/27 | `Gotham FC` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Gotham FC')) | `bola/klub.js` | main +7 cabang |
+| Kaus Guadalajara 2026/27 | `Guadalajara` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Guadalajara')) | `bola/klub.js` | main +7 cabang |
+| Kaus Heerenveen 2026/27 | `Heerenveen` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Heerenveen')) | `bola/klub.js` | main +7 cabang |
+| Kaus Hoffenheim 2026/27 | `Hoffenheim` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Hoffenheim')) | `bola/klub.js` | main +7 cabang |
+| Kaus Hull City 2026/27 | `Hull City` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Hull City')) | `bola/klub.js` | main +7 cabang |
+| Kaus Inter Miami 2026/27 | `Inter Miami` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Inter Miami')) | `bola/klub.js` | main +7 cabang |
+| Kaus Inter Milan 2026/27 | `Inter Milan` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Inter Milan')) | `bola/klub.js` | main +7 cabang |
+| Kaus Internacional 2026/27 | `Internacional` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Internacional')) | `bola/klub.js` | main +7 cabang |
+| Kaus Ipswich Town 2026/27 | `Ipswich Town` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Ipswich Town')) | `bola/klub.js` | main +7 cabang |
+| Kaus Java United 2026/27 | `Java United` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Java United')) | `bola/klub.js` | main +7 cabang |
+| Kaus Juventus 2026/27 | `Juventus` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Juventus')) | `bola/klub.js` | main +7 cabang |
+| Kaus Kansas City Current 2026/27 | `Kansas City Current` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Kansas City Current')) | `bola/klub.js` | main +7 cabang |
+| Kaus Konyaspor 2026/27 | `Konyaspor` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Konyaspor')) | `bola/klub.js` | main +7 cabang |
+| Kaus LA Galaxy 2026/27 | `LA Galaxy` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'LA Galaxy')) | `bola/klub.js` | main +7 cabang |
+| Kaus LAFC 2026/27 | `LAFC` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'LAFC')) | `bola/klub.js` | main +7 cabang |
+| Kaus Lazio 2026/27 | `Lazio` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Lazio')) | `bola/klub.js` | main +7 cabang |
+| Kaus Leeds United 2026/27 | `Leeds United` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Leeds United')) | `bola/klub.js` | main +7 cabang |
+| Kaus Leganes 2026/27 | `Leganes` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Leganes')) | `bola/klub.js` | main +7 cabang |
+| Kaus Leicester City 2026/27 | `Leicester City` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Leicester City')) | `bola/klub.js` | main +7 cabang |
+| Kaus Lens 2026/27 | `Lens` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Lens')) | `bola/klub.js` | main +7 cabang |
+| Kaus Levante 2026/27 | `Levante` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Levante')) | `bola/klub.js` | main +7 cabang |
+| Kaus Lille 2026/27 | `Lille` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Lille')) | `bola/klub.js` | main +7 cabang |
+| Kaus Liverpool 2026/27 | `Liverpool` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Liverpool')) | `bola/klub.js` | main +7 cabang |
+| Kaus Lokomotiv Moscow 2026/27 | `Lokomotiv Moscow` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Lokomotiv Moscow')) | `bola/klub.js` | main +7 cabang |
+| Kaus Lommel 2026/27 | `Lommel` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Lommel')) | `bola/klub.js` | main +7 cabang |
+| Kaus London City Lionesses 2026/27 | `London City Lionesses` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'London City Lionesses')) | `bola/klub.js` | main +7 cabang |
+| Kaus Lyon 2026/27 | `Lyon` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Lyon')) | `bola/klub.js` | main +7 cabang |
+| Kaus Machida Zelvia 2026/27 | `Machida Zelvia` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Machida Zelvia')) | `bola/klub.js` | main +7 cabang |
+| Kaus Mainz 2026/27 | `Mainz` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Mainz')) | `bola/klub.js` | main +7 cabang |
+| Kaus Manchester City 2026/27 | `Manchester City` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Manchester City')) | `bola/klub.js` | main +7 cabang |
+| Kaus Manchester United 2026/27 | `Manchester United` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Manchester United')) | `bola/klub.js` | main +7 cabang |
+| Kaus Marseille 2026/27 | `Marseille` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Marseille')) | `bola/klub.js` | main +7 cabang |
+| Kaus Midtjylland 2026/27 | `Midtjylland` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Midtjylland')) | `bola/klub.js` | main +7 cabang |
+| Kaus Monaco 2026/27 | `Monaco` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Monaco')) | `bola/klub.js` | main +7 cabang |
+| Kaus Monterrey 2026/27 | `Monterrey` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Monterrey')) | `bola/klub.js` | main +7 cabang |
+| Kaus Nam Dinh 2026/27 | `Nam Dinh` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Nam Dinh')) | `bola/klub.js` | main +7 cabang |
+| Kaus Napoli 2026/27 | `Napoli` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Napoli')) | `bola/klub.js` | main +7 cabang |
+| Kaus New England Revolution 2026/27 | `New England Revolution` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'New England Revolution')) | `bola/klub.js` | main +7 cabang |
+| Kaus New York City FC 2026/27 | `New York City FC` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'New York City FC')) | `bola/klub.js` | main +7 cabang |
+| Kaus Newcastle United 2026/27 | `Newcastle United` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Newcastle United')) | `bola/klub.js` | main +7 cabang |
+| Kaus Nice 2026/27 | `Nice` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Nice')) | `bola/klub.js` | main +7 cabang |
+| Kaus Nottingham Forest 2026/27 | `Nottingham Forest` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Nottingham Forest')) | `bola/klub.js` | main +7 cabang |
+| Kaus Olympiacos 2026/27 | `Olympiacos` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Olympiacos')) | `bola/klub.js` | main +7 cabang |
+| Kaus Orlando City 2026/27 | `Orlando City` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Orlando City')) | `bola/klub.js` | main +7 cabang |
+| Kaus Orlando Pride 2026/27 | `Orlando Pride` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Orlando Pride')) | `bola/klub.js` | main +7 cabang |
+| Kaus Palmeiras 2026/27 | `Palmeiras` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Palmeiras')) | `bola/klub.js` | main +7 cabang |
+| Kaus Panathinaikos 2026/27 | `Panathinaikos` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Panathinaikos')) | `bola/klub.js` | main +7 cabang |
+| Kaus Paris Saint-Germain 2026/27 | `Paris Saint-Germain` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Paris Saint-Germain')) | `bola/klub.js` | main +7 cabang |
+| Kaus Persebaya Surabaya 2026/27 | `Persebaya Surabaya` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Persebaya Surabaya')) | `bola/klub.js` | main +7 cabang |
+| Kaus Persib Bandung 2026/27 | `Persib Bandung` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Persib Bandung')) | `bola/klub.js` | main +7 cabang |
+| Kaus Persija Jakarta 2026/27 | `Persija Jakarta` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Persija Jakarta')) | `bola/klub.js` | main +7 cabang |
+| Kaus Persita Tangerang 2026/27 | `Persita Tangerang` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Persita Tangerang')) | `bola/klub.js` | main +7 cabang |
+| Kaus Port FC 2026/27 | `Port FC` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Port FC')) | `bola/klub.js` | main +7 cabang |
+| Kaus Portland Thorns 2026/27 | `Portland Thorns` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Portland Thorns')) | `bola/klub.js` | main +7 cabang |
+| Kaus Porto 2026/27 | `Porto` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Porto')) | `bola/klub.js` | main +7 cabang |
+| Kaus PSIM Yogyakarta 2026/27 | `PSIM Yogyakarta` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'PSIM Yogyakarta')) | `bola/klub.js` | main +7 cabang |
+| Kaus PSS Sleman 2026/27 | `PSS Sleman` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'PSS Sleman')) | `bola/klub.js` | main +7 cabang |
+| Kaus PSV 2026/27 | `PSV` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'PSV')) | `bola/klub.js` | main +7 cabang |
+| Kaus Rangers 2026/27 | `Rangers` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Rangers')) | `bola/klub.js` | main +7 cabang |
+| Kaus Rayo Vallecano 2026/27 | `Rayo Vallecano` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Rayo Vallecano')) | `bola/klub.js` | main +7 cabang |
+| Kaus RB Leipzig 2026/27 | `RB Leipzig` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'RB Leipzig')) | `bola/klub.js` | main +7 cabang |
+| Kaus Real Betis 2026/27 | `Real Betis` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Real Betis')) | `bola/klub.js` | main +7 cabang |
+| Kaus Real Madrid 2026/27 | `Real Madrid` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Real Madrid')) | `bola/klub.js` | main +7 cabang |
+| Kaus Real Sociedad 2026/27 | `Real Sociedad` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Real Sociedad')) | `bola/klub.js` | main +7 cabang |
+| Kaus Red Star Belgrade 2026/27 | `Red Star Belgrade` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Red Star Belgrade')) | `bola/klub.js` | main +7 cabang |
+| Kaus Rennes 2026/27 | `Rennes` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Rennes')) | `bola/klub.js` | main +7 cabang |
+| Kaus River Plate 2026/27 | `River Plate` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'River Plate')) | `bola/klub.js` | main +7 cabang |
+| Kaus Rizespor 2026/27 | `Rizespor` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Rizespor')) | `bola/klub.js` | main +7 cabang |
+| Kaus Roma 2026/27 | `Roma` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Roma')) | `bola/klub.js` | main +7 cabang |
+| Kaus Royal Antwerp 2026/27 | `Royal Antwerp` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Royal Antwerp')) | `bola/klub.js` | main +7 cabang |
+| Kaus San Jose Earthquakes 2026/27 | `San Jose Earthquakes` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'San Jose Earthquakes')) | `bola/klub.js` | main +7 cabang |
+| Kaus Sanfrecce Hiroshima 2026/27 | `Sanfrecce Hiroshima` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Sanfrecce Hiroshima')) | `bola/klub.js` | main +7 cabang |
+| Kaus Santos 2026/27 | `Santos` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Santos')) | `bola/klub.js` | main +7 cabang |
+| Kaus Sassuolo 2026/27 | `Sassuolo` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Sassuolo')) | `bola/klub.js` | main +7 cabang |
+| Kaus Schalke 04 2026/27 | `Schalke 04` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Schalke 04')) | `bola/klub.js` | main +7 cabang |
+| Kaus Semen Padang 2026/27 | `Semen Padang` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Semen Padang')) | `bola/klub.js` | main +7 cabang |
+| Kaus Sevilla 2026/27 | `Sevilla` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Sevilla')) | `bola/klub.js` | main +7 cabang |
+| Kaus Shabab Al-Ahli 2026/27 | `Shabab Al-Ahli` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Shabab Al-Ahli')) | `bola/klub.js` | main +7 cabang |
+| Kaus Sheffield United 2026/27 | `Sheffield United` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Sheffield United')) | `bola/klub.js` | main +7 cabang |
+| Kaus Southampton 2026/27 | `Southampton` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Southampton')) | `bola/klub.js` | main +7 cabang |
+| Kaus Sporting CP 2026/27 | `Sporting CP` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Sporting CP')) | `bola/klub.js` | main +7 cabang |
+| Kaus Strasbourg 2026/27 | `Strasbourg` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Strasbourg')) | `bola/klub.js` | main +7 cabang |
+| Kaus Sturm Graz 2026/27 | `Sturm Graz` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Sturm Graz')) | `bola/klub.js` | main +7 cabang |
+| Kaus Sunderland 2026/27 | `Sunderland` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Sunderland')) | `bola/klub.js` | main +7 cabang |
+| Kaus Swansea City 2026/27 | `Swansea City` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Swansea City')) | `bola/klub.js` | main +7 cabang |
+| Kaus Tigres 2026/27 | `Tigres` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Tigres')) | `bola/klub.js` | main +7 cabang |
+| Kaus Tijuana 2026/27 | `Tijuana` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Tijuana')) | `bola/klub.js` | main +7 cabang |
+| Kaus Toluca 2026/27 | `Toluca` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Toluca')) | `bola/klub.js` | main +7 cabang |
+| Kaus Torino 2026/27 | `Torino` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Torino')) | `bola/klub.js` | main +7 cabang |
+| Kaus Tottenham Hotspur 2026/27 | `Tottenham Hotspur` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Tottenham Hotspur')) | `bola/klub.js` | main +7 cabang |
+| Kaus Trabzonspor 2026/27 | `Trabzonspor` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Trabzonspor')) | `bola/klub.js` | main +7 cabang |
+| Kaus Udinese 2026/27 | `Udinese` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Udinese')) | `bola/klub.js` | main +7 cabang |
+| Kaus Ulsan HD 2026/27 | `Ulsan HD` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Ulsan HD')) | `bola/klub.js` | main +7 cabang |
+| Kaus Valencia 2026/27 | `Valencia` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Valencia')) | `bola/klub.js` | main +7 cabang |
+| Kaus VfB Stuttgart 2026/27 | `VfB Stuttgart` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'VfB Stuttgart')) | `bola/klub.js` | main +7 cabang |
+| Kaus Villarreal 2026/27 | `Villarreal` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Villarreal')) | `bola/klub.js` | main +7 cabang |
+| Kaus Washington Spirit 2026/27 | `Washington Spirit` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Washington Spirit')) | `bola/klub.js` | main +7 cabang |
+| Kaus Werder Bremen 2026/27 | `Werder Bremen` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Werder Bremen')) | `bola/klub.js` | main +7 cabang |
+| Kaus West Ham United 2026/27 | `West Ham United` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'West Ham United')) | `bola/klub.js` | main +7 cabang |
+| Kaus Willem II 2026/27 | `Willem II` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Willem II')) | `bola/klub.js` | main +7 cabang |
+| Kaus Wolfsburg 2026/27 | `Wolfsburg` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Wolfsburg')) | `bola/klub.js` | main +7 cabang |
+| Kaus Wolverhampton Wanderers 2026/27 | `Wolverhampton Wanderers` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Wolverhampton Wanderers')) | `bola/klub.js` | main +7 cabang |
+| Kaus Wrexham 2026/27 | `Wrexham` | YTKostum.pasang(THREE, tokoh, YTBola.resep(id, 'Wrexham')) | `bola/klub.js` | main +7 cabang |
 
 ## Kain dan benda ikut angin
 
@@ -1070,42 +1447,135 @@ Gambar: [bendera-dan-badan.jpg](../angin/pratinjau/bendera-dan-badan.jpg)
 
 ## Alat adegan
 
-| Nama | Kunci | Keterangan | Letak | Ada di |
-|---|---|---|---|---|
-| Aktor: satu tokoh yang berakting. Pose dan gerak yang sudah ada dicampur halus, lalu dita… | `aktor.js` |  | `adegan/aktor.js` | main +3 cabang · lihat catatan di berkasnya |
-| Alat bersama adegan lapangan (dipindah dari uji-endrick.js supaya dipakai beberapa cerita… | `alat-laga.js` |  | `adegan/alat-laga.js` | cabang claude/aset-short |
-| Benda bergerak untuk short Haaland dan Pochettino. Rancangan sendiri, tanpa logo dan mere… | `benda-short.js` |  | `adegan/benda-short.js` | cabang claude/aset-short, claude/film-short |
-| Benda untuk bagian Paris 2001 short Pochettino (menambah YTBendaShort dari adegan/benda-s… | `benda-paris.js` |  | `adegan/benda-paris.js` | cabang claude/aset-short, claude/film-short |
-| Bidikan yang sudah bergerak, tegak 9:16, disimpan sebagai lembar gambar untuk pratinjau H… | `film.cjs` |  | `adegan/film.cjs` | cabang claude/film-short |
-| Cek Kata PY | `cek-kata.py` |  | `adegan/cek-kata.py` | cabang claude/film-short |
-| Cetakan sudut kamera, diukur dari gambar diam dua video FDOR (25 Des 2026). Isinya angka … | `bingkai.js` |  | `adegan/bingkai.js` | main +3 cabang · lihat catatan di berkasnya |
-| Ciri muka orang karangan + seragam Hull dari bola/klub.js → satu resep lengkap (dipakai r… | `resep-hull.js` |  | `adegan/resep-hull.js` | cabang claude/aset-short, claude/film-short |
-| Dua ruang baru untuk short Endrick: 'lorong-pers' (mixed zone sesudah laga) dan 'ruang-pe… | `tempat-endrick.js` |  | `adegan/tempat-endrick.js` | cabang claude/aset-short |
-| Duduk sungguhan untuk tokoh berkaki pendek: pantat menempel di dudukan, paha rebah ke dep… | `duduk.js` |  | `adegan/duduk.js` | main +3 cabang · lihat catatan di berkasnya |
-| Gabung PY | `gabung.py` |  | `adegan/gabung.py` | main +3 cabang · lihat catatan di berkasnya |
-| Gambar kasar untuk papan cerita, tegak 9:16. Belum adegan jadi: hanya menata ulang kamera… | `papan.cjs` |  | `adegan/papan.cjs` | cabang claude/film-short |
-| Lensa film: fokus buram (depan dan belakang), celah menggelap, warna suasana, tepi gelap,… | `lensa.js` |  | `adegan/lensa.js` | main +3 cabang · lihat catatan di berkasnya |
-| Meracik pemain Hull karangan (adegan/orang-hull.json) → dist/adegan/short/HULL-*.glb. Pak… | `racik-hull.cjs` |  | `adegan/racik-hull.cjs` | cabang claude/aset-short, claude/film-short |
-| Meracik tokoh tahun 2001 (adegan/orang-paris.json) → dist/adegan/short/PARIS-*.glb. Pakai… | `racik-paris.cjs` |  | `adegan/racik-paris.cjs` | cabang claude/aset-short, claude/film-short |
-| Merender adegan uji. Gambar diam: node adegan/render.cjs lembar keluar.jpg his 0.5,2,4 [l… | `render.cjs` |  | `adegan/render.cjs` | main +3 cabang · lihat catatan di berkasnya |
-| Orkes PY | `orkes.py` |  | `adegan/orkes.py` | main +3 cabang · lihat catatan di berkasnya |
-| Panggung adegan: tempat (YTTempat) + aktor + lensa + cahaya per bidikan. | `panggung.js` |  | `adegan/panggung.js` | main +3 cabang · lihat catatan di berkasnya |
-| Papan Halaman PY | `papan-halaman.py` |  | `adegan/papan-halaman.py` | cabang claude/film-short |
-| Pelatih Jas PY | `pelatih-jas.py` |  | `adegan/pelatih-jas.py` | main +3 cabang · lihat catatan di berkasnya |
-| Pintu besi yang bisa menutup, terkunci, dan membuka, dengan cahaya di baliknya + lorongny… | `pintu-endrick.js` |  | `adegan/pintu-endrick.js` | cabang claude/aset-short |
-| Potret benda short (adegan/benda-short.js) dari beberapa arah. | `potret-benda.cjs` |  | `adegan/potret-benda.cjs` | cabang claude/aset-short, claude/film-short |
-| Pratinjau PY | `pratinjau.py` |  | `adegan/pratinjau.py` | main +3 cabang · lihat catatan di berkasnya |
-| Racik Dulu PY | `racik-dulu.py` |  | `adegan/racik-dulu.py` | cabang claude/aset-short, claude/film-short |
-| Sketsa papan cerita Haaland untuk bidikan yang adegannya BELUM ada (terowongan, kursi gan… | `papan-haaland.js` |  | `adegan/papan-haaland.js` | cabang claude/film-short |
-| Skor PY | `skor.py` |  | `adegan/skor.py` | main +3 cabang · lihat catatan di berkasnya |
-| Stadion lengkap (lapangan, tribun, penonton bergerak, layar) sebagai tempat di mesin adeg… | `stadion-adegan.js` |  | `adegan/stadion-adegan.js` | main +3 cabang · lihat catatan di berkasnya |
-| Suara Short PY | `suara-short.py` |  | `adegan/suara-short.py` | main +3 cabang · lihat catatan di berkasnya |
-| Tanah becek, jejak, genangan yang memantul, dan air mengalir. Alat baru untuk short (perm… | `alam-short.js` |  | `adegan/alam-short.js` | cabang claude/aset-short, claude/film-short |
-| Tangan: menaruh telapak di titik tertentu, melipat jari, meluruskan jari. Dipakai semua a… | `tangan.js` |  | `adegan/tangan.js` | main +3 cabang · lihat catatan di berkasnya |
-| Tempat bagian Paris 2001 short Pochettino. Rancangan sendiri: hotelnya karangan (nama dan… | `tempat-paris.js` |  | `adegan/tempat-paris.js` | cabang claude/aset-short, claude/film-short |
-| Tempat untuk short Haaland dan Pochettino (gaya latar/). Rancangan sendiri: tanpa lambang… | `tempat-short.js` |  | `adegan/tempat-short.js` | cabang claude/aset-short, claude/film-short |
-| Udara yang terlihat bergerak: kelopak bunga, daun kecil, dan debu yang terbawa angin mele… | `udara.js` |  | `adegan/udara.js` | main +3 cabang · lihat catatan di berkasnya |
-| Ukur tembus di seluruh lama adegan tanpa menggambar: orang lawan orang, bola lawan orang,… | `cek-tabrak.js` |  | `adegan/cek-tabrak.js` | cabang claude/aset-short, claude/film-short |
+| Kelompok | Nama | Kunci | Keterangan | Letak | Ada di |
+|---|---|---|---|---|---|
+|  | Aktor: satu tokoh yang berakting. Pose dan gerak yang sudah ada dicampur halus, lalu dita… | `aktor.js` |  | `adegan/aktor.js` | main +3 cabang · lihat catatan di berkasnya |
+|  | Alat bersama adegan lapangan (dipindah dari uji-endrick.js supaya dipakai beberapa cerita… | `alat-laga.js` |  | `adegan/alat-laga.js` | cabang claude/aset-short |
+|  | Benda bergerak untuk short Haaland dan Pochettino. Rancangan sendiri, tanpa logo dan mere… | `benda-short.js` |  | `adegan/benda-short.js` | cabang claude/aset-short, claude/film-short |
+|  | Benda untuk bagian Paris 2001 short Pochettino (menambah YTBendaShort dari adegan/benda-s… | `benda-paris.js` |  | `adegan/benda-paris.js` | cabang claude/aset-short, claude/film-short |
+|  | Bidikan yang sudah bergerak, tegak 9:16, disimpan sebagai lembar gambar untuk pratinjau H… | `film.cjs` |  | `adegan/film.cjs` | cabang claude/film-short |
+|  | Cek Kata PY | `cek-kata.py` |  | `adegan/cek-kata.py` | cabang claude/film-short |
+|  | Cetakan sudut kamera, diukur dari gambar diam dua video FDOR (25 Des 2026). Isinya angka … | `bingkai.js` |  | `adegan/bingkai.js` | main +3 cabang · lihat catatan di berkasnya |
+|  | Ciri muka orang karangan + seragam Hull dari bola/klub.js → satu resep lengkap (dipakai r… | `resep-hull.js` |  | `adegan/resep-hull.js` | cabang claude/aset-short, claude/film-short |
+|  | Dua ruang baru untuk short Endrick: 'lorong-pers' (mixed zone sesudah laga) dan 'ruang-pe… | `tempat-endrick.js` |  | `adegan/tempat-endrick.js` | cabang claude/aset-short |
+|  | Duduk sungguhan untuk tokoh berkaki pendek: pantat menempel di dudukan, paha rebah ke dep… | `duduk.js` |  | `adegan/duduk.js` | main +3 cabang · lihat catatan di berkasnya |
+|  | Gabung PY | `gabung.py` |  | `adegan/gabung.py` | main +3 cabang · lihat catatan di berkasnya |
+|  | Gambar kasar untuk papan cerita, tegak 9:16. Belum adegan jadi: hanya menata ulang kamera… | `papan.cjs` |  | `adegan/papan.cjs` | cabang claude/film-short |
+|  | Lensa film: fokus buram (depan dan belakang), celah menggelap, warna suasana, tepi gelap,… | `lensa.js` |  | `adegan/lensa.js` | main +3 cabang · lihat catatan di berkasnya |
+|  | Meracik pemain Hull karangan (adegan/orang-hull.json) → dist/adegan/short/HULL-*.glb. Pak… | `racik-hull.cjs` |  | `adegan/racik-hull.cjs` | cabang claude/aset-short, claude/film-short |
+|  | Meracik tokoh tahun 2001 (adegan/orang-paris.json) → dist/adegan/short/PARIS-*.glb. Pakai… | `racik-paris.cjs` |  | `adegan/racik-paris.cjs` | cabang claude/aset-short, claude/film-short |
+|  | Merender adegan uji. Gambar diam: node adegan/render.cjs lembar keluar.jpg his 0.5,2,4 [l… | `render.cjs` |  | `adegan/render.cjs` | main +3 cabang · lihat catatan di berkasnya |
+|  | Orkes PY | `orkes.py` |  | `adegan/orkes.py` | main +3 cabang · lihat catatan di berkasnya |
+|  | Panggung adegan: tempat (YTTempat) + aktor + lensa + cahaya per bidikan. | `panggung.js` |  | `adegan/panggung.js` | main +3 cabang · lihat catatan di berkasnya |
+|  | Papan Halaman PY | `papan-halaman.py` |  | `adegan/papan-halaman.py` | cabang claude/film-short |
+|  | Pelatih Jas PY | `pelatih-jas.py` |  | `adegan/pelatih-jas.py` | main +3 cabang · lihat catatan di berkasnya |
+|  | Pintu besi yang bisa menutup, terkunci, dan membuka, dengan cahaya di baliknya + lorongny… | `pintu-endrick.js` |  | `adegan/pintu-endrick.js` | cabang claude/aset-short |
+|  | Potret benda short (adegan/benda-short.js) dari beberapa arah. | `potret-benda.cjs` |  | `adegan/potret-benda.cjs` | cabang claude/aset-short, claude/film-short |
+|  | Pratinjau PY | `pratinjau.py` |  | `adegan/pratinjau.py` | main +3 cabang · lihat catatan di berkasnya |
+|  | Racik Dulu PY | `racik-dulu.py` |  | `adegan/racik-dulu.py` | cabang claude/aset-short, claude/film-short |
+|  | Sketsa papan cerita Haaland untuk bidikan yang adegannya BELUM ada (terowongan, kursi gan… | `papan-haaland.js` |  | `adegan/papan-haaland.js` | cabang claude/film-short |
+|  | Skor PY | `skor.py` |  | `adegan/skor.py` | main +3 cabang · lihat catatan di berkasnya |
+|  | Stadion lengkap (lapangan, tribun, penonton bergerak, layar) sebagai tempat di mesin adeg… | `stadion-adegan.js` |  | `adegan/stadion-adegan.js` | main +3 cabang · lihat catatan di berkasnya |
+|  | Suara Short PY | `suara-short.py` |  | `adegan/suara-short.py` | main +3 cabang · lihat catatan di berkasnya |
+|  | Tanah becek, jejak, genangan yang memantul, dan air mengalir. Alat baru untuk short (perm… | `alam-short.js` |  | `adegan/alam-short.js` | cabang claude/aset-short, claude/film-short |
+|  | Tangan: menaruh telapak di titik tertentu, melipat jari, meluruskan jari. Dipakai semua a… | `tangan.js` |  | `adegan/tangan.js` | main +3 cabang · lihat catatan di berkasnya |
+|  | Tempat bagian Paris 2001 short Pochettino. Rancangan sendiri: hotelnya karangan (nama dan… | `tempat-paris.js` |  | `adegan/tempat-paris.js` | cabang claude/aset-short, claude/film-short |
+|  | Tempat untuk short Haaland dan Pochettino (gaya latar/). Rancangan sendiri: tanpa lambang… | `tempat-short.js` |  | `adegan/tempat-short.js` | cabang claude/aset-short, claude/film-short |
+|  | Udara yang terlihat bergerak: kelopak bunga, daun kecil, dan debu yang terbawa angin mele… | `udara.js` |  | `adegan/udara.js` | main +3 cabang · lihat catatan di berkasnya |
+|  | Ukur tembus di seluruh lama adegan tanpa menggambar: orang lawan orang, bola lawan orang,… | `cek-tabrak.js` |  | `adegan/cek-tabrak.js` | cabang claude/aset-short, claude/film-short |
+| angin | Angin dan gerak kain: baju pemain, bendera, jemuran, spanduk, syal, jaring, daun, medali.… | `angin/angin.js` |  | `angin/angin.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| angin/angin.js | const B = YTAngin.baju(THREE, gltf.scene, YTBola.resep(id, tim), { kerah, kapten, … }); /… | `angin/angin.js:baju` |  | `angin/angin.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| angin/angin.js | const K = YTAngin.benda(THREE, gltf.scene, 'lapangan-bendera-sudut'); // null kalau benda… | `angin/angin.js:benda` |  | `angin/angin.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| angin/angin.js | YTAngin.badan(THREE, gltf.scene) // tubuh yang tidak boleh ditembus kain benda: K.halang.… | `angin/angin.js:badan` |  | `angin/angin.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| bola | Bola, gawang, dan pemutar gerak bola untuk tokoh pahatan. Tanpa logo atau merek. | `bola/bola.js` |  | `bola/bola.js` | main +7 cabang |
+| bola | Jersey kandang 61 timnas + pembaca baris bola/pemain.js. Urutan muat: | `bola/tim.js` |  | `bola/tim.js` | main +7 cabang |
+| bola | Muka hidup untuk tokoh pahatan Tripo yang alis, bola mata, dan mulutnya sudah dipisah dar… | `bola/muka-pahat.js` |  | `bola/muka-pahat.js` | main +7 cabang |
+| bola | Ujung jas pelatih ikut angin dan ikut gerakan badannya (telat sedikit, lalu menyusul). Me… | `bola/jas-angin.js` |  | `bola/jas-angin.js` | main +7 cabang |
+| bola/bola.js | const B = YTBola3D.bola(THREE, jari2); // bola klasik hitam-putih (32 panel), Mesh | `bola/bola.js:bola` |  | `bola/bola.js` | main +7 cabang |
+| bola/bola.js | const G = YTBola3D.gawang(THREE, { lebar, tinggi, dalam }); // Group; G.userData.dorong(t… | `bola/bola.js:gawang` |  | `bola/bola.js` | main +7 cabang |
+| bola/bola.js | const P = YTBola3D.pemutar(THREE, gltf.scene, data); // data = isi bola/gerak/<tokoh>.json | `bola/bola.js:pemutar` |  | `bola/bola.js` | main +7 cabang |
+| bola/jas-angin.js | const J = YTJasAngin.pasang(THREE, gltf.scene, { angin }); // null kalau tokohnya tidak b… | `bola/jas-angin.js:pasang` |  | `bola/jas-angin.js` | main +7 cabang |
+| bola/muka-pahat.js | const F = YTMukaPahat.pasang(THREE, gltf.scene); F.pose(detik, { expr: 'grin', talk: 0..1… | `bola/muka-pahat.js:pasang` |  | `bola/muka-pahat.js` | main +7 cabang |
+| engine | ===================================================================== | `engine/chars.js` |  | `engine/chars.js` | main +7 cabang |
+| engine | engine/gerak-lapis.js — gerak berlapis untuk tokoh ber-rig Mixamo (mis. hasil auto-rig Tr… | `engine/gerak-lapis.js` |  | `engine/gerak-lapis.js` | main +7 cabang |
+| engine | Three Gltf Iife Min JS | `engine/three-gltf.iife.min.js` |  | `engine/three-gltf.iife.min.js` | main +7 cabang |
+| engine | Three Iife Min JS | `engine/three.iife.min.js` |  | `engine/three.iife.min.js` | main +7 cabang |
+| engine | YT-Perang · kostum Opa Jenderal di atas cetakan infantri (tanpa model Tripo baru). Dipang… | `engine/opa-tripo.js` |  | `engine/opa-tripo.js` | main +7 cabang |
+| engine | YT-Perang · laci komponen tokoh (modular) di atas cetakan infantri: rambut, topi, janggut… | `engine/orang-tripo.js` |  | `engine/orang-tripo.js` | main +7 cabang |
+| engine | YT-Perang · muka untuk tokoh ber-rig (infantri Tripo): menempel di tulang Head, 14 ekspre… | `engine/muka-tripo.js` |  | `engine/muka-tripo.js` | main +7 cabang |
+| engine | YT-Perang · variasi tokoh dari satu cetakan (infantri Tripo): rangka, gerak & muka tetap,… | `engine/ragam-tripo.js` |  | `engine/ragam-tripo.js` | main +7 cabang |
+| engine/chars.js | drawChar(g, look, state) | `engine/chars.js:drawChar` |  | `engine/chars.js` | main +7 cabang |
+| engine/muka-tripo.js | const F = YTMukaTripo.pasang(THREE, R, peta); // R = YTGerakLapis.rig, peta = assets/toko… | `engine/muka-tripo.js:pasang` |  | `engine/muka-tripo.js` | main +7 cabang |
+| engine/muka-tripo.js | pose() hanya bergantung pada t dan argumennya, jadi render per frame selalu sama. | `engine/muka-tripo.js:pose` |  | `engine/muka-tripo.js` | main +7 cabang |
+| engine/opa-tripo.js | const O = YTOpaTripo.pasang(THREE, R, resep, peta); // R = YTGerakLapis.rig, masih di pos… | `engine/opa-tripo.js:pasang` |  | `engine/opa-tripo.js` | main +7 cabang |
+| engine/ragam-tripo.js | const M = YTGerakLapis.tokoh(THREE, gltf.scene), V = YTRagamTripo.terap(THREE, M, 'pejuan… | `engine/ragam-tripo.js:tokoh` |  | `engine/ragam-tripo.js` | main +7 cabang |
+| engine/ragam-tripo.js | const R = YTGerakLapis.rig(THREE, M, { tinggi: V.tinggi }); V.pasang(R, peta); // topi & … | `engine/ragam-tripo.js:rig` |  | `engine/ragam-tripo.js` | main +7 cabang |
+| kostum | Baju di luar pertandingan: lapisan kain sungguhan di atas badan tokoh berbadan Ronaldo (b… | `kostum/balut.js` |  | `kostum/balut.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| kostum | Kostum rinci pemain bola: jersey, celana, kaus kaki, sepatu (dan sarung tangan kiper) unt… | `kostum/kostum.js` |  | `kostum/kostum.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| kostum/balut.js | YTBalut.pakai(THREE, gltf.scene, resep, { jenis: 'jaket', warna, warna2, celana, … }) // … | `kostum/balut.js:pakai` |  | `kostum/balut.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| kostum/kostum.js | YTKostum.pasang(THREE, gltf.scene, resep, { kerah, kapten, nomorDada }) // sekali, sesuda… | `kostum/kostum.js:pasang` |  | `kostum/kostum.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| latar | Alat penjelas: garis arah (umpan, lari, tembakan), lingkaran penanda, daerah, papan takti… | `latar/penjelas.js` |  | `latar/penjelas.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| latar | Cuaca dan efek: hujan, salju, kabut, lumpur, rumput, debu, keringat, konfeti, asap suar, … | `latar/efek.js` |  | `latar/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| latar | Garis pantai dunia, disederhanakan dari Natural Earth 1:50 juta (domain publik, lewat pak… | `latar/peta-dunia.js` |  | `latar/peta-dunia.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| latar | Panggung untuk latar cerita: panggung tempat/ + langit berawan + sudut yang menggelap + t… | `latar/panggung-latar.js` |  | `latar/panggung-latar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| latar/efek.js | const E = YTEfek.buat(THREE, 'hujan', { … }); scene.add(E.grup); E.waktu(detik, kamera) /… | `latar/efek.js:buat` |  | `latar/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| latar/efek.js | YTEfek.selimut(THREE, grup, { salju: .8 } / { basah: .8 }) // salju menumpuk di atas bend… | `latar/efek.js:selimut` |  | `latar/efek.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| latar/penjelas.js | const p = YTPenjelas.panah(THREE, { jenis: 'umpan' / 'lari' / 'tembak' / 'lambung', titik… | `latar/penjelas.js:panah` |  | `latar/penjelas.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| latar/penjelas.js | YTPenjelas.angka(T, nilai, { tinggi, warna, awal, mulai, lama }) · YTPenjelas.tumpuan(B, … | `latar/penjelas.js:angka` |  | `latar/penjelas.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| latar/penjelas.js | YTPenjelas.lingkar(T, { pusat, jari, warna, mulai }) · YTPenjelas.daerah(T, { petak: [x0,… | `latar/penjelas.js:lingkar` |  | `latar/penjelas.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| latar/penjelas.js | YTPenjelas.papan(T, { kita, lawan, bola, langkah: [{ siapa: 'kita:9' / 'lawan:4' / 'bola'… | `latar/penjelas.js:papan` |  | `latar/penjelas.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| latar/penjelas.js | YTPenjelas.peta(T, { barat, timur, selatan, utara, lebar, singgah: [{ di: [bujur, lintang… | `latar/penjelas.js:peta` |  | `latar/penjelas.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| npc | Mengisi stadion mana pun dengan penonton sesuai tim, negara, dan kursinya. | `npc/isi-stadion.js` |  | `npc/isi-stadion.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| npc | Penonton tribun yang ringan dan hidup. Semua orang satu lembar data, digerakkan di kartu … | `npc/penonton.js` |  | `npc/penonton.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| npc | Tekstur prosedural orang: rajutan kaos, jeans, kanvas topi, beludru, wol, tenun, rambut, … | `npc/serat.js` |  | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| npc/isi-stadion.js | const P = await YTPenonton.siap(THREE, penonton.json), I = YTIsiStadion(P, penontonStadio… | `npc/isi-stadion.js:siap` |  | `npc/isi-stadion.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| npc/penonton.js | const P = await YTPenonton.siap(THREE, dataPenonton); // isi npc/penonton.json | `npc/penonton.js:siap` |  | `npc/penonton.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| npc/penonton.js | kode(kursi, nomor) → 0 bebas, 1 kosongkan, 2 duduk saja, 4 tanpa bendera (dari penonton-s… | `npc/penonton.js:kode` |  | `npc/penonton.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| npc/serat.js | YTSerat.pasang(THREE, tokoh) // tokoh = gltf.scene dari npc/alat/racik-npc.py; sebelum di… | `npc/serat.js:pasang` |  | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| stadion | Isi kota yang rinci: pohon bercabang dan berdaun, mobil, motor, bus, dan orang (NPC dari … | `stadion/hidup.js` |  | `stadion/hidup.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| stadion | Isi ruang iklan di semua stadion. Ganti di sini kalau sudah ada sponsor; papan.js yang me… | `stadion/sponsor.js` |  | `stadion/sponsor.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| stadion | Kompleks olahraga di sekitar stadion: stadion kecil bertribun undak, arena beratap lengku… | `stadion/kompleks.js` |  | `stadion/kompleks.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| stadion | Lingkungan 2 km di sekeliling stadion dari data peta asli (stadion/kota/<id>.kota, dibuat… | `stadion/lingkungan.js` |  | `stadion/lingkungan.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| stadion | Papan nama, layar digital, dan ruang iklan stadion. Muat sesudah rangka.js, huruf.js, spo… | `stadion/papan.js` |  | `stadion/papan.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| stadion | Selasar: isi gedung stadion di balik muka luarnya, supaya bisa dilihat dan dimasuki dari … | `stadion/selasar.js` |  | `stadion/selasar.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| stadion | Suasana luar: langit berawan, pantulan langit, dan kedalaman (celah dan sudut lebih gelap… | `stadion/suasana.js` |  | `stadion/suasana.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| stadion | Tebing batu untuk stadion yang berdiri di samping tebing (ciri 'tebing' di resep). Permuk… | `stadion/tebing.js` |  | `stadion/tebing.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| stadion | Tekstur permukaan stadion, ruang, dan kotanya, plus helai rumput 3D di dekat kamera. Semu… | `stadion/tekstur.js` |  | `stadion/tekstur.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| stadion/hidup.js | const H = YTHidup.siap(T, { KABUT, buangan }); | `stadion/hidup.js:siap` |  | `stadion/hidup.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| stadion/lingkungan.js | const D = await YTLingkungan.buka(arrayBuffer); | `stadion/lingkungan.js:buka` |  | `stadion/lingkungan.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| stadion/lingkungan.js | const L = YTLingkungan.rakit(THREE, D, S); // S = hasil YTStadion.rakit(…, { sekitar: fal… | `stadion/lingkungan.js:rakit` |  | `stadion/lingkungan.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| stadion/papan.js | const PP = YTPapan.siap(T, { R, ringan }); PP.pasang(grup) → mengisi semua bidang yang di… | `stadion/papan.js:siap` |  | `stadion/papan.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| stadion/suasana.js | const A = YTSuasana.langit(T, renderer, { ufuk: '#b9ddf0' }); scene.add(A.mesh); A.perbar… | `stadion/suasana.js:langit` |  | `stadion/suasana.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| stadion/suasana.js | const K = YTSuasana.kedalaman(T, renderer, { kuat: 1 }); K.gambar(scene, kamera) // pengg… | `stadion/suasana.js:kedalaman` |  | `stadion/suasana.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| stadion/tebing.js | YTTebingStadion.pasang(T, kini) // sesudah YTStadion.rakit, sebelum YTTekstur.pasang: men… | `stadion/tebing.js:pasang` |  | `stadion/tebing.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| stadion/tekstur.js | const R = YTTekstur.rumput(T, renderer, kini, { helai: 1 }); R.perbarui(kamera, detik); R… | `stadion/tekstur.js:rumput` |  | `stadion/tekstur.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| stadion/tekstur.js | YTTekstur.pasang(T, kini) // kini = hasil YTStadion.rakit yang sudah lengkap; bahan tiap … | `stadion/tekstur.js:pasang` |  | `stadion/tekstur.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
+| tempat | Alat bersama untuk tempat cerita (kampung, kamar, kelas, bandara …): tanah berbukit, ruma… | `tempat/alat.js` |  | `tempat/alat.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| tempat | Permukaan yang benar-benar timbul (displacement) untuk tempat cerita: tanah lapangan, lau… | `tempat/timbul.js` |  | `tempat/timbul.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| tempat | Pohon fraktal: satu aturan bercabang diulang dari batang sampai ranting, lalu daun ditaru… | `tempat/pohon.js` |  | `tempat/pohon.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| tempat | Topeng alpha (alpha masking): kartu tipis bergambar daun, rumput, atau bunga; bagian koso… | `tempat/topeng.js` |  | `tempat/topeng.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| tempat/alat.js | const S = await YTTempat.rakit(THREE, kunci, { glb: kunci => Object3D }); // { grup, pand… | `tempat/alat.js:rakit` |  | `tempat/alat.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| tempat/pohon.js | YTPohon.bentuk(THREE, jenis, { benih, rinci }) → { kayu, daun } geometri saja, untuk Inst… | `tempat/pohon.js:bentuk` |  | `tempat/pohon.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| tempat/pohon.js | YTPohon.buat(THREE, 'rindang', { benih, rinci, tingkat, daun, tumbuh, angin }) → { grup, … | `tempat/pohon.js:buat` |  | `tempat/pohon.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| tempat/timbul.js | laut(A, { y, H }) ombak; A.gerak(detik) menggerakkannya | `tempat/timbul.js:laut` |  | `tempat/timbul.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| tempat/timbul.js | petaBatu(T) { map, normalMap, tinggi(u, v) } susunan batu basal, 2,4 m per ulangan, dipak… | `tempat/timbul.js:petaBatu` |  | `tempat/timbul.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| tempat/timbul.js | tanahLapang(A, { x0, x1, z0, z1, y, rapat, datar, cekung }) → { h(x, z), pita(warna, x0, … | `tempat/timbul.js:tanahLapang` |  | `tempat/timbul.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| tempat/topeng.js | YTTopeng.kartu(THREE) → { tambah(pusat, arah, sisi, normal, p, l, sel, warna), jadi() } k… | `tempat/topeng.js:kartu` |  | `tempat/topeng.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| tempat/topeng.js | YTTopeng.lembar(THREE, ukuran) satu lembar 4 × 4 gambar, dilukis dari kode saat dibuka (t… | `tempat/topeng.js:lembar` |  | `tempat/topeng.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| tempat/topeng.js | YTTopeng.pasang(THREE, bahan, bayang?) memasang topeng ke bahan yang geometrinya punya uv… | `tempat/topeng.js:pasang` |  | `tempat/topeng.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| tempat/topeng.js | YTTopeng.rumput(THREE, [{ x, y, z, h, w, sel, ry }]) → { grup, waktu(detik), segitiga } | `tempat/topeng.js:rumput` |  | `tempat/topeng.js` | main +7 cabang · disetujui sementara (25 Des 2026) |
+| tools/forma | Foto berisi karakter kita, untuk isi bingkai, layar HP, TV, kalender, dan poster. | `tools/forma/foto-karakter.cjs` |  | `tools/forma/foto-karakter.cjs` | main +7 cabang |
+| tools/forma | Tekstur prosedural benda di assets/forma: kain, rajutan, kulit, kayu, bambu, tali, cat, l… | `tools/forma/serat-benda.js` |  | `tools/forma/serat-benda.js` | main +7 cabang |
+| tools/forma/serat-benda.js | YTSeratBenda.pasang(THREE, benda, kunci) // benda = gltf.scene; kunci = nama GLB tanpa .g… | `tools/forma/serat-benda.js:pasang` |  | `tools/forma/serat-benda.js` | main +7 cabang |
+| vfx | Dampak jurus ke sekitarnya: rumput 3D yang rebah, terbakar, atau membeku; bekas di tanah;… | `vfx/dampak.js` |  | `vfx/dampak.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| vfx | Keringat, air mata, dan napas dingin yang tipis dan menempel di kulit. Muat setelah efek.… | `vfx/wajah.js` |  | `vfx/wajah.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| vfx | Lapisan layar untuk VFX: pendar cahaya, garis kecepatan, kilat, buram, warna kenangan, tr… | `vfx/layar.js` |  | `vfx/layar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| vfx | Makhluk dan benda raksasa untuk jurus: naga, elang, harimau, sarung tangan raksasa, tembo… | `vfx/makhluk.js` |  | `vfx/makhluk.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| vfx | Mesin efek (VFX) cerita bola: partikel, pita, selubung, petir, cincin, retakan. Tanpa gam… | `vfx/inti.js` |  | `vfx/inti.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| vfx/dampak.js | const R = YTVfx.rumput(THREE); scene.add(R.grup); | `vfx/dampak.js:rumput` |  | `vfx/dampak.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| vfx/layar.js | const L = YTVfx.layar(THREE, renderer); L.ukuran(lebar, tinggi); L.gambar(scene, kamera, … | `vfx/layar.js:layar` |  | `vfx/layar.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| vfx/wajah.js | const e = YTVfx.buat(THREE, 'airMata', { wajah: w }); w.pasang(e); // ikut kepala; tiap f… | `vfx/wajah.js:buat` |  | `vfx/wajah.js` | main +7 cabang · disetujui user (25 Des 2026) |
+| vfx/wajah.js | const w = YTVfx.wajah(THREE, scene); // scene hasil GLTFLoader; cukup sekali per tokoh | `vfx/wajah.js:wajah` |  | `vfx/wajah.js` | main +7 cabang · disetujui user (25 Des 2026) |
 
 ## Adegan contoh (uji)
 
