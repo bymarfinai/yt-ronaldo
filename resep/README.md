@@ -1,6 +1,6 @@
 # Resep bersama: suasana dan kamera
 
-Supaya tiap film tidak menulis ulang cahaya, cuaca, warna, bunyi latar, dan gerak kamera. **Belum disetujui user** (27 Des 2026); lembar pratinjaunya `suasana.jpg` dan `kamera.jpg`.
+Supaya tiap film tidak menulis ulang cahaya, cuaca, warna, bunyi latar, dan gerak kamera. **Disetujui user** (27 Des 2026); lembar pratinjaunya `suasana.jpg` dan `kamera.jpg`.
 
 | Berkas | Isi |
 |---|---|
