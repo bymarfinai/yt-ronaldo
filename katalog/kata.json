@@ -102,7 +102,10 @@
       "amplop",
       "envelope",
       "letter",
-      "putusan"
+      "putusan",
+      "kertas",
+      "paper",
+      "baca"
     ],
     "amplop": [
       "surat",
@@ -224,7 +227,9 @@
     ],
     "mikrofon": [
       "mic",
-      "microphone"
+      "microphone",
+      "wawancara",
+      "jumpa pers"
     ],
     "meja": [
       "table",
@@ -252,7 +257,8 @@
     "piala": [
       "trophy",
       "cup",
-      "juara"
+      "juara",
+      "angkat piala"
     ],
     "medali": [
       "medal",
@@ -402,7 +408,8 @@
     ],
     "peluk": [
       "hug",
-      "rangkul"
+      "rangkul",
+      "memeluk"
     ],
     "tendangan": [
       "shot",
@@ -582,7 +589,9 @@
     "musik": [
       "music",
       "lagu",
-      "skor"
+      "skor",
+      "score",
+      "backsound"
     ],
     "langit": [
       "sky",
@@ -693,7 +702,8 @@
     ],
     "tegang": [
       "tense",
-      "gugup"
+      "gugup",
+      "suspense"
     ],
     "bidikan": [
       "shot",
@@ -879,6 +889,124 @@
     ],
     "benda": [
       "tilt up"
+    ],
+    "pegang": [
+      "hold",
+      "holding",
+      "memegang",
+      "genggam"
+    ],
+    "telepon": [
+      "phone call",
+      "menelpon",
+      "call"
+    ],
+    "telinga": [
+      "telepon",
+      "phone call"
+    ],
+    "motret": [
+      "foto",
+      "camera",
+      "kamera",
+      "photographer"
+    ],
+    "kepit": [
+      "under arm",
+      "membawa bola"
+    ],
+    "botol": [
+      "bottle",
+      "minum",
+      "drink"
+    ],
+    "rangkul": [
+      "arm around",
+      "merangkul",
+      "hug"
+    ],
+    "tulisan": [
+      "text",
+      "caption",
+      "teks",
+      "on screen",
+      "lower third",
+      "judul"
+    ],
+    "waktu": [
+      "date",
+      "tanggal",
+      "timestamp"
+    ],
+    "menit": [
+      "minute",
+      "clock",
+      "jam laga"
+    ],
+    "hitung": [
+      "countdown",
+      "tenggat",
+      "deadline"
+    ],
+    "rumor": [
+      "report",
+      "not confirmed",
+      "kabar"
+    ],
+    "nama": [
+      "name tag",
+      "lower third",
+      "nama tokoh"
+    ],
+    "sumber": [
+      "source"
+    ],
+    "kutipan": [
+      "quote",
+      "ucapan"
+    ],
+    "angka": [
+      "stat",
+      "statistik",
+      "number"
+    ],
+    "judul": [
+      "title",
+      "bab",
+      "chapter"
+    ],
+    "menunggu": [
+      "waiting",
+      "tunggu"
+    ],
+    "menang": [
+      "win",
+      "victory",
+      "juara"
+    ],
+    "kalah": [
+      "lose",
+      "defeat",
+      "sedih"
+    ],
+    "haru": [
+      "emotional",
+      "sad",
+      "touching"
+    ],
+    "misteri": [
+      "mystery",
+      "rumor"
+    ],
+    "harapan": [
+      "hope"
+    ],
+    "karangan": [
+      "fictional",
+      "fiksi",
+      "lawan",
+      "opponent",
+      "tim lawan"
     ]
   },
   "ket": {

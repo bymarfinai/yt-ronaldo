@@ -8,6 +8,9 @@ Supaya tiap film tidak menulis ulang cahaya, cuaca, warna, bunyi latar, dan gera
 | `suasana.py` | bunyi latar suasana untuk `adegan/skor.py`: `latar(L, 'hujan-stadion', kunci, riuh=riuh)` |
 | `kamera.js` | 15 gerak kamera HIS (dorong, mundur, lewat bahu, dari bawah, dari atas, ikut dari belakang, satu bidikan dua isi, fokus pindah, dari mata tokoh, setinggi rumput, naik, sapuan, benda ke muka, dua muka dari samping, melayang) dan 6 pola adegan dari `adegan/GAYA-HIS.md` bagian 5 (ngobrol, serangan, haru, dimarahi, menunggu hasil, menang) |
 | `uji-resep.js`, `pratinjau.cjs` | adegan uji dan pembuat lembar pratinjau tegak 9:16 |
+| `pegang.js`, `uji-pegang.js` | 10 pose memegang benda: telepon di telinga, lihat HP, baca surat, motret, peluk bola, kepit bola, angkat piala, mikrofon, botol minum, rangkul bahu. `await YTResepPegang.pasang(P, aktor, 'hp')` membuat pose `hp` dan menempelkan bendanya di tangan; lembar `pegang.jpg` (`CERITA=pegang node resep/pratinjau.cjs …`). **Belum dinilai user** |
+| `tulisan.js`, `tulisan-pratinjau.cjs` | 10 gaya tulisan di layar (tanggal, menit laga, papan skor, tenggat, rumor, nama tokoh, sumber, kutipan bersumber, angka besar, judul bab), di dalam batas aman layar short: `YTTulisan.gambar(ctx, 'rumor', data, { W, H, u })`; lembar `tulisan.jpg`. **Belum dinilai user** |
+| `musik.py`, `musik/` | 8 potongan musik per suasana (tegang, menunggu, menang, kalah, haru, kilas balik, misteri, harapan) dari alat sungguhan, panjang bebas: `musik.potong('haru', 20)`, `musik.untuk_suasana('hujan-stadion', 15)`; pratinjau mp3 12 detik di `musik/`. **Belum dinilai user** |
 
 ```
 // di adegan (muat resep/suasana.js dan resep/kamera.js setelah adegan/panggung.js)
