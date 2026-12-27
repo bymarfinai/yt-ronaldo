@@ -1,6 +1,6 @@
 # Daftar pusat aset
 
-Dibuat otomatis oleh `katalog/katalog.cjs` (isi sampai 2026-12-27), dari 8 cabang: `main` 4b7b5b2, `claude/aset-short` 975ce7f, `claude/beautiful-franklin-lxpdif` 8bd5b5f, `claude/bola-aset` 18543ad, `claude/bola-interior` 9f47f12, `claude/bola-karakter` 4e65f9e, `claude/film-short` fc050c0, `claude/gerak-harian` efb4156. **Jangan diedit tangan**; kalau bentrok saat digabung, jalankan ulang programnya.
+Dibuat otomatis oleh `katalog/katalog.cjs` (isi sampai 2026-12-27), dari 8 cabang: `main` 238edb7, `claude/aset-short` 975ce7f, `claude/beautiful-franklin-lxpdif` 8bd5b5f, `claude/bola-aset` 18543ad, `claude/bola-interior` 238edb7, `claude/bola-karakter` 4e65f9e, `claude/film-short` fc050c0, `claude/gerak-harian` efb4156. **Jangan diedit tangan**; kalau bentrok saat digabung, jalankan ulang programnya.
 
 **Cari dulu sebelum membuat apa pun** (Indonesia atau Inggris, ikut mencari di semua cabang):
 ```
@@ -34,7 +34,7 @@ node katalog/katalog.cjs cek          # usul perapihan
 | [Baju di luar laga](#baju-di-luar-laga) | 7 | 0 |
 | [Kaus klub](#kaus-klub) | 191 | 0 |
 | [Kain dan benda ikut angin](#kain-dan-benda-ikut-angin) | 15 | 0 |
-| [Alat adegan](#alat-adegan) | 125 | 20 |
+| [Alat adegan](#alat-adegan) | 126 | 19 |
 | [Adegan contoh (uji)](#adegan-contoh-uji) | 5 | 9 |
 
 ## Baru di cabang, belum di main
@@ -62,7 +62,6 @@ Sudah dibuat sesi lain tapi belum digabung, jadi sesi yang mulai dari main tidak
 | alat | Tempat bagian Paris 2001 short Pochettino. Rancangan sendiri: hotelnya karangan… | `tempat-paris.js` | `adegan/tempat-paris.js` | claude/aset-short, claude/film-short |
 | alat | Tempat untuk short Haaland dan Pochettino (gaya latar/). Rancangan sendiri: tan… | `tempat-short.js` | `adegan/tempat-short.js` | claude/aset-short, claude/film-short |
 | alat | Ukur tembus di seluruh lama adegan tanpa menggambar: orang lawan orang, bola la… | `cek-tabrak.js` | `adegan/cek-tabrak.js` | claude/aset-short, claude/film-short |
-| alat | Uji gerak tim karangan: pemain karangan (resep/tim/orang.json) lari, menggiring… | `resep/tim/uji-gerak-tim.js` | `resep/tim/uji-gerak-tim.js` | claude/bola-interior |
 | benda bergerak | air diam yang memantulkan seluruh pemandangan (pantulan cermin datar). G.waktu(… | `alam-short.js:genangan` | `adegan/alam-short.js` | claude/aset-short, claude/film-short |
 | benda bergerak | air mengalir berbuih, percik di batu dan di undakan. S.waktu(t) | `alam-short.js:kali` | `adegan/alam-short.js` | claude/aset-short, claude/film-short |
 | benda bergerak | membaca kapan dan di mana telapak tokoh menapak → daftar untuk M.jejak | `alam-short.js:langkah` | `adegan/alam-short.js` | claude/aset-short, claude/film-short |
@@ -1652,7 +1651,7 @@ Gambar: [bendera-dan-badan.jpg](../angin/pratinjau/bendera-dan-badan.jpg)
 | resep/tim | Meracik skuad karangan (resep/tim/orang.json) → dist/resep/tim/<id>.glb dengan bola/alat/… | `resep/tim/racik.cjs` |  | `resep/tim/racik.cjs` | main +1 cabang · disetujui user 27 Des 2026 |
 | resep/tim | Pratinjau tim karangan: skuad yang sama dalam tiga kaus (dua tim karangan dan satu klub s… | `resep/tim/pratinjau.cjs` |  | `resep/tim/pratinjau.cjs` | main +1 cabang · disetujui user 27 Des 2026 |
 | resep/tim | Tim karangan: 8 tim lawan dengan nama Inggris netral dan kaus kandang/tandang, plus resep… | `resep/tim/tim.js` |  | `resep/tim/tim.js` | main +1 cabang · disetujui user 27 Des 2026 |
-| resep/tim | Uji gerak tim karangan: pemain karangan (resep/tim/orang.json) lari, menggiring, menendan… | `resep/tim/uji-gerak-tim.js` |  | `resep/tim/uji-gerak-tim.js` | cabang claude/bola-interior |
+| resep/tim | Uji gerak tim karangan: pemain karangan (resep/tim/orang.json) lari, menggiring, menendan… | `resep/tim/uji-gerak-tim.js` |  | `resep/tim/uji-gerak-tim.js` | main +1 cabang · disetujui user 27 Des 2026 |
 | resep/tim | Uji tim karangan: skuad karangan (resep/tim/orang.json) berdiri dua baris di stadion mema… | `resep/tim/uji-tim.js` |  | `resep/tim/uji-tim.js` | main +1 cabang · disetujui user 27 Des 2026 |
 | resep/tulisan.js | YTTulisan.gambar(ctx, 'waktu', { tanggal: '27 DEC 2026', tempat: 'MADRID' }, { W, H, u })… | `resep/tulisan.js:gambar` |  | `resep/tulisan.js` | main +1 cabang · disetujui user 27 Des 2026 |
 | stadion | Isi kota yang rinci: pohon bercabang dan berdaun, mobil, motor, bus, dan orang (NPC dari … | `stadion/hidup.js` |  | `stadion/hidup.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
