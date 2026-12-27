@@ -1,6 +1,6 @@
 # Daftar pusat aset
 
-Dibuat otomatis oleh `katalog/katalog.cjs` (isi sampai 2026-12-27), dari 8 cabang: `main` 46351b3, `claude/aset-short` 975ce7f, `claude/beautiful-franklin-lxpdif` 8bd5b5f, `claude/bola-aset` 18543ad, `claude/bola-interior` 09da25f, `claude/bola-karakter` 4e65f9e, `claude/film-short` fc050c0, `claude/gerak-harian` efb4156. **Jangan diedit tangan**; kalau bentrok saat digabung, jalankan ulang programnya.
+Dibuat otomatis oleh `katalog/katalog.cjs` (isi sampai 2026-12-27), dari 8 cabang: `main` 5909fbc, `claude/aset-short` 975ce7f, `claude/beautiful-franklin-lxpdif` 8bd5b5f, `claude/bola-aset` 18543ad, `claude/bola-interior` b9975c9, `claude/bola-karakter` 4e65f9e, `claude/film-short` fc050c0, `claude/gerak-harian` efb4156. **Jangan diedit tangan**; kalau bentrok saat digabung, jalankan ulang programnya.
 
 **Cari dulu sebelum membuat apa pun** (Indonesia atau Inggris, ikut mencari di semua cabang):
 ```
@@ -21,18 +21,20 @@ node katalog/katalog.cjs cek          # usul perapihan
 | [Stadion](#stadion) | 235 | 0 |
 | [Resep suasana (cahaya, cuaca, warna, bunyi)](#resep-suasana-cahaya-cuaca-warna-bunyi) | 15 | 0 |
 | [Resep gerak kamera dan pola adegan](#resep-gerak-kamera-dan-pola-adegan) | 21 | 0 |
+| [Pose memegang benda](#pose-memegang-benda) | 0 | 10 |
+| [Gaya tulisan di layar](#gaya-tulisan-di-layar) | 0 | 10 |
 | [Efek (VFX)](#efek-vfx) | 62 | 0 |
 | [Jurus](#jurus) | 40 | 0 |
 | [Transisi layar](#transisi-layar) | 6 | 0 |
 | [Pohon fraktal](#pohon-fraktal) | 8 | 0 |
 | [Tekstur (bahan permukaan)](#tekstur-bahan-permukaan) | 65 | 2 |
-| [Suara: bunyi dan alat musik](#suara-bunyi-dan-alat-musik) | 24 | 3 |
+| [Suara: bunyi dan alat musik](#suara-bunyi-dan-alat-musik) | 24 | 11 |
 | [Raut muka](#raut-muka) | 14 | 0 |
 | [Cetakan bidikan kamera](#cetakan-bidikan-kamera) | 6 | 0 |
 | [Baju di luar laga](#baju-di-luar-laga) | 7 | 0 |
 | [Kaus klub](#kaus-klub) | 191 | 0 |
 | [Kain dan benda ikut angin](#kain-dan-benda-ikut-angin) | 15 | 0 |
-| [Alat adegan](#alat-adegan) | 113 | 19 |
+| [Alat adegan](#alat-adegan) | 113 | 26 |
 | [Adegan contoh (uji)](#adegan-contoh-uji) | 5 | 9 |
 
 ## Baru di cabang, belum di main
@@ -60,6 +62,13 @@ Sudah dibuat sesi lain tapi belum digabung, jadi sesi yang mulai dari main tidak
 | alat | Tempat bagian Paris 2001 short Pochettino. Rancangan sendiri: hotelnya karangan… | `tempat-paris.js` | `adegan/tempat-paris.js` | claude/aset-short, claude/film-short |
 | alat | Tempat untuk short Haaland dan Pochettino (gaya latar/). Rancangan sendiri: tan… | `tempat-short.js` | `adegan/tempat-short.js` | claude/aset-short, claude/film-short |
 | alat | Ukur tembus di seluruh lama adegan tanpa menggambar: orang lawan orang, bola la… | `cek-tabrak.js` | `adegan/cek-tabrak.js` | claude/aset-short, claude/film-short |
+| alat | Gaya tulisan di layar untuk short tegak 9:16 gaya HIS: tanggal dan tempat, meni… | `resep/tulisan.js` | `resep/tulisan.js` | claude/bola-interior |
+| alat | Lembar pratinjau gaya tulisan di layar (resep/tulisan.js): tiap jenis di atas p… | `resep/tulisan-pratinjau.cjs` | `resep/tulisan-pratinjau.cjs` | claude/bola-interior |
+| alat | Musik PY | `resep/musik.py` | `resep/musik.py` | claude/bola-interior |
+| alat | Pose memegang benda: telepon di telinga, lihat HP, baca surat, motret, peluk bo… | `resep/pegang.js` | `resep/pegang.js` | claude/bola-interior |
+| alat | Uji pose pegang: tiap pose di resep/pegang.js dipasang di satu pemain, dipotret… | `resep/uji-pegang.js` | `resep/uji-pegang.js` | claude/bola-interior |
+| alat | const R = await YTResepPegang.pasang(P, aktor, 'hp', { duduk: false }); // memb… | `resep/pegang.js:pasang` | `resep/pegang.js` | claude/bola-interior |
+| alat | YTTulisan.gambar(ctx, 'waktu', { tanggal: '27 DEC 2026', tempat: 'MADRID' }, { … | `resep/tulisan.js:gambar` | `resep/tulisan.js` | claude/bola-interior |
 | benda bergerak | air diam yang memantulkan seluruh pemandangan (pantulan cermin datar). G.waktu(… | `alam-short.js:genangan` | `adegan/alam-short.js` | claude/aset-short, claude/film-short |
 | benda bergerak | air mengalir berbuih, percik di batu dan di undakan. S.waktu(t) | `alam-short.js:kali` | `adegan/alam-short.js` | claude/aset-short, claude/film-short |
 | benda bergerak | membaca kapan dan di mana telapak tokoh menapak → daftar untuk M.jejak | `alam-short.js:langkah` | `adegan/alam-short.js` | claude/aset-short, claude/film-short |
@@ -131,9 +140,27 @@ Sudah dibuat sesi lain tapi belum digabung, jadi sesi yang mulai dari main tidak
 | orang | Staf klub | `KANTOR-staf` | `adegan/orang-kontrak.json` | claude/aset-short, claude/film-short |
 | orang | Tamu berpayung | `HOTEL-payung` | `adegan/orang-hotel.json` | claude/aset-short, claude/film-short |
 | orang | Tamu membaca koran | `HOTEL-koran` | `adegan/orang-hotel.json` | claude/aset-short, claude/film-short |
+| pose pegang | Angkat piala | `angkatPiala` | `resep/pegang.js` | claude/bola-interior |
+| pose pegang | Baca surat | `baca` | `resep/pegang.js` | claude/bola-interior |
+| pose pegang | Kepit bola | `kepitBola` | `resep/pegang.js` | claude/bola-interior |
+| pose pegang | Lihat HP | `hp` | `resep/pegang.js` | claude/bola-interior |
+| pose pegang | Motret | `motret` | `resep/pegang.js` | claude/bola-interior |
+| pose pegang | Pegang botol minum | `botol` | `resep/pegang.js` | claude/bola-interior |
+| pose pegang | Pegang mikrofon | `mikrofon` | `resep/pegang.js` | claude/bola-interior |
+| pose pegang | Peluk bola | `pelukBola` | `resep/pegang.js` | claude/bola-interior |
+| pose pegang | Rangkul bahu | `rangkul` | `resep/pegang.js` | claude/bola-interior |
+| pose pegang | Telepon di telinga | `telepon` | `resep/pegang.js` | claude/bola-interior |
 | suara | Bunyi Camera 2 | `camera-2` | `adegan/skor.py` | claude/film-short |
 | suara | Bunyi Camera 3 | `camera-3` | `adegan/skor.py` | claude/film-short |
 | suara | Bunyi Rain 1 | `rain-1` | `adegan/skor.py` | claude/film-short |
+| suara | Musik: Harapan | `musik-harapan` | `resep/musik.py` | claude/bola-interior |
+| suara | Musik: Haru | `musik-haru` | `resep/musik.py` | claude/bola-interior |
+| suara | Musik: Kalah | `musik-kalah` | `resep/musik.py` | claude/bola-interior |
+| suara | Musik: Kilas balik | `musik-kilas-balik` | `resep/musik.py` | claude/bola-interior |
+| suara | Musik: Menang | `musik-menang` | `resep/musik.py` | claude/bola-interior |
+| suara | Musik: Menunggu hasil | `musik-menunggu` | `resep/musik.py` | claude/bola-interior |
+| suara | Musik: Misteri dan rumor | `musik-misteri` | `resep/musik.py` | claude/bola-interior |
+| suara | Musik: Tegang | `musik-tegang` | `resep/musik.py` | claude/bola-interior |
 | tekstur | Tekstur karpet | `karpet` | `adegan/tempat-endrick.js` | claude/aset-short |
 | tekstur | Tekstur polos | `polos` | `adegan/tempat-paris.js` | claude/aset-short, claude/film-short |
 | tempat | Breakfast room | `sarapan-paris` | `adegan/tempat-paris.js` | claude/aset-short, claude/film-short |
@@ -147,6 +174,16 @@ Sudah dibuat sesi lain tapi belum digabung, jadi sesi yang mulai dari main tidak
 | tempat | Press room | `ruang-pers` | `adegan/tempat-endrick.js` | claude/aset-short |
 | tempat | Service corridor | `lorong-besi` | `adegan/pintu-endrick.js` | claude/aset-short |
 | tempat | Wet street, Paris | `jalan-paris` | `adegan/tempat-paris.js` | claude/aset-short, claude/film-short |
+| tulisan layar | Angka besar | `angka` | `resep/tulisan.js` | claude/bola-interior |
+| tulisan layar | Judul bab | `judul` | `resep/tulisan.js` | claude/bola-interior |
+| tulisan layar | Kutipan | `kutipan` | `resep/tulisan.js` | claude/bola-interior |
+| tulisan layar | Menit laga | `jam` | `resep/tulisan.js` | claude/bola-interior |
+| tulisan layar | Nama tokoh | `nama` | `resep/tulisan.js` | claude/bola-interior |
+| tulisan layar | Papan skor | `skor` | `resep/tulisan.js` | claude/bola-interior |
+| tulisan layar | Rumor | `rumor` | `resep/tulisan.js` | claude/bola-interior |
+| tulisan layar | Sumber | `sumber` | `resep/tulisan.js` | claude/bola-interior |
+| tulisan layar | Tanggal dan tempat | `waktu` | `resep/tulisan.js` | claude/bola-interior |
+| tulisan layar | Tenggat mengecil | `hitung` | `resep/tulisan.js` | claude/bola-interior |
 
 ## Tempat
 
@@ -987,6 +1024,36 @@ Gambar: [pemain.jpg](../bola/tokoh/pemain.jpg)
 | Satu bidikan, dua isi | `bukaTutup` | Mulai tertutup benda atau punggung di depan, kamera bergeser, lalu terbuka ke muka atau informasi · YTResepKa… | `resep/kamera.js` | main +1 cabang · disetujui user 27 Des 2026 |
 | Setinggi rumput | `setinggiRumput` | Kamera 12 cm di atas rumput mengikuti bola dan sepatu dari samping · YTResepKamera.buat('setinggiRumput', {…}) | `resep/kamera.js` | main +1 cabang · disetujui user 27 Des 2026 |
 
+## Pose memegang benda
+
+| Nama | Kunci | Keterangan | Letak | Ada di |
+|---|---|---|---|---|
+| Angkat piala | `angkatPiala` | Piala diangkat dua tangan di samping kepala (lengan tokoh kita terlalu pendek untuk di atas kepala). Juara · … | `resep/pegang.js` | cabang claude/bola-interior |
+| Baca surat | `baca` | Selembar kertas dipegang dua tangan di depan dada. Surat, kontrak, berita acara · benda cerita-surat · YTRese… | `resep/pegang.js` | cabang claude/bola-interior |
+| Kepit bola | `kepitBola` | Bola dikepit lengan kanan di pinggang. Masuk lapangan, latihan, pulang · benda bola · YTResepPegang.pasang(P,… | `resep/pegang.js` | cabang claude/bola-interior |
+| Lihat HP | `hp` | HP di tangan kiri depan dada, mata ke layar. Membaca berita, pesan, media sosial · benda cerita-hp · YTResepP… | `resep/pegang.js` | cabang claude/bola-interior |
+| Motret | `motret` | Kamera wartawan di depan mata, dua tangan. Wartawan, penonton · benda pers-kamera-wartawan · YTResepPegang.pa… | `resep/pegang.js` | cabang claude/bola-interior |
+| Pegang botol minum | `botol` | Botol minum tegak di tangan kanan depan dada. Jeda laga, latihan, sesudah minum · benda orang-botol-minum · Y… | `resep/pegang.js` | cabang claude/bola-interior |
+| Pegang mikrofon | `mikrofon` | Mikrofon di tangan kanan di depan mulut. Jumpa pers, wawancara, pidato · benda pers-mikrofon · YTResepPegang.… | `resep/pegang.js` | cabang claude/bola-interior |
+| Peluk bola | `pelukBola` | Bola dipeluk dua tangan di depan dada. Anak gawang, pemain sebelum penalti · benda bola · YTResepPegang.pasan… | `resep/pegang.js` | cabang claude/bola-interior |
+| Rangkul bahu | `rangkul` | Lengan kiri merangkul bahu orang di kirinya (jarak 0,48 m). Pelatih dan pemain, teman · YTResepPegang.pasang(… | `resep/pegang.js` | cabang claude/bola-interior |
+| Telepon di telinga | `telepon` | HP di telinga kanan, tangan kiri bebas. Ditelepon agen, kabar transfer · benda cerita-hp · YTResepPegang.pasa… | `resep/pegang.js` | cabang claude/bola-interior |
+
+## Gaya tulisan di layar
+
+| Nama | Kunci | Keterangan | Letak | Ada di |
+|---|---|---|---|---|
+| Angka besar | `angka` | Statistik besar yang menghitung naik, label di bawahnya, mis. 37 GOALS IN 2026. Hanya angka yang ada sumberny… | `resep/tulisan.js` | cabang claude/bola-interior |
+| Judul bab | `judul` | Judul bab pendek di tengah, garis tipis melebar lalu judulnya merenggang. Untuk ganti babak cerita atau lompa… | `resep/tulisan.js` | cabang claude/bola-interior |
+| Kutipan | `kutipan` | Ucapan yang benar-benar ada sumbernya, kata demi kata muncul, nama pengucap dan sumber di bawah. Jangan untuk… | `resep/tulisan.js` | cabang claude/bola-interior |
+| Menit laga | `jam` | Menit besar dan skor kecil di kiri atas selama adegan main bola, mis. 89' MAN CITY 2-1 HULL. Menit berjalan k… | `resep/tulisan.js` | cabang claude/bola-interior |
+| Nama tokoh | `nama` | Nama dan peran di sepertiga bawah (di atas batas aman), garis warna tim lebih dulu lalu namanya terbuka. Supa… | `resep/tulisan.js` | cabang claude/bola-interior |
+| Papan skor | `skor` | Papan skor ringkas di tengah atas: nama tim, strip warna tim (tanpa lambang), skor, menit. Turun dari atas; s… | `resep/tulisan.js` | cabang claude/bola-interior |
+| Rumor | `rumor` | Cap kuning REPORT · NOT CONFIRMED dan sumbernya, tiap kali narator menyebut "reports say". Muncul seperti dic… | `resep/tulisan.js` | cabang claude/bola-interior |
+| Sumber | `sumber` | Sumber kecil di bawah, tepat di atas batas aman, mis. Source: ESPN. Pudar masuk dan keluar · YTTulisan.gambar… | `resep/tulisan.js` | cabang claude/bola-interior |
+| Tanggal dan tempat | `waktu` | Kartu kiri atas tiap ganti laga atau lompat waktu: tanggal, tempat, lawan, babak. Diketik · YTTulisan.gambar(… | `resep/tulisan.js` | cabang claude/bola-interior |
+| Tenggat mengecil | `hitung` | Angka tenggat besar yang menghitung mundur, mis. 21 DAYS LEFT → 1 DAY LEFT. Untuk jam berdetak di cerita · YT… | `resep/tulisan.js` | cabang claude/bola-interior |
+
 ## Efek (VFX)
 
 Gambar: [pratinjau-efek.jpg](../vfx/pratinjau-efek.jpg)
@@ -1230,6 +1297,14 @@ Gambar: [pratinjau-jurus.jpg](../vfx/pratinjau-jurus.jpg)
 | bunyi rekaman (CC0) | Bunyi Porcelain 1 | `porcelain-1` | paket game-sound-effects (CC0), disalin ke dist/adegan/bunyi/porcelain-1.mp3, dipakai adegan/skor.py | `adegan/skor.py` | main +3 cabang · lihat catatan di berkasnya |
 | bunyi rekaman (CC0) | Bunyi Rain 1 | `rain-1` | paket game-sound-effects (CC0), disalin ke dist/adegan/bunyi/rain-1.mp3, dipakai adegan/skor.py | `adegan/skor.py` | cabang claude/film-short |
 | bunyi rekaman (CC0) | Bunyi Wind 4 | `wind-4` | paket game-sound-effects (CC0), disalin ke dist/adegan/bunyi/wind-4.mp3, dipakai adegan/skor.py | `adegan/skor.py` | main +3 cabang · lihat catatan di berkasnya |
+| potongan musik (resep/musik.py) | Musik: Harapan | `musik-harapan` | Piano berpetik mayor dan gesek yang pelan naik. Pagi baru, kesempatan kedua, mulai lagi · tempo 66, piano, vi… | `resep/musik.py` | cabang claude/bola-interior |
+| potongan musik (resep/musik.py) | Musik: Haru | `musik-haru` | Piano berpetik pelan dan biola sendirian membawa tema. Keluarga, pelukan, terima kasih · tempo 56, piano, bio… | `resep/musik.py` | cabang claude/bola-interior |
+| potongan musik (resep/musik.py) | Musik: Kalah | `musik-kalah` | Piano minor jarang dan cello turun panjang. Kalah, dicadangkan, cedera · tempo 52, piano, cello · potong('kal… | `resep/musik.py` | cabang claude/bola-interior |
+| potongan musik (resep/musik.py) | Musik: Kilas balik | `musik-kilas-balik` | Harpa berpetik dan piano tinggi yang samar seperti ingatan. Masa kecil, kenangan · tempo 64, harpa, pianoTera… | `resep/musik.py` | cabang claude/bola-interior |
+| potongan musik (resep/musik.py) | Musik: Menang | `musik-menang` | Akor gesek naik ke nada mayor, piano membawa tema, timpani menggulung pelan. Gol, juara, akhirnya berhasil · … | `resep/musik.py` | cabang claude/bola-interior |
+| potongan musik (resep/musik.py) | Musik: Menunggu hasil | `musik-menunggu` | Satu nada piano berulang seperti jam, gesek panjang di bawahnya. Menunggu keputusan, pengumuman, adu penalti … | `resep/musik.py` | cabang claude/bola-interior |
+| potongan musik (resep/musik.py) | Musik: Misteri dan rumor | `musik-misteri` | Gesek bergetar di akor yang belum selesai, nada piano rendah sesekali. Kabar yang belum pasti, rapat tertutup… | `resep/musik.py` | cabang claude/bola-interior |
+| potongan musik (resep/musik.py) | Musik: Tegang | `musik-tegang` | Cello rendah berdenyut pelan, biola tinggi menahan nada, timpani lembut tiap dua birama. Detik-detik penentua… | `resep/musik.py` | cabang claude/bola-interior |
 
 ## Raut muka
 
@@ -1580,11 +1655,18 @@ Gambar: [bendera-dan-badan.jpg](../angin/pratinjau/bendera-dan-badan.jpg)
 | npc/penonton.js | const P = await YTPenonton.siap(THREE, dataPenonton); // isi npc/penonton.json | `npc/penonton.js:siap` |  | `npc/penonton.js` | main +7 cabang · disetujui user (24 Des 2026) |
 | npc/penonton.js | kode(kursi, nomor) → 0 bebas, 1 kosongkan, 2 duduk saja, 4 tanpa bendera (dari penonton-s… | `npc/penonton.js:kode` |  | `npc/penonton.js` | main +7 cabang · disetujui user (24 Des 2026) |
 | npc/serat.js | YTSerat.pasang(THREE, tokoh) // tokoh = gltf.scene dari npc/alat/racik-npc.py; sebelum di… | `npc/serat.js:pasang` |  | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| resep | Gaya tulisan di layar untuk short tegak 9:16 gaya HIS: tanggal dan tempat, menit laga, pa… | `resep/tulisan.js` |  | `resep/tulisan.js` | cabang claude/bola-interior |
+| resep | Lembar pratinjau gaya tulisan di layar (resep/tulisan.js): tiap jenis di atas potret suas… | `resep/tulisan-pratinjau.cjs` |  | `resep/tulisan-pratinjau.cjs` | cabang claude/bola-interior |
 | resep | Lembar pratinjau tegak 9:16 untuk resep suasana dan resep kamera (resep/uji-resep.js). Bu… | `resep/pratinjau.cjs` |  | `resep/pratinjau.cjs` | main +1 cabang · disetujui user 27 Des 2026 |
+| resep | Musik PY | `resep/musik.py` |  | `resep/musik.py` | cabang claude/bola-interior |
+| resep | Pose memegang benda: telepon di telinga, lihat HP, baca surat, motret, peluk bola, kepit … | `resep/pegang.js` |  | `resep/pegang.js` | cabang claude/bola-interior |
 | resep | Resep kamera HIS: gerak kamera yang dipakai berulang (dorong pelan, mundur, lewat bahu, d… | `resep/kamera.js` |  | `resep/kamera.js` | main +1 cabang · disetujui user 27 Des 2026 |
 | resep | Resep suasana: cahaya, cuaca, warna lensa, dan bunyi latar sekaligus, cukup dipanggil den… | `resep/suasana.js` |  | `resep/suasana.js` | main +1 cabang · disetujui user 27 Des 2026 |
 | resep | Suasana PY | `resep/suasana.py` |  | `resep/suasana.py` | main +1 cabang · disetujui user 27 Des 2026 |
+| resep | Uji pose pegang: tiap pose di resep/pegang.js dipasang di satu pemain, dipotret dari depa… | `resep/uji-pegang.js` |  | `resep/uji-pegang.js` | cabang claude/bola-interior |
 | resep | Uji resep: tiap resep suasana dan tiap resep kamera dipasang di satu stadion dengan dua p… | `resep/uji-resep.js` |  | `resep/uji-resep.js` | main +1 cabang · disetujui user 27 Des 2026 |
+| resep/pegang.js | const R = await YTResepPegang.pasang(P, aktor, 'hp', { duduk: false }); // membuat pose b… | `resep/pegang.js:pasang` |  | `resep/pegang.js` | cabang claude/bola-interior |
+| resep/tulisan.js | YTTulisan.gambar(ctx, 'waktu', { tanggal: '27 DEC 2026', tempat: 'MADRID' }, { W, H, u })… | `resep/tulisan.js:gambar` |  | `resep/tulisan.js` | cabang claude/bola-interior |
 | stadion | Isi kota yang rinci: pohon bercabang dan berdaun, mobil, motor, bus, dan orang (NPC dari … | `stadion/hidup.js` |  | `stadion/hidup.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
 | stadion | Isi ruang iklan di semua stadion. Ganti di sini kalau sudah ada sponsor; papan.js yang me… | `stadion/sponsor.js` |  | `stadion/sponsor.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
 | stadion | Kompleks olahraga di sekitar stadion: stadion kecil bertribun undak, arena beratap lengku… | `stadion/kompleks.js` |  | `stadion/kompleks.js` | main +7 cabang · disetujui user (24-25 Des 2026) |

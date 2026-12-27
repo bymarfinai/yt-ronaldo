@@ -930,7 +930,6 @@
       "caption",
       "teks",
       "on screen",
-      "lower third",
       "judul"
     ],
     "waktu": [
@@ -952,11 +951,6 @@
       "report",
       "not confirmed",
       "kabar"
-    ],
-    "nama": [
-      "name tag",
-      "lower third",
-      "nama tokoh"
     ],
     "sumber": [
       "source"
@@ -1197,5 +1191,49 @@
       "resep/",
       "disetujui user 27 Des 2026"
     ]
-  ]
+  ],
+  "alias": {
+    "_": "kata cari khusus untuk satu aset: 'jenis|kunci': [kata, …]",
+    "tulisan layar|nama": [
+      "lower third",
+      "name tag",
+      "nama tokoh",
+      "name card"
+    ],
+    "tulisan layar|waktu": [
+      "date card",
+      "timestamp",
+      "keterangan waktu"
+    ],
+    "tulisan layar|jam": [
+      "match clock",
+      "menit"
+    ],
+    "tulisan layar|skor": [
+      "scoreboard",
+      "score bug"
+    ],
+    "tulisan layar|judul": [
+      "chapter title",
+      "title card"
+    ],
+    "gerak kamera|naik": [
+      "crane",
+      "crane up"
+    ],
+    "gerak kamera|mata": [
+      "pov",
+      "point of view"
+    ],
+    "pose pegang|telepon": [
+      "phone call",
+      "menelpon"
+    ],
+    "pose pegang|hp": [
+      "lihat hp",
+      "main hp",
+      "pegang hp",
+      "phone"
+    ]
+  }
 }
