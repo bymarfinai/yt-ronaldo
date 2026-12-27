@@ -1,6 +1,6 @@
 # Tim karangan
 
-Skuad karangan yang bisa dipakai lagi sebagai lawan mana pun dan tinggal ganti kaus: 14 pemain dan 1 pelatih berjas yang tidak menyerupai siapa pun, 8 tim karangan dengan kaus kandang dan tandang, plus resep kostum untuk klub sungguhan. **Belum disetujui user.**
+Skuad karangan yang bisa dipakai lagi sebagai lawan mana pun dan tinggal ganti kaus: 14 pemain dan 1 pelatih berjas yang tidak menyerupai siapa pun, 8 tim karangan dengan kaus kandang dan tandang, plus resep kostum untuk klub sungguhan. **Disetujui user 27 Des 2026.**
 
 ## Isi
 - `orang.json`: 15 orang (`nama`, `posisi`, `nomor`, ciri muka). Enam di antaranya dari tim Hull di cabang `claude/film-short` dengan id netral (`KARANGAN-kiper`, `-bek-a`, `-bek-b`, `-tengah`, `-sayap`, `-depan`). Sisanya ciri baru: `-bek-c`, `-bek-d`, `-tengah-b`, `-tengah-c`, `-sayap-b`; cadangan `-kiper-b`, `-bek-e`, `-depan-b`; pelatih `KARANGAN-pelatih` (jas biru tua, dasi merah marun).
