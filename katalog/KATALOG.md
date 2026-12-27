@@ -1,6 +1,6 @@
 # Daftar pusat aset
 
-Dibuat otomatis oleh `katalog/katalog.cjs` (isi sampai 2026-12-27), dari 8 cabang: `main` c931623, `claude/aset-short` 975ce7f, `claude/beautiful-franklin-lxpdif` 8bd5b5f, `claude/bola-aset` 18543ad, `claude/bola-interior` c931623, `claude/bola-karakter` 4e65f9e, `claude/film-short` fc050c0, `claude/gerak-harian` efb4156. **Jangan diedit tangan**; kalau bentrok saat digabung, jalankan ulang programnya.
+Dibuat otomatis oleh `katalog/katalog.cjs` (isi sampai 2026-12-27), dari 8 cabang: `main` 86808f3, `claude/aset-short` 975ce7f, `claude/beautiful-franklin-lxpdif` 8bd5b5f, `claude/bola-aset` 18543ad, `claude/bola-interior` 677b209, `claude/bola-karakter` 4e65f9e, `claude/film-short` fc050c0, `claude/gerak-harian` efb4156. **Jangan diedit tangan**; kalau bentrok saat digabung, jalankan ulang programnya.
 
 **Cari dulu sebelum membuat apa pun** (Indonesia atau Inggris, ikut mencari di semua cabang):
 ```
@@ -19,6 +19,8 @@ node katalog/katalog.cjs cek          # usul perapihan
 | [Tokoh](#tokoh) | 566 | 0 |
 | [Orang karangan (NPC, keluarga, warga, pemain karangan)](#orang-karangan-npc-keluarga-warga-pemain-karangan) | 66 | 27 |
 | [Stadion](#stadion) | 235 | 0 |
+| [Resep suasana (cahaya, cuaca, warna, bunyi)](#resep-suasana-cahaya-cuaca-warna-bunyi) | 0 | 15 |
+| [Resep gerak kamera dan pola adegan](#resep-gerak-kamera-dan-pola-adegan) | 0 | 21 |
 | [Efek (VFX)](#efek-vfx) | 62 | 0 |
 | [Jurus](#jurus) | 40 | 0 |
 | [Transisi layar](#transisi-layar) | 6 | 0 |
@@ -30,7 +32,7 @@ node katalog/katalog.cjs cek          # usul perapihan
 | [Baju di luar laga](#baju-di-luar-laga) | 7 | 0 |
 | [Kaus klub](#kaus-klub) | 191 | 0 |
 | [Kain dan benda ikut angin](#kain-dan-benda-ikut-angin) | 15 | 0 |
-| [Alat adegan](#alat-adegan) | 108 | 19 |
+| [Alat adegan](#alat-adegan) | 108 | 24 |
 | [Adegan contoh (uji)](#adegan-contoh-uji) | 5 | 9 |
 
 ## Baru di cabang, belum di main
@@ -58,6 +60,11 @@ Sudah dibuat sesi lain tapi belum digabung, jadi sesi yang mulai dari main tidak
 | alat | Tempat bagian Paris 2001 short Pochettino. Rancangan sendiri: hotelnya karangan… | `tempat-paris.js` | `adegan/tempat-paris.js` | claude/aset-short, claude/film-short |
 | alat | Tempat untuk short Haaland dan Pochettino (gaya latar/). Rancangan sendiri: tan… | `tempat-short.js` | `adegan/tempat-short.js` | claude/aset-short, claude/film-short |
 | alat | Ukur tembus di seluruh lama adegan tanpa menggambar: orang lawan orang, bola la… | `cek-tabrak.js` | `adegan/cek-tabrak.js` | claude/aset-short, claude/film-short |
+| alat | Lembar pratinjau tegak 9:16 untuk resep suasana dan resep kamera (resep/uji-res… | `resep/pratinjau.cjs` | `resep/pratinjau.cjs` | claude/bola-interior |
+| alat | Resep kamera HIS: gerak kamera yang dipakai berulang (dorong pelan, mundur, lew… | `resep/kamera.js` | `resep/kamera.js` | claude/bola-interior |
+| alat | Resep suasana: cahaya, cuaca, warna lensa, dan bunyi latar sekaligus, cukup dip… | `resep/suasana.js` | `resep/suasana.js` | claude/bola-interior |
+| alat | Suasana PY | `resep/suasana.py` | `resep/suasana.py` | claude/bola-interior |
+| alat | Uji resep: tiap resep suasana dan tiap resep kamera dipasang di satu stadion de… | `resep/uji-resep.js` | `resep/uji-resep.js` | claude/bola-interior |
 | benda bergerak | air diam yang memantulkan seluruh pemandangan (pantulan cermin datar). G.waktu(… | `alam-short.js:genangan` | `adegan/alam-short.js` | claude/aset-short, claude/film-short |
 | benda bergerak | air mengalir berbuih, percik di batu dan di undakan. S.waktu(t) | `alam-short.js:kali` | `adegan/alam-short.js` | claude/aset-short, claude/film-short |
 | benda bergerak | membaca kapan dan di mana telapak tokoh menapak → daftar untuk M.jejak | `alam-short.js:langkah` | `adegan/alam-short.js` | claude/aset-short, claude/film-short |
@@ -102,6 +109,27 @@ Sudah dibuat sesi lain tapi belum digabung, jadi sesi yang mulai dari main tidak
 | gerak | Tarik Koper | `tarik_koper` | `assets/gerak/harian/tarik_koper.json` | claude/gerak-harian |
 | gerak | Terima Kartu | `terima_kartu` | `assets/gerak/harian/terima_kartu.json` | claude/gerak-harian |
 | gerak | Tidur Bersandar | `tidur_bersandar` | `assets/gerak/harian/tidur_bersandar.json` | claude/gerak-harian |
+| gerak kamera | Benda ke muka | `bendaKeMuka` | `resep/kamera.js` | claude/bola-interior |
+| gerak kamera | Dari atas | `dariAtas` | `resep/kamera.js` | claude/bola-interior |
+| gerak kamera | Dari bawah | `dariBawah` | `resep/kamera.js` | claude/bola-interior |
+| gerak kamera | Dari mata tokoh | `mata` | `resep/kamera.js` | claude/bola-interior |
+| gerak kamera | Dorong pelan | `dorong` | `resep/kamera.js` | claude/bola-interior |
+| gerak kamera | Dua muka dari samping | `duaSamping` | `resep/kamera.js` | claude/bola-interior |
+| gerak kamera | Fokus pindah | `fokusPindah` | `resep/kamera.js` | claude/bola-interior |
+| gerak kamera | Ikut dari belakang | `ikutBelakang` | `resep/kamera.js` | claude/bola-interior |
+| gerak kamera | Kamera naik | `naik` | `resep/kamera.js` | claude/bola-interior |
+| gerak kamera | Lewat bahu | `lewatBahu` | `resep/kamera.js` | claude/bola-interior |
+| gerak kamera | Melayang | `melayang` | `resep/kamera.js` | claude/bola-interior |
+| gerak kamera | Mundur pelan | `mundur` | `resep/kamera.js` | claude/bola-interior |
+| gerak kamera | Pola adegan: Dimarahi | `pola-dimarahi` | `resep/kamera.js` | claude/bola-interior |
+| gerak kamera | Pola adegan: Haru | `pola-haru` | `resep/kamera.js` | claude/bola-interior |
+| gerak kamera | Pola adegan: Menang | `pola-menang` | `resep/kamera.js` | claude/bola-interior |
+| gerak kamera | Pola adegan: Menunggu hasil | `pola-menunggu` | `resep/kamera.js` | claude/bola-interior |
+| gerak kamera | Pola adegan: Ngobrol berdua | `pola-ngobrol` | `resep/kamera.js` | claude/bola-interior |
+| gerak kamera | Pola adegan: Serangan | `pola-serangan` | `resep/kamera.js` | claude/bola-interior |
+| gerak kamera | Sapuan cepat | `sapuan` | `resep/kamera.js` | claude/bola-interior |
+| gerak kamera | Satu bidikan, dua isi | `bukaTutup` | `resep/kamera.js` | claude/bola-interior |
+| gerak kamera | Setinggi rumput | `setinggiRumput` | `resep/kamera.js` | claude/bola-interior |
 | orang | Anggota sidang kanan | `SIDANG-kanan` | `adegan/orang-short.json` | claude/aset-short, claude/film-short |
 | orang | Anggota sidang kiri | `SIDANG-kiri` | `adegan/orang-short.json` | claude/aset-short, claude/film-short |
 | orang | Hull Bek A | `HULL-bek-a` | `adegan/orang-hull.json` | claude/aset-short, claude/film-short |
@@ -132,6 +160,21 @@ Sudah dibuat sesi lain tapi belum digabung, jadi sesi yang mulai dari main tidak
 | suara | Bunyi Camera 2 | `camera-2` | `adegan/skor.py` | claude/film-short |
 | suara | Bunyi Camera 3 | `camera-3` | `adegan/skor.py` | claude/film-short |
 | suara | Bunyi Rain 1 | `rain-1` | `adegan/skor.py` | claude/film-short |
+| suasana | Dibuang | `dibuang` | `resep/suasana.js` | claude/bola-interior |
+| suasana | Hangat keluarga | `keluarga` | `resep/suasana.js` | claude/bola-interior |
+| suasana | Hujan malam di stadion | `hujan-stadion` | `resep/suasana.js` | claude/bola-interior |
+| suasana | Kabut pagi | `kabut-pagi` | `resep/suasana.js` | claude/bola-interior |
+| suasana | Kantor dan ruang sidang | `kantor` | `resep/suasana.js` | claude/bola-interior |
+| suasana | Kilas balik | `kilas-balik` | `resep/suasana.js` | claude/bola-interior |
+| suasana | Laga putih dingin | `laga` | `resep/suasana.js` | claude/bola-interior |
+| suasana | Malam lampu stadion | `lampu-stadion` | `resep/suasana.js` | claude/bola-interior |
+| suasana | Malam sepi | `malam` | `resep/suasana.js` | claude/bola-interior |
+| suasana | Pagi cerah | `pagi` | `resep/suasana.js` | claude/bola-interior |
+| suasana | Ruang ganti biru | `ruang-ganti` | `resep/suasana.js` | claude/bola-interior |
+| suasana | Salju | `salju` | `resep/suasana.js` | claude/bola-interior |
+| suasana | Senja | `senja` | `resep/suasana.js` | claude/bola-interior |
+| suasana | Siang terang | `siang` | `resep/suasana.js` | claude/bola-interior |
+| suasana | Sore keemasan | `sore` | `resep/suasana.js` | claude/bola-interior |
 | tekstur | Tekstur karpet | `karpet` | `adegan/tempat-endrick.js` | claude/aset-short |
 | tekstur | Tekstur polos | `polos` | `adegan/tempat-paris.js` | claude/aset-short, claude/film-short |
 | tempat | Breakfast room | `sarapan-paris` | `adegan/tempat-paris.js` | claude/aset-short, claude/film-short |
@@ -939,6 +982,52 @@ Gambar: [pemain.jpg](../bola/tokoh/pemain.jpg)
 | Ullevaal Stadion | `ullevaal` | Oslo · NOR |
 | Wembley Stadium | `wembley` | London · ENG |
 
+## Resep suasana (cahaya, cuaca, warna, bunyi)
+
+| Nama | Kunci | Keterangan | Letak | Ada di |
+|---|---|---|---|---|
+| Dibuang | `dibuang` | Hijau kebiruan dan pucat. Dicadangkan, dijual, tidak dipanggil · YTResepSuasana.bidikan('dibuang') | `resep/suasana.js` | cabang claude/bola-interior |
+| Hangat keluarga | `keluarga` | Jingga hangat, lampu rumah. Rumah, ibu, foto lama · YTResepSuasana.bidikan('keluarga') | `resep/suasana.js` | cabang claude/bola-interior |
+| Hujan malam di stadion | `hujan-stadion` | Hujan miring kena lampu sorot, rumput basah berkilap. Laga berat, pemain kalah · YTResepSuasana.bidikan('huja… | `resep/suasana.js` | cabang claude/bola-interior |
+| Kabut pagi | `kabut-pagi` | Kabut tebal dekat tanah, cahaya lembut tanpa bayangan tajam. Latihan subuh, ragu · YTResepSuasana.bidikan('ka… | `resep/suasana.js` | cabang claude/bola-interior |
+| Kantor dan ruang sidang | `kantor` | Neon datar dan sedikit dingin. Kontrak, rapat, sidang, ruang pers · YTResepSuasana.bidikan('kantor') | `resep/suasana.js` | cabang claude/bola-interior |
+| Kilas balik | `kilas-balik` | Pudar dan hangat, tepi gelap. Masa kecil, kenangan · YTResepSuasana.bidikan('kilas-balik') | `resep/suasana.js` | cabang claude/bola-interior |
+| Laga putih dingin | `laga` | Putih dingin dan tajam. Di lapangan, saat main · YTResepSuasana.bidikan('laga') | `resep/suasana.js` | cabang claude/bola-interior |
+| Malam lampu stadion | `lampu-stadion` | Lampu sorot putih dari atas, langit hitam. Laga malam · YTResepSuasana.bidikan('lampu-stadion') | `resep/suasana.js` | cabang claude/bola-interior |
+| Malam sepi | `malam` | Cahaya bulan kebiruan, tanpa lampu stadion. Menyelinap latihan, sendirian · YTResepSuasana.bidikan('malam') | `resep/suasana.js` | cabang claude/bola-interior |
+| Pagi cerah | `pagi` | Matahari rendah dan hangat, langit biru muda. Awal hari, harapan · YTResepSuasana.bidikan('pagi') | `resep/suasana.js` | cabang claude/bola-interior |
+| Ruang ganti biru | `ruang-ganti` | Biru gelap, lampu neon. Sebelum laga, sesudah kalah · YTResepSuasana.bidikan('ruang-ganti') | `resep/suasana.js` | cabang claude/bola-interior |
+| Salju | `salju` | Langit putih kelabu, salju turun dan menumpuk. Musim dingin Eropa, laga tandang jauh · YTResepSuasana.bidikan… | `resep/suasana.js` | cabang claude/bola-interior |
+| Senja | `senja` | Langit ungu kemerahan, matahari hampir hilang, kabut tipis. Akhir sesuatu · YTResepSuasana.bidikan('senja') | `resep/suasana.js` | cabang claude/bola-interior |
+| Siang terang | `siang` | Matahari tinggi, bayangan pendek. Latihan, laga sore hari · YTResepSuasana.bidikan('siang') | `resep/suasana.js` | cabang claude/bola-interior |
+| Sore keemasan | `sore` | Cahaya jingga dari samping, bayangan panjang. Kenangan, pulang · YTResepSuasana.bidikan('sore') | `resep/suasana.js` | cabang claude/bola-interior |
+
+## Resep gerak kamera dan pola adegan
+
+| Nama | Kunci | Keterangan | Letak | Ada di |
+|---|---|---|---|---|
+| Benda ke muka | `bendaKeMuka` | Mulai dari benda di tangan (HP, surat, kontrak, foto), naik ke muka yang memegangnya · YTResepKamera.buat('be… | `resep/kamera.js` | cabang claude/bola-interior |
+| Dari atas | `dariAtas` | Kamera di atas kepala menatap ke bawah. Untuk yang tertekan, dimarahi, kalah · YTResepKamera.buat('dariAtas',… | `resep/kamera.js` | cabang claude/bola-interior |
+| Dari bawah | `dariBawah` | Kamera setinggi pinggang menatap ke atas. Untuk yang berkuasa: pelatih, presiden klub, wasit · YTResepKamera.… | `resep/kamera.js` | cabang claude/bola-interior |
+| Dari mata tokoh | `mata` | Kamera di mata tokoh, tangannya sendiri boleh masuk layar. Untuk pembuka · YTResepKamera.buat('mata', {…}) | `resep/kamera.js` | cabang claude/bola-interior |
+| Dorong pelan | `dorong` | Mendekat terus ke muka. Untuk tegang dan saat tokoh sadar sesuatu · YTResepKamera.buat('dorong', {…}) | `resep/kamera.js` | cabang claude/bola-interior |
+| Dua muka dari samping | `duaSamping` | Dua orang dari samping dalam satu bidikan, kamera bergeser pelan. Untuk momen jujur. Di layar tegak kamera se… | `resep/kamera.js` | cabang claude/bola-interior |
+| Fokus pindah | `fokusPindah` | Kamera hampir diam; yang tajam pindah dari benda di depan ke muka di belakang (atau sebaliknya) · YTResepKame… | `resep/kamera.js` | cabang claude/bola-interior |
+| Ikut dari belakang | `ikutBelakang` | Mengikuti punggung tokoh yang berjalan, lewat bahunya. Masuk lorong, ke lapangan, pergi · YTResepKamera.buat(… | `resep/kamera.js` | cabang claude/bola-interior |
+| Kamera naik | `naik` | Dari muka naik tinggi sampai tokoh kecil di tengah tempatnya. Untuk menang, atau sendirian di akhir · YTResep… | `resep/kamera.js` | cabang claude/bola-interior |
+| Lewat bahu | `lewatBahu` | Dari belakang bahu A ke muka B. Bahu A buram menutup 1/4 sampai 1/2 layar. Untuk ngobrol berdua · YTResepKame… | `resep/kamera.js` | cabang claude/bola-interior |
+| Melayang | `melayang` | Hampir diam, bergeser beberapa senti. Pengganti kamera diam (diam total hanya untuk lelucon atau haru) · YTRe… | `resep/kamera.js` | cabang claude/bola-interior |
+| Mundur pelan | `mundur` | Menjauh pelan dari muka sampai ruangnya terlihat. Untuk haru, sampai 14 detik · YTResepKamera.buat('mundur', … | `resep/kamera.js` | cabang claude/bola-interior |
+| Pola adegan: Dimarahi | `pola-dimarahi` | 15-20 detik, urutan bidikan HIS · YTResepKamera.rangkai('dimarahi', peran) | `resep/kamera.js` | cabang claude/bola-interior |
+| Pola adegan: Haru | `pola-haru` | 25-30 detik, urutan bidikan HIS · YTResepKamera.rangkai('haru', peran) | `resep/kamera.js` | cabang claude/bola-interior |
+| Pola adegan: Menang | `pola-menang` | 20 detik, urutan bidikan HIS · YTResepKamera.rangkai('menang', peran) | `resep/kamera.js` | cabang claude/bola-interior |
+| Pola adegan: Menunggu hasil | `pola-menunggu` | 20-25 detik, urutan bidikan HIS · YTResepKamera.rangkai('menunggu', peran) | `resep/kamera.js` | cabang claude/bola-interior |
+| Pola adegan: Ngobrol berdua | `pola-ngobrol` | 20-25 detik, urutan bidikan HIS · YTResepKamera.rangkai('ngobrol', peran) | `resep/kamera.js` | cabang claude/bola-interior |
+| Pola adegan: Serangan | `pola-serangan` | 15-20 detik, urutan bidikan HIS · YTResepKamera.rangkai('serangan', peran) | `resep/kamera.js` | cabang claude/bola-interior |
+| Sapuan cepat | `sapuan` | Kamera berputar cepat dari satu titik ke titik lain. Hanya untuk kejutan; pasang garis gerak (vfx/layar.js) d… | `resep/kamera.js` | cabang claude/bola-interior |
+| Satu bidikan, dua isi | `bukaTutup` | Mulai tertutup benda atau punggung di depan, kamera bergeser, lalu terbuka ke muka atau informasi · YTResepKa… | `resep/kamera.js` | cabang claude/bola-interior |
+| Setinggi rumput | `setinggiRumput` | Kamera 12 cm di atas rumput mengikuti bola dan sepatu dari samping · YTResepKamera.buat('setinggiRumput', {…}) | `resep/kamera.js` | cabang claude/bola-interior |
+
 ## Efek (VFX)
 
 Gambar: [pratinjau-efek.jpg](../vfx/pratinjau-efek.jpg)
@@ -1532,6 +1621,11 @@ Gambar: [bendera-dan-badan.jpg](../angin/pratinjau/bendera-dan-badan.jpg)
 | npc/penonton.js | const P = await YTPenonton.siap(THREE, dataPenonton); // isi npc/penonton.json | `npc/penonton.js:siap` |  | `npc/penonton.js` | main +7 cabang · disetujui user (24 Des 2026) |
 | npc/penonton.js | kode(kursi, nomor) → 0 bebas, 1 kosongkan, 2 duduk saja, 4 tanpa bendera (dari penonton-s… | `npc/penonton.js:kode` |  | `npc/penonton.js` | main +7 cabang · disetujui user (24 Des 2026) |
 | npc/serat.js | YTSerat.pasang(THREE, tokoh) // tokoh = gltf.scene dari npc/alat/racik-npc.py; sebelum di… | `npc/serat.js:pasang` |  | `npc/serat.js` | main +7 cabang · disetujui user (24 Des 2026) |
+| resep | Lembar pratinjau tegak 9:16 untuk resep suasana dan resep kamera (resep/uji-resep.js). Bu… | `resep/pratinjau.cjs` |  | `resep/pratinjau.cjs` | cabang claude/bola-interior |
+| resep | Resep kamera HIS: gerak kamera yang dipakai berulang (dorong pelan, mundur, lewat bahu, d… | `resep/kamera.js` |  | `resep/kamera.js` | cabang claude/bola-interior |
+| resep | Resep suasana: cahaya, cuaca, warna lensa, dan bunyi latar sekaligus, cukup dipanggil den… | `resep/suasana.js` |  | `resep/suasana.js` | cabang claude/bola-interior |
+| resep | Suasana PY | `resep/suasana.py` |  | `resep/suasana.py` | cabang claude/bola-interior |
+| resep | Uji resep: tiap resep suasana dan tiap resep kamera dipasang di satu stadion dengan dua p… | `resep/uji-resep.js` |  | `resep/uji-resep.js` | cabang claude/bola-interior |
 | stadion | Isi kota yang rinci: pohon bercabang dan berdaun, mobil, motor, bus, dan orang (NPC dari … | `stadion/hidup.js` |  | `stadion/hidup.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
 | stadion | Isi ruang iklan di semua stadion. Ganti di sini kalau sudah ada sponsor; papan.js yang me… | `stadion/sponsor.js` |  | `stadion/sponsor.js` | main +7 cabang · disetujui user (24-25 Des 2026) |
 | stadion | Kompleks olahraga di sekitar stadion: stadion kecil bertribun undak, arena beratap lengku… | `stadion/kompleks.js` |  | `stadion/kompleks.js` | main +7 cabang · disetujui user (24-25 Des 2026) |

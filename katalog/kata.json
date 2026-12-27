@@ -614,7 +614,8 @@
     "rumput": [
       "grass",
       "lapangan",
-      "helai"
+      "helai",
+      "ground level"
     ],
     "timbul": [
       "displacement",
@@ -799,24 +800,6 @@
       "dolly out",
       "menjauh"
     ],
-    "lewatBahu": [
-      "over the shoulder",
-      "ots",
-      "lewat bahu"
-    ],
-    "dariBawah": [
-      "low angle",
-      "dari bawah"
-    ],
-    "dariAtas": [
-      "high angle",
-      "dari atas"
-    ],
-    "fokusPindah": [
-      "rack focus",
-      "fokus pindah",
-      "pull focus"
-    ],
     "naik": [
       "crane",
       "crane up",
@@ -830,29 +813,6 @@
       "pov",
       "point of view",
       "dari mata"
-    ],
-    "ikutBelakang": [
-      "follow",
-      "tracking",
-      "ikut dari belakang"
-    ],
-    "setinggiRumput": [
-      "ground level",
-      "low tracking",
-      "setinggi rumput"
-    ],
-    "bukaTutup": [
-      "reveal",
-      "buka tutup",
-      "satu bidikan dua isi"
-    ],
-    "bendaKeMuka": [
-      "tilt up",
-      "benda ke muka"
-    ],
-    "duaSamping": [
-      "two shot",
-      "dua muka"
     ],
     "melayang": [
       "drift",
@@ -881,16 +841,44 @@
       "terbuang",
       "rejected"
     ],
-    "kilas-balik": [
-      "flashback",
-      "kenangan",
-      "masa kecil"
-    ],
     "kantor": [
       "office",
       "sidang",
       "rapat",
       "ruang pers"
+    ],
+    "bahu": [
+      "over the shoulder",
+      "ots"
+    ],
+    "bawah": [
+      "low angle"
+    ],
+    "atas": [
+      "high angle"
+    ],
+    "fokus": [
+      "rack focus",
+      "pull focus"
+    ],
+    "ikut": [
+      "follow",
+      "tracking"
+    ],
+    "tutup": [
+      "reveal"
+    ],
+    "samping": [
+      "two shot",
+      "profile"
+    ],
+    "kilas": [
+      "flashback",
+      "kenangan",
+      "masa kecil"
+    ],
+    "benda": [
+      "tilt up"
     ]
   },
   "ket": {
