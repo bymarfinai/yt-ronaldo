@@ -1,0 +1,15 @@
+/* Lembar pratinjau tegak 9:16 untuk resep suasana dan resep kamera (resep/uji-resep.js). Bukan MP4.
+     node resep/pratinjau.cjs keluar.jpg [suasana|kamera|semua] [lebar=240]      env KERJA=3 (browser bersamaan), KOLOM=5 */
+const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), A = path.join(__dirname, '..'), [, , keluar, pilih = 'semua', lebar = '240'] = process.argv;
+const skrip = eval(/const skrip = (\[[\s\S]*?\]);/.exec(fs.readFileSync(A + '/adegan/render.cjs', 'utf8'))[1].replace(/\.\.\.\(process[^\]]*/, '')).concat(['latar/efek.js', 'resep/suasana.js', 'resep/kamera.js', 'resep/uji-resep.js']).filter((f, i, l) => l.indexOf(f) === i);
+const L = +lebar, H = Math.round(L * 16 / 9 / 2) * 2, KOL = +(process.env.KOLOM || 5), gerak = JSON.parse(fs.readFileSync(A + '/bola/gerak/ronaldo.json', 'utf8'));
+(async () => { const t0 = Date.now(), siap = async () => { const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'] }), p = await br.newPage(); p.on('pageerror', e => console.log('GALAT', e.message.slice(0, 400))); p.setDefaultTimeout(0);
+    await p.setContent('<canvas id=c></canvas>'); await p.exposeFunction('baca', f => fs.readFileSync(path.resolve(A, f)).toString('base64')); for (const f of skrip) await p.addScriptTag({ path: path.join(A, f) });
+    const lb = await p.evaluate(async ({ L, H, gerak }) => { window.P = await YTAdegan.buka(THREE, document.getElementById('c'), { baca, gerak, L, H }); window.C = await YTAdegan.cerita.resep(P); return C.lembar; }, { L, H, gerak }); return { br, p, lb }; };
+  const w0 = await siap(), semua = w0.lb.filter(([, n]) => pilih === 'semua' || (pilih === 'kamera') === / · (awal|akhir)$/.test(n)), N = Math.min(+(process.env.KERJA || 3), semua.length), W = [w0, ...await Promise.all(Array.from({ length: N - 1 }, siap))], hasil = [];
+  console.log('siap', ((Date.now() - t0) / 1000).toFixed(0) + ' dtk,', semua.length, 'gambar');
+  await Promise.all(W.map(async (w, j) => { for (let i = j; i < semua.length; i += N) hasil[i] = await w.p.evaluate(t => { P.gambar(C, t); P.gambar(C, t); return P.canvas.toDataURL('image/jpeg', .9); }, semua[i][0]); }));
+  const u = await w0.p.evaluate(async ({ hasil, nama, L, H, KOL }) => { const c = document.createElement('canvas'), g = c.getContext('2d'), B = Math.ceil(hasil.length / KOL), T = 30; c.width = L * KOL; c.height = (H + T) * B; g.fillStyle = '#111'; g.fillRect(0, 0, c.width, c.height);
+    for (let i = 0; i < hasil.length; i++) { const m = new Image(); m.src = hasil[i]; await m.decode(); const x = (i % KOL) * L, y = Math.floor(i / KOL) * (H + T); g.drawImage(m, x, y + T, L, H); g.fillStyle = '#eee'; g.font = '600 13px Arial'; g.fillText(nama[i], x + 6, y + 19, L - 12); }
+    return c.toDataURL('image/jpeg', .88); }, { hasil, nama: semua.map(x => x[1]), L, H, KOL });
+  fs.writeFileSync(keluar, Buffer.from(u.split(',')[1], 'base64')); console.log('ditulis', keluar, ((Date.now() - t0) / 1000).toFixed(0) + ' dtk'); for (const w of W) await w.br.close(); })();

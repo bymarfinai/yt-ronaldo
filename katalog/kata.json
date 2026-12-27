@@ -204,9 +204,8 @@
     ],
     "keluarga": [
       "family",
-      "orang tua",
-      "ibu",
-      "bapak"
+      "hangat",
+      "rumah"
     ],
     "dus": [
       "kotak",
@@ -219,8 +218,9 @@
     ],
     "kamera": [
       "camera",
-      "fotografer",
-      "juru kamera"
+      "shot",
+      "bidikan",
+      "angle"
     ],
     "mikrofon": [
       "mic",
@@ -349,13 +349,12 @@
     ],
     "hujan": [
       "rain",
-      "cuaca",
-      "basah"
+      "basah",
+      "gerimis"
     ],
     "salju": [
       "snow",
-      "cuaca",
-      "dingin"
+      "musim dingin"
     ],
     "kabut": [
       "fog",
@@ -595,9 +594,11 @@
       "langit"
     ],
     "suasana": [
+      "mood",
       "atmosphere",
-      "langit",
-      "kedalaman"
+      "preset",
+      "cahaya",
+      "lighting"
     ],
     "tekstur": [
       "texture",
@@ -787,6 +788,109 @@
       "wind",
       "berkibar",
       "kain"
+    ],
+    "dorong": [
+      "push in",
+      "dolly in",
+      "mendekat"
+    ],
+    "mundur": [
+      "pull out",
+      "dolly out",
+      "menjauh"
+    ],
+    "lewatBahu": [
+      "over the shoulder",
+      "ots",
+      "lewat bahu"
+    ],
+    "dariBawah": [
+      "low angle",
+      "dari bawah"
+    ],
+    "dariAtas": [
+      "high angle",
+      "dari atas"
+    ],
+    "fokusPindah": [
+      "rack focus",
+      "fokus pindah",
+      "pull focus"
+    ],
+    "naik": [
+      "crane",
+      "crane up",
+      "kamera naik"
+    ],
+    "sapuan": [
+      "whip pan",
+      "sapuan cepat"
+    ],
+    "mata": [
+      "pov",
+      "point of view",
+      "dari mata"
+    ],
+    "ikutBelakang": [
+      "follow",
+      "tracking",
+      "ikut dari belakang"
+    ],
+    "setinggiRumput": [
+      "ground level",
+      "low tracking",
+      "setinggi rumput"
+    ],
+    "bukaTutup": [
+      "reveal",
+      "buka tutup",
+      "satu bidikan dua isi"
+    ],
+    "bendaKeMuka": [
+      "tilt up",
+      "benda ke muka"
+    ],
+    "duaSamping": [
+      "two shot",
+      "dua muka"
+    ],
+    "melayang": [
+      "drift",
+      "float"
+    ],
+    "pola": [
+      "urutan bidikan",
+      "shot list",
+      "resep adegan"
+    ],
+    "malam": [
+      "night",
+      "gelap"
+    ],
+    "senja": [
+      "dusk",
+      "sunset",
+      "magrib"
+    ],
+    "pagi": [
+      "morning",
+      "subuh"
+    ],
+    "dibuang": [
+      "dicadangkan",
+      "terbuang",
+      "rejected"
+    ],
+    "kilas-balik": [
+      "flashback",
+      "kenangan",
+      "masa kecil"
+    ],
+    "kantor": [
+      "office",
+      "sidang",
+      "rapat",
+      "ruang pers"
     ]
   },
   "ket": {
