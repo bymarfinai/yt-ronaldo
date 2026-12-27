@@ -1,0 +1,192 @@
+{
+ "_": "Anak akademi untuk uji gaya FDOR. Dua teman = orang karangan, bukan tiruan siapa pun. Baju latihan polos tanpa lambang. python3 npc/alat/racik-npc.py adegan/orang-akademi.json dist/adegan/orang semua",
+ "AKADEMI-ronaldo-kecil": {
+  "kulit": "#dca47a",
+  "rambut": "#1b1613",
+  "gaya": "acak",
+  "wajah": {
+   "hidung": [
+    1.0175,
+    1.2100000000000002,
+    1.4375
+   ],
+   "alis": 1.25,
+   "alisMiring": 0.2,
+   "alisLengkung": 1,
+   "alisPanjang": 1.1,
+   "batang": 0.8,
+   "cuping": 0.9,
+   "ujung": 0.2,
+   "iris": "#8a6a3a",
+   "lipatMata": 0.8,
+   "mata": 0.98,
+   "mataY": 0.88,
+   "soket": 0.3,
+   "cekung": 0.6,
+   "lipatan": 0.7,
+   "belahDagu": 0.5,
+   "bibirTebal": 1.05,
+   "mulut": 1.3,
+   "senyum": 1.1,
+   "kerut": 0.3,
+   "alisWarna": "#1b1613",
+   "mulutRinci": true,
+   "hidungRinci": true,
+   "bibir": "#cd805a",
+   "jarak": 0.124,
+   "alisTinggi": -0.044
+  },
+  "kepala": {
+   "lebar": 0.988,
+   "tinggi": 1.036,
+   "rahang": 0.194,
+   "lancip": 0.026000000000000002,
+   "dagu": 0.06,
+   "tirus": 0.03,
+   "pipi": 0.049
+  },
+  "volume": 0.7,
+  "garisRambut": "poni",
+  "nama": "Ronaldo umur 11 di akademi",
+  "umur": "anak",
+  "baju": "#e9efe6",
+  "celana": "#2f5f46",
+  "warnaKerah": "#2f8f55",
+  "warnaSisi": "#2f8f55",
+  "kausKaki": "#e9efe6",
+  "sepatu": "#23252b",
+  "busana": {
+   "alas": "bola",
+   "kerahBulat": "#2f8f55"
+  }
+ },
+ "AKADEMI-ronaldo-besar": {
+  "kulit": "#dca47a",
+  "rambut": "#1b1613",
+  "gaya": "acak",
+  "wajah": {
+   "hidung": [
+    1.0175,
+    1.2100000000000002,
+    1.4375
+   ],
+   "alis": 1.25,
+   "alisMiring": 0.2,
+   "alisLengkung": 1,
+   "alisPanjang": 1.1,
+   "batang": 0.8,
+   "cuping": 0.9,
+   "ujung": 0.2,
+   "iris": "#8a6a3a",
+   "lipatMata": 0.8,
+   "mata": 0.98,
+   "mataY": 0.88,
+   "soket": 0.3,
+   "cekung": 0.6,
+   "lipatan": 0.7,
+   "belahDagu": 0.5,
+   "bibirTebal": 1.05,
+   "mulut": 1.3,
+   "senyum": 1.1,
+   "kerut": 0.3,
+   "alisWarna": "#1b1613",
+   "mulutRinci": true,
+   "hidungRinci": true,
+   "bibir": "#cd805a",
+   "jarak": 0.124,
+   "alisTinggi": -0.044
+  },
+  "kepala": {
+   "lebar": 0.988,
+   "tinggi": 1.036,
+   "rahang": 0.194,
+   "lancip": 0.026000000000000002,
+   "dagu": 0.06,
+   "tirus": 0.03,
+   "pipi": 0.049
+  },
+  "volume": 0.7,
+  "garisRambut": "lurus",
+  "nama": "Ronaldo sesudah tumbuh",
+  "umur": "remaja",
+  "baju": "#e9efe6",
+  "celana": "#2f5f46",
+  "warnaKerah": "#2f8f55",
+  "warnaSisi": "#2f8f55",
+  "kausKaki": "#e9efe6",
+  "sepatu": "#23252b",
+  "busana": {
+   "alas": "bola",
+   "kerahBulat": "#2f8f55"
+  }
+ },
+ "AKADEMI-teman-a": {
+  "nama": "Teman berambut pirang",
+  "umur": "remaja",
+  "kulit": "#f0c4a2",
+  "rambut": "#b98a45",
+  "gaya": "rapi",
+  "telinga": 1.2,
+  "wajah": {
+   "hidung": [
+    1.0,
+    0.95,
+    1.05
+   ],
+   "alis": 0.95,
+   "alisWarna": "#8a6330",
+   "bibir": "#c2705a",
+   "mata": 1.0,
+   "iris": "#5f86a8"
+  },
+  "kepala": {
+   "lebar": 0.98,
+   "rahang": 0.1,
+   "tirus": 0.05
+  },
+  "baju": "#e9efe6",
+  "celana": "#2f5f46",
+  "warnaKerah": "#2f8f55",
+  "warnaSisi": "#2f8f55",
+  "kausKaki": "#e9efe6",
+  "sepatu": "#23252b",
+  "busana": {
+   "alas": "bola",
+   "kerahBulat": "#2f8f55"
+  },
+  "garisRambut": "lurus"
+ },
+ "AKADEMI-teman-b": {
+  "nama": "Teman berambut keriting",
+  "umur": "remaja",
+  "kulit": "#c98f66",
+  "rambut": "#2a1a12",
+  "gaya": "keriting",
+  "telinga": 1.2,
+  "wajah": {
+   "hidung": [
+    1.25,
+    0.95,
+    1.1
+   ],
+   "alis": 1.2,
+   "bibir": "#9c5a48",
+   "mata": 1.0
+  },
+  "kepala": {
+   "lebar": 1.04,
+   "pipi": 0.14,
+   "rahang": -0.1
+  },
+  "baju": "#e9efe6",
+  "celana": "#2f5f46",
+  "warnaKerah": "#2f8f55",
+  "warnaSisi": "#2f8f55",
+  "kausKaki": "#e9efe6",
+  "sepatu": "#23252b",
+  "busana": {
+   "alas": "bola",
+   "kerahBulat": "#2f8f55"
+  }
+ }
+}

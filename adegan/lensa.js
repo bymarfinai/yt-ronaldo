@@ -1,0 +1,36 @@
+/* Lensa film: fokus buram (depan dan belakang), celah menggelap, warna suasana, tepi gelap, bintik halus. Pengganti renderer.render.
+     const L = YTLensa(THREE, renderer);  L.gambar(scene, kamera, { fokus: 3.2, buka: .5, terang: 1, jenuh: 1, bayang: [1,1,1], sorot: [1,1,1], abu: 0, tepi: .3, hitam: 0, detik })
+   fokus = jarak (m) yang tajam · buka 0 (semua tajam) … 1 (sangat buram) · bayang/sorot = warna bagian gelap/terang · hitam 0..1 layar gelap */
+(root => { root.YTLensa = (T, r) => {
+  const VS = 'varying vec2 vU; void main() { vU = uv; gl_Position = vec4(position.xy, 0., 1.); }', q = new T.Mesh(new T.PlaneGeometry(2, 2)), s = new T.Scene(), k0 = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), ukur = new T.Vector2(); q.frustumCulled = false; s.add(q);
+  const u = { wr: { value: null }, dl: { value: null }, ao: { value: null }, px: { value: new T.Vector2() }, nf: { value: new T.Vector2() }, pi_: { value: new T.Matrix4() }, pr: { value: new T.Matrix4() }, fk: { value: 3 }, bk: { value: 0 }, tr: { value: 1 }, jn: { value: 1 }, ab: { value: 0 }, tp: { value: .3 }, ht: { value: 0 }, dt: { value: 0 }, by: { value: new T.Vector3(1, 1, 1) }, sr: { value: new T.Vector3(1, 1, 1) }, kt: { value: 1 } };
+  const DLM = `varying vec2 vU; uniform sampler2D wr, dl, ao; uniform vec2 px, nf; uniform mat4 pi_, pr; uniform float fk, bk, kt;
+float zD(vec2 v) { float d = textureLod(dl, v, 0.).r; return -nf.x * nf.y / ((nf.y - nf.x) * d - nf.y); }   // jarak positif
+vec3 pD(vec2 v) { float z = zD(v); vec4 p = pi_ * vec4(v * 2. - 1., 0., 1.); vec3 a = p.xyz / p.w; return a * (-z / a.z); }
+float kabur(float z) { return clamp((1. / fk - 1. / z) * bk, -1., 1.); }   // − depan, + belakang; satuan: bagian dari jari-jari terbesar
+float ac(vec2 p) { return fract(52.9829189 * fract(dot(floor(p), vec2(.06711056, .00583715)))); }
+`;
+  const M = f => new T.ShaderMaterial({ uniforms: u, vertexShader: VS, depthTest: false, depthWrite: false, toneMapped: false, fragmentShader: DLM + f });
+  const mAO = M(`void main() { vec3 p = pD(vU); float jr = -p.z; if (jr > 400.) { gl_FragColor = vec4(1., 1., 0., 1.); return; }
+  vec3 x1 = pD(vU + vec2(px.x, 0.)) - p, x0 = p - pD(vU - vec2(px.x, 0.)), y1 = pD(vU + vec2(0., px.y)) - p, y0 = p - pD(vU - vec2(0., px.y)); vec3 n = normalize(cross(abs(x1.z) < abs(x0.z) ? x1 : x0, abs(y1.z) < abs(y0.z) ? y1 : y0)); float a = ac(gl_FragCoord.xy), g = 0., R = clamp(jr * .07, .12, 2.), rl = min(R * pr[1][1] * .5 / jr, .14);
+  for (int i = 0; i < 12; i++) { float f = (float(i) + .5 + a * .9) / 12., w = (float(i) + a) * 2.399963; vec2 v = vU + vec2(cos(w) * px.x / px.y, sin(w)) * rl * f; vec3 d = pD(v) - p; float l = length(d); g += max(0., dot(d, n) / max(l, 1e-4) - .14) * (1. - smoothstep(R * .55, R * 1.5, l)); }
+  if (isnan(g)) g = 0.; gl_FragColor = vec4(clamp(1. - g / 12. * 2.6, 0., 1.), jr / 400., 0., 1.); }`);
+  // gabung celah gelap ke warna, simpan ukuran buram di alfa
+  const mW = M(`void main() { vec3 c = textureLod(wr, vU, 0.).rgb; for (int i = 0; i < 4; i++) if (isnan(c.r + c.g + c.b) || isinf(c.r + c.g + c.b)) c = textureLod(wr, vU + px * (i < 2 ? vec2(float(i) * 4. - 2., 0.) : vec2(0., float(i) * 4. - 10.)), 0.).rgb; if (isnan(c.r + c.g + c.b) || isinf(c.r + c.g + c.b)) c = vec3(.1); c = clamp(c, 0., 6.); float z = zD(vU), s = 0., b = 0.; for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) { vec2 a = textureLod(ao, vU + vec2(float(i), float(j)) * px * 1.3, 0.).rg; float w = exp(-abs(a.g * 400. - z) / (.04 + z * .02)) + 1e-4; s += a.r * w; b += w; } float a = z > 380. ? 1. : mix(1., s / b, kt); if (isnan(a)) a = 1.; gl_FragColor = vec4(c * mix(vec3(a), vec3(1.), .12), kabur(z)); }`);
+  // buram bokeh: benda depan boleh meluber ke yang tajam, yang tajam tidak meluber ke belakang
+  const mB = M(`uniform float dt; void main() { vec4 c = textureLod(wr, vU, 0.); float R = .034, as = px.x / px.y, k0 = c.a, a = ac(gl_FragCoord.xy) * 6.2831853; if (bk < .01) { gl_FragColor = vec4(c.rgb, 0.); return; }
+  vec3 s = c.rgb; float b = 1., kk = 0.; a *= .5; const int N = 72; for (int i = 1; i <= N; i++) { float f = sqrt(float(i) / float(N)), w = float(i) * 2.399963 + a; vec2 v = vU + vec2(cos(w) * as, sin(w)) * f * R; vec4 q = textureLod(wr, v, 0.); float kq = abs(q.a); if (q.a > k0 + .03) kq = min(kq, abs(k0)); float g = smoothstep(f - .13, f + .02, kq); vec3 h = q.rgb; g *= 1. + 1.6 * smoothstep(.9, 2.2, max(h.r, max(h.g, h.b))); s += h * g; b += g; kk += g * kq; }
+  gl_FragColor = vec4(s / b, max(abs(k0), kk / b)); }`);
+  // ratakan bintik sisa buram, selebar buramnya saja
+  const mC = M(`void main() { vec4 c = textureLod(wr, vU, 0.); float j = c.a * 9. ; if (j < .3) { gl_FragColor = c; return; } vec3 s = c.rgb * 4.; float b = 4.; for (int i = 0; i < 20; i++) { float w = float(i) * 2.399963, f = sqrt((float(i) + 1.) / 20.); vec4 q = textureLod(wr, vU + vec2(cos(w), sin(w)) * f * j * px, 0.); float g = smoothstep(.0, .12, q.a + .02); s += q.rgb * g; b += g; } gl_FragColor = vec4(s / b, 1.); }`);
+  const mA = M(`uniform float tr, jn, ab, tp, ht, dt; uniform vec3 by, sr; float hs(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+void main() { vec3 c = textureLod(wr, vU, 0.).rgb * .92 + (textureLod(wr, vU + px * vec2(.6, .6), 0.).rgb + textureLod(wr, vU - px * vec2(.6, .6), 0.).rgb) * .04; c *= tr; float l = dot(c, vec3(.2126, .7152, .0722)); c = mix(vec3(l), c, jn * (1. - ab)); c *= mix(by, sr, smoothstep(.02, .6, l));
+  c = c / (1. + max(c - .78, 0.) * .62); vec2 d = vU - .5; float t = dot(d, d) * 2.; c *= 1. - tp * smoothstep(.12, 1., t); c *= 1. - ht; c += (hs(gl_FragCoord.xy + fract(dt) * 917.) - .5) * .012 * (.12 + sqrt(l)) * (1. - ht); gl_FragColor = vec4(max(c, 0.), 1.);
+#include <colorspace_fragment>
+}`);
+  let A, B, C, D, w = 0, h = 0; const sapu = (m, ke) => { q.material = m; r.setRenderTarget(ke); r.render(s, k0); };
+  const siap = () => { r.getDrawingBufferSize(ukur); if (ukur.x === w && ukur.y === h) return; w = ukur.x; h = ukur.y; const o = { type: T.HalfFloatType, minFilter: T.LinearFilter, magFilter: T.LinearFilter }; A = new T.WebGLRenderTarget(w, h, { ...o, samples: 4 }); A.depthTexture = new T.DepthTexture(w, h, T.UnsignedIntType); [B, C, D] = [0, 1, 2].map(() => new T.WebGLRenderTarget(w, h, { ...o, depthBuffer: false })); };
+  return { gambar(sc, k, o = {}) { siap(); const by = r.shadowMap.autoUpdate; r.setRenderTarget(A); r.render(sc, k); r.shadowMap.autoUpdate = false; u.dl.value = A.depthTexture; u.px.value.set(1 / w, 1 / h); u.nf.value.set(k.near, k.far); u.pr.value.copy(k.projectionMatrix); u.pi_.value.copy(k.projectionMatrixInverse);
+      u.fk.value = o.fokus || 5; u.bk.value = (o.buka || 0) * 2.2; u.tr.value = o.terang ?? 1; u.jn.value = o.jenuh ?? 1; u.ab.value = o.abu || 0; u.tp.value = o.tepi ?? .3; u.ht.value = o.hitam || 0; u.dt.value = o.detik || 0; u.by.value.set(...(o.bayang || [1, 1, 1])); u.sr.value.set(...(o.sorot || [1, 1, 1])); u.kt.value = o.celah ?? 1;
+      u.ao.value = null; u.wr.value = A.texture; sapu(mAO, B); u.ao.value = B.texture; sapu(mW, C); u.wr.value = C.texture; sapu(mB, D); u.wr.value = D.texture; sapu(mC, C); u.wr.value = C.texture; sapu(mA, null); r.shadowMap.autoUpdate = by; } };
+}; })(typeof window !== 'undefined' ? window : globalThis);

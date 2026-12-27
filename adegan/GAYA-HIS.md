@@ -1,5 +1,7 @@
 # Panduan gaya HIS (memakai narator)
 
+Cara menyusun ceritanya: `RESEP.md` (kolom HIS di bagian 4). Baca sebelum menulis narasi. **Untuk short: susunan dan bahasanya ikut `POLA-NASKAH.md`.**
+
 Hasil bedah satu video kanal His Story, 20:44 (25 Des 2026): transkrip otomatis dibaca penuh, gambar diam tiap 1 detik (0,5 detik di bagian penting), kira-kira 308 bidikan di 40 adegan. **Suaranya tidak pernah didengar.** Baru satu video, jadi ini belum tentu rumus kanalnya. Olahraganya American football dan tokohnya fiktif; yang dipelajari cara bertuturnya.
 Kapan memakai gaya ini: `CATATAN-USER.md` bagian 1.
 
@@ -19,6 +21,7 @@ Kapan memakai gaya ini: `CATATAN-USER.md` bagian 1.
 - Teks layar 1-3 kata, putih, kecil, di tengah bawah, bahasa Inggris.
 
 ## 2. Menahan penonton
+- **[user]** Tanpa perkenalan, langsung puncak konflik, lalu tetap di konfliknya. Video yang dibedah juga begitu: dibuka saat waktu laga tersisa 10 detik, dan lawan sebenarnya muncul di detik 38. Uji `his` kita **belum** memenuhi ini: kalimat pertamanya "He was seven", itu perkenalan. Harus ditulis ulang.
 - Tenggat yang mengecil (3 minggu, 2 minggu, 1 hari).
 - Tanam satu benda atau kebiasaan di awal, sebut 2-3 kali, bayar di puncak.
 - Rahasia yang cuma diketahui penonton.
