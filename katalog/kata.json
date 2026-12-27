@@ -1223,7 +1223,8 @@
     ],
     "gerak kamera|mata": [
       "pov",
-      "point of view"
+      "point of view",
+      "sudut pandang tokoh"
     ],
     "pose pegang|telepon": [
       "phone call",
@@ -1244,6 +1245,136 @@
       "trophy lift",
       "lift trophy",
       "angkat trofi"
+    ],
+    "gerak kamera|dorong": [
+      "close up",
+      "push in",
+      "dolly in",
+      "zoom muka"
+    ],
+    "gerak kamera|mundur": [
+      "pull back",
+      "dolly out"
+    ],
+    "gerak kamera|lewatBahu": [
+      "over the shoulder",
+      "ots"
+    ],
+    "gerak kamera|dariBawah": [
+      "low angle"
+    ],
+    "gerak kamera|dariAtas": [
+      "top shot",
+      "bird eye"
+    ],
+    "bidikan kamera|sendiri": [
+      "close up",
+      "muka dekat"
+    ],
+    "bidikan kamera|berdua": [
+      "two shot",
+      "close up berdua"
+    ],
+    "suara|musik-haru": [
+      "musik sedih",
+      "sedih",
+      "sad music"
+    ],
+    "suara|musik-kalah": [
+      "musik sedih",
+      "sad music"
+    ],
+    "suara|camera-2": [
+      "kamera klik",
+      "camera click",
+      "shutter"
+    ],
+    "suara|camera-3": [
+      "kamera klik",
+      "camera click",
+      "shutter"
+    ],
+    "efek|gerakLambat": [
+      "slow motion",
+      "slowmo"
+    ],
+    "efek|kilasBalik": [
+      "flashback"
+    ],
+    "efek|bekuWaktu": [
+      "freeze frame",
+      "pause"
+    ],
+    "efek|guncang": [
+      "camera shake",
+      "shake"
+    ],
+    "efek|airMata": [
+      "menangis",
+      "tears",
+      "crying"
+    ],
+    "efek|naga": [
+      "dragon"
+    ],
+    "efek|elang": [
+      "eagle"
+    ],
+    "efek|harimau": [
+      "tiger"
+    ],
+    "raut muka|senyum": [
+      "smile"
+    ],
+    "raut muka|neutral": [
+      "netral",
+      "biasa"
+    ],
+    "raut muka|takut": [
+      "scared",
+      "fear"
+    ],
+    "raut muka|mikir": [
+      "thinking",
+      "bingung"
+    ],
+    "perabot rumah|sofa": [
+      "couch"
+    ],
+    "perabot rumah|ranjang": [
+      "bed",
+      "tempat tidur"
+    ],
+    "perabot rumah|kulkas": [
+      "fridge"
+    ],
+    "perabot rumah|kompor": [
+      "stove"
+    ],
+    "perabot rumah|kamar-dapur": [
+      "kitchen"
+    ],
+    "perabot rumah|kamar-tidur": [
+      "bedroom"
+    ],
+    "perabot rumah|kamar-mandi": [
+      "bathroom"
+    ],
+    "perabot rumah|kamar-keluarga": [
+      "living room",
+      "ruang tamu"
+    ],
+    "perabot rumah|kamar-anak": [
+      "kids room"
+    ],
+    "perabot rumah|jam": [
+      "clock"
+    ],
+    "perabot rumah|mejaMakan": [
+      "dining table"
+    ],
+    "perabot rumah|poster": [
+      "poster"
     ]
   }
 }
